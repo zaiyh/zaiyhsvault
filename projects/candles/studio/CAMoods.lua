@@ -1,0 +1,19 @@
+-- Candles lighting moods, one per set (Lighting is global: apply the set's mood before its shots). Night is green-grey, never blue (look.md).
+local M = {}
+M.moods = {
+  lineup = { ClockTime = 14, Lat = 0, Brightness = 1.5, Ambient = { 150, 150, 150 }, OutdoorAmbient = { 150, 150, 150 }, Exposure = 0, Tint = { 255, 255, 255 }, Contrast = 0, Sat = 0, Haze = 0, AtmCol = { 200, 200, 200 }, Decay = { 200, 200, 200 }, SunCol = { 255, 255, 255 }, Clouds = 0 },   -- judging the cast only
+  night = { ClockTime = 0, Lat = 36, Brightness = 0, Ambient = { 26, 30, 29 }, OutdoorAmbient = { 26, 30, 29 }, Exposure = 0.45, Tint = { 250, 252, 250 }, Contrast = 0.14, Sat = 0.08, Haze = 0, AtmCol = { 150, 168, 146 }, Decay = { 90, 100, 88 }, SunCol = { 255, 255, 255 }, Clouds = 0 },
+}
+local function rgb(t) return Color3.fromRGB(t[1], t[2], t[3]) end
+local function one(cls, parent) return parent:FindFirstChildOfClass(cls) or Instance.new(cls, parent) end
+function M.apply(name)
+  local m = assert(M.moods[name], name); local L = game:GetService("Lighting")
+  L.ClockTime, L.GeographicLatitude, L.Brightness, L.ExposureCompensation = m.ClockTime, m.Lat, m.Brightness, m.Exposure
+  L.Ambient, L.OutdoorAmbient, L.ColorShift_Top = rgb(m.Ambient), rgb(m.OutdoorAmbient), rgb(m.SunCol); L.GlobalShadows = true; L.ShadowSoftness = 0.15
+  local cc = one("ColorCorrectionEffect", L); cc.TintColor = rgb(m.Tint); cc.Contrast = m.Contrast; cc.Saturation = m.Sat; cc.Enabled = true
+  local bl = one("BloomEffect", L); bl.Intensity = 0.08; bl.Size = 24; bl.Threshold = 2.2
+  local at = one("Atmosphere", L); at.Haze = m.Haze; at.Density = 0.22; at.Color = rgb(m.AtmCol); at.Decay = rgb(m.Decay)
+  for _, e in L:GetChildren() do if e:IsA("SunRaysEffect") or e:IsA("DepthOfFieldEffect") or e:IsA("BlurEffect") then e.Enabled = false end end
+  local cl = one("Clouds", workspace.Terrain); cl.Cover = m.Clouds
+end
+return M

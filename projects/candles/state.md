@@ -1,6 +1,14 @@
 # Candles: state
 
-**Now:** between stage 3 and stage 4. The story half was made under the old workflow; written from the project files at the switch to V2, 2026-12-26. zaiyh 2026-12-26:
+**Now (2026-12-27):** stage 4 started on the PC that made Class Photo (zaiyh: "And since the class photo video is done we can start one video on that pc"; then "But make sure this is following the same style on Roblox studio").
+Kitchen first. Built in its own Studio place from scripts (nothing is saved as a file yet: Studio needs a first File > Save by hand). To rebuild it: `push_glb.py` for the ca_ props into `CA_Props`, `cast.luau`, then `REC_STUDIO=<id> studio/build_sets.py kitchen stand_in boy_test` and `studio/mood.py night`.
+Seen, small pictures only ([kitchen-style-check.jpg](look/kitchen-style-check.jpg)): same rooms and characters as Class Photo; holes and blue candle read; the boy stands still in test pyjamas, catalog hair 15477920750.
+**Not passed:** no reviewer, no full-size look, no look_check. The torch lights the room too evenly and is not a held torch yet. Ribbon box, glass cover and tissue not placed.
+Next: finish the kitchen look sample, then the hard shots s23 and s19.
+**To do with the draft (small shot changes, told to zaiyh 2026-12-27):** on "Mine." a quick flash of Mum at night moving her candles to his cake; at 13 to 22 s Mum's smile fades as he blows them out.
+Voice rebuilt here from its first recording (`audio/candles/`, word times identical).
+
+**Before (2026-12-26):** between stage 3 and stage 4. The story half was made under the old workflow; written from the project files at the switch to V2, 2026-12-26. zaiyh 2026-12-26:
 "Yes, start the look pages for Candles and Raffle". The look page is made: [look.md](look.md), [look.jpg](look.jpg). Then "Ok" to the rough timed version: made, `renders/candles/Candles timed reel.mp4`
 (frames `studio/reel.py`, put under the voice by `scripts/reel.py candles`; voice and effects, no music until there is a licence). Next, once Studio is free: stage 4, kitchen first (most shots with a hand on something).
 
