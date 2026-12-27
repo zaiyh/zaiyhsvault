@@ -314,11 +314,11 @@ shot(10, "s10 in the hall", function(t, u, d, T)                                
   put(b, 205.1, 9.3, 0, 42, { BF = 4, HT = 2, HU = 1, RA = { 85, 0 }, RL = 3, LL = -3 }); reach(b, "R", W(HX, 10.05 + 0.28 * w, 2.95 + 0.1 * math.cos(t * 11))); face(b, "Boy_worry")
   return lens(cams(10, { 203.6, 14.2, 3.7, 205.6, 9.6, 2.9, 46 }), 0.12, u, T)
 end)
-shot(11, "s11 last year", function(t, u, d, T)                                     -- FULL: from the other side, he counts along it, three taps
+shot(11, "s11 last year", function(t, u, d, T)                                     -- INSERT: last year's photo and its plate, his hand taps along the faces, three taps
   hall(T, 0); local b = rig("BoyCoat", "Boy"); local g = clamp((t + 0.1) / 1.15); local f = g * 3; local i = math.floor(f); f = clamp((f - i) * 1.6)
-  put(b, 205.0, 10.7, 0, 132, { BF = 3, HU = -4 * math.sin(math.pi * f), HT = lerp(8, -2, ease(g)), LA = { 80, 0 }, RL = 3, LL = -3 })
-  reach(b, "L", W(HX - 0.22 * math.sin(math.pi * f), lerp(10.8, 9.5, math.min(3, i + ease(f)) / 3), 2.7)); face(b, t < 1.1 and counting(T) or "Boy_puzzled")
-  return lens(cams(11, { 204.5, 3.0, 3.6, 205.6, 10.2, 2.4, 47 }), 0.12, u, T)
+  put(b, 205.2, 8.75, 0, 58, { BF = 5, HU = 2, HT = lerp(-4, 8, ease(g)), RA = { 80, 0 }, LA = { 80, 0 }, RL = 3, LL = -3 })
+  reach(b, "L", W(HX - 0.05 - 0.24 * math.sin(math.pi * f), lerp(9.25, 10.25, math.min(3, i + ease(f)) / 3), 2.75)); face(b, counting(T))
+  return lens(cams(11, { 202.9, 11.9, 3.7, 206.6, 9.75, 2.95, 48 }), 0.14, u, T)
 end)
 shot(12, "s12 year before", function(t, u, d, T)                                   -- WIDE: the whole row of photos, him small beside it, on to the next frame
   hall(T, 0); local b = rig("BoyCoat", "Boy"); local y = 9.4 + 3.4 * t
@@ -340,10 +340,10 @@ shot(15, "s15 back row", function(t, u, d, T)                                   
   hang(2, HP[2][2] * CF(-0.16 * l, 0.1 * l, 0) * CFrame.Angles(0, 0, rad(-7 * l)))
   return lens(cams(15, { 203.2, 13.7, 3.3, 206.8, 13.98, 3.32, 19 }), 0.14, u, T, 0.35, 4 * (1 - u))
 end)
-shot(16, "s16 every time", function(t, u, d, T)                                    -- WIDE: he carries it up the hall past the others: the same red jumper in every one
-  hall(T, 1); local b = rig("BoyCoat", "Boy"); local y = 15.9 + 1.7 * t; local p = walk(b, y, 0.4, 1, { BF = 1, HT = key(t, { 0.3, 0, 0.6, -38 }) }); p.RA, p.LA = { 46, -2 }, { 46, -2 }
-  put(b, 204.7, y, 0, 0, p); carry(b, -0.72, 1.2, 0); face(b, "Boy_afraid")
-  return lens(cams(16, { 195.6, 21.2, 3.6, 206.4, 17.2, 2.75, 65 }), -0.14, u, T)
+shot(16, "s16 every time", function(t, u, d, T)                                    -- WAIST: the lens goes along the wall with him, past one red jumper after another
+  hall(T, 1); local b = rig("BoyCoat", "Boy"); local y0 = 16.35 + 2.9 * u; local y = y0 - 1.05
+  local p = walk(b, y, 0.5, 1, { BF = 2, HT = -42 }); p.RA, p.LA = { 30, -2 }, { 30, -2 }; put(b, 205.2, y, 0, 0, p); carry(b, -1.45, 0.95, -6); face(b, "Boy_afraid")
+  local c = cams(16, { 201.6, 0.5, 3.6, 206.8, 0.25, 3.05, 60 }); return lens({ c[1], y0 + c[2], c[3], c[4], y0 + c[5], c[6], c[7] }, 0.04, u, T, 0.3)
 end)
 shot(17, "s17 red jumper", function(t, u, d, T)                                    -- WAIST: he leans in to the oldest one, nose to nose with the boy in the red jumper
   hall(T, 1); local b = rig("BoyCoat", "Boy"); local s = ease((t - 0.3) / 0.13)
@@ -359,7 +359,7 @@ end)
 shot(19, "s19 looked down", function(t, u, d, T)                                   -- CLOSE: his head goes slowly down
   hall(T, 1); local b = rig("BoyCoat", "Boy"); local k = key(t, { 0.05, 0, 0.45, 1 })
   put(b, 204.6, 20.4, 0, 4, { BF = 1 + 3 * k, HU = lerp(0, -36, k), HT = lerp(-16, 0, k), RL = 2, LL = -2 }); hang(2, HP[2][2] * CF(0, -900, 0)); face(b, t < 0.5 and "Boy_shock" or "Boy_afraid")
-  return lens(cams(19, { 203.9, 24.6, 2.2, 204.6, 20.4, 2.95, 38 }), 0.12, u, T, 0.3)
+  return lens(cams(19, { 203.9, 24.6, 2.2, 204.6, 20.4, 2.95, 38 }), 0.22, u, T, 0.3)
 end)
 shot(20, "s20 red jumper", function(t, u, d, T)                                    -- INSERT: the zip goes down, the coat opens, red
   hall(T, 1); local b = rig("BoyCoat", "Boy"); local zip, op = ease((t + 0.05) / 0.25), out((t - 0.2) / 0.3); hang(2, HP[2][2] * CF(0, -900, 0))
@@ -385,9 +385,8 @@ local function book(h, up, fwd, tilt) local cf = h.r.Torso.CFrame * CF(0, up, -f
 shot(21, "s21 roll call", function(t, u, d, T)                                     -- WIDE: hands go up one after another; Miss Hale walks the front with the register; he steps into line by the door
   late(T); junie(T); local n = 0
   for r = 1, 4 do for c = 1, 5 do if not (r == 1 and c == 1) then n += 1; local k = ease((t + 0.16 - 0.07 * n) / 0.2); if n % 4 ~= 0 and k > 0 then local q = rig("K" .. n); put(q, COLS[c], ROWS[r], SEAT, 0, { LA = { lerp(70, 172, k), 2 }, RA = { 66, 0 }, HU = lerp(-14, 6, k), BF = 2 }, true) end end end end
-  local h = rig("Hale"); face(h, "Hale_firm"); local x = 19.4 + 1.9 * t; put(h, x, 9.6, 0.12, 90, walk(h, x, 0.35, 1, { HU = -10, LA = { 62, -8 }, RA = { 62, -8 } })); book(h, -0.1, 1.9, 40)
-  local b = rig("Boy", "BoyRed"); local w = clamp((t + 0.1) / 0.75); local bx = lerp(30.6, 29.6, w); put(b, bx, 12.6, 0, 262, walk(b, bx, 0.4, 1 - ease((t - 0.55) / 0.15), { HU = 5 * ease((t - 0.6) / 0.2) })); face(b, "Boy_worry")
-  return lens(cams(21, { -3.0, -5.6, 8.8, 22.0, 3.6, 2.6, 74 }), 0.05, u, T, 0.3)
+  local h = rig("Hale"); face(h, "Hale_firm"); local x = 8.0 + 1.6 * t; put(h, x, 9.2, 0.12, 90, walk(h, x, 0.35, 1, { HU = -14, HT = 10, LA = { 62, -8 }, RA = { 62, -8 } })); book(h, 0, 1.9, 48)
+  return lens(cams(21, { 24.6, 14.0, 6.0, 8.8, 7.2, 2.9, 64 }), 0.12, u, T, 0.35)
 end)
 shot(22, "s22 skipped", function(t, u, d, T)                                       -- INSERT: the pen jumps the one empty line and ticks JUNIE
   late(T); junie(T); local h = rig("Hale"); face(h, "Hale_firm"); put(h, 27.0, 9.6, 0.12, 90, { BF = 2, HU = -8, LA = { 74, -10 }, RA = { 74, 0 } })
@@ -406,7 +405,7 @@ shot(24, "s24 always has", function(t, u, d, T)                                 
   late(T); junie(T); local h = rig("Hale"); local k = ease((t + 0.3) / 0.5); local dn = ease((t - 0.95) / 0.35)
   put(h, 26.8, 9.6, 0.12, lerp(-20, 42, k), { HU = lerp(-12, 0, ease((t - 0.25) / 0.25)) - 16 * dn, HT = -6 * k, LA = { 62, -8 }, RA = { 62, -8 } }); face(h, t < 0.75 and "Hale_firm" or "Hale_sad"); book(h, -0.1 - 0.3 * dn, 1.9, 40)
   local b = rig("Boy", "BoyRed"); put(b, 30.1, 10.9, 0, 222, { RA = { 172, 2 }, HU = 8 }); face(b, "Boy_worry")
-  return lens(cams(24, { 31.0, 13.8, 3.9, 26.8, 9.9, 4.2, 42 }), 0.12, u, T, 0.3)
+  return lens(cams(24, { 31.0, 13.8, 3.9, 26.8, 9.9, 4.2, 42 }), 0.22, u, T, 0.3)
 end)
 shot(25, "s25 sat down", function(t, u, d, T)                                      -- WIDE from outside, through the tall window: she hops up onto her half
   late(T); hale(T); for _, d in SET.Windows:GetDescendants() do if d.Name == "pane" then d.CFrame = base(d) + V(0, -900, 0) end end
@@ -422,7 +421,7 @@ shot(26, "s26 the window", function(t, u, d, T)                                 
 end)
 shot(27, "s27 half her chair", function(t, u, d, T)                                -- FULL, low from the aisle: she shuffles over; half the seat is empty, in the sun
   late(T); hale(T); local k = ease((t - 0.35) / 0.4); near(T, { x = lerp(-0.72, -0.98, k), BS = -5 * math.sin(math.pi * k), HU = -8 }); face(RIG.Junie, "Junie_calm")
-  return lens(cams(27, { 6.0, -1.4, 2.8, 0.0, 0.15, 1.75, 58 }), 0.12, u, T, 0.35)
+  return lens(cams(27, { 6.0, -1.4, 2.8, 0.0, 0.15, 1.75, 58 }), 0.22, u, T, 0.35)
 end)
 local function pair(T, jo, bo) local j = near(T, jo); face(j, "Junie_calm"); noarm(j, "Right Arm"); local b = rig("Boy", "BoyRed"); local p = { RA = { 30, 0 }, HU = -2, BF = 2 }; for c, v in bo or {} do p[c] = v end; put(b, 0.78, 0, SEAT, 0, p, true); noarm(b, "Left Arm"); return j, b end
 shot(28, "s28 like always", function(t, u, d, T)                                   -- WAIST: he hops up beside her and they fit
@@ -444,16 +443,16 @@ shot(30, "s30 she does that", function(t, u, d, T)                              
 end)
 shot(31, "s31 tomorrow", function(t, u, d, T)                                      -- CLOSE: he turns to her and smiles
   late(T, true); hale(T); local k = ease((t - 0.1) / 0.4); local j, b = pair(T, { x = -0.9, HU = -14, BF = 10 }, { BT = 5 * k, HT = lerp(6, 34, k), HU = lerp(-14, 2, k), BF = lerp(7, 1, k) }); face(b, "Boy_sadsmile")
-  return lens(cams(31, { 0.0, 4.9, 3.2, 0.62, 0.1, 2.95, 30 }), 0.12, u, T, 0.3)
+  return lens(cams(31, { 0.0, 4.9, 3.2, 0.62, 0.1, 2.95, 30 }), 0.22, u, T, 0.3)
 end)
 shot(32, "s32 she gets", function(t, u, d, T)                                      -- FULL past her shoulder: he slides off the chair and steps back, the open door bright behind him
   late(T, true); hale(T); near(T, { HU = -12 }); face(RIG.Junie, "Junie_calm"); local b = rig("Boy", "BoyRed"); face(b, "Boy_sadsmile"); local a = 1 - ease((t + 0.12) / 0.34)
   if a > 0 then hop(b, 2.7, 0, 0.78, 0, a, 300, 360, { HT = 20 }) else local w = clamp((t - 0.22) / 0.44); local x = 2.7 + 0.9 * w; put(b, x, 0, 0, 290, walk(b, -x, 0.35, 1, { HT = 14, HU = 10 })) end
-  return lens(cams(32, { -1.9, -6.5, 4.6, 1.6, 0.2, 2.6, 60 }), 0.10, u, T, 0.35)
+  return lens(cams(32, { -1.6, -8.6, 10.8, 2.6, 3.4, 2.0, 78 }), 0.10, u, T, 0.35)
 end)
-shot(33, "s33 whole chair", function(t, u, d, T)                                   -- WIDE, the last shot: alone, she turns to the empty half, and stays on her own
-  late(T, true); hale(T); local k = key(t, { 0.45, 0, 0.85, 1, 1.3, 1, 1.6, 0 }); near(T, { BT = -14 * k, HT = lerp(4, -46, k), HU = lerp(-4, 2, k), BF = 3, BS = 5 * k }); face(RIG.Junie, "Junie_calm")
-  return lens(cams(33, { 14.2, -6.2, 5.2, -0.4, 0.2, 2.9, 66 }), 0.25, u, T, 0.3)
+shot(33, "s33 whole chair", function(t, u, d, T)                                   -- FULL, the last shot: alone, she turns to the empty half and lays her hand on it; the lens backs away
+  late(T, true); hale(T); local k = key(t, { 0.35, 0, 0.8, 1 }); near(T, { BT = -12 * k, HT = lerp(4, -40, k), HU = lerp(-6, -12, k), BF = 3, BS = 5 * k, RA = { lerp(70, 34, k), 24 * k } }); face(RIG.Junie, k > 0.5 and "Junie_frown" or "Junie_calm")
+  return lens(cams(33, { 6.4, 2.9, 3.7, 0.1, 0.0, 2.1, 50 }), -0.22, u, T, 0.3)
 end)
 
 ---------------------------------------------------------------- driver (recorder: count / frame / tile / finish; overlap_check: ACTORS / PROPS)

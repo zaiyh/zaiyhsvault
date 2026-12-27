@@ -26,7 +26,7 @@ description: Writes and fixes scripts, titles and hooks for zaiyh's Roblox story
 6. **First 30 seconds, line by line.** Mark each line threat, cost, action or explanation. Two explanations in a row: rewrite one as an
    event. This is where our viewers leave.
 7. Test each line: what picture does it give? No picture means it is narration about nothing.
-8. **Stranger read.** Read it once at speed. Write what a stranger believes at 5 s, halfway and the end. Then read only the first and last lines.
+8. **Cold read** by a fresh agent (stage 1, step 5), never by yourself. Then read only the first and last lines.
 9. Second pass: cut every line that does not move, plant or pay.
 10. `script_check.py` for reused names and phrases. Its word and sentence ranges come from old samples: ignore them.
 11. Score out of 10: hook, question, simple, turns matter, clues, stakes, twist, ending, nothing to cut, human voice. Fix the lowest first.
@@ -43,6 +43,7 @@ Family or one loved person is the anchor. Dark comedy beats dark all the way. A 
 | Works | R04: an orb over each crib | the rule is shown, so no line explains it |
 | Works | R06, R08: the ending returns to the first image, changed | the viewer feels the distance travelled |
 | Failed | Name Bell, The Well: "rushed, hard to follow" | several mechanisms, too many beats for the time |
+| Failed | Class Photo: "that story kind of makes no sense" | the twist was two words, "Red jumper."; the rule never said what happens; the ending hung on half a chair |
 | Failed | Streetlight's ending | the last line did not answer the first |
 | Failed | "They call me Gray Boy" lines | stock phrase; reads machine-written |
 
@@ -58,6 +59,6 @@ Nobody can promise views. Retention numbers from one video are a hint. A good sc
 "Robot": replace the clever line with what the person would actually say.
 
 ## Done when
-Every score is an honest 10; the 30-second map has no two explanations together; the stranger read is right at all three points; first and
+Every score is an honest 10; the 30-second map has no two explanations together; the cold reader explains the twist, rule and ending without guessing; first and
 last lines connect; "N words = M:SS" is written.
 **Tools:** `scripts/script_check.py`, `scripts/plan_count.py`, `voice_check.py`, `listen.py`.
