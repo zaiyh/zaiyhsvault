@@ -2,7 +2,7 @@
 OX = 100
 for _, n in { "SET_DINING" } do local o = workspace:FindFirstChild(n); if o then o:Destroy() end end
 local r = G("SET_DINING", workspace); local props = game.ServerStorage.CA_Props
-local WALL, PLASTER, FLOOR, CLOTH, RED, GREEN, CREAMY = C(100, 70, 54), C(114, 82, 64), C(136, 88, 56), C(244, 234, 214), C(196, 70, 60), C(110, 146, 102), C(240, 228, 200)
+local WALL, PLASTER, FLOOR, CLOTH, RED, GREEN, CREAMY = C(74, 98, 92), C(90, 116, 106), C(136, 88, 56), C(244, 234, 214), C(196, 70, 60), C(110, 146, 102), C(240, 228, 200)
 local function prop(name, x, y, z, yaw, parent) local m = props[name]:Clone(); m.Parent = parent or r; m:PivotTo(CF(at(x, y, z)) * CFrame.Angles(0, rad(yaw or 0), 0)); return m end
 local sh = G("Shell", r); B(sh, "Under", 0, -1, -0.7, 27, 27, 0.5, DARK)
 for k = 0, 17 do local x = -12.75 + k * 1.5; local cut = -5 + (k * 7) % 11; B(sh, "Board", x, (-14 + cut) / 2, -0.12, 1.46, cut + 14 - 0.04, 0.12, FLOOR:Lerp(DARK, (k * 7 % 4) * 0.05), M.Wood); B(sh, "Board", x, (12 + cut) / 2, -0.12, 1.46, 12 - cut - 0.04, 0.12, FLOOR:Lerp(DARK, ((k * 5 + 1) % 4) * 0.05), M.Wood) end
@@ -21,7 +21,7 @@ for _, s in { -1, 1 } do local X = s * 12.64; B(sh, "Side panel", X, -1, 0.5, 0.
 local w = G("Window", r); local sky = B(w, "Sky", -3.6, 15.5, 1, 14, 0.2, 11, C(58, 40, 56), M.Neon); B(w, "Sky low", -3.6, 15.3, 1, 14, 0.1, 4.6, C(104, 62, 62), M.Neon).Transparency = 0.25
 for k = 0, 4 do local h = 3.6 + (k * 3 % 4) * 0.5; B(w, "House", -7.6 + k * 2, 14.6, 0, 1.9, 0.5, h, C(66, 44, 56)); P(w, "Roof", V(0.6, 1.9 * 0.72, 1.9 * 0.72), CF(at(-7.6 + k * 2, 14.6, h)) * CFrame.Angles(0, rad(90), 0) * CFrame.Angles(rad(45), 0, 0), C(56, 36, 48)); B(w, "Lit", -7.6 + k * 2 + (k % 2) * 0.3 - 0.2, 14.3, h - 1, 0.42, 0.05, 0.55, C(255, 206, 120), M.Neon) end
 for _, x in { -5.4, -3.6, -1.8 } do B(w, "Frame", x, 11.1, 3.5, 0.24, 0.5, 4.0, CREAMY) end; for _, z in { 3.5, 5.6, 7.3 } do B(w, "Bar", -3.6, 11.08, z, 3.8, 0.42, 0.2, CREAMY) end; B(w, "Sill", -3.6, 10.6, 3.3, 4.6, 0.9, 0.2, DWOOD, M.Wood); B(w, "Head", -3.6, 10.8, 7.5, 4.6, 0.3, 0.3, DWOOD, M.Wood)
-for s = -1, 1, 2 do for k = 0, 2 do B(w, "Curtain", -3.6 + s * (2.5 - k * 0.34), 10.55 - (k % 2) * 0.12, 3.0, 0.36, 0.14, 4.9, C(150, 62, 56):Lerp(DARK, (k % 2) * 0.16)) end end; B(w, "Rod", -3.6, 10.5, 7.95, 6.2, 0.12, 0.12, BRASS)
+for s = -1, 1, 2 do for k = 0, 2 do B(w, "Curtain", -3.6 + s * (2.5 - k * 0.34), 10.55 - (k % 2) * 0.12, 3.0, 0.36, 0.14, 4.9, C(196, 170, 122):Lerp(DARK, (k % 2) * 0.16)) end end; B(w, "Rod", -3.6, 10.5, 7.95, 6.2, 0.12, 0.12, BRASS)
 cyl(w, "Pot", 0.7, 0.6, CF(at(-4.6, 10.5, 3.8)), C(176, 98, 66)); for k = 0, 6 do P(w, "Leaf", V(0.12, 0.8, 0.3), CF(at(-4.6, 10.5, 4.4)) * CFrame.Angles(0, k * 0.9, 0) * CFrame.Angles(0, 0, 0.45), C(104, 138, 84)) end
 -- kitchen doorway: a bright slice of kitchen, the white box on its worktop; the door swings on its left side
 local k0 = G("Kitchen", r); for _, s in { -1, 1 } do B(sh, "Door post", DX + s * (HW + 0.16), 11.1, 0, 0.36, 0.9, 7.2, DWOOD, M.Wood) end; B(sh, "Door lintel", DX, 11.1, 7.2, HW * 2 + 1.1, 1.0, 0.42, DWOOD, M.Wood)

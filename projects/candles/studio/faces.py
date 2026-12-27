@@ -1,39 +1,57 @@
-"""Candles: the boy's faces Class Photo has no copy of, drawn on the same source face with its own tools.
-faces.py -> assets/roblox/talkfaces/candles/Boy_*.png + preview.jpg ; faces.py --upload -> ids.json (REC_STUDIO)"""
+"""Candles: every face in the video with a mouth a phone can read (zaiyh 2026-12-27: "their mouths are so small you can't even see them").
+Same source faces as before; the mouth is redrawn 2-3x bigger, the children's brows move further, the two friends get their own eye colours.
+faces.py -> assets/roblox/talkfaces/candles/*.png + preview.jpg ; faces.py --upload -> ids.json (REC_STUDIO). All coordinates on a 512 face."""
 import importlib.util, os, sys
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 def mod(n, p): q = importlib.util.spec_from_file_location(n, p); m = importlib.util.module_from_spec(q); q.loader.exec_module(m); return m
-R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); D = os.path.join(R, "assets/roblox/talkfaces/candles"); os.makedirs(D, exist_ok=True)
+R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")); T = os.path.join(R, "assets/roblox/talkfaces"); D = os.path.join(T, "candles"); os.makedirs(D, exist_ok=True)
 F = mod("cp_faces", os.path.join(R, "projects/class-photo/studio/faces.py")); K = F.K
-F.KID.update({"grin": (((20, 6), (20, 6)), 0, 0, "grin"), "unsure": (((16, 0), (16, 0)), 0, 0, "smile"), "puff": (((20, -6), (20, -6)), 0, 0, "o")})
-_mouth = F.mouth
+def line(im, x, y, w, c, lip, tilt=0, th=11):                       # a thick line mouth: c > 0 smiles, c < 0 frowns
+    F.brush(ImageDraw.Draw(im), F.bez([(x - w, y + tilt), (x - w * .45, y + c), (x + w * .45, y + c), (x + w, y - tilt)]), th * .6, th, th * .6, lip)
+def hole(im, x, y, w, up, dn, lip, teeth):                          # an open mouth: dark inside, tongue, a band of teeth
+    t, b = F.bez([(x - w, y), (x - w * .55, y - up), (x + w * .55, y - up), (x + w, y)]), F.bez([(x - w, y), (x - w * .85, y + dn), (x + w * .85, y + dn), (x + w, y)])
+    m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon([(p[0] * K, p[1] * K) for p in np.vstack([t, b[::-1]])], fill=255); e = Image.new("RGB", im.size, (92, 26, 34)); d = ImageDraw.Draw(e)
+    d.ellipse([(x - w * .6) * K, (y + dn * .38) * K, (x + w * .6) * K, (y + dn * 1.2) * K], fill=(222, 104, 106))
+    if teeth: d.rectangle([(x - w) * K, (y - 60) * K, (x + w) * K, (y + dn * .16) * K], fill=(252, 250, 245))
+    im.paste(e, (0, 0), m); d = ImageDraw.Draw(im); F.brush(d, t, 5, 8, 5, lip); F.brush(d, b, 5, 8, 5, lip)
 def mouth(im, kind, x, y, lip, k=1.0):
-    if kind != "grin": return _mouth(im, kind, x, y, lip, k)
-    t, b = F.bez([(x - 40, y - 10), (x - 20, y + 1), (x + 20, y + 1), (x + 40, y - 10)]), F.bez([(x - 40, y - 10), (x - 32, y + 38), (x + 32, y + 38), (x + 40, y - 10)]); pts = [(p[0] * K, p[1] * K) for p in list(t) + list(b[::-1])]
-    m = Image.new("L", im.size, 0); ImageDraw.Draw(m).polygon(pts, fill=255); e = Image.new("RGB", im.size, (84, 28, 34)); d = ImageDraw.Draw(e); d.rectangle([(x - 40) * K, (y - 14) * K, (x + 40) * K, (y + 6) * K], fill=(250, 248, 242)); d.ellipse([(x - 20) * K, (y + 12) * K, (x + 20) * K, (y + 36) * K], fill=(206, 98, 98))
-    im.paste(e, (0, 0), m); d = ImageDraw.Draw(im); F.brush(d, t, 4, 6, 4, lip); F.brush(d, b, 4, 6, 4, lip)
+    {"grin": lambda: hole(im, x, y - 2, 60 * k, -8, 74 * k, lip, True), "talk": lambda: hole(im, x, y + 2, 46 * k, 4, 46 * k, lip, True), "talk2": lambda: hole(im, x, y, 52 * k, -4, 66 * k, lip, True),
+     "gasp": lambda: hole(im, x, y + 18, 32 * k, 34 * k, 42 * k, lip, False), "o": lambda: hole(im, x, y + 14, 22 * k, 22 * k, 30 * k, lip, False),
+     "smile": lambda: line(im, x, y + 2, 50 * k, 30 * k, lip), "side": lambda: line(im, x + 6, y + 14, 42 * k, -6, lip, 10), "frown": lambda: line(im, x, y + 26, 48 * k, -32 * k, lip),
+     "wobble": lambda: F.brush(ImageDraw.Draw(im), np.array([(x - 48 * k + 96 * k * i / 79, y + 14 + 9 * np.sin(i / 79 * np.pi * 3)) for i in range(80)]), 6, 11, 6, lip)}[kind]()
 F.mouth = mouth
-def puff():                                                         # cheeks full of air: eyes squeezed shut, two round red cheeks, a tiny mouth
-    im = F.kid("puff").resize((512 * K,) * 2, Image.LANCZOS); X = lambda s, x: 260.5 + s * x
-    for s in (-1, 1): F.erase(im, (min(X(s, 14), X(s, 150)), 236, max(X(s, 14), X(s, 150)), 350), F.SKIN, 14)
-    g = Image.new("L", im.size, 0); q = ImageDraw.Draw(g)
-    for s in (-1, 1): q.ellipse([(X(s, 78) - 46) * K, 318 * K, (X(s, 78) + 46) * K, 398 * K], fill=150)
-    im.paste((226, 112, 100), (0, 0), g.filter(ImageFilter.GaussianBlur(12 * K))); d = ImageDraw.Draw(im)
-    for s in (-1, 1): F.brush(d, F.bez([(X(s, 30), 300), (X(s, 54), 322), (X(s, 86), 322), (X(s, 112), 296)]), 5, 10, 6, F.INK); F.brush(d, F.bez([(X(s, 34), 344), (X(s, 40), 362), (X(s, 44), 372), (X(s, 40), 388)]), 2, 5, 2, F.INK)
-    return im.resize((1024, 1024), Image.LANCZOS)
+# brows (inner lift, outer lift, per side), hanging lid, shrunken iris, mouth
+F.KID.update({"grin": (((26, 8), (26, 8)), 0, 0, "grin"), "unsure": (((20, 0), (20, 0)), 0, 0, "smile"), "puzzled": (((-8, -4), (34, 30)), 0, 0, "side"), "worry": (((32, -14), (32, -14)), 1, 0, "frown"), "shock": (((34, 24), (34, 24)), 0, 1, "gasp")})
+EYES = {"Boy": None, "Pal": (70, 132, 78), "Kit": (150, 92, 40)}    # Pal = F1 in the green jumper, Kit = F2 in peach
+def kid(who, e):
+    im = F.kid(e); c = EYES[who]
+    if c and e != "shock":                                          # colour the lower half of the big dark iris, keep its shine
+        a = np.asarray(im).astype(float); h = a.shape[0]; yy, xx = np.mgrid[0:h, 0:h] * (512 / h); w = np.zeros((h, h))
+        for s in (-1, 1): w = np.maximum(w, np.clip(1.25 - (((xx - 260.5 - s * 67) / 27) ** 2 + ((yy - 306) / 36) ** 2), 0, 1))
+        w = np.clip(w * 2.2, 0, 1) * np.clip((yy - 278) / 34, 0, 1) * (a.max(2) < 135); a += w[..., None] * (np.array(c) * 1.0 - a) * .85; im = Image.fromarray(a.clip(0, 255).astype("uint8"))
+    return im
 def arcs(d, X, y, w, h, t, ink):                                    # laughing eyes: two arches
     for s in (-1, 1): F.brush(d, F.bez([(X(s) - w, y), (X(s) - w * .5, y - h), (X(s) + w * .5, y - h), (X(s) + w, y)]), t * .5, t, t * .5, ink)
-def laugh():
-    im = Image.open(os.path.join(R, "assets/roblox/talkfaces/memory-shop/QOldMan_calm.png")).convert("RGB").resize((512 * K,) * 2, Image.LANCZOS); sk = im.getpixel((256 * K, 200 * K))
-    d = ImageDraw.Draw(im); [d.rectangle([a * K, 226 * K, b * K, 322 * K], fill=sk) for a, b in ((98, 222), (290, 414))]; d.rectangle([200 * K, 392 * K, 312 * K, 424 * K], fill=sk)
-    arcs(d, lambda s: 256 + s * 96, 284, 46, 46, 11, (42, 30, 32)); mouth(im, "grin", 256, 398, (70, 44, 38), 1.0); return im.resize((1024, 1024), Image.LANCZOS)
+def adult(src, box, kind, y, lip, k=1.0, x=256, brow=None):         # box = the old mouth; brow = (box, how far it lifts)
+    im = Image.open(os.path.join(T, src + ".png")).convert("RGB").resize((512 * K,) * 2, Image.LANCZOS); F.erase(im, box, im.getpixel((int((box[0] - 6) * K), int(box[3] * K))), 3)
+    if brow:
+        (a, b, c, d), up = brow; q = im.crop((a * K, b * K, c * K, d * K)); F.erase(im, (a, b, c, d), im.getpixel((a * K, (b - 6) * K)), 4)
+        m = Image.new("L", q.size, 0); ImageDraw.Draw(m).rectangle([5 * K, 5 * K, q.size[0] - 5 * K, q.size[1] - 5 * K], fill=255); im.paste(q, (a * K, (b - up) * K), m.filter(ImageFilter.GaussianBlur(2 * K)))
+    mouth(im, kind, x, y, lip, k); return im
+MOM, KEMP, MAN = (96, 38, 40), (110, 46, 58), (84, 42, 36); ML, KL, HL = (196, 356, 318, 430), (218, 392, 296, 434), (200, 384, 316, 424)
+ADULT = {"Mom_happy": ("eyesdown/Mom_happy", ML, "smile", 372, MOM), "Mom_happy_talk_1": ("eyesdown/Mom_happy", ML, "talk", 372, MOM), "Mom_happy_talk_2": ("eyesdown/Mom_happy", ML, "talk2", 368, MOM), "Mom_uneasy": ("memory-shop/Mom_uneasy", ML, "wobble", 372, MOM),
+         "Mom_low": ("memory-shop/Mom_low", ML, "frown", 368, MOM), "Kemp_happy": ("eyesdown/Kemp_happy", KL, "smile", 398, KEMP), "Kemp_shocked": ("eyesdown/Kemp_shocked", KL, "gasp", 392, KEMP, .95, 257, ((76, 204, 440, 240), 22)),
+         "Kemp_sad": ("eyesdown/Kemp_happy", KL, "frown", 394, KEMP), "Husband_sad": ("memory-shop/Husband_lost", HL, "frown", 388, MAN),
+         "F3_pity": ("memory-shop/F3_pity", HL, "frown", 388, MAN), "Husband_lost": ("memory-shop/Husband_lost", HL, "o", 392, MAN), "Husband_glad": ("memory-shop/Husband_glad", (190, 384, 326, 430), "grin", 388, MAN), "QOldMan_calm": ("memory-shop/QOldMan_calm", HL, "smile", 392, MAN)}
+def laugh(): im = adult("memory-shop/QOldMan_calm", HL, "grin", 386, MAN, 1.05); sk = im.getpixel((256 * K, 200 * K)); d = ImageDraw.Draw(im); [d.rectangle([a * K, 226 * K, b * K, 322 * K], fill=sk) for a, b in ((98, 222), (290, 414))]; arcs(d, lambda s: 256 + s * 96, 284, 46, 46, 13, (42, 30, 32)); return im
 def baby():
     im = F.kid("grin").resize((512 * K,) * 2, Image.LANCZOS); X = lambda s, x: 260.5 + s * x
-    for s in (-1, 1): F.erase(im, (min(X(s, 14), X(s, 150)), 180, max(X(s, 14), X(s, 150)), 352), F.SKIN, 14)
-    arcs(ImageDraw.Draw(im), lambda s: 260.5 + s * 74, 318, 34, 44, 13, F.INK); return im.resize((1024, 1024), Image.LANCZOS)
+    for s in (-1, 1): F.erase(im, (min(X(s, 14), X(s, 150)), 160, max(X(s, 14), X(s, 150)), 352), F.SKIN, 14)
+    arcs(ImageDraw.Draw(im), lambda s: 260.5 + s * 74, 318, 34, 44, 13, F.INK); return im
+ALL = {**{f"{w}_{e}": (lambda w=w, e=e: kid(w, e)) for w in EYES for e in ("grin", "unsure", "puzzled", "worry", "shock")}, **{n: (lambda a=a: adult(*a)) for n, a in ADULT.items()}, "Old_laugh": laugh, "Baby_laugh": baby}
 if __name__ == "__main__":
-    N = ("grin", "unsure", "puff")
-    if "--upload" in sys.argv: mod("raffle_faces", os.path.join(R, "projects/raffle/studio/faces.py")).send(D, [f"Boy_{n}" for n in N] + ["Old_laugh", "Baby_laugh"]); sys.exit()
-    S = Image.new("RGB", (900, 230))
-    for i, n in enumerate(N): im = puff() if n == "puff" else F.kid(n); im.save(os.path.join(D, f"Boy_{n}.png"), optimize=True); S.paste(im.crop((140, 320, 900, 920)).resize((296, 226)), (i * 300, 0))
-    S.save(os.path.join(D, "preview.jpg"), quality=90); laugh().save(os.path.join(D, "Old_laugh.png"), optimize=True); baby().save(os.path.join(D, "Baby_laugh.png"), optimize=True); print("drawn")
+    if "--upload" in sys.argv: mod("raffle_faces", os.path.join(R, "projects/raffle/studio/faces.py")).send(D, list(ALL)); sys.exit()
+    S = Image.new("RGB", (7 * 230, 5 * 230))
+    for i, (n, f) in enumerate(ALL.items()): im = f().resize((1024, 1024), Image.LANCZOS); im.save(os.path.join(D, n + ".png"), optimize=True); S.paste(im.resize((228, 228)), (i % 7 * 230, i // 7 * 230)); ImageDraw.Draw(S).text((i % 7 * 230 + 4, i // 7 * 230 + 4), n, fill=(160, 0, 0))
+    S.save(os.path.join(D, "preview.jpg"), quality=90); print("drawn", len(ALL))

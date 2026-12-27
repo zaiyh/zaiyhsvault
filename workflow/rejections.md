@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-27, Candles, first clip take 4 (s1-s3 faces, s4-s6 street)
+**zaiyh:** "I feel like you need to do more with the faces. [...] My birthday cake had one candle on it. I was turning 10. Don't look the best. [...] The bakery shop is the same size as the two people walking out of it. It's small stuff like that"; then: "Like their mouths are so small you can't even see them." The voice is clear, the sound is good, the bakery stays.
+**Wrong:** in s1-s3 the three children share one pair of eyes, and grin, puzzled and hurt differ only by a tiny mouth and thin brows. The shop door is 5.4 studs high and an adult is about 5.4 tall, so two people hide the shop.
+**Cause:** 4 bad judgement (faces were looked at small and called fine) and 3 ignored (mistakes.md M14 faint faces, M15 sizes measured beside a person).
+**Change:** new bold faces per child, judged as a crop at the size they have in the shot. Shop and houses scaled so the door stands about 1.4 times an adult.
+**Tested:** not yet; the next take is judged on these two first.
+
 ## 2026-12-27, Class Photo, the story itself (approved script, kept for this video)
 **zaiyh:** "that story kind of makes no sense. We're gonna go with it, but please learn from that story. [...] explain it to me, because I'm lost."
 **Wrong:** the twist (the boy telling it is the extra child, who never ages) is never said in a plain sentence, only hinted by "Red jumper." The rule ("has to go") never says what happens. Six lines need guessing: the little sister in his class, "just kept drawing", "She always has", half a chair, "doesn't know why", the whole chair. Nothing says who he is or how he got there.

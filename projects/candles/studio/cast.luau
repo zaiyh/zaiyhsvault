@@ -16,7 +16,7 @@ local CAST = {
   Gran = { { 14354590833 }, 17813982336, C(255, 227, 213), 0.93, 6192745541, nil, C(214, 212, 210), nil, WHITE, C(98, 84, 110) },
   F1 = { { 15210241346 }, 14226589040, L, KID, 15133391682, TROUSERS }, F2 = { { 14376846168 }, 14226589040, L, KID, 715110669, TROUSERS },
   N1 = { { 15341429196 }, 17813982336, C(255, 227, 213), 1, 7671851907, 12858190817, nil, nil, WHITE }, N2 = { { 15535097701 }, SHELL, FOLK, 1.02, 6588911840, 12858190817, nil, id(98616603794804), WHITE },
-  Dad = { { 14318742619 }, SHELL, FOLK, 1.02, 7533318872, 12858190817, nil, id(98616603794804), WHITE }, Mother = { { 14618896278 }, 11118612057, FAM, 0.98, 5392411376, nil, nil, id(90538906879487), WHITE, C(120, 146, 110) },
+  Dad = { { 14318742619 }, SHELL, FOLK, 1.02, 7533318872, 12858190817, nil, id(98616603794804), WHITE }, Mother = { { 14618896278 }, 11118612057, FAM, 0.98, 5392411376, nil, nil, id(90538906879487), WHITE, C(104, 128, 98) },
   Old = { { 15535097701 }, SHELL, FOLK, 0.98, 6204422783, 12858190817, GREY, id(81792705787616), WHITE }, Woman = { { 15051708271 }, 14226605179, M, 1, 7195070127, 12858190817, nil, nil, C(38, 56, 48) },
 }
 local cache, report = {}, {}
@@ -46,14 +46,13 @@ end
 local function skirt(r, col, trim, long)                                            -- four flared panels: the legs swing inside
   local t = r.Torso.Size; local h = long and 1.86 or 1.5
   for _, a in { 0, 90, 180, 270 } do local side = a % 180 ~= 0; local w, d = side and t.Z or t.X, side and t.X or t.Z
-    on(r, "Torso", "Skirt", V(w + 0.42, h, 0.1), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - 0.02) * ANG(rad(-7), 0, 0) * CF(0, 0, -0.02), col); on(r, "Torso", "Hem", V(w + 0.44, 0.12, 0.12), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - 0.02) * ANG(rad(-7), 0, 0) * CF(0, -h / 2 + 0.1, -0.02), trim) end
+    on(r, "Torso", "Skirt", V(w + 0.42, h, 0.1), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - 0.02) * ANG(rad(side and -7 or -19), 0, 0) * CF(0, 0, -0.02), col); on(r, "Torso", "Hem", V(w + 0.44, 0.12, 0.12), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - 0.02) * ANG(rad(side and -7 or -19), 0, 0) * CF(0, -h / 2 + 0.1, -0.02), trim) end
   on(r, "Torso", "Band", V(t.X + 0.08, 0.2, t.Z + 0.08), CF(0, -t.Y / 2 + 0.06, 0), trim)
 end
 local DRESS = {
   Mum = function(r) skirt(r, C(150, 84, 70), C(206, 150, 120)); local KNIT, FAB, t = C(232, 188, 96), Enum.Material.Fabric, r.Torso.Size   -- a plain knit cardigan: the catalog one stretched into wood grain
     for _, s in { -1, 1 } do on(r, "Torso", "Cardigan", V(t.X * 0.3, t.Y + 0.02, t.Z + 0.12), CF(s * (t.X * 0.35 + 0.03), 0, 0), KNIT, FAB) end; on(r, "Torso", "Cardigan back", V(t.X, t.Y, 0.08), CF(0, 0, t.Z / 2 + 0.03), KNIT, FAB)
     for _, n in { "Left Arm", "Right Arm" } do local a = r[n].Size; on(r, n, "Sleeve", V(a.X + 0.07, a.Y - 0.5, a.Z + 0.07), CF(0, 0.27, 0), KNIT, FAB) end; for _, n in { "Left Arm", "Right Arm" } do local a = r[n].Size; on(r, n, "Cuff", V(a.X + 0.12, 0.42, a.Z + 0.12), CF(0, -a.Y / 2 + 0.42, 0), WHITE); on(r, n, "Hand", V(a.X + 0.02, 0.22, a.Z + 0.02), CF(0, -a.Y / 2 + 0.1, 0), FAM) end end,
-  Mother = function(r) skirt(r, C(120, 146, 110), C(94, 118, 86)) end,
   Gran = function(r) skirt(r, C(98, 84, 110), C(76, 64, 88), true); local t, LIL = r.Torso.Size, C(178, 154, 204)
     on(r, "Torso", "Shawl", V(t.X + 0.16, 0.5, t.Z + 0.2), CF(0, t.Y / 2 - 0.2, 0), LIL); for _, s in { -1, 1 } do on(r, "Torso", "Shawl end", V(0.5, 1.15, 0.1), CF(s * 0.36, 0.1, -t.Z / 2 - 0.11) * ANG(0, 0, rad(s * 24)), LIL:Lerp(C(120, 96, 150), 0.12)); local n = s < 0 and "Left Arm" or "Right Arm"; local a = r[n].Size; on(r, n, "Shawl arm", V(a.X + 0.12, 0.8, a.Z + 0.14), CF(0, a.Y / 2 - 0.36, 0), LIL) end
     on(r, "Torso", "Brooch", V(0.2, 0.2, 0.08), CF(0, 0.42, -t.Z / 2 - 0.18), C(206, 160, 72)) end,
@@ -61,7 +60,7 @@ local DRESS = {
     on(r, "Torso", "Bib", V(t.X * 0.7, 0.7, 0.1), CF(0, 0.42, -t.Z / 2 - 0.06), AP); on(r, "Torso", "Apron", V(t.X + 0.06, 1.5, 0.1), CF(0, -t.Y / 2 - 0.7, -t.Z / 2 - 0.26) * ANG(rad(-3), 0, 0), AP); on(r, "Torso", "Pocket", V(0.8, 0.5, 0.06), CF(0, -t.Y / 2 - 0.35, -t.Z / 2 - 0.34) * ANG(rad(-3), 0, 0), AP:Lerp(C(150, 140, 120), 0.2)); on(r, "Torso", "Tie", V(t.X + 0.1, 0.16, t.Z + 0.1), CF(0, -t.Y / 2 + 0.16, 0), AP:Lerp(C(150, 140, 120), 0.15))
     for _, s in { -1, 1 } do on(r, "Torso", "Strap", V(0.16, 0.5, 0.08), CF(s * 0.5, t.Y / 2 - 0.24, -t.Z / 2 - 0.03), AP) end end,
   Boy = function(r) local PAPER = C(246, 240, 224)                                  -- a paper crown over the hair: eight flat panels, each with a folded point
-    for i = 0, 7 do local a = CF(0, 0.86, 0) * ANG(0, rad(i * 45), 0) * CF(0, 0, -0.66); on(r, "Head", "Crown", V(0.56, 0.24, 0.04), a, PAPER)
+    for i = 0, 7 do local a = CF(0, 0.86, 0) * ANG(0, rad(i * 45), 0) * CF(0, 0, -0.72); on(r, "Head", "Crown", V(0.61, 0.24, 0.04), a, PAPER)
       for _, s in { 0, 180 } do on(r, "Head", "Point", V(0.04, 0.3, 0.27), a * CF(s == 0 and -0.135 or 0.135, 0.27, 0) * ANG(0, rad(s == 0 and 90 or -90), 0), PAPER, nil, "wedge") end end end,
   Old = function(r) prop(r, "Torso", "ca_party", CF(-0.42, 0.28, -r.Torso.Size.Z / 2 - 0.06) * CF(-1.8, -0.75, 0), 1, "rosette"); local d = on(r, "Torso", "Ninety three", V(0.56, 0.42, 0.03), CF(-0.42, 0.28, -r.Torso.Size.Z / 2 - 0.2), C(250, 246, 236)); local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Front; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 160; g.LightInfluence = 1; g.Parent = d; local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(1, 1); l.BackgroundTransparency = 1; l.Text = "93"; l.TextScaled = true; l.Font = Enum.Font.LuckiestGuy; l.TextColor3 = C(150, 36, 40); l.Parent = g end,
   BoyPJ = function(r) local t, RED = r.Torso.Size, C(176, 40, 40); local PJ = C(232, 222, 202)
