@@ -245,3 +245,5 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
   face light (square shadow edges on her cheek).
 - Now: she kneels at his side turned to him, her lens-side arm lies across his chest, both faces clear, legs below the frame. Lamp behind them, soft key on the faces.
 - s53 and s54 still use the old hug and must follow once s52 passes. His near arm is hidden (it is under hers).
+- Reviews of the hug: A beside him 25, B her arm in front of him 35, C from behind 35. All FAIL; three rounds is the limit, so it stopped there and the three went to zaiyh as NOT
+  passed. The build holds C. C seen blind: "probably comforting him, though no face shows". Open in C: broken black blocks on the lamp shade (its own shadow), bright backs, no faces.

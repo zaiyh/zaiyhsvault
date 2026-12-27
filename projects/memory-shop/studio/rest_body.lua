@@ -619,22 +619,25 @@ do
     local q = prop("L_" .. id, function() local p = part(nil, V(0.1, 0.1, 0.1), CFn(), col); p.Transparency = 1; p.CastShadow = false; local l = Instance.new("PointLight"); l.Shadows = false; l.Parent = p; return p end)
     q.Position = pos; q.PointLight.Color = col; q.PointLight.Range = range; q.PointLight.Brightness = B
   end
-  -- she kneels at his side, turned to him: the arm on the lens side lies across his chest where everybody can see it, her head on his
+  -- seen from behind: the only side where a straight arm round somebody shows whole. her arm lies across his back, he tips into her
   local function roll(r, deg, y) local pv = r:GetPivot(); local c = CFn(pv.X, y, pv.Z); r:PivotTo(c * ANG(0, 0, rad(deg)) * c:Inverse() * pv); solve(r) end   -- tips a seated body sideways about its hips (+ = towards greater plan x)
-  local function wrapHug(T, k, lean)
-    local bx, z = 114.1, 286.1; local mx = bx + lerp(2.1, 1.4, k); local r = sin(T * 3)
-    local b = seat("Boy", bx, z, 84, SH + 0.45, T, { BT = r, HU = 3 - 5 * lean, HT = 4 * lean, BF = 1, LA = { 14, 0 } })
-    local m = seat("Mum", mx, z - 0.45, 176, SH + 0.9, T, { RL = 0, LL = 0, BF = -2 * k, HU = -6 * k, HT = -58 })
-    solve(b); solve(m); roll(b, 1 + 5 * lean, SH + 0.45); local bt = b.Torso.CFrame
-    setp(b["Right Arm"], "Transparency", 1)              -- his near arm is under hers, against her
-    reach(m, "R", (bt * CFn(-0.7, -0.35, -0.95)).Position, k); reach(m, "L", (bt * CFn(-0.4, 0.3, 0.95)).Position, k); solve(m); return b, m
+  local function backHug(T, k, lean)
+    local bx, z = 113.95, 286.2; local mx = bx + 2.05; local r = sin(T * 3)
+    local b = seat("Boy", bx, z, 270, SH + 0.45, T, { BT = r, HU = -10 * lean, HT = 0, BF = -4 * lean, RA = { 24, 0 }, LA = { 24, 0 } })
+    local m = seat("Mum", mx, z + 0.3, 268, SH + 0.5, T, { BF = -3, HU = -8 * k, HT = 0, LA = { 24, 0 } })
+    solve(b); solve(m); roll(b, 2 + 13 * lean, SH + 0.45); roll(m, -5 * k, SH + 0.5); local bt = b.Torso.CFrame
+    reach(m, "R", (bt * CFn(0.75, 0.45 + 0.05 * sin(T * 9), 0.95)).Position, k); solve(m); return b, m
+  end
+  local NEARB
+  local function clearNear(x0, x1, z0)                    -- film flat: the parked bikes between the lens and the actors step out
+    if not NEARB then NEARB = {}; for _, m in SD.Bikes:GetChildren() do if m:IsA("Model") then local q = m:GetBoundingBox().Position; if 60000 - q.X > x0 and 60000 - q.X < x1 and q.Z > z0 then for _, e in m:GetDescendants() do NEARB[#NEARB + 1] = e end end end end end
+    for _, e in NEARB do if e:IsA("BasePart") or e:IsA("Decal") then setp(e, "Transparency", 1) elseif e:IsA("SurfaceGui") then setp(e, "Enabled", false) end; if e:IsA("BasePart") then setp(e, "CastShadow", false) end end
   end
   sh(52, "Mum hugged me", "shed", function(t, u, d, T)
-    shed(T, { amp = 4, tag = 12 }); oneLamp(T, 113.3, 284.9, SH + 6.3, 2.6, { 30, 27, 38 }); for _, c in SD.Sway_Bulb:GetChildren() do if c:IsA("BasePart") and c.Name:find("^Pull") then setp(c, "Transparency", 1) end end
-    for _, n in { "InLong", "InE", "InW" } do for _, d_ in SD.Shell:GetChildren() do if d_.Name == n then setp(d_, "Color", rgb(74, 54, 44)) end end end
-    local k = k01(t, -0.35, 0.35); local b, m = wrapHug(T, k, k01(t, 0.15, 0.8)); boyFace(b, "tear"); weep(m, T, true)
-    smallLight("Key", xz(111.6, 289.6, SH + 4.6), rgb(255, 216, 168), 9, 1.5); smallLight("Rim", xz(117.8, 285.4, SH + 4.2), rgb(120, 150, 255), 5, 1.2)
-    return C(112.7, 293.0, SH + 3.5, 114.85, 286.1, SH + 2.8, 0.08, u, T, 0.4, 0, 0), 42
+    shed(T, { amp = 4, tag = 12 }); oneLamp(T, 115.1, 284.5, SH + 5.0, 3.0, { 34, 29, 30 }); for _, c in SD.Sway_Bulb:GetChildren() do if c:IsA("BasePart") and c.Name:find("^Pull") then setp(c, "Transparency", 1) end end
+    for _, n in { "InLong", "InE", "InW" } do for _, d_ in SD.Shell:GetChildren() do if d_.Name == n then setp(d_, "Color", rgb(96, 68, 50)) end end end
+    clearNear(109, 121, 288); backHug(T, k01(t, -0.45, 0.28), k01(t, 0.1, 0.75)); smallLight("Fill", xz(112.6, 291.2, SH + 4.8), rgb(255, 224, 190), 10, 1.1)
+    return C(114.5, 293.8, SH + 3.0, 114.62, 286.2, SH + 2.75, 0.08, u, T, 0.4, 0, 0), 58
   end)
 
   sh(53, "never let me", "shed", function(t, u, d, T)
