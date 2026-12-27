@@ -374,3 +374,8 @@ the bar; these are the Studio moves that serve it.
   shot's start (`build_v2.py`). cut_scan calls it "late cut"; run it on a few stills around every cut BEFORE the long recording.
 - **A test position left in `_G` overrides the scene file.** Preview tools that set `_G.B3` or `_G.CAM3` must clear it when they end: on Class Photo a leftover `_G.B3` put the boy somewhere else in two captures, one of them reviewed (2026-12-26). `projects/class-photo/studio/stills.py` clears them before it captures.
 - A standing child cannot pat a desk: the arm is one rigid block (1.5 studs) and the shoulder sits under 1 stud above the desktop, so the arm lies nearly flat and reads as pointing from every side (Class Photo s3, four failed reviews, 2026-12-26). Compare shoulder height with the surface before planning a hand-on-surface shot.
+
+## Flat pictures: count the shadow lights first (Memory Shop, 2026-12-26)
+List every Light near the set with its `Shadows`. Seven of eight were off, so no grade gave depth. Seen on stills of one shot, not yet in an approved video: one PointLight with
+Shadows on, placed behind the people; ambient about 25-35; EnvironmentDiffuseScale 0.15; faces lit by a shadowless PointLight, range 9. A shadow SpotLight on a face left streaks, and a shadow
+PointLight in front left square edges on skin.

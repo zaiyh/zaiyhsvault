@@ -235,3 +235,13 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - Second review of the six tests: FAIL, only the shed passes. Major: kitchen still evenly bright (no pool of light under the lamp); hug reads as heads stacked
   with arms like wings, yellow piece through her sleeve; eyes hidden by hair (1125, 1390, 1407); boy's arm to a bike outside the frame (s26); wall behind the note evenly lit.
   Two failed rounds, so the pictures went to zaiyh as NOT passed, for his eye, before anything else is refilmed.
+
+## 2026-12-26 night: the hug (s52) redone by V2, one shot only
+- Why the rooms looked flat: of the eight lights in and around the shed and kitchen, one casts shadows (Sway_Bulb). The four RowLights, the bench lamp, the kitchen table
+  lamp and the FaceKey by the lens have Shadows off, and EnvironmentDiffuseScale is 1. The grade could never fix that.
+- `oneLamp()` in rest_body.lua: row lights off, the bulb is the one shadow light, low ambient, EnvironmentDiffuseScale 0.15 (put back after each frame). `smallLight()` = shadowless
+  light of range 9 for the faces.
+- Tried and dropped: side by side, her arm behind him (review 25, "nobody hugs anybody": the arm was hidden). A shadow SpotLight on the faces (streaks on skin). The bulb in front as the
+  face light (square shadow edges on her cheek).
+- Now: she kneels at his side turned to him, her lens-side arm lies across his chest, both faces clear, legs below the frame. Lamp behind them, soft key on the faces.
+- s53 and s54 still use the old hug and must follow once s52 passes. His near arm is hidden (it is under hers).
