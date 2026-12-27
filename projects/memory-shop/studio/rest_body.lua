@@ -526,7 +526,7 @@ do
     -- down the line of handlebars: bell after bell after bell, and one hand that flicks the nearest
     shed(T, { amp = 12, tag = 15, blank = true }); local bell = (SD.Bikes.Bike_08:GetAttribute("Base") * CFn(0.36, 3.05, 0.84)).Position
     local b = idle("Boy", 60000 - bell.X + 2.7, 285.2, 200, SH, T, { HU = -6 }); boyFace(b, "worry"); hold(b, bell + V(-0.25, 0.04 + 0.22 * abs(sin(t * 9)), 0.3), nil, 0.9)
-    return push(bell + V(0.2, 1.3, 6.6), bell + V(0.1, -0.7, 0), 0.12, u, T, 0.35), 58
+    return push(bell + V(0.2, 1.3, 6.6), bell + V(0.1, -0.7, 0), 0.26, u, T, 0.35), 58
   end)
 
   sh(41, "every one", "shed", function(t, u, d, T)
@@ -590,11 +590,11 @@ do
     local co = prop("Coat", function() local m = ok:Clone(); m:SetAttribute("O_Piv", nil); m:ScaleTo(0.76); local body; for _, d in m:GetDescendants() do if d:IsA("BasePart") and d.Name ~= "Button" then if d.Name == "Body" then body = d end; d.Color = (d.Name == "Body" or d.Name == "Sleeve" or d.Name == "Shoulders") and rgb(214, 172, 22) or rgb(186, 142, 18) end end
       for _, sd in { -1, 1 } do for i, q in { { 0.62, 1.9, 4 }, { 0.36, 1.3, -5 } } do for _, fz in { -1, 1 } do local w = part(m, V(0.07, q[2], 0.05), body.CFrame * CFn(sd * q[1], -body.Size.Y / 2 + q[2] / 2, fz * body.Size.Z / 2) * ANG(0, 0, rad(sd * q[3])), rgb(176, 134, 18)) end end end; return m end); co:PivotTo(hc)
     local hg = prop("Hanger", function() local m = newM(); part(m, V(1.7, 0.12, 0.12), CFn(0, 0.12, 0), rgb(120, 82, 50)); part(m, V(0.07, 0.5, 0.07), CFn(0, 0.4, 0), rgb(60, 62, 70)); part(m, V(0.05, 9, 0.05), CFn(0, 5.1, 0), rgb(206, 182, 134)); return m end); hg:PivotTo(hc)
-    return C(114.0, 293.4, SH + 3.6, 113.75, 284.6, SH + 3.55, 0.1, u, T, 0.45, 0.3, 0), 49
+    return C(114.0, 293.4, SH + 3.6, 113.75, 284.6, SH + 3.55, 0.17, u, T, 0.45, 0.5, 0), 49
   end)
   sh(49, "and I'd sold it", "shed", function(t, u, d, T)
     shed(T, { amp = 4, tag = 16 }); local b = sat(T, { BF = -10, HU = lerp(-26, 8, k01(t, 0.1, 0.5)), HT = lerp(-10, -56, k01(t, 0.4, 0.88)), RA = { 40, -10 }, LA = { 40, -10 } }, 60, 116.6, 285.6); boyFace(b, "hurt"); for i = 1, 15 do if i % 2 == 0 then spin(i, T * (3 + i % 3)) end end
-    return C(142.4, 288.4, SH + 3.0, 120, 286.2, SH + 3.0, 0.13, u, T, 0.45), 54
+    return C(142.4, 288.4, SH + 3.0, 120, 286.2, SH + 3.0, 0.27, u, T, 0.45), 54
   end)
   sh(50, "every single", "shed", function(t, u, d, T)
     shed(T, { amp = 9, tag = 12 }); local k = t < 0.27 and 0 or t < 0.54 and 1 or 2; local i = ({ 0, 7, 13 })[k + 1]; local tt = t - k * 0.27; local x = sidx(i); local up = k01(tt, -0.08, 0.14); local age = ({ 0, 0.55, 1 })[k + 1]
