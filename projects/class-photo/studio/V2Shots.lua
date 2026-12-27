@@ -91,13 +91,12 @@ local function class(T)
       local b = key(T, { 0.05, 0, 0.6, 1, 0.95, 1, 1.5, 0 }); p = { RA = { 60 * (1 - b) + 8, 10 + 20 * b }, LA = { 66, 0 }, HU = -10 - 14 * b, HT = -10 * b, BF = 10 + 20 * b, BS = 30 * b, BT = -10 * b }
     end
     if n == 5 and T >= CUTS[4] and T < CUTS[5] then p.HU, p.HT, p.BF = key(T - CUTS[4], { 0.5, a.HU, 0.75, 12, 1.5, 12, 1.8, a.HU }), -20, 0 end
-    if T >= CUTS[3] and T < CUTS[4] then local v = T - CUTS[3]                      -- s3, seen from the back: the front girl watches him go by, the front boy looks up, two in the second row lean in and whisper
-      if n == 2 then p.HT, p.HU, p.BT = key(v, { 0, 20, 0.35, 58, 1.71, 22 }), 10, key(v, { 0, 0, 0.35, 10, 1.71, 3 })
-      elseif n == 1 then p.HT, p.HU = key(v, { 0.3, 0, 0.6, -20, 1.71, -46 }), key(v, { 0.3, -14, 0.6, 10 })
+    if T >= CUTS[3] and T < CUTS[4] then local v = T - CUTS[3]                      -- s3, seen from the back: busy with each other. NOBODY looks at him (the planted clue, shots.md); only Miss Hale does, in s24
+      if n == 2 then p.HT, p.HU, p.BT = key(v, { 0.2, 0, 0.55, -62, 1.71, -54 }), -4, key(v, { 0.2, 0, 0.55, -14, 1.71, -11 })
+      elseif n == 1 then p.HU, p.HT, p.BF = -26, 8, 16 + 3 * w
       elseif n == 6 then p.HT, p.BT = key(v, { 0.1, 0, 0.45, -55, 1.71, -50 }), key(v, { 0.1, 0, 0.45, -15, 1.71, -12 })
       elseif n == 7 then p.HT, p.BT = key(v, { 0.3, 0, 0.7, 55, 1.71, 50 }), key(v, { 0.3, 0, 0.7, 15, 1.71, 13 }) end
     end
-    if T >= CUTS[6] and T < CUTS[7] and n == 1 then p.HT = key(T - CUTS[6], { 0.2, 0, 0.5, 40, 1.38, 40 }) end   -- s6: the near one looks round as he runs by
     put(q, x + (n == 3 and T < CUTS[2] and 0.3 or 0), y, SEAT, 0, p, true)
   end end end
   local tip = T >= CUTS[3] and T < CUTS[4] and key(T - CUTS[3], { 0, 0.25, 0.4, 1, 0.8, 1, 1.0, 0 }) or 0   -- s3: a boy tips his chair back and drops it forward
@@ -162,7 +161,7 @@ local HCH = {}; for _, d in SET:GetDescendants() do if d:IsA("BasePart") and d.N
 local function hale(T)                                                             -- marking at her desk
   for _, d in HCH do d.CFrame = base(d) - V(0, 0, 1.15) end
   local h = rig("Hale"); face(h, "Hale_firm"); local w = math.sin(T * 8)
-  return put(h, 23, 15.7, 0.12, 180, { RA = { 62 + 3 * w, -10 + 5 * w }, LA = { 56, -6 }, HU = -14 + 6 * math.sin(T * 1.4) + (T >= CUTS[3] and T < CUTS[4] and key(T - CUTS[3], { 1.0, 0, 1.35, 24 }) or 0), HT = 8 * math.sin(T * 1.1 + 1), BF = 6 + 3 * math.sin(T * 1.4), BT = 3 * math.sin(T * 1.9) })
+  return put(h, 23, 15.7, 0.12, 180, { RA = { 62 + 3 * w, -10 + 5 * w }, LA = { 56, -6 }, HU = -14 + 6 * math.sin(T * 1.4), HT = 8 * math.sin(T * 1.1 + 1), BF = 6 + 3 * math.sin(T * 1.4), BT = 3 * math.sin(T * 1.9) })
 end
 local function junie(T) local j = rig("Junie"); face(j, "Junie_calm"); return put(j, -0.8, 0, SEAT, 0, { RA = { 70, 0 }, LA = { 84 + 4 * math.sin(T * 10), -8 + 7 * math.sin(T * 10) }, HU = -8 + 3 * math.sin(T * 3), HT = 6, BF = 10 + 3 * math.sin(T * 2.2), BT = 5 * math.sin(T * 1.7), RL = 5 * math.sin(T * 7), LL = -5 * math.sin(T * 7) }, true) end
 local GX = 31.72                                                                   -- the glass of the class photo (x), its centre at y 11, z 3.15
@@ -202,10 +201,10 @@ shot(2, "s2 class photo", function(t, u, d, T)                                  
 end)
 shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- WIDE: from the back of the room down the aisle, rows of bent heads; he alone is on his feet, walking past the blackboard (20 desks, 20 pegs, 20 of us), looking from desk to desk
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local q = _G.B3 or { 8.6, 10.0, 2.3, 108 }; local x = q[1] + q[3] * t
-  local p = gait(b, "walk", x - q[1], 1.1, { HT = key(t, { 0.12, -8, 0.36, -56, 0.6, -56, 0.8, -14, 1.0, -14, 1.22, -58, 1.6, -58 }), HU = key(t, { 0.12, 12, 0.36, 2, 0.6, 2, 0.8, 12, 1.0, 4, 1.22, 2 }), BT = key(t, { 0.12, 0, 0.36, -4, 0.7, 0, 1.0, 0, 1.22, -4 }) })
+  local q = _G.B3 or { 8.0, 10.0, 2.6, 120 }; local x = q[1] + q[3] * t
+  local p = gait(b, "walk", x - q[1], 1.1, { HT = key(t, { 0.1, -72, 0.4, -72, 0.62, -42, 0.92, -42, 1.14, -10, 1.71, -10 }), HU = key(t, { 0, 26, 0.2, 14, 0.4, 26, 0.62, 26, 0.76, 14, 0.92, 26, 1.14, 26, 1.3, 14, 1.5, 26 }) })   -- a sweep in three stops, a nod on each: he counts
   p.RA = { p.RA[1] * 1.5, 0 }; p.LA = { p.LA[1] * 1.5, 0 }; put(b, x, q[2], 0, q[4], p); face(b, counting(T))
-  local c = _G.CAM3 or { 11.0, -26.0, 11.6, 13.1, 4.0, 2.0, 49 }
+  local c = _G.CAM3 or { 11.0, -26.0, 11.6, 13.1, 4.0, 0.8, 49 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.12, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
