@@ -47,7 +47,7 @@ B(r, "Hook", -11.5, 7.6, 6.4, 0.3, 0.14, 0.14, BRASS); local ap = G("Apron", r);
 local st = G("Small table", r); cyl(st, "Top", 3.6, 0.2, CF(at(-7.2, 4.4, 1.9)), TOP, M.Wood); cyl(st, "Post", 0.5, 1.7, CF(at(-7.2, 4.4, 0.95)), DWOOD, M.Wood); cyl(st, "Foot", 2.0, 0.2, CF(at(-7.2, 4.4, 0.1)), DWOOD, M.Wood)
 prop("ca_cake_cut", -7.2, 4.4, 2, 0)
 local ch = G("Chair", r); B(ch, "Seat", 3.9, -1.2, 1.5, 1.6, 1.6, 0.2, WOODC, M.Wood); for _, x in { -0.65, 0.65 } do for _, y in { -0.65, 0.65 } do B(ch, "Leg", 3.9 + x, -1.2 + y, 0, 0.2, 0.2, 1.5, DWOOD, M.Wood) end end
-for _, z in { 2.4, 3.2 } do B(ch, "Slat", 4.6, -1.2, z, 0.16, 1.5, 0.45, WOODC, M.Wood) end; for _, y in { -0.65, 0.65 } do B(ch, "Back post", 4.6, -1.2 + y, 1.7, 0.2, 0.2, 2.2, DWOOD, M.Wood) end
+for _, z in { 2.4, 3.2 } do B(ch, "Slat", 4.6, -1.2, z, 0.12, 1.36, 0.45, WOODC, M.Wood) end; for _, y in { -0.65, 0.65 } do B(ch, "Back post", 4.6, -1.2 + y, 1.7, 0.2, 0.2, 2.2, DWOOD, M.Wood) end
 -- ceiling lamp, off; a pan rack edge past the frame; a rag rug
 local la = G("Lamp", r); B(la, "Cord", 0, 0.6, 8.2, 0.07, 0.07, 2.4, DARK); cyl(la, "Shade", 1.7, 0.6, CF(at(0, 0.6, 7.95)), C(176, 164, 130)); ball(la, "Bulb", 0.5, 0.5, 0.5, CF(at(0, 0.6, 7.6)), C(220, 214, 190))
 B(r, "Rug", 0, -5.5, 0, 5.5, 3, 0.06, C(150, 84, 66)); for k = -1, 1 do B(r, "Rug stripe", 0, -5.5 + k * 0.9, 0.06, 5.5, 0.3, 0.02, C(206, 186, 146)) end
