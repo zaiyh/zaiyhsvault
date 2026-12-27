@@ -247,3 +247,6 @@ about 1.1 h (1 h per minute), final 0.5 h: about 4.6 h. Studio stages wait for S
 - s53 and s54 still use the old hug and must follow once s52 passes. His near arm is hidden (it is under hers).
 - Reviews of the hug: A beside him 25, B her arm in front of him 35, C from behind 35. All FAIL; three rounds is the limit, so it stopped there and the three went to zaiyh as NOT
   passed. The build holds C. C seen blind: "probably comforting him, though no face shows". Open in C: broken black blocks on the lamp shade (its own shadow), bright backs, no faces.
+- 2026-12-27: zaiyh picked C (from behind): "C". Reworked: shade no longer shadows itself, camera nearer and turned to his side so Mum's shut eyes show, tags hidden in s52, key light with
+  shadows from the lens side. Reviews 55 and 55, both FAIL (light 70 then 80). Still open: arm reads as a plank, the boy barely leans, bulb in the top centre, handlebar grips beside his hair.
+  Overlap check: s52 clean, s53 and s54 fail (old hug). Sent to zaiyh as NOT passed. s53 frames her face over his shoulder: check the positions do not jump at the cut.

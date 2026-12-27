@@ -379,3 +379,6 @@ the bar; these are the Studio moves that serve it.
 List every Light near the set with its `Shadows`. Seven of eight were off, so no grade gave depth. Seen on stills of one shot, not yet in an approved video: one PointLight with
 Shadows on, placed behind the people; ambient about 25-35; EnvironmentDiffuseScale 0.15; faces lit by a shadowless PointLight, range 9. A shadow SpotLight on a face left streaks, and a shadow
 PointLight in front left square edges on skin.
+- A lamp shade with black blocks or speckle is catching its own shadow: CastShadow off on every part of the lamp, and if specks stay, Shadows off on the bulb and a short Range (7-8).
+- The shadow light for backs and cloth: a PointLight with Shadows on, on the lens side and about 6 studs up. A SpotLight there left a ragged weave on flat cloth, and a light skimming along
+  the surface left stripes. Specks on hair and neck: CastShadow off on the hair accessory (Memory Shop s52).

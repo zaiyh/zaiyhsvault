@@ -1467,21 +1467,23 @@ do
     for i = 1, 4 do setp(SD["RowLight_" .. i].Lamp, "Enabled", false) end
     local m = SD.Sway_Bulb; local h = m:GetAttribute("Hinge"); local d = xz(x, z, y) - xz(110.5, 287.0, SH + 7.65)
     movem(m, (h + d) * ANG(rad(2.5) * sin(T * 3.4), 0, rad(2) * sin(T * 2.9 + 1)))
-    local l = m.BulbGlass.Lamp; setp(l, "Brightness", B); setp(l, "Range", 20); setp(l, "Shadows", true); setp(l, "Color", rgb(255, 206, 142)); setp(m.BulbGlass, "CastShadow", false)
+    local l = m.BulbGlass.Lamp; setp(l, "Brightness", B); setp(l, "Range", 20); setp(l, "Shadows", true); setp(l, "Color", rgb(255, 206, 142)); for _, e in m:GetDescendants() do if e:IsA("BasePart") then setp(e, "CastShadow", false) end end   -- the shade caught its own shadow as black blocks
     Lg.Ambient = rgb(amb[1], amb[2], amb[3]); Lg.OutdoorAmbient = Lg.Ambient; setp(Lg, "EnvironmentDiffuseScale", 0.15); setp(Lg, "EnvironmentSpecularScale", 0.3)
   end
   local function smallLight(id, pos, col, range, B)
     local q = prop("L_" .. id, function() local p = part(nil, V(0.1, 0.1, 0.1), CFn(), col); p.Transparency = 1; p.CastShadow = false; local l = Instance.new("PointLight"); l.Shadows = false; l.Parent = p; return p end)
     q.Position = pos; q.PointLight.Color = col; q.PointLight.Range = range; q.PointLight.Brightness = B
   end
+  -- a PointLight: a SpotLight here left a ragged weave along the shadow edge on flat cloth
+  local function shadowKey(id, pos, col, range, B) smallLight(id, pos, col, range, B); prop("L_" .. id).PointLight.Shadows = true end
   -- seen from behind: the only side where a straight arm round somebody shows whole. her arm lies across his back, he tips into her
   local function roll(r, deg, y) local pv = r:GetPivot(); local c = CFn(pv.X, y, pv.Z); r:PivotTo(c * ANG(0, 0, rad(deg)) * c:Inverse() * pv); solve(r) end   -- tips a seated body sideways about its hips (+ = towards greater plan x)
   local function backHug(T, k, lean)
-    local bx, z = 113.95, 286.2; local mx = bx + 2.05; local r = sin(T * 3)
+    local bx, z = 113.95, 286.2; local mx = bx + 2.12; local r = sin(T * 3)
     local b = seat("Boy", bx, z, 270, SH + 0.45, T, { BT = r, HU = -10 * lean, HT = 0, BF = -4 * lean, RA = { 24, 0 }, LA = { 24, 0 } })
-    local m = seat("Mum", mx, z + 0.3, 268, SH + 0.5, T, { BF = -3, HU = -8 * k, HT = 0, LA = { 24, 0 } })
-    solve(b); solve(m); roll(b, 2 + 13 * lean, SH + 0.45); roll(m, -5 * k, SH + 0.5); local bt = b.Torso.CFrame
-    reach(m, "R", (bt * CFn(0.75, 0.45 + 0.05 * sin(T * 9), 0.95)).Position, k); solve(m); return b, m
+    local m = seat("Mum", mx, z + 0.3, 268 - 16 * k, SH + 0.5, T, { BF = -3, HU = -12 * k, HT = -80 * k, LA = { 24, 0 } })
+    solve(b); solve(m); roll(b, 2 + 12 * lean, SH + 0.45); roll(m, -5 * k, SH + 0.5); local bt = b.Torso.CFrame
+    reach(m, "R", (bt * CFn(0.8, 0.6 + 0.05 * sin(T * 9), 0.8)).Position, k); solve(m); return b, m
   end
   local NEARB
   local function clearNear(x0, x1, z0)                    -- film flat: the parked bikes between the lens and the actors step out
@@ -1489,10 +1491,10 @@ do
     for _, e in NEARB do if e:IsA("BasePart") or e:IsA("Decal") then setp(e, "Transparency", 1) elseif e:IsA("SurfaceGui") then setp(e, "Enabled", false) end; if e:IsA("BasePart") then setp(e, "CastShadow", false) end end
   end
   sh(52, "Mum hugged me", "shed", function(t, u, d, T)
-    shed(T, { amp = 4, tag = 12 }); oneLamp(T, 115.1, 284.5, SH + 5.0, 3.0, { 34, 29, 30 }); for _, c in SD.Sway_Bulb:GetChildren() do if c:IsA("BasePart") and c.Name:find("^Pull") then setp(c, "Transparency", 1) end end
+    shed(T, { amp = 4, tag = 12 }); oneLamp(T, 115.6, 283.9, SH + 5.6, 1.9, { 38, 34, 42 }); for _, c in SD.Sway_Bulb:GetChildren() do if c:IsA("BasePart") and c.Name:find("^Pull") then setp(c, "Transparency", 1) end end
     for _, n in { "InLong", "InE", "InW" } do for _, d_ in SD.Shell:GetChildren() do if d_.Name == n then setp(d_, "Color", rgb(96, 68, 50)) end end end
-    clearNear(109, 121, 288); backHug(T, k01(t, -0.45, 0.28), k01(t, 0.1, 0.75)); smallLight("Fill", xz(112.6, 291.2, SH + 4.8), rgb(255, 224, 190), 10, 1.1)
-    return C(114.5, 293.8, SH + 3.0, 114.62, 286.2, SH + 2.75, 0.08, u, T, 0.4, 0, 0), 58
+    clearNear(104, 121, 288); for _, d_ in SD.Bikes:GetDescendants() do if d_.Name == "Sway_Tag" then for _, e in d_:GetDescendants() do if e:IsA("BasePart") or e:IsA("Decal") then setp(e, "Transparency", 1) elseif e:IsA("SurfaceGui") then setp(e, "Enabled", false) end end end end; local _, m = backHug(T, k01(t, -0.45, 0.28), k01(t, 0.1, 0.75)); weep(m, T, true, false); setp(SD.Sway_Bulb.BulbGlass.Lamp, "Shadows", false); setp(SD.Sway_Bulb.BulbGlass.Lamp, "Range", 7.5); for _, e in m:GetDescendants() do if e:IsA("BasePart") and e:FindFirstAncestorOfClass("Accessory") then setp(e, "CastShadow", false) end end; shadowKey("Key52", xz(111.4, 292.8, SH + 6.4), rgb(255, 228, 192), 15, 1.6); smallLight("Fill", xz(115.5, 292.0, SH + 2.4), rgb(255, 214, 180), 9, 0.45)
+    return C(112.2, 293.7, SH + 3.6, 114.72, 286.2, SH + 2.65, 0.08, u, T, 0.4, 0, 0), 50
   end)
 
   sh(53, "never let me", "shed", function(t, u, d, T)
