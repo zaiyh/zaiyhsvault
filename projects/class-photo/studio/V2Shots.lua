@@ -194,14 +194,14 @@ shot(2, "s2 class photo", function(t, u, d, T)                                  
   local c = _G.CAM2 or { 26.7, 15.2, 3.4, 31.0, 10.5, 2.95, 54 }
   return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.4, W(c[4], c[5] - 0.32, c[6])), c[7]
 end)
-shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: he stands large at the head of the front row, half turned to us, and his arm runs away down it, a child at every desk
+shot(3, "s3 twenty desks", function(t, u, d, T)                                    -- FULL: at the near end of the front row, chest to the lens, one arm straight out along the row, the other down, his head following the arm
   class(T); hale(T); junie(T); local b = rig("BoyCoat", "Boy")
-  local a = key(t, { -0.1, 0.3, 0.2, 1 }); local sw = key(t, { 0.25, 0, 0.5, 0.5, 0.8, 0.5, 1.05, 1 }); local beat = math.max(math.sin(math.pi * clamp((t - 0.42) / 0.2)), math.sin(math.pi * clamp((t - 0.98) / 0.2)))
-  local q = _G.B3 or { 3.7, 8.1, 266 }
-  put(b, q[1], q[2], 0, q[3] - 14 * sw, { BF = 2 + 4 * beat, HT = 26 + 14 * sw, HU = 12, RA = { -4, -9 }, RL = 6 - 12 * sw, LL = -6 + 12 * sw }); face(b, counting(T))
-  reach(b, "L", W(q[1] + 4 + 3 * sw, q[2] - 6, 2.7 - 0.7 * beat), a)
-  local c = _G.CAM3 or { -2.8, 9.7, 5.9, 7.0, 5.2, 2.0, 60 }
-  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.10, u, T, 0.3), c[7]
+  local a = key(t, { -0.15, 0.4, 0.15, 1 }); local sw = key(t, { 0.25, 0, 0.5, 0.5, 0.8, 0.5, 1.05, 1 }); local beat = math.max(math.sin(math.pi * clamp((t - 0.42) / 0.2)), math.sin(math.pi * clamp((t - 0.98) / 0.2)))
+  local q = _G.B3 or { 5.0, 6.2, 352 }
+  put(b, q[1], q[2], 0, q[3] + 8 * sw, { BF = 3 + 4 * beat, HT = -20 - 14 * sw, HU = 6, LA = { -4, -6 }, RL = 7, LL = -7 }); face(b, counting(T))
+  reach(b, "R", W(q[1] + 8, q[2] - 3 + 2.2 * sw, 2.9 - 0.9 * beat), a)
+  local c = _G.CAM3 or { 1.4, 12.0, 6.0, 7.3, 4.2, 1.9, 59 }
+  return move(W(c[1], c[2], c[3]), W(c[4], c[5], c[6]), 0.08, u, T, 0.3), c[7]
 end)
 shot(4, "s4 never count", function(t, u, d, T)                                     -- WAIST: Miss Hale is already at the card; side-on, her hand on its near edge at the height of the words, and it knocks there twice
   class(T); junie(T); local h = rig("Hale"); local q = _G.B4 or { 30.6, 6.1, 332, 7.98, 3.7 }
@@ -255,8 +255,8 @@ shot(8, "s8 kept drawing", function(t, u, d, T)                                 
   end
   local tip = (bd.CFrame * CF(jx + 0.075 * st, edge + 0.01, -bd.Size.Z / 2 - 0.02)).Position
   local grip = tip + l * 0.30 + n * 0.24 + V(0, -0.10, 0)
-  local j = rig("Junie"); face(j, "Junie_calm"); local sh = grip + l * 0.98 + V(0, 0.47, 0) + n * 0.22                      -- where her near shoulder has to be
-  put(j, 0, 0, SEAT, 8, { BF = 22 + 3 * press + 1.5 * st, BT = 3 * st, HU = -15 + 2 * math.sin(T * 5), HT = -10 + 2 * st, BS = -4, RA = { 70, 0 }, LA = { -30, 0 }, RL = -80, LL = -80 }, true)
+  local j = rig("Junie"); face(j, "Junie_calm"); local sh = grip + l * 0.98 + V(0, 0.53, 0) + n * 0.22                      -- where her near shoulder has to be
+  put(j, 0, 0, SEAT, 8, { BF = 34 + 3 * press + 1.5 * st, BT = 3 * st, HU = -5 + 2 * math.sin(T * 5), HT = -10 + 2 * st, BS = -4, RA = { 70, 0 }, LA = { -30, 0 }, RL = -115, LL = -115 }, true)
   local w = (j.r.Torso.CFrame * CF(j.r.Torso.Size.X / 2 + j.r["Right Arm"].Size.X / 2, 0.5 * j.k, 0)).Position
   for _, q in { "HumanoidRootPart", "Torso", "Head", "Left Arm", "Right Arm", "Left Leg", "Right Leg" } do j.r[q].CFrame += sh - w end
   reach(j, "R", grip); local hd = hand(j, "R")
@@ -289,6 +289,7 @@ function M.frame(i)
   local T = i / FPS; local s = S[1]; for _, q in S do if math.ceil(q.t0 * FPS - 1e-4) <= i then s = q end end
   local t = math.max(0, T - s.t0); table.clear(used)
   local pc = SET.Desks.r3c3.Pencil; pc.CFrame = base(pc)
+  for _, d in SET.Desks.r1c1.Bag:GetDescendants() do if d:IsA("BasePart") then d.CFrame = base(d) + V(0, s.name:find("^s6") and -900 or 0, 0) end end   -- her bag stands where he does in s6: gone for that shot
   for _, n in { "RedCrayon", "RollCrayon", "Sheet", "YellowCrayon", "Uncoloured", "CrayonWrap", "CrayonTip1", "CrayonTip2", "CrayonTip3", "Un1", "Un2", "Un3", "Un4", "Un5", "Un6", "Un7" } do local q = P:FindFirstChild(n); if q then q.Position = V(0, -900, 0) end end
   if SHOT ~= s or M.last ~= i - 1 then SHOT = s; table.clear(SEEN) end; M.last = i; NEWFACE = false; room(T); local cf, vf = s.fn(t, t / s.d, s.d, T)
   for n, q in RIG do if used[n] then settle(q); if q.away then q.away = nil; q.r.Parent = A end elseif not q.away then q.away = true; q.r.Parent = nil end end
