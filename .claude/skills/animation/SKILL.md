@@ -26,7 +26,9 @@ description: Acts and animates Roblox R6 characters for story videos - thought b
 6. Second layer: another person reacts or carries on with a job; something in the world moves because of it.
 7. Look at eight frames in a row, three apart, plus the clip. Follow a foot, a hand and the head.
 
-**Walk and run:** use `library/actions/gait.lua`, approved by zaiyh. Straight limbs, big swings, a bounce per step, pitch forward. Match ground speed
+**Calm rooms:** an ordinary walk is Roblox's own R6 walk (animation 180426354; `walk()` in `projects/class-photo/studio/V2Shots.lua`), scaled to the room's pace. Turn the body to face what the hand touches: an arm out sideways looks like flying
+(zaiyh, 2026-12-27). No bobbing or swaying to raise a movement number.
+**Big walk and run:** use `library/actions/gait.lua`, approved by zaiyh. Straight limbs, big swings, a bounce per step, pitch forward. Match ground speed
 to steps so feet grip. Give it a manner: hurry, sneak, dread. End the walk before the turn starts. Lens travels beside, or stands still
 while people come to it (R21, R22).
 **Dialogue:** profiles or three-quarters, turned to each other. The listener acts too. Give each a posture: crossed arms, lean in, turn away.

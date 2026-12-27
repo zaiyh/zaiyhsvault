@@ -1,5 +1,7 @@
 # Class Photo: state
 
+**Newest (2026-12-27 07:26):** zaiyh watched version five: his only issue was "too animated", arms like flying, bad walk. Version six (`out/class-photo/v1_1227i/`) fixes that and waits for his eye. In s7 Junie stands but keeps drawing on a held board.
+
 **Now (2026-12-27 06:15):** the first scene is recorded as a clip, NOT PASSED. Blind reviews of five recorded versions: 55, 60, 50, 65, 62 (80 needed; reports in `reviews/`). Newest: `out/class-photo/v1_1227h/`. look, overlap, shot_mix, tech and zfight checks pass; video_check fails (movement 62% of the reference against 70%, median shot 1.50 s against 1.3).
 Open Majors: s1/s2 counting not readable, s3 walk looks like a waddle, s4 taps not seen, s7 a lineup, and Junie stands in s7 between two shots of her drawing (keep her seated). Stopped to ask zaiyh how to go on.
 Learned: a raised R6 hand facing the lens reads as a phone; swing it along the wall. Arm "out" in `pose()`: 0 hangs straight, negative pushes the shoulder block out. Studio records only a range written as plain numbers.
