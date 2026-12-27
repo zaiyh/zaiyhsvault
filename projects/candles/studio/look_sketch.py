@@ -6,19 +6,19 @@ _a = sys.argv[sys.argv.index("--") + 1:]; _want = _a[1:]; sys.argv = sys.argv[:s
 _f = Path(__file__).resolve().parent / "cake_test.py"; exec(compile(_f.read_text(encoding="utf-8"), str(_f), "exec"), globals())
 SK, RED, GOWN, CREAM, YEL, PLUM, LILAC, WHITE = (240, 200, 168), (190, 48, 46), (138, 30, 36), (232, 222, 202), (240, 192, 50), (112, 62, 84), (176, 150, 196), (244, 242, 236)
 BROWN, DARK = (92, 62, 42), (74, 48, 36)
-def fig(who, x, y, z, yaw=0, face="u", ra=(0, 0), la=(0, 0), lean=0, down=0, morning=False, night=False):
+def fig(who, x, y, z, yaw=0, face="u", ra=(0, 0), la=(0, 0), lean=0, down=0, morning=False, night=False, step=0, turn=0):
     """yaw 0 faces the lens (-Y). ra/la = (up toward the front, out to the side) in degrees; z = floor."""
     k = {"Boy": .75, "F1": .75, "F2": .72, "Gran": .88}.get(who, 1.0); top, leg, hair = {"Boy": ((CREAM if night else GOWN) if (night or morning) else RED, CREAM if (night or morning) else (70, 60, 66), BROWN), "Mum": (YEL, PLUM, DARK), "Baker": ((150, 140, 132), (72, 66, 68), (130, 126, 122)), "Gran": (LILAC, (96, 84, 100), WHITE), "F1": ((104, 140, 96), (76, 70, 70), (60, 44, 36)), "F2": ((206, 120, 96), (84, 74, 78), (150, 104, 62)), "Old": ((120, 100, 84), (80, 72, 70), WHITE), "N1": ((150, 104, 92), (78, 70, 74), (70, 50, 40)), "N2": ((118, 126, 104), (78, 70, 74), (112, 80, 54))}[who]
     B = T((x, y, z)) @ R("Z", yaw); H = B @ T((0, 0, 2 * k)) @ R("X", lean); q = lambda M, s, c, **o: box(M, tuple(v * k for v in s), c, **o); t = lambda a, b, c: T((a * k, b * k, c * k))
     q(H @ t(0, 0, 1), (2, 1, 2), top)
-    for s in (-1, 1): q(B @ t(s * .5, 0, 1), (.96, .96, 2), leg)
+    for s in (-1, 1): q(B @ t(s * .5, 0, 2) @ R("X", s * step) @ t(0, 0, -1), (.96, .96, 2), leg)
     for s, (up, out) in ((-1, ra), (1, la)):
         A = H @ t(s * 1.5, 0, 1.8) @ R("Y", -s * out) @ R("X", -up); q(A @ t(0, 0, -.75), (.94, .94, 1.9), top); q(A @ t(0, 0, -1.72), (.8, .8, .2), SK)
         if who == "Mum": q(A @ t(0, 0, -1.45), (1.02, 1.02, .4), WHITE)
         if night and who == "Boy": [q(A @ t(0, 0, -.3 - .45 * i), (.97, .97, .05), (206, 120, 108)) for i in range(3)]
     if who == "Boy" and (night or morning): [q(H @ t(s * .27, -.52, 1.86) @ R("Y", s * -50), (.2, .1, .56), RED) for s in (-1, 1) if night]; [q(H @ t(s * .97, -.02, 1), (.08, 1.02, 2.02), RED) for s in (-1, 1) if night]
     if who == "Boy" and morning: q(H @ t(0, -.5, 1.35), (.5, .05, 1.3), CREAM)
-    h = H @ t(0, 0, 2.62) @ R("X", down); q(h, (1.24, 1.24, 1.24), SK, ball=True)
+    h = H @ t(0, 0, 2.62) @ R("Z", turn) @ R("X", down); q(h, (1.24, 1.24, 1.24), SK, ball=True)
     if who != "Old": q(h @ t(0, .18, .24), (1.46, 1.36, 1.2), hair, ball=True)
     else: [q(h @ t(s * .58, .2, .0), (.4, .7, .6), hair, ball=True) for s in (-1, 1)]
     dk = (30, 26, 26); f = .6
