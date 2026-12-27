@@ -1,6 +1,10 @@
 # Class Photo: state
 
-**Now:** stage 6, first scene (s1-s8) as stills in `studio/V2Shots.lua` (`V1Shots.lua` is the rejected version); `studio/stills.py` captures any frames. zaiyh said "Yes" (2026-12-26) to one action per shot in s1, s3-s7 (end of `shots.md`).
+**Now (2026-12-27 06:15):** the first scene is recorded as a clip, NOT PASSED. Blind reviews of five recorded versions: 55, 60, 50, 65, 62 (80 needed; reports in `reviews/`). Newest: `out/class-photo/v1_1227h/`. look, overlap, shot_mix, tech and zfight checks pass; video_check fails (movement 62% of the reference against 70%, median shot 1.50 s against 1.3).
+Open Majors: s1/s2 counting not readable, s3 walk looks like a waddle, s4 taps not seen, s7 a lineup, and Junie stands in s7 between two shots of her drawing (keep her seated). Stopped to ask zaiyh how to go on.
+Learned: a raised R6 hand facing the lens reads as a phone; swing it along the wall. Arm "out" in `pose()`: 0 hangs straight, negative pushes the shoulder block out. Studio records only a range written as plain numbers.
+
+**Before that:** stage 6, first scene (s1-s8) as stills in `studio/V2Shots.lua` (`V1Shots.lua` is the rejected version); `studio/stills.py` captures any frames. zaiyh said "Yes" (2026-12-26) to one action per shot in s1, s3-s7 (end of `shots.md`).
 Stills, 2026-12-26 23:32: s1-s8 all passed at 80 or more (s3 80 and s6 82 in scene39; separate reviews). s3 is zaiyh's pick B, wide from the back of the room. Nobody may look at the boy before s24 (planted clue): looks removed from s3 and s6. overlap, tech, zfight pass on the current file. shot_mix FAILS on s3 (it measures the tallest person, a pupil near the lens, 0.48 = full, paper says W). Asked zaiyh to list s3 as full-body, picture unchanged; that needs two later wides (s14 and s23 suggested, his to answer). Next, on his yes: s3 size F in shots.md, shot_mix, record frames 0-368 once, grade, `studio/clip.py`, reviewer on the clip, send.
 
 **Place file:** `studio/Class Photo.rbxl`, recovered from Studio's autosave of 2026-12-26 12:06. Not on Roblox yet. Open it from the file and check the scene first.
