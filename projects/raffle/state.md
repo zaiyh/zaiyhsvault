@@ -8,10 +8,11 @@
 - Script, title and nine answers: 2026-12-25, "Approve Raffle and Class Photo"
 - Shot plan, sixth version, 33 shots: 2026-12-26, "Yes to both / Class Photo gets built on the other PC, Raffle on this one once Studio is free"
 - s12 changed: 2026-12-26, "Take it out / I update shot 12: bunting and Mum's shoulder in front, stage moved clear"
+- **A neighbour, not Mum, says "It takes one street a year":** 2026-12-27, "Yes". Mum did not know, so she finds out with the boy: s24 he tells them, s26 her face falls, s27 he points at the hill.
 - One song: 2026-12-26, "For the music just the keep the song in the beginning only don't put two tracks"
 - Not given: V1, storyboard, V2, V3.
 
-**Locked by those:** script, voice take 1, the 32 shots of [shots.md](shots.md) (s8 and s9 joined, s28 with Mrs. Pike: zaiyh 2026-12-26, "Yeah"), one song, the Streetlight town reused.
+**Locked by those:** script (122 words), voice take 2, the 32 shots of [shots.md](shots.md) (s8 and s9 joined, s28 with Mrs. Pike: zaiyh 2026-12-26, "Yeah"), one song, the Streetlight town reused.
 **Waiting for zaiyh's yes before filming:** nine small shot changes (s4, s6, s13, s16, s19, s21, s25, s28, s33), listed at the end of [notes.md](notes.md). And in s33 the white lining of Mum's
 empty pocket hangs out (from the look page): zaiyh said "Ok" to this one on 2026-12-26.
 
@@ -19,6 +20,8 @@ empty pocket hangs out (from the look page): zaiyh said "Ok" to this one on 2026
 shots ([framing-sheet.jpg](framing-sheet.jpg)); sound mix (phone check PASS).
 **Timed reel, open after the independent watch (2026-12-26; sheet: [reel.jpg](reel.jpg)):** Fixed on his yes: the drop, the kids at the gate. Known: s12 the hill climb hard to read; s28 at the gate and s29 on the balcony follow each other at once; s30 0.6 s; four roof shots alike. Captions sit at 0.69 of the height: keep what must be seen above 0.62 or below 0.75.
 Nothing in an approved row was changed for these; each change goes to zaiyh first.
+
+**To do with the draft (told to zaiyh 2026-12-27, a small shot change):** the first new look comes at 5.9 s and the rule is 5 s: cut to the hill or the big house earlier.
 
 **Missing for V2:**
 - Song licence: none written down. V2 says no licence, no use. It is the One More Second opening song, whose rights are still an open question for zaiyh.

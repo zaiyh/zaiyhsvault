@@ -9,14 +9,14 @@ three quarters of that** (the boy's eyes at about 3.3, his head at Mum's elbow),
 | who | look | faces needed | shots |
 |---|---|---|---|
 | Boy (narrator, about nine, never named) | dark bottle-green anorak, hood down, brown hair; from the kitchen (s19) to the end, pyjamas with the anorak over them | scared (mouth shut, and mouth open), set jaw, puzzled, worried, unsure, stunned, flat, guilty | most |
-| Mum | mustard coat with two big patch pockets on the front, 2.3 to 2.9 studs up, so they show above her legs when she sits, hair tied back; from the kitchen (s21) to the end, the same coat over a nightdress | hopeful, unsure, worried, wistful smile, proud, set jaw, tired calm, polite smile | most |
+| Mum | mustard coat with two big patch pockets on the front, 2.3 to 2.9 studs up, so they show above her legs when she sits, hair tied back; from the kitchen (s21) to the end, the same coat over a nightdress | hopeful, unsure, worried, wistful smile, proud, set jaw, tired calm, polite smile, stunned (s26-s27) | most |
 | Mrs. Pike | the town's grey rain cape with a plum scarf, a wicker basket (s8-s12); behind the gate (s28) and on the balcony (s29-s30) a bright yellow dressing gown, the plum scarf still on, the basket on the rail | cross, puzzled, the scream (must read as terror and as joy), eyes shut, flat and hard to read (s12), cheerful | s8-s12, s29-s30 |
 | Her two kids | small, grey rain capes (s8-s12); bright yellow pyjamas at the hill gate (s28) | crying, curious | s8, s11, s12, s28 (at the gate bars, from inside) |
 | Raffle man | top hat, sash | one showman face | s1, s11 |
 | School kid | grey rain cape | sly | s4 |
 | Town child at the gate | grey rain cape, hood back | one worried face | s6 (the gate shuts in front of the child by itself; there is no gatekeeper) |
 | Last year's winners | a family of four with suitcases; the smallest one turns to the lens | solemn; the smallest worried | s5 |
-| Townsfolk, about twelve | all in the same grey rain cape; three become the roof neighbours with blankets | calm | square, roofs |
+| Townsfolk, about twelve | all in the same grey rain cape; three become the roof neighbours with blankets; the one on the next roof tells them about the river (s24, s27) | calm; tired, talking | square, roofs |
 
 Only Mum and the boy are not in the town cape: they are new.
 
@@ -33,7 +33,7 @@ toward the lens on her arm (s8), and the balcony is shot level from outside its 
 Sitting on the roof ridge (s26-s33): two R6 bodies side by side on the ridge get a test still before the scene. In s33 they sit an arm's width apart, her pocket between them, so her near arm has room to pat it
 and then go round him.
 
-One voice reads every line. Mouths move on Mum's two lines (s13; s24 and s27). Mrs. Pike's hands in the square: the basket on one arm and the ticket in the other hand (s10); in s11 the basket is on the ground, out of the picture, and the ticket is in the hand on her kid's back; in s12 the basket is on the arm that carries the suitcase. The school kid's mouth moves without
+One voice reads every line. Mouths move on Mum's line (s13) and the neighbour's (s24 and s27). Mrs. Pike's hands in the square: the basket on one arm and the ticket in the other hand (s10); in s11 the basket is on the ground, out of the picture, and the ticket is in the hand on her kid's back; in s12 the basket is on the arm that carries the suitcase. The school kid's mouth moves without
 sound when he whispers (s4). Nowhere else.
 
 Movement (zaiyh's rule of 2026-12-26): in every shot the main person moves the whole body, and the move is already under
