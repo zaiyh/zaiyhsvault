@@ -47,10 +47,10 @@ shot("s1 cake lands", "tea", "Boy", function(t, u, d, T)                        
   return lens({ 0, -11.9, 4.6 }, { 0, 1.6, 4.2 }, 68, 0.14, u, T, 7 * (1 - out(t / 0.22)))
 end)
 shot("s2 one candle", "tea", "Boy", function(t, u, d, T)                              -- INSERT: he looks round the cake for the others
-  cake("his", "one", 0, -0.2, 2.02, T, { glow = 1.1, range = 6, wind = -8 * ease(t / 0.3) }); local x = 0.5 * (-ease((t - 0.3) / 0.3) + 2 * ease((t - 0.78) / 0.32) - ease((t - 1.22) / 0.2))
-  local b = put(rig("Boy"), x, 3.05, 1.2, 180, { BF = 10 + 6 * ease(t / 0.3), HU = -10, HT = -x * 34, BS = x * 14, RA = { 24, 8 }, LA = { 24, 8 } }); face(b, "Boy_puzzled")
+  cake("his", "one", 0, -0.2, 2.02, T, { glow = 1.1, range = 6, wind = -8 * ease(t / 0.3) }); local x = 0.78 + 0.26 * (-ease((t - 0.3) / 0.3) + 2 * ease((t - 0.78) / 0.32) - ease((t - 1.22) / 0.2))
+  local b = put(rig("Boy"), x, 3.05, 1.2, 180, { BF = 10 + 6 * ease(t / 0.3), HU = -10, HT = (0.78 - x) * 60 + 8, BS = (x - 0.78) * 22, RA = { 24, 8 }, LA = { 24, 8 } }); face(b, "Boy_puzzled")
   face(put(rig("Mum"), 2.6, 8.4, 0, 196, { RA = { 60, -20 }, LA = { 60, -20 } }), "Mom_uneasy"); face(put(rig("N2"), -2.5, 8.6, 0, 166, { HT = 8 * S_(t, 0.6) }), "Husband_lost")
-  return lens({ 0, -4.9, 3.6 }, { 0, 1, 3.85 }, 40, 0.24, u, T)
+  return lens({ 0.25, -4.9, 3.6 }, { 0.32, 1, 3.85 }, 40, 0.24, u, T)
 end)
 shot("s3 turning ten", "tea", "Boy", function(t, u, d, T)                             -- FULL: TEN TODAY over him; both friends step back
   away(DIN.Table, true); away(DIN.Step, true); local k = ease((t + 0.1) / 0.45)
@@ -64,7 +64,7 @@ shot("s4 our town", "street", "Woman", function(t, u, d, T)                     
   step(w, -1.0, 4.9 - a, a + 1, 180, 0.6, near(58)); face(w, "Boy_unsure"); cake("w31", 31, -1.0, 3.15 - a, 2.0, T, { k = 0.72, glow = 0.3, wind = 16 })
   step(o, 2.4 - 0.2 * a, 5.0 - 0.7 * a, a, 194, 0.42, near(58)); face(o, "QOldMan_calm"); cake("w7", 7, 2.0 - 0.2 * a, 3.35 - 0.7 * a, 2.0, T, { k = 0.72, glow = 0.3, wind = 12 })
   put(bk, 0.75, 8.9, 0, 180, { LA = { 20, 6 }, RA = { 96 + 14 * S_(t, 1.3), 34 }, HT = -8 }); face(bk, "F3_pity"); local g = ease((t - 0.45) / 0.4); put(k, 3.6 - 0.5 * a, 6.4 - 0.4 * a, 0, 262, stride(k, 0.7 * a, 0.45, 1 - g, { BF = 12 * g, HT = 24 * g })); face(k, "Boy_grin")
-  return lens({ 0.6, -14.6, 2.6 }, { 0.2, 5, 4.7 }, 59, 0.13, u, T)
+  return lens({ 0.6, -14.6, 2.6 }, { 0.2, 5, 4.7 }, 61.5, 0.2, u, T)
 end)
 shot("s5 four days old", "street", "Mother", function(t, u, d, T)                     -- FULL: a new baby, about ninety candles
   local a = 1.1 * t; local dad, m, by = rig("Dad"), rig("Mother"), rig("F2", "Baby"); local h = ease((t - 0.55) / 0.25)
@@ -73,13 +73,13 @@ shot("s5 four days old", "street", "Mother", function(t, u, d, T)               
   local M = CF(W(1.3, 2.02 - a, 1.95)); box("Sling", V(1.5, 1.0, 0.8), C(236, 226, 206), Enum.Material.Fabric, Enum.PartType.Ball).CFrame = M; box("Sling band", V(0.4, 2.6, 0.12), C(226, 212, 186), Enum.Material.Fabric).CFrame = CF(W(1.5, 2.28 - a, 2.9)) * CFrame.Angles(0, 0, rad(34))
   cake("w90", 90, 0, 0.95 - a, 1.72, T, { k = 0.94, glow = 0.7, wind = 12 }); local cd = box("Card", V(2.3, 0.62, 0.08), C(252, 246, 230)); cd.CFrame = CF(W(0, -0.5 - a, 1.42)) * CFrame.Angles(rad(4 * S_(t, 2)), 0, 0)
   if not cd:FindFirstChild("G") then local g = Instance.new("SurfaceGui"); g.Name = "G"; g.Face = Enum.NormalId.Back; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 90; g.LightInfluence = 1; g.Parent = cd; local l = Instance.new("TextLabel"); l.Size = UDim2.fromScale(0.94, 0.86); l.Position = UDim2.fromScale(0.03, 0.07); l.BackgroundTransparency = 1; l.Text = "4 DAYS OLD"; l.TextScaled = true; l.Font = Enum.Font.LuckiestGuy; l.TextColor3 = C(120, 44, 42); l.Parent = g end
-  return lens({ 0, -7.6 - 0.75 * a, 3.0 }, { 0.1, 1.5 - a, 3.0 }, 46, 0.08, u, T)
+  return lens({ 0, -7.6 - 0.75 * a, 3.0 }, { 0.1, 1.5 - a, 3.0 }, 46, 0.14, u, T)
 end)
 shot("s6 ninety-three", "street", "Old", function(t, u, d, T)                         -- MEDIUM: two candles, two nods, a laugh
   local n = (t > 0.3 and t < 0.92) and 16 * math.max(0, S_(t - 0.3, 1 / 0.31)) or 0; local up = ease((t - 0.92) / 0.22); local g = ease(t / 0.45); local o, b = rig("Old"), rig("Baker")
   put(o, 0.1, 2.4, 0, 180, { RA = { 56 + 12 * up, -4 }, LA = { 56 + 12 * up, -4 }, HU = 2 - n + 8 * up, BF = -6 * up }); face(o, "QOldMan_calm"); cake("w2", 2, 0.1, 0.65, 1.62 + 0.16 * up, T, { k = 0.8, glow = 0.4, wind = -6 })
   put(b, -2.5 - 1.3 * g, 2.3 + 0.7 * g, 0, 128 + 20 * g, stride(b, -1.4 * g, 0.4, g < 1 and 1 or 0, { RA = { 60 - 44 * g, 0 }, LA = { 60 - 44 * g, 0 }, BF = 5 * (1 - g) })); face(b, "F3_pity")
-  return lens({ 0.1, -5.0, 3.7 }, { 0.05, 1.8, 3.5 }, 42, 0.17, u, T)
+  return lens({ 0.1, -5.0, 3.7 }, { 0.05, 1.8, 3.5 }, 42, 0.22, u, T)
 end)
 shot("s8 nobody sang", "tea", "Boy", function(t, u, d, T)                             -- WIDE, pulling back: a ring of space round one boy
   cake("his", "one", 0, -0.2, 2.02, T, { glow = 0.8 }); local a = ease((t + 0.08) / 0.62); face(put(rig("Boy"), 0, 3.3, 1.2, 180, { RA = { 6, 6 }, LA = { 6, 6 }, HU = -8, HT = 16 * S_(t, 0.55) }), "Boy_worry")
@@ -99,7 +99,7 @@ shot("s10 he shakes his head", "tea", "Baker", function(t, u, d, T)             
   away(DIN.Table, true); away(DIN.Step, true); local b = rig("Baker"); put(b, -9.4, -1.6, 0, 92, { RA = { 46, -22 }, LA = { 46, -22 }, HT = t < 0.46 and 30 * S_(t + 0.1, 2.0) or 0, HU = -6 }); face(b, "F3_pity"); for _, c in b.r:GetChildren() do if c.Name == "Wear ca_cap" then c:SetAttribute("Off", true) end end
   local cp = CAKE.cap; if not cp then cp = clone("ca_cap", P, 0.95); CAKE.cap = cp end; cp:PivotTo(CF(W(-7.8, -1.6, 2.5)) * CFrame.Angles(rad(0), rad(90), 0) * CFrame.Angles(rad(38), 0, 0))
   put(rig("Mum"), -2.7, 0.2, 0, 262, { RA = { 10, 4 }, LA = { 10, 4 }, HT = 4 }); face(RIG.Mum, "Mom_uneasy")
-  return lens({ 0.6, -1.9, 4.6 }, { -9, -1.5, 3.75 }, 38, 0.08, u, T)
+  return lens({ 0.6, -1.9, 4.6 }, { -9, -1.5, 3.75 }, 39.5, 0.15, u, T)
 end)
 shot("s11 carries it back", "tea", "Mum", function(t, u, d, T)                        -- FULL, backing away from her: her smile drops
   away(DIN.Table, true); away(DIN.Step, true); local a = 2.6 * t; local m, b = rig("Mum"), rig("Boy"); step(m, 0, 2.6 - a, a, 180, 0.6, with(near(50), { HU = -4 })); face(m, t < 0.24 and "Mom_happy" or "Mom_low"); cake("his", "one", 0, 0.72 - a, 1.55, T, { glow = 0.9, wind = 26, k = 0.86 })
@@ -107,15 +107,15 @@ shot("s11 carries it back", "tea", "Mum", function(t, u, d, T)                  
   return lens({ 0.1, -6.2 - 0.85 * a, 3.6 }, { 0.15, 1.6 - a, 3.35 }, 44, 0.05, u, T)
 end)
 shot("s12 to the kitchen", "tea", "Mum", function(t, u, d, T)                         -- WIDE: the white box behind her, then the doors swing shut on him
-  bow(true); doors(96 * (1 - ease((t - 0.46) / 0.22))); local a = clamp((t + 0.1) / 0.6); local m, b = rig("Mum"), rig("Boy"); local y = 12.2 + 2.0 * a
+  bow(true); doors(96 * (1 - ease((t - 0.34) / 0.24))); local a = clamp((t + 0.1) / 0.6); local m, b = rig("Mum"), rig("Boy"); local y = 12.9 + 2.0 * a
   put(m, 4.6, y, 0, 180, stride(m, -2 * a, 0.5, 1, with(near(56), { HU = -6 }))); face(m, "Mom_uneasy"); cake("his", "one", 4.6, y - 1.85, 1.6, T, { glow = 0.6, k = 0.8 })
   step(b, 3.55 + 0.5 * t, 3.4 + 5.2 * t, 5.2 * t, 6, 0.8); face(b, "Boy_worry"); face(put(rig("Gran"), 1.4, 8.6, 0, 120, { HT = -20, RA = { 40, -20 }, LA = { 40, -20 } }), "Kemp_shocked")
-  return lens({ 6.0, -12.6, 3.9 }, { 5.0, 11, 4.4 }, 62, 0.13, u, T)
+  return lens({ 7.6, -12.4, 3.9 }, { 5.3, 11, 4.4 }, 64.5, 0.2, u, T)
 end)
 shot("s13 she came out", "tea", "Mum", function(t, u, d, T)                           -- FULL: the room turns gold
   away(DIN.Table, true); bow(false); doors(100 * ease((t + 0.22) / 0.3)); local a = 2.4 * t; local m = rig("Mum"); step(m, 5.4, 12.4 - a, a, 180, 0.55, with(near(52), { BF = -7 - 5 * ease((t - 0.45) / 0.3), HU = 6 })); face(m, "Mom_happy_talk_2")
-  cake("hers41", "forty", 5.4, 10.5 - a, 1.5, T, { k = 0.86, glow = 1.1, range = 13, wind = 14 })
-  return lens({ 5.4, 2.0 - 0.7 * a, 3.9 }, { 5.45, 11.8 - a, 3.5 }, 46, 0.06, u, T)
+  cake("hers41", "forty", 5.4, 10.5 - a, 1.5, T, { k = 0.86, glow = 0.45, range = 11, wind = 14 })
+  return lens({ 5.4, 1.4, 3.9 }, { 5.45, 11.0, 3.6 }, 48, 0.1, u, T)
 end)
 shot("s14 forty-one", "tea", "Mum", function(t, u, d, T)                              -- INSERT: rings of yellow
   local z = 0.6 * (1 - out(t / 0.3)); cake("forty", "forty", 0, -0.2, 2.02 + z, T, { glow = 0.8, range = 11, wind = 18 * (1 - ease(t / 0.6)) }); away(DIN.Step, true); local m = rig("Mum"); put(m, 0, 2.95, 0, 180, { RA = { 58, -4 }, LA = { 58, -4 }, BF = 8 - 5 * ease((t - 0.5) / 0.4), HU = -4 }); face(m, "Mom_happy")

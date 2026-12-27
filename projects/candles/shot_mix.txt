@@ -3,12 +3,12 @@ s1 0.33 wide
 s2 1.25 waist
 s3 0.74 full
 s4 0.33 wide
-s5 0.81 waist
-s6 1.21 waist
+s5 0.85 waist
+s6 1.25 waist
 s8 0.34 wide
 s9 1.50 waist
 s10 0.94 waist
 s11 0.91 waist
 s12 0.33 wide
-s13 0.74 full
+s13 0.72 full
 s14 1.04 waist
