@@ -1,7 +1,7 @@
 # Model library (reused across every video)
 
 **Code:** `library/camera/ShotFinder.lua` finds a lens that sees what the shot needs (`camera` skill). `library/actions/Contact.lua` puts hands on things
-(`physical-contact` skill). `library/actions/R6Actions.lua` holds R6 actions ([index](actions/index.md)). `library/camera/OSCam.lua` is retired as a shot chooser; old
+(`physical-contact` skill). **`library/scene-match/` builds, lights and animates a scene beside a reference (`scene-match` skill, the norm).** `library/actions/R6Actions.lua` holds R6 actions ([index](actions/index.md)). `library/camera/OSCam.lua` is retired as a shot chooser; old
 videos still load it. Pictures to learn from: [references/index.md](references/index.md).
 
 **Sets built the Old Souls way (2026-12-13):** `library/sets/living_room/` (SetLiving, a warm living room at night:

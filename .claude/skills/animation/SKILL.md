@@ -6,7 +6,7 @@ description: Acts and animates Roblox R6 characters for story videos - thought b
 # Animation and acting
 
 **Job:** a viewer with the sound off knows what the person noticed, felt and did.
-**Works with:** `physical-contact` for anything touched, `characters` for faces.
+**Works with:** `scene-match` (the norm: act from code, beside the reference), `physical-contact` for anything touched, `characters` for faces.
 
 ## Principles
 1. **Notice, think, act, react.** Eyes first, then head, then body, then the action, then what it cost.
@@ -26,9 +26,13 @@ description: Acts and animates Roblox R6 characters for story videos - thought b
 6. Second layer: another person reacts or carries on with a job; something in the world moves because of it.
 7. Look at eight frames in a row, three apart, plus the clip. Follow a foot, a hand and the head.
 
-**Calm rooms:** an ordinary walk is Roblox's own R6 walk (animation 180426354; `walk()` in `projects/class-photo/studio/V2Shots.lua`), scaled to the room's pace. Turn the body to face what the hand touches: an arm out sideways looks like flying
+**The norm for walk, run, stop, turn, stand, talk and listen: `library/actions/Moves.lua`** (zaiyh, 2026-12-28: "Yes, this is the new animations. I love them.").
+One score per person, how to at the top of the file. Never slide a body with `lerp` while the legs fade: that is the "they just stop" fault. Never leave anyone square
+to the lens with both arms hanging: a turned, uneven stance. Cut before a walk ends when the stop tells nothing, as Old Souls does. Not covered yet: carrying, hugging,
+sitting, stairs, curved paths.
+**Calm rooms:** slow it with `speed`. Older videos used Roblox's own R6 walk (animation 180426354; `walk()` in `projects/class-photo/studio/V2Shots.lua`), scaled to the room's pace. Turn the body to face what the hand touches: an arm out sideways looks like flying
 (zaiyh, 2026-12-27). No bobbing or swaying to raise a movement number.
-**Big walk and run:** use `library/actions/gait.lua`, approved by zaiyh. Straight limbs, big swings, a bounce per step, pitch forward. Match ground speed
+**Big walk and run:** `Moves.lua` kinds `walk`, `jog`, `run`. `gait.lua` is the older one, for videos already using it. Straight limbs, big swings, a bounce per step, pitch forward. Match ground speed
 to steps so feet grip. Give it a manner: hurry, sneak, dread. End the walk before the turn starts. Lens travels beside, or stands still
 while people come to it (R21, R22).
 **Dialogue:** profiles or three-quarters, turned to each other. The listener acts too. Give each a posture: crossed arms, lean in, turn away.
@@ -52,7 +56,7 @@ clash. Impact frames: dark beat, white, then the result. Every sentence about th
 ## Limits
 R6 has six stiff blocks: no elbows, wrists or fingers, and two people hugging hide each other's faces. Tell it with the whole body or change the
 action. Pose with `Motor6D.C0`, never `Transform`. Every pose is a pure function of time. Studio's own animation generator makes R15 only.
-Old library actions other than gait are unproven and tied to their scene: lift, retime, sample.
+Old library actions other than Moves and gait are unproven and tied to their scene: lift, retime, sample.
 
 ## When it goes wrong
 Stiff: add the opposing move and the settle. Sliding: fix speed against steps. Weightless: drop the body on contact. Robotic: offset the parts.

@@ -1,6 +1,6 @@
 # Stage 5: characters
 
-Skills: `characters`, `animation`. Mistakes: M13-M15, M20.
+Skills: `characters`, `animation`, `scene-match` (face plates on the head's curve). Walk, stop, stand, talk: `library/actions/Moves.lua`. Mistakes: M13-M15, M20.
 
 1. Cast lineup: approved body, one silhouette and colour each, as flat black shapes too. The lead's hair colour or shape
    belongs to nobody else.

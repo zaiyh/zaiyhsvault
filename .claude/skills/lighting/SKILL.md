@@ -14,6 +14,8 @@ description: Lights Roblox Studio sets for story videos - key, face light, backl
 4. **Even light has no mood.** High ambient plus a bright room is our most common failure after darkness.
 5. Skin keeps its colour. White skin has no expression.
 
+**Start from** the night-room numbers and the flash recipe in the `scene-match` skill, then use the steps below to judge and correct.
+
 ## Method, on the raw still and before any grade
 1. Turn every light off. Set ambient so shadows just hold detail. This is the base.
 2. **Halo:** light the thing behind the acting spot (R16, R24).
