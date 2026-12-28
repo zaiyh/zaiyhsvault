@@ -42,6 +42,9 @@ local RIG = {
 local M = {} M.__index = M
 M.SCARY = { head = CFrame.new(), jaw = CFrame.new(), browL = CFrame.new(), browR = CFrame.new() }
 M.SOFT = { jaw = CFrame.Angles(.3, 0, 0), browL = CFrame.new(-.04, .13, 0) * CFrame.Angles(0, 0, .55), browR = CFrame.new(.04, .13, 0) * CFrame.Angles(0, 0, -.55), head = CFrame.Angles(-.26, 0, .17) }      -- the head tilt is half of it
+-- sitting like a big child: legs out, hands by the knees. Hips drop 5 units, so place it 5 * scale lower: B:pose(M.SIT) B:place(ground * CFrame.new(0, -5 * S, 0), CFrame.Angles(math.rad(-8), 0, 0))
+local function q(s, f, o) return CFrame.Angles(math.rad(f), 0, 0) * CFrame.Angles(0, 0, math.rad(s * o)) end
+M.SIT = { thighL = q(-1, 88, 16), thighR = q(1, 88, 16), shinL = q(-1, -70, 0), shinR = q(1, -70, 0), footL = q(-1, -8, 0), footR = q(1, -8, 0), uarmL = q(-1, 34, 8), uarmR = q(1, 34, 8), farmL = q(-1, 34, -10), farmR = q(1, 34, -10) }
 function M.build(parent, S)
 	local PM = require(game.ServerStorage.PaintedMesh:Clone()) local self = setmetatable({ S = S, J = {}, rest = {}, A = {}, meshes = {} }, M)
 	local m = Instance.new("Model") m.Name = "Monster" m.Parent = parent self.model = m local parts = PM.build(game.ServerStorage.MeshData.monster, m) local piv = {}
