@@ -45,12 +45,15 @@ for k = 0, 3 do B(dr, "Drawer", -10.1, -5.2 + k * 1.47, 1.9, 0.1, 1.3, 0.8, WOOD
 B(r, "Hook", -11.5, 7.6, 6.4, 0.3, 0.14, 0.14, BRASS); local ap = G("Apron", r); B(ap, "Bib", -11.45, 7.6, 4.6, 0.14, 1.1, 1.7, WHITE); B(ap, "Skirt", -11.42, 7.6, 2.4, 0.18, 1.9, 2.2, WHITE); B(ap, "Pocket", -11.28, 7.6, 3.2, 0.08, 1.0, 0.8, WHITE:Lerp(SAGE2, 0.2)); B(ap, "Yellow", -11.22, 7.45, 3.5, 0.04, 0.5, 0.26, YELLOW)
 -- small table with his own cake (its cover is set per shot), and the one chair she pulled up
 local st = G("Small table", r); cyl(st, "Top", 3.6, 0.2, CF(at(-7.2, 4.4, 1.9)), TOP, M.Wood); cyl(st, "Post", 0.5, 1.7, CF(at(-7.2, 4.4, 0.95)), DWOOD, M.Wood); cyl(st, "Foot", 2.0, 0.2, CF(at(-7.2, 4.4, 0.1)), DWOOD, M.Wood)
-prop("ca_cake_cut", -7.2, 4.4, 2, 0)
 local ch = G("Chair", r); B(ch, "Seat", 3.9, -1.2, 1.5, 1.6, 1.6, 0.2, WOODC, M.Wood); for _, x in { -0.65, 0.65 } do for _, y in { -0.65, 0.65 } do B(ch, "Leg", 3.9 + x, -1.2 + y, 0, 0.2, 0.2, 1.5, DWOOD, M.Wood) end end
 for _, z in { 2.4, 3.2 } do B(ch, "Slat", 4.6, -1.2, z, 0.12, 1.36, 0.45, WOODC, M.Wood) end; for _, y in { -0.65, 0.65 } do B(ch, "Back post", 4.6, -1.2 + y, 1.7, 0.2, 0.2, 2.2, DWOOD, M.Wood) end
 -- ceiling lamp, off; a pan rack edge past the frame; a rag rug
 local la = G("Lamp", r); B(la, "Cord", 0, 0.6, 8.2, 0.07, 0.07, 2.4, DARK); cyl(la, "Shade", 1.7, 0.6, CF(at(0, 0.6, 7.95)), C(176, 164, 130)); ball(la, "Bulb", 0.5, 0.5, 0.5, CF(at(0, 0.6, 7.6)), C(220, 214, 190))
 B(r, "Rug", 0, -5.5, 0, 5.5, 3, 0.06, C(150, 84, 66)); for k = -1, 1 do B(r, "Rug stripe", 0, -5.5 + k * 0.9, 0.06, 5.5, 0.3, 0.02, C(206, 186, 146)) end
--- hers: the box on the worktop, in line with the door
-if not workspace:GetAttribute("OpenBox") then prop("ca_box", 0, 0, 2, 0) end
+B(ct, "Hood", -7.6, 11.0, 6.4, 3.4, 1.4, 0.8, C(176, 130, 82)); B(ct, "Hood pipe", -7.6, 11.4, 7.2, 1.3, 0.8, 3.7, C(176, 130, 82)); cyl(ct, "Pot", 1.2, 0.9, CF(at(-8.2, 10.7, 3.58)), C(150, 58, 48))
+-- moonlight through the window, and the dark hall the boy comes in from, its door pushed open
+local mn = P(r, "Moon", V(0.2, 0.2, 0.2), CFrame.lookAt(at(11.2, 4.2, 8.4), at(-3, -1.5, 1)), DARK); mn.Transparency = 1; local ml = Instance.new("SpotLight"); ml.Face = Enum.NormalId.Front; ml.Color = C(190, 210, 178); ml.Brightness = 1.3; ml.Range = 34; ml.Angle = 80; ml.Shadows = true; ml.Parent = mn
+local hl = G("Hall", r); B(hl, "Floor", 0, -14.5, -0.2, 12, 6.4, 0.2, FLOOR, M.Wood); B(hl, "Back", 0, -17.6, 0, 12, 0.3, 9, C(74, 98, 92)); for k = 0, 9 do B(hl, "Stripe", -5.4 + k * 1.2, -17.42, 2.9, 0.34, 0.05, 6.1, C(90, 116, 106)) end; B(hl, "Panel", 0, -17.4, 0, 12, 0.12, 2.9, WOODC:Lerp(DARK, 0.3), M.Wood); for _, x in { -6, 6 } do B(hl, "Side", x, -14.5, 0, 0.3, 6.4, 9, C(74, 98, 92)) end; B(hl, "Top", 0, -14.5, 9, 12, 6.4, 0.3, DARK)
+B(hl, "Picture", 2.6, -17.35, 4.4, 1.5, 0.1, 1.9, DWOOD, M.Wood); B(hl, "Picture paper", 2.6, -17.28, 4.55, 1.2, 0.06, 1.6, C(226, 214, 186)); local hk = P(hl, "Hall lamp", V(0.4, 0.4, 0.4), CF(at(-3.6, -15.4, 7.6)), DARK); hk.Transparency = 1; light(hk, C(255, 196, 130), 0.7, 11)
+P(r, "Door leaf", V(2.7, 7.4, 0.2), CF(at(-2.65, -9.75, 3.75)) * CFrame.Angles(0, rad(96), 0), C(126, 84, 56), M.Wood)
 return "kitchen " .. #r:GetDescendants() .. " props " .. tostring(props and #props:GetChildren())

@@ -10,7 +10,8 @@ local function id(n) return "rbxassetid://" .. n end
 -- name = { hair and add-ons, face, skin, scale, shirt, trousers, hair tint, first face picture, body colour under the shirt, leg colour }
 local CAST = {
   Boy = { { 15477920750 }, 14226589040, L, KID, 6163923294, TROUSERS },
-  BoyPJ = { { 15477920750 }, 14226589040, L, KID, nil, nil, nil, nil, C(232, 222, 202), C(232, 222, 202) },
+  BoyPJ = { { 15477920750 }, 14226589040, L, KID, nil, nil, nil, nil, C(216, 196, 166), C(216, 196, 166) },
+  BoyGown = { { 15477920750 }, 14226589040, L, KID, nil, nil, nil, nil, C(216, 196, 166), C(216, 196, 166) },
   Mum = { { 14354590833 }, 11118612057, FAM, 1, 6074375118, nil, nil, id(86639850596308), WHITE, C(150, 84, 70) },
   Baker = { { 14806562837, 86095903432829 }, SHELL, FOLK, 1.02, 8770969009, 12858190817, GREY, id(103199512978475), WHITE },
   Gran = { { 14354590833 }, 17813982336, C(250, 208, 172), 0.93, 6192745541, nil, C(214, 212, 210), nil, WHITE, C(98, 84, 110) },
@@ -67,6 +68,11 @@ local DRESS = {
     for _, s in { -1, 1 } do on(r, "Torso", "Collar", V(0.61, 0.21, 0.07), CF(s * t.X * 0.17, t.Y * 0.4, -t.Z / 2 - 0.02) * ANG(0, 0, rad(s * 38)), RED); local n = s < 0 and "Left Arm" or "Right Arm"; local a = r[n].Size; on(r, n, "Cuff", V(a.X + 0.07, 0.19, a.Z + 0.07), CF(0, -a.Y * 0.36, 0), RED); on(r, n, "Hand", V(a.X + 0.03, a.Y * 0.1, a.Z + 0.03), CF(0, -a.Y * 0.455, 0), L) end
     on(r, "Torso", "Placket", V(0.1, t.Y * 0.8, 0.05), CF(0, -0.1, -t.Z / 2 - 0.01), RED); for k = 0, 2 do on(r, "Torso", "Button", V(0.07, 0.17, 0.17), CF(0, 0.4 - k * 0.56, -t.Z / 2 - 0.06) * ANG(0, rad(90), 0), C(240, 236, 224), nil, Enum.PartType.Cylinder) end
     on(r, "Torso", "Pocket", V(0.48, 0.48, 0.07), CF(-t.X * 0.27, 0.16, -t.Z / 2 - 0.02), PJ:Lerp(RED, 0.12)); on(r, "Torso", "Pocket edge", V(0.5, 0.08, 0.08), CF(-t.X * 0.27, 0.4, -t.Z / 2 - 0.03), RED) end,
+  BoyGown = function(r) local t, G, EDGE, FAB = r.Torso.Size, C(178, 44, 46), C(124, 28, 34), Enum.Material.Fabric                 -- a dark red dressing gown over the pyjamas: he is always the red one
+    for _, s in { -1, 1 } do on(r, "Torso", "Gown", V(t.X * 0.4, t.Y + 0.02, t.Z + 0.12), CF(s * (t.X * 0.3 + 0.03), 0, 0), G, FAB); on(r, "Torso", "Lapel", V(0.26, 1.3, 0.08), CF(s * t.X * 0.17, 0.36, -t.Z / 2 - 0.09) * ANG(0, 0, rad(s * 15)), EDGE, FAB)
+      local n = s < 0 and "Left Arm" or "Right Arm"; local a = r[n].Size; on(r, n, "Sleeve", V(a.X + 0.08, a.Y - 0.42, a.Z + 0.08), CF(0, 0.22, 0), G, FAB); on(r, n, "Cuff", V(a.X + 0.14, 0.3, a.Z + 0.14), CF(0, -a.Y / 2 + 0.36, 0), EDGE, FAB); on(r, n, "Hand", V(a.X + 0.03, 0.2, a.Z + 0.03), CF(0, -a.Y / 2 + 0.1, 0), L)
+      local l = s < 0 and "Left Leg" or "Right Leg"; local z = r[l].Size; on(r, l, "Gown skirt", V(z.X + 0.08, 0.95, z.Z + 0.12), CF(0, z.Y / 2 - 0.47, 0), G, FAB) end
+    on(r, "Torso", "Gown back", V(t.X + 0.02, t.Y, 0.1), CF(0, 0, t.Z / 2 + 0.03), G, FAB); on(r, "Torso", "Belt", V(t.X + 0.18, 0.26, t.Z + 0.2), CF(0, -t.Y / 2 + 0.36, 0), EDGE, FAB); on(r, "Torso", "Belt end", V(0.2, 0.8, 0.08), CF(0.2, -t.Y / 2 + 0.05, -t.Z / 2 - 0.16) * ANG(0, 0, rad(8)), EDGE, FAB) end,
 }
 local function dress(r, name, s) local f = DRESS[name]; if f then f(r) end
   if name == "Baker" then prop(r, "Head", "ca_cap", CF(0, 0.6, 0.04), 1.12) end

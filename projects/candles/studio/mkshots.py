@@ -12,12 +12,12 @@ e=json.load(open('assets/roblox/talkfaces/eyesdown/ids.json')); m=json.load(open
 ids.update({k:x for k,x in e.items() if k.startswith(('Mom','Kemp'))}); ids.update(m); ids.update(json.load(open('assets/roblox/talkfaces/candles/ids.json')))   # the big-mouth faces win
 F='local FACES = { '+', '.join(f'{k} = "{x}"' for k,x in sorted(ids.items()))+' }\n'
 body=open(D + 'shots_body.lua',encoding='utf-8').read()
-out='''-- Candles first scene: shots s1-s14 (shots.md), 30 fps. Built by studio/mkshots.py from shots_body.lua: change that, never this file.
+out='''-- Candles shots s1-s36 (shots.md), 30 fps. Built by studio/mkshots.py from shots_body.lua: change that, never this file.
 -- Layout axes: x east, y north, z up; OX = the set's own origin (dining 100, street 300).
 assert(workspace:GetAttribute("Candles"), "not Candles' own place")
 local SS = game:GetService("ServerStorage"); local CAST = SS.CA_Cast; local PROPS = SS.CA_Props; local Moods = require(SS.CAMoods:Clone())
 local V, C, CF, rad = Vector3.new, Color3.fromRGB, CFrame.new, math.rad
-local cam = workspace.CurrentCamera; local DIN, STR = workspace.SET_DINING, workspace.SET_STREET; local OX = 100
+local cam = workspace.CurrentCamera; local DIN, STR, KIT = workspace.SET_DINING, workspace.SET_STREET, workspace.SET_KITCHEN; local OX = 100
 '''+F+h1+'local function W(x, y, z) return V(OX + x, z, -y) end\n'+h2+h3+body
 open(D+'CAShots.lua','w',encoding='utf-8',newline='\n').write(out); print(len(out))
 import re; miss = set(re.findall(r'"((?:Boy|Pal|Kit|Mom|Kemp|F\d|Husband|QOldMan|QMan)_\w+)"', body)) - set(ids); assert not miss, miss
