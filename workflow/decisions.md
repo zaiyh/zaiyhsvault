@@ -126,3 +126,4 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - Candles: script and plan approved. `projects/candles/gates.json`
 
 **Waiting for him:** the six swipe-study proposals; ending hold of 1 s or 2.5 s; one song or the approved two for Memory Shop.
+- **Faces, 2026-12-28 (Monster Dad):** "Remember, we just made new faces. Please use new faces we just made." and "In the Old Souls copy video, we just did a new baby face... I like ones that". Asked for in this video: the Old Souls study's faces (solid dark ovals, thin curved mouth, ^ ^ laugh, red open mouth). More feelings in the same marks: `projects/monster-dad/studio/Faces.luau`. Whether it is the norm for every video has not been asked.

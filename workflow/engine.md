@@ -407,3 +407,4 @@ PointLight in front left square edges on skin.
 - A blank .rbxlx opens as a place, but with `GlobalShadows` off and `LightingStyle` Soft. Set shadows on, Realistic and `PrioritizeLightingQuality` first, or everything looks like flat shiny plastic.
 - Slate on a painted skin, with the part colour just off white, reads as hide; SmoothPlastic reads as wet plastic.
 - An R6 model's pivot is not at its root part: move `HumanoidRootPart.CFrame`, not `PivotTo`, to stand it on the ground.
+- Set `Camera.Focus` with `Camera.CFrame` in Edit mode. Without it Studio re-aims at the old focus a moment later. Roll is still stripped when the type falls back to Fixed: check it in the capture, not by reading it back in the same call.
