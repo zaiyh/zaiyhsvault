@@ -32,4 +32,4 @@
 - Town hall, paving, hills and trees rebuilt in `studio/square.luau`. Catalog shirts and trousers on T1-T8 and Dad, Fair Isle jumper on the boy (`cast.luau`).
 - Bolt's suit is sculpted: `studio/bolt.py` -> MeshData.bolt. Sandwich: `studio/sandwich.py` -> MeshData.sandwich. Rebuild and push both after reopening Studio.
 - Side by side with Old Souls (frames stay in out/): town detail 480 -> 849 against his 885. Still different: his shadows are far deeper (24% near black, ours 2%).
-- Before and after sheet sent. All earlier checks are stale. Plan review still FAIL (55), tech_check still FAIL.
+- Before and after sheet sent. Since then: deeper light in the square, boy shown from frame 0, plaid shirt for the boy, plan rows rewritten (hood, Ray's direction). overlap, shot_mix (part) and zfight (both sets) run on these files; tech_check still FAIL (needs its own change).

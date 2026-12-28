@@ -3,7 +3,7 @@ local SS, IS, C, CF, V = game.ServerStorage, game:GetService("InsertService"), C
 local old = SS:FindFirstChild("Cast") if old then old:Destroy() end local out = Instance.new("Folder") out.Name = "Cast"
 local LIGHT, WARM = C(238, 190, 152), C(226, 174, 136) local YEL, WHITE = C(255, 200, 24), C(250, 248, 240)
 local CAST = {
-	Boy = { skin = LIGHT, k = .75, head = 1.28, hair = { 14318742619 }, shirt = 136064036795021, pants = 5367086289, shoe = C(232, 232, 236) },
+	Boy = { skin = LIGHT, k = .75, head = 1.28, hair = { 14318742619 }, shirt = 4053627486, pants = 13188099605, shoe = C(232, 232, 236) },
 	Dad = { skin = WARM, k = 1, head = 1.14, hair = { 15477920750 }, shirt = 9987208809, pants = 12858190817, shoe = C(84, 62, 48), stubble = true },
 	Ray = { skin = WARM, k = 1, head = 1.14, hair = { 14318713535 }, bolt = true, chin = true },
 }
