@@ -36,7 +36,7 @@ Each set differs from the one before: dark and tight, bright and wide, warm and 
 | who | shape | colour | odd feature |
 |---|---|---|---|
 | Boy (narrator, about 9, new) | small, messy brown hair | red hoodie | one shoelace always loose |
-| Dad | broad, moustache | purple suit body, grey T-shirt at home | sweaty flat hair from the head |
+| Dad | broad, stubble | purple suit body, grey T-shirt at home | sweaty flat hair from the head |
 | Uncle Ray / Captain Bolt | thin, big chin, big cape | yellow with a white bolt | cape too long for him |
 | Suit monster | blocky R6 body, big horned head | purple, pink muzzle | foam copy of the real one: zip down the back, one orange button eye, big hand stitches |
 | Real monster | 45 studs tall, same shape | same purple, real fur tufts | two wet round eyes, breath, no zip |

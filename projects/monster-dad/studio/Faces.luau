@@ -21,8 +21,8 @@ local function open(k) return function(g) local function b(col, w, h, z) fr(g, c
 local function wavy(g) local p = {} for i = 0, 16 do p[i + 1] = { c + (i / 16 - .5) * .24 * U, c + .03 * U + math.sin(i / 16 * 4 * math.pi) * .02 * U } end line(g, p, .036 * U) end
 F.SETS = {
 	calm = { OPEN, curve(.2, .03) }, happy = { OPEN, curve(.25, .085) }, blink = { shut, curve(.25, .085) }, blinkflat = { low, curve(.18, .015) }, laugh = { hat, open(1) }, grin = { OPEN, open(1) }, shock = { brow(BIG, .16, 0), oh(.17, .2) },
-	guilty = { brow(OPEN, .14, .035), wavy }, guiltyside = { brow(oval(.125, .17, -.05), .14, .035), wavy }, whisper = { brow(OPEN, .14, .035), oh(.14, .11) }, whisper2 = { brow(OPEN, .14, .035), oh(.18, .07) },
-	worried = { brow(OPEN, .14, .035), curve(.2, -.05) }, sad = { brow(oval(.125, .14), .13, .04), curve(.24, -.08) }, angry = { brow(oval(.125, .14), .1, -.045), curve(.22, -.05) }, strain = { hat, wavy },
+	guilty = { brow(OPEN, .118, .035), wavy }, guiltyside = { brow(oval(.125, .17, -.05), .118, .035), wavy }, whisper = { brow(OPEN, .118, .035), oh(.14, .11) }, whisper2 = { brow(OPEN, .118, .035), oh(.18, .07) },
+	worried = { brow(OPEN, .118, .035), curve(.2, -.05) }, sad = { brow(oval(.125, .14), .13, .04), curve(.24, -.08) }, angry = { brow(oval(.125, .14), .1, -.045), curve(.22, -.05) }, strain = { hat, wavy },
 	smug = { half, curve(.25, .07) }, chew = { OPEN, oh(.15, .08) }, daze = { low, curve(.18, -.03) }, tiny = { brow(TINY, .15, .02), oh(.2, .2) },
 }
 function F.add(rig, o) o = o or {} for _, q in rig:GetChildren() do if q.Name == "FacePlate" then q:Destroy() end end
@@ -32,5 +32,13 @@ function F.add(rig, o) o = o or {} for _, q in rig:GetChildren() do if q.Name ==
 		return function(n) local g = Instance.new("SurfaceGui") g.Name = n g.Face = Enum.NormalId.Front g.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize g.CanvasSize = V2(PX, PX) g.LightInfluence = 1 g.ZOffset = .02 g.Enabled = n == "calm" g.Parent = p return g end end
 	for _, s in { -1, 1 } do local new = plate(s * EX, UP + .075) for n, S in F.SETS do S[1](new(n), s) end end      -- +x on the head is the viewer's left, where the nose lies to the right
 	local new = plate(0, UP - .085 - (o.low or 0)) for n, S in F.SETS do S[2](new(n)) end rig:SetAttribute("Face", "calm") end
+-- stubble: a soft shadow and short dots over the lip, chin and jaw, in narrow strips that follow the head's curve, under the mouth
+function F.stubble(rig) local rnd, r = Random.new(11), .6 local step, H = 12, .44
+	for a = -84, 84, step do local p = Instance.new("Part") p.Name = "Stubble" p.Size = Vector3.new(2 * (r + .005) * math.tan(math.rad(step / 2)), H, .01) p.Transparency = 1 p.CanCollide = false p.CanQuery = false p.Massless = true p.CastShadow = false
+		local w = Instance.new("Weld") w.Part0 = rig.Head w.Part1 = p w.C0 = CFrame.Angles(0, math.rad(a), 0) * CFrame.new(0, -.25, -r - .005) w.Parent = p p.Parent = rig
+		local g = Instance.new("SurfaceGui") g.Face = Enum.NormalId.Front g.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize g.CanvasSize = V2(100, 346) g.LightInfluence = 1 g.ClipsDescendants = true g.Parent = p
+		local top = 70 + 95 * math.clamp((math.abs(a) - 18) / 26, 0, 1) - 150 * math.clamp((math.abs(a) - 52) / 30, 0, 1)       -- over the lip, dips on the cheek, climbs to the hair
+		local s = fr(g, 50, (top + 346) / 2, 102, 346 - top, D) s.BackgroundTransparency = .86 local q = Instance.new("UIGradient") q.Rotation = 90 q.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.25, 0), NumberSequenceKeypoint.new(1, 0) }) q.Parent = s
+		for _ = 1, 17 do local d = fr(g, rnd:NextNumber(4, 96), rnd:NextNumber(top + 12, 338), 6, 9, D, rnd:NextNumber(-14, 14), 2, 2) d.BackgroundTransparency = .35 end end end
 function F.set(rig, n) assert(F.SETS[n], "no face called " .. tostring(n)) for _, p in rig:GetChildren() do if p.Name == "FacePlate" then for _, g in p:GetChildren() do if g:IsA("SurfaceGui") then g.Enabled = g.Name == n end end end end rig:SetAttribute("Face", n) end
 return F
