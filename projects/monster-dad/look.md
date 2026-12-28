@@ -38,11 +38,11 @@ Each set differs from the one before: dark and tight, bright and wide, warm and 
 | Boy (narrator, about 9, new) | small, messy brown hair | red hoodie | one shoelace always loose |
 | Dad | broad, moustache | purple suit body, grey T-shirt at home | sweaty flat hair from the head |
 | Uncle Ray / Captain Bolt | thin, big chin, big cape | yellow with a white bolt | cape too long for him |
-| Suit monster | man-sized, wide, floppy | purple | a zip down the back, one button eye sewn on, horns made of felt |
+| Suit monster | blocky R6 body, big horned head | purple, pink muzzle | foam copy of the real one: zip down the back, one orange button eye, big hand stitches |
 | Real monster | 45 studs tall, same shape | same purple, real fur tufts | two wet round eyes, breath, no zip |
 | Mum | bun, big glasses | green coat | only in s40, tapping her foot |
 
-How the eye tells them apart: suit = button eye and zip. Real = wet eyes, breath, size.
+How the eye tells them apart: suit = blocky, button eye, stitches, zip. Real = wrinkled hide, two burning slit eyes, breath, size.
 
 ## Hard list
 | kind | shots | staging | reference |
