@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, My Dad Is The Monster, the two monster heads (Blender progress picture, not in Studio)
+**zaiyh:** "Hold on, what is this monster supposed to look like? Because I don't like the way that one looks at all." Then: "The monster looks too goofy and the model is like super undetailed. They got to do a lot better."
+**Wrong:** a round puppet with huge shiny eyes. Flat single colours, smooth plain shapes, fur made of about 300 identical locks, no skin, wrinkles, wear or texture. Cute from the first frame, so nothing in s17 to s27 is a threat.
+**Cause:** 4 bad judgement: I called it "right" from a small Blender picture. No reference was opened and no choice of looks was shown before modelling.
+**Change:** a creature that carries the story gets a detailed design picture first, and zaiyh picks it before any model. The model is then judged beside that picture at full size, on detail as well as shape.
+**Tested:** not yet. The first use is this monster.
+
 ## 2026-12-28, Candles, full draft (draft 5, 41.87 s)
 **zaiyh:** "It's good for now. Just make sure we have perfect quality. Exactly what I like, so I wouldn't put this in as a great video, but it's too late to finish now. We'll just start on a new project."
 I took that as "stop" and parked it; he corrected me: "No. I need it at full quality so we can get started on something else."

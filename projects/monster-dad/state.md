@@ -9,6 +9,7 @@
 **Voice:** take 1, voice_check PASS (45.7 s, 209 wpm). Not heard by anyone.
 **Passed hard samples:** none
 **Made:** `mo_suit_head` and `mo_real_head` (Blender, `scripts/blender/props/monster_kit.py`; pictures with `studio/head_test.py`). Looked at front and 3/4 in Blender light only. Not in Studio, not reviewed.
+**REJECTED by zaiyh 2026-12-28:** both monster heads: "too goofy and the model is like super undetailed". Do not use mo_suit_head or mo_real_head. Next: design pictures for his pick, then a detailed model.
 **Open faults:** paper reviews 65 and 75, both FAIL (80 passes); the last faults were edited as asked and not reviewed again; `plan_yes` stays empty. The real monster is sweet from the start: s17, s18 and s25 need lowered lids and brow so it is a threat first.
 **Unchecked:** movement, light, Studio look, sound by ear
 **Hours used / budget:** about 0.5 / about 4
