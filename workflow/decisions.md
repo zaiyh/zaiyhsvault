@@ -118,6 +118,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 **Per video**
 - Star Gap: do not re-record. N:59. Shield Summon: final; motive unsolved. N:11, 131. Streetlight: final, thumbnail A; song rights unconfirmed. N:347-350
 - One More Second: run, V1 grade, uniform, house grades approved; keep the plan. N:11, 12, 91, 244, 264
+- **Compare like with like (zaiyh, 2026-12-28):** "make sure you're comparing the daytime frames to the daytime frames, the inside frames to the inside frames, nighttime frames to the nighttime frames". Old Souls (`old-souls.mp4`): day 43, 53, 57-60, 102-103 s; lamplit rooms 107-124 s; night 61-69, 91-93 s. Never darken a day set to match a night one.
 - Eyes Down: fate open; daytime judged by eye, against daytime clips. N:34, 48. Back Row: judged by eye. N:98
 - Memory Shop: script, title, cast, two songs, all five picture ideas. N:18-24, 105. V1 approved, more movement later. L:76. DAD'S BOAT board awaits his word. N:232
   2026-12-27, zaiyh: "You only have to ask for my checks 3 times." Story and look are given; only the finished video is left to ask. "we keep trying to chase the arm
