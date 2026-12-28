@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, Monster Dad, the town square, the crowd and Captain Bolt (seen by zaiyh in Studio, before the first clip)
+**zaiyh:** "some of these models don't look good at all. Like some of the buildings look super undetailed. And the clothing on some of the characters is all just blank. I told you I'm supposed to get stuff out of the catalog for that." and "bolt suit is not detailed enough." and "I hope you're comparing this stuff to Old Soul's quality".
+**Wrong:** the town hall is flat boxes with no stone, frames or trim; eight townspeople, Dad and Bolt wear plain coloured blocks instead of printed catalog clothes; no Old Souls frame was put beside the new sets until zaiyh asked.
+**Cause:** 3 ignored. scene-match says compare every new set with the reference, and catalog clothes were already how we dress people. Coloured blocks were quicker.
+**Change:** everyone wears a catalog shirt and trousers; the hall is rebuilt with real detail; Bolt gets a detailed suit; a side-by-side with Old Souls is made for each set before it is called staged.
+**Tested:** not yet.
+
 ## 2026-12-28, My Dad Is The Monster, the two monster heads (Blender progress picture, not in Studio)
 **zaiyh:** "Hold on, what is this monster supposed to look like? Because I don't like the way that one looks at all." Then: "The monster looks too goofy and the model is like super undetailed. They got to do a lot better."
 **Wrong:** a round puppet with huge shiny eyes. Flat single colours, smooth plain shapes, fur made of about 300 identical locks, no skin, wrinkles, wear or texture. Cute from the first frame, so nothing in s17 to s27 is a threat.
