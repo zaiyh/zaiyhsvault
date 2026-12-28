@@ -34,3 +34,6 @@ assets/mixamo/_incoming/
 # Roblox Studio lock files hold the PC name
 *.rbxlx.lock
 *.rbxl.lock
+
+# Studio places stay on the PC
+projects/*/studio/place/
