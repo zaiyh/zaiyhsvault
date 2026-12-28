@@ -115,6 +115,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - 1080x1920, 30 fps, full screen; never 720p. OSN:12; L:930, 664
 - One white caption word, hard switch. OSN:40
 - The final comes with title options, thumbnails, full quality, and a 30 MB phone copy named as compressed. S8:39-40
+- Thumbnails have no text: crop out signs too; one face with a clear feeling and the key object. zaiyh 2026-12-28
 
 **Per video**
 - Star Gap: do not re-record. N:59. Shield Summon: final; motive unsolved. N:11, 131. Streetlight: final, thumbnail A; song rights unconfirmed. N:347-350
