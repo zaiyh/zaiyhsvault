@@ -28,17 +28,17 @@
   "summary": "tech_check: 35 shots, 15 actors, 0 images (0 warned), 0 faults"
  },
  "video_check": {
-  "result": "PASS",
-  "unix": 1798471493.8236916,
-  "at": "2026-12-28 10:24:53",
-  "target": "out/candles/v14/graded --cuts projects/candles/studio/cuts_v1.txt",
+  "result": "FAIL",
+  "unix": 1798478280.80747,
+  "at": "2026-12-28 12:18:00",
+  "target": "out/candles/draft1/graded --cuts projects/candles/studio/cuts.txt",
   "summary": ""
  },
  "look_check": {
-  "result": "PASS",
-  "unix": 1798471513.6430774,
-  "at": "2026-12-28 10:25:13",
-  "target": "out/candles/v14/graded",
+  "result": "FAIL",
+  "unix": 1798478338.4360626,
+  "at": "2026-12-28 12:18:58",
+  "target": "out/candles/draft1/graded",
   "summary": "blown 0.00%"
  },
  "review": {
@@ -54,5 +54,12 @@
   "at": "2026-12-28 11:55:42",
   "target": "projects/candles|board",
   "summary": "score 80, 0 critical, 0 major, 12 minor"
+ },
+ "phone_mix": {
+  "result": "PASS",
+  "unix": 1798478565.2253165,
+  "at": "2026-12-28 12:22:45",
+  "target": "out/candles/v1/stem",
+  "summary": "1 sections"
  }
 }
