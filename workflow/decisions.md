@@ -75,7 +75,8 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - ~205 wpm; delivery tags; no section below 0.95. S2:12, 19-21
 - Do not rush the closing line ("Slow it down"). S2:35; N(streetlight):78
 - No mouths move on narration. S4:64
-- One song unless he asks for two. S8:33. Hold the music at the end. S8:34
+- One song unless he asks for two. S8:33. S8:34 (hold the music at the end) is replaced by the next line.
+- **No dead space at the end (zaiyh, 2026-12-28):** "Just cut it right when it's over, so people don't have to skip the last 2 seconds and mess up my retention graph." File ends 0.3 s after the last word (Old Souls: 0.3 s).
 - No risers, transition sounds, dings or build-ups; soft opening. S8:55-57; L:817
 - Use his labelled and meme sounds. S8:58. Ask for each track's licence. S8:63
 
@@ -118,6 +119,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 **Per video**
 - Star Gap: do not re-record. N:59. Shield Summon: final; motive unsolved. N:11, 131. Streetlight: final, thumbnail A; song rights unconfirmed. N:347-350
 - One More Second: run, V1 grade, uniform, house grades approved; keep the plan. N:11, 12, 91, 244, 264
+- **Compare like with like (zaiyh, 2026-12-28):** "make sure you're comparing the daytime frames to the daytime frames, the inside frames to the inside frames, nighttime frames to the nighttime frames". Old Souls (`old-souls.mp4`): day 43, 53, 57-60, 102-103 s; lamplit rooms 107-124 s; night 61-69, 91-93 s. Never darken a day set to match a night one.
 - Eyes Down: fate open; daytime judged by eye, against daytime clips. N:34, 48. Back Row: judged by eye. N:98
 - Memory Shop: script, title, cast, two songs, all five picture ideas. N:18-24, 105. V1 approved, more movement later. L:76. DAD'S BOAT board awaits his word. N:232
   2026-12-27, zaiyh: "You only have to ask for my checks 3 times." Story and look are given; only the finished video is left to ask. "we keep trying to chase the arm
@@ -125,4 +127,5 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - Class Photo: script, voice, plan, layout and look locked. N:108, 126, 141. Splitting four shots is not agreed. N:148
 - Candles: script and plan approved. `projects/candles/gates.json`
 
-**Waiting for him:** the six swipe-study proposals; ending hold of 1 s or 2.5 s; one song or the approved two for Memory Shop.
+**Waiting for him:** the six swipe-study proposals; one song or the approved two for Memory Shop.
+- **Faces, 2026-12-28 (Monster Dad):** "Remember, we just made new faces. Please use new faces we just made." and "In the Old Souls copy video, we just did a new baby face... I like ones that". Asked for in this video: the Old Souls study's faces (solid dark ovals, thin curved mouth, ^ ^ laugh, red open mouth). More feelings in the same marks: `projects/monster-dad/studio/Faces.luau`. Whether it is the norm for every video has not been asked.

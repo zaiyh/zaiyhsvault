@@ -1,18 +1,25 @@
 {
-  "script_yes": "zaiyh 2026-12-28: \"Yeah, we'll do number 1.\", answering \"Which one do you want, and is there anything you'd change in it?\" (My Dad Is The Monster, 158 words = 0:47; told before the yes: the news clip is a bit convenient, a few lines trimmed after the last cold read)",
-  "plan_yes": "",
-  "voice_yes": "voice_check PASS 2026-12-28 (45.7 s, 209 wpm, median pause 0.28 s, 0 clipped); zaiyh handed voice over 2026-12-14",
-  "look_stills": "",
-  "v1_yes": "",
-  "storyboard_sent": "",
-  "reviewer_run": "",
-  "v2_yes": "",
-  "v3_yes": "",
-  "sent": {
-    "Monster heads.jpg": "2026-12-28, progress picture: both heads looked at from the front and 3/4 in Blender light, 450 px each. Not Studio, not the final look, not reviewed. Known: the real one is sweet, its scary face is not made yet; bodies not made.",
-    "Scary monster sculpt 1.jpg": "2026-12-28, progress picture after the rejection: front and close three-quarter looked at at 900x1000 each, Blender light. Head and shoulders only. Faults seen: ears ragged, shoulders too round, chest skin softer than the face, mouth inside is plain black. Not reviewed, not in Studio, soft face for the ending not made.",
-    "Dad costume beside the monster.jpg": "2026-12-28, progress picture: four views looked at, 900x1000 each (monster; costume front; arms and legs turned; head off). Six rigid R6 pieces, head 18,572 tris, torso 10,272, limbs under 5,700 each. Faults seen: chest stitches uneven, nostrils nearly gone, his raised arm is hidden behind the head. Dad's head is a stand-in. Blender only: not in Studio, not reviewed.",
-    "Monster in Roblox.jpg": "2026-12-28, asked for by zaiyh: three Studio screenshots looked at, 600x623 each (full height with the costume, scary face, gentle face). Seen: gentle face stares and its lower teeth are hidden, waist joint shows a ledge, Studio's axis lines at the edge. Plain ground, test light. Not reviewed."
-  },
-  "paper_review": "2026-12-28: reviewer FAILED the plan twice on paper, 65 then 75 (80 passes; 0 Critical, 3 Major left the second time). Its last three Major and the row Minors were then edited exactly as it asked and NOT reviewed again. s43 still needs one grey-box frame (two hooks, window, eye in one tall picture)."
+ "script_yes": "zaiyh 2026-12-28: \"Yeah, we'll do number 1.\", answering \"Which one do you want, and is there anything you'd change in it?\" (My Dad Is The Monster, 158 words = 0:47; told before the yes: the news clip is a bit convenient, a few lines trimmed after the last cold read)",
+ "plan_yes": "reviews/2026-12-28 shot plan.md",
+ "voice_yes": "voice_check PASS 2026-12-28 (45.7 s, 209 wpm, median pause 0.28 s, 0 clipped); zaiyh handed voice over 2026-12-14",
+ "look_stills": "",
+ "v1_yes": "",
+ "storyboard_sent": "",
+ "reviewer_run": "",
+ "v2_yes": "",
+ "v3_yes": "",
+ "sent": {
+  "Monster heads.jpg": "2026-12-28, progress picture: both heads looked at from the front and 3/4 in Blender light, 450 px each. Not Studio, not the final look, not reviewed. Known: the real one is sweet, its scary face is not made yet; bodies not made.",
+  "Scary monster sculpt 1.jpg": "2026-12-28, progress picture after the rejection: front and close three-quarter looked at at 900x1000 each, Blender light. Head and shoulders only. Faults seen: ears ragged, shoulders too round, chest skin softer than the face, mouth inside is plain black. Not reviewed, not in Studio, soft face for the ending not made.",
+  "Dad costume beside the monster.jpg": "2026-12-28, progress picture: four views looked at, 900x1000 each (monster; costume front; arms and legs turned; head off). Six rigid R6 pieces, head 18,572 tris, torso 10,272, limbs under 5,700 each. Faults seen: chest stitches uneven, nostrils nearly gone, his raised arm is hidden behind the head. Dad's head is a stand-in. Blender only: not in Studio, not reviewed.",
+  "Monster in Roblox.jpg": "2026-12-28, asked for by zaiyh: three Studio screenshots looked at, 600x623 each (full height with the costume, scary face, gentle face). Seen: gentle face stares and its lower teeth are hidden, waist joint shows a ledge, Studio's axis lines at the edge. Plain ground, test light. Not reviewed.",
+  "Opening with the new faces.jpg": "2026-12-28: four Studio stills, each 350 px wide in the capture and scaled to 400 (s1 first frame, s1 0.8 s, s2 1.0 s, s3 1.1 s). Seen: faces clear on Dad; boy hidden behind the head after the first half second; opening tilt lost by Studio's edit camera; Studio axis lines at the right edge of s3; moustache paler than his hair. Stills only, no motion seen, not reviewed.",
+  "Dad stubble and hair fixed.jpg": "2026-12-28: four Studio stills (s1 0.8 s, s1 1.7 s, s2 1.0 s, s3 1.1 s) looked at. Seen: hair seated with no nudge, stubble, boy's face clear in s2; in s3 the fringe hides most of the guilty brows; Studio axis line at the right edge. Stills only, no motion seen, not reviewed.",
+  "Town, clothes and Bolt - before and after.jpg": "Stills only, seen by me: s4, s7, Bolt three-quarter, s9, s10. Brick and stone town hall, catalog clothes on all townspeople and the boy, sculpted suit and sandwich. Still flatter light than Old Souls (dark areas 2% against 24%). Not reviewed, not in motion, plan review still failed.",
+  "Opening - boy visible.jpg": "Four stills of s1-s2 seen by me: boy visible from the first frame, straining, laughing, then shocked with Dad. The boy light was turned down a little after this picture. No motion yet.",
+  "Monster Dad - first take, rough movement.mp4": "NOT PASSED. zaiyh asked to see the rough take. Looked at 38 frames across all ten shots plus 8 of this file, not every frame. Movement review FAIL 40/100. Colour corrected by a curve from a recording that came out too dark and blue; a small white light marker top right and faint name tags are in the picture; no captions. Sound never heard by anyone.",
+  "Monster Dad - second take, phone copy.mp4": "NOT PASSED, sent because zaiyh asked for the new clip when done. 13.1 s, seen as one frame in 12 of the finished file and one in 3 of the raw take: tugs, pop, stall kick, punch, thrown money, bite and dealing all read; captions on every shot. video_check FAIL (s3 nearly still for half a second; the punch burst and the turn after it count as jumps), look_check FAIL (burst frames 9-17% burnt white, town sharper and 24% darker than his day frames). Reviewer has not judged it. Sound not heard.",
+  "Monster Dad - fourth take, phone copy.mp4": "NOT PASSED, sent because zaiyh asked for the new clip when done. 13.1 s, seen as 27 pictures of the finished file (two a second) and 14 larger raw frames, not every frame and not at real speed. Pull, pop, worried face, kick, roar with the giant's head behind, punch, thrown money, bite, dealing all read; captions on. overlap, tech, shot_mix (10 of 10), zfight, phone_mix PASS. video_check FAIL (16 sudden jumps, most in the punch s6; s2 nearly still). look_check FAIL (town brightness now passes at 0.96x; still 2.7x sharper, 1.9x more fine detail, less black, 3.4% near-white). Seen: a banknote crosses Bolt's chest in s7, white gloves crowd the sandwich in s9, mask on forehead looks like a crown. Reviewer is judging this file now, no result yet. Sound not heard."
+ },
+ "paper_review": "2026-12-28: reviewer FAILED the plan twice on paper, 65 then 75 (80 passes; 0 Critical, 3 Major left the second time). Its last three Major and the row Minors were then edited exactly as it asked and NOT reviewed again. s43 still needs one grey-box frame (two hooks, window, eye in one tall picture)."
 }

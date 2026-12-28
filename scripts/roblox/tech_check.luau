@@ -43,12 +43,31 @@ local function checkRig(r, shot)
     if onFace and h:IsA("MeshPart") and h.TextureID ~= "" then faceAcc = true end
   end
   local painted = head and head:IsA("MeshPart") and head.TextureID ~= ""
-  if head and not (face and face.Texture ~= "") and not faceAcc and not painted then bad(shot .. " " .. r.Name .. ": no face (decal, face accessory or painted head)") end
+  -- drawn faces (projects/monster-dad/studio/Faces.luau): two eye plates and a mouth plate welded to the head, each showing exactly one drawing
+  local plates, showing = 0, 0
+  for _, p in r:GetChildren() do
+    local w = p.Name == "FacePlate" and p:FindFirstChildOfClass("Weld")
+    if w and w.Part0 == head then
+      plates += 1; local on = 0
+      for _, g in p:GetChildren() do if g:IsA("SurfaceGui") and g.Enabled and #g:GetChildren() > 0 then on += 1 end end
+      if on == 1 then showing += 1 end
+    end
+  end
+  local drawn = plates == 3 and showing == 3
+  -- a costume head worn over the face: a visible mesh in the Costume folder, wider than the head and sitting on it
+  local masked, box = false, r:FindFirstChild("Costume")
+  for _, p in box and head and box:GetChildren() or {} do
+    if p:IsA("MeshPart") and p.Transparency == 0 and p.Size.X > head.Size.Y * 1.3 and (p.Position - head.Position).Magnitude < 1 then masked = true end
+  end
+  if head and not (face and face.Texture ~= "") and not faceAcc and not painted and not drawn and not masked then bad(shot .. " " .. r.Name .. ": no face (decal, face accessory, painted head, drawn plates or costume head)") end
   seenRig[key] = true
 end
 
+-- the clip library is needed only by a video whose code uses it; one posed entirely from code does not
+local usesClips = false
+for _, s in game.ServerStorage:GetDescendants() do if s:IsA("ModuleScript") and s.Source:find("MixamoR6", 1, true) then usesClips = true end end
 local mix = game.ReplicatedStorage:FindFirstChild("MixamoR6")
-if not mix or #mix:GetChildren() == 0 then bad("clips: ReplicatedStorage.MixamoR6 missing or empty") end
+if usesClips and (not mix or #mix:GetChildren() == 0) then bad("clips: ReplicatedStorage.MixamoR6 missing or empty") end
 
 local cuts = {}
 for l in M.cuts():gmatch("[^\n]+") do local c, f = l:match("^(%S+) (%d+)"); cuts[#cuts + 1] = { c, tonumber(f) } end
