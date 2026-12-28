@@ -325,3 +325,5 @@
 2026-12-28 13:30:30 sound_match PASS out/candles/draft5/Candles draft.mp4 | Candles draft.mp4
 2026-12-28 13:30:31 phone_mix PASS out/candles/v1/stem | 1 sections
 2026-12-28 13:30:38 approved_check FAIL out/candles/draft5/graded | 399 frames, changed: [70, 71, 72, 73, 74, 75, 106, 107]
+2026-12-28 13:33:42 review PASS projects/candles|Candles draft.mp4 | score 80, 0 critical, 0 major, 10 minor
+2026-12-28 13:34:04 sound_match PASS out/candles/draft5/Candles draft phone copy.mp4 out/candles/draft5/Candles draft.mp4 | Candles draft phone copy.mp4

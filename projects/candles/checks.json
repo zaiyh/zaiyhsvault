@@ -42,11 +42,11 @@
   "summary": "blown 0.00%"
  },
  "review": {
-  "result": "FAIL",
-  "unix": 1798481589.5941746,
-  "at": "2026-12-28 13:13:09",
+  "result": "PASS",
+  "unix": 1798482822.8666356,
+  "at": "2026-12-28 13:33:42",
   "target": "projects/candles|Candles draft.mp4",
-  "summary": "score 70, 0 critical, 2 major, 9 minor: score 70 under 80; 0 Critical and 2 Major still open; the reviewer did not say PASS"
+  "summary": "score 80, 0 critical, 0 major, 10 minor"
  },
  "review_stills": {
   "result": "PASS",
@@ -64,10 +64,10 @@
  },
  "sound_match": {
   "result": "PASS",
-  "unix": 1798482630.7831435,
-  "at": "2026-12-28 13:30:30",
-  "target": "out/candles/draft5/Candles draft.mp4",
-  "summary": "Candles draft.mp4"
+  "unix": 1798482844.145853,
+  "at": "2026-12-28 13:34:04",
+  "target": "out/candles/draft5/Candles draft phone copy.mp4 out/candles/draft5/Candles draft.mp4",
+  "summary": "Candles draft phone copy.mp4"
  },
  "approved_check": {
   "result": "FAIL",
