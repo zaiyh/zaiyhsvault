@@ -7,6 +7,9 @@ videos still load it. Pictures to learn from: [references/index.md](references/i
 **Sets built the Old Souls way (2026-12-13):** `library/sets/living_room/` (SetLiving, a warm living room at night:
 smooth parts, one palette, practical lights in frame, story signs): see its README. Build new sets the same way.
 
+**Living room kit (2026-12-28):** `lr_sofa`, `lr_curtain`, `lr_window`, `lr_window_small`, `lr_telly`, `lr_table`, `lr_chair`, `lr_lamp`, `lr_rail`, made by `scripts/blender/props/living_kit.py` (soft `cushion()`, `loop()` cords). Into Studio with
+`library/mesh/push_props.py`; painted meshes (monsters, suits) go through `library/mesh/`. Room that uses it: `projects/monster-dad/studio/living.luau`.
+
 **Default is Roblox-native** (zaiyh, 2026-12-11: models must look like Roblox): build with `run.py -- <root> --roblox <names>`. Each model is `<name>_rbx.glb`, one mesh per material with no painted texture, plus `<name>_rbx.json` giving each piece its Roblox Material and colour. After File > Import, set each MeshPart's Material and Color from the json (piece names match). The painted `<name>.glb` versions are kept only for comparison.
 
 Every model built for a video lives here so the next video can reuse it (zaiyh, 2026-12-11: build once, recycle sets,
