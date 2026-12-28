@@ -356,3 +356,16 @@
 2026-12-28 15:21:59 zfight PASS projects/candles | set SET_KITCHEN: zfight_scan: 225 block parts under SET_KITCHEN, 0 same-plane overlapping pairs that look different and lie open (+ 2 covered and 2 buried or small undersides, not listed)
 2026-12-28 15:22:00 zfight PASS projects/candles | set SET_DINING: zfight_scan: 422 block parts under SET_DINING, 0 same-plane overlapping pairs that look different and lie open (+ 18 covered and 0 buried or small undersides, not listed)
 2026-12-28 15:22:02 zfight PASS projects/candles | set SET_STREET: zfight_scan: 884 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)
+2026-12-28 15:33:01 video_check PASS out/candles/final/graded --cuts projects/candles/studio/cuts_motion.txt | 
+2026-12-28 15:33:46 look_check PASS out/candles/final/graded | blown 0.00%
+2026-12-28 15:33:46 sound_match PASS out/candles/final/Candles.mp4 | Candles.mp4
+2026-12-28 15:33:46 phone_mix PASS out/candles/v1/stem | 1 sections
+2026-12-28 15:33:54 approved_check FAIL out/candles/final/graded | 399 frames, changed: [106, 107, 108, 109, 110, 111, 112, 113]
+2026-12-28 15:34:20 approved_check FAIL out/candles/final/graded | 399 frames, changed: [106, 107, 108, 109, 110, 111, 112, 113]
+2026-12-28 15:37:36 review FAIL projects/candles|Candles.mp4 | score 74, 0 critical, 1 major, 6 minor: score 74 under 80; 0 Critical and 1 Major still open; the reviewer did not say PASS
+2026-12-28 15:42:24 overlap_check PASS projects/candles/studio/CAShots.lua | 0 LENS shots, 0 to fix
+2026-12-28 15:42:28 tech_check PASS  | tech_check: 35 shots, 15 actors, 0 images (0 warned), 0 faults
+2026-12-28 15:42:33 shot_mix PASS projects/candles/shots.md | W20 F51 M29 C0 I0, 0 closer
+2026-12-28 15:42:34 zfight PASS projects/candles | set SET_KITCHEN: zfight_scan: 225 block parts under SET_KITCHEN, 0 same-plane overlapping pairs that look different and lie open (+ 2 covered and 2 buried or small undersides, not listed)
+2026-12-28 15:42:35 zfight PASS projects/candles | set SET_DINING: zfight_scan: 422 block parts under SET_DINING, 0 same-plane overlapping pairs that look different and lie open (+ 18 covered and 0 buried or small undersides, not listed)
+2026-12-28 15:42:36 zfight PASS projects/candles | set SET_STREET: zfight_scan: 884 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)
