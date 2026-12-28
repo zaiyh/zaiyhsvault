@@ -20,8 +20,8 @@ function O.pose(n, t) local g = R.g local d, b, h = g.Dad, g.Boy, g.SuitHead loc
 	-- the pull: tug, tug, pop, up; then its weight tips the boy back
 	local tug = T < .55 and .34 * math.abs(sin(T * 11.5)) + .28 * T or 0 local up = T < .55 and .22 + tug or .55 + .72 * R.out(.55, .95, T) + .22 * R.hit(.8, T) local back = R.sm(.6, 1.15, T) local w = .75 * sin((T - 1) * 8) * math.exp(-1.5 * math.max(0, T - 1)) * (T > 1 and 1 or 0)
 	local hc = V(-1.15 * back + w * .3, 3.98 + up - .8 * back, .02 + 1.15 * back) h:PivotTo(G * CF(hc) * A(rad(-4 * back + (T < .55 and 5 * sin(T * 23) or 0)), rad(-6 * back), rad(-9 * back + w * 14 + (T < .55 and 4 * sin(T * 17) or 0))))
-	R.at(b, G * CF(1.05 - .35 * back + w * .35, H + 2.25 + .72 - (T < .55 and .1 * (1 - tug * 2) or 0), 1.72 + .95 * back) * A(rad(-16 + 22 * back + 4 * w), rad(0), rad(w * 10)))
-	local reach = 34 + 12 * R.sm(.55, 1, T) R.j(b, "RA", reach + 10, -34 + 8 * back) R.j(b, "LA", reach + 4, -8 + 14 * back) R.j(b, "RL", 8 - 24 * back + 14 * w, 5) R.j(b, "LL", -4 + 14 * back - 14 * w, 5)
+	R.at(b, G * CF(1.05 - .35 * back + w * .35, H + 2.25 + 1.0 - (T < .55 and .1 * (1 - tug * 2) or 0), 1.72 + .95 * back) * A(rad(-16 + 22 * back + 4 * w), rad(0), rad(w * 10)))
+	local reach = 66 + 6 * R.sm(.55, 1, T) R.j(b, "RA", reach, 2) R.j(b, "LA", reach, 2) R.j(b, "RL", 8 - 24 * back + 14 * w, 5) R.j(b, "LL", -4 + 14 * back - 14 * w, 5)
 	R.j(b, "NK", n == "s1" and -14 + 6 * back or -8 - 10 * R.sm(1.95, 2.2, T), 0, n == "s1" and 6 * sin(T * 12) * (T < .55 and 1 or 0) or 0) F.set(b, T < .55 and "angry" or T < 1.95 and "laugh" or blink(T, 2.75) and "blink" or "shock")
 	-- Dad: jerked up by each tug, drops when it lets go, then freezes when he sees who it was
 	local lift = T < .55 and tug * .45 or .16 * R.hit(.55, T) local lean = n == "s3" and 17 * R.out(3.25, 3.6, T) or 0 local yaw = n == "s3" and 14 or 0 local freeze = R.sm(2.35, 2.5, T)

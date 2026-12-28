@@ -61,14 +61,25 @@ for s, a, l in ((-1, "armR", "legR"), (1, "armL", "legL")):
     plate(l, [(X - .3, .84), (X + .3, .84), (X, 1.2)], -.55, -.7, C(226, 178, 60), C(150, 104, 30), .02)
 say("limbs")
 # ---- domino mask on the head's curve (radius .6), brows flaring up into two points; and the big chin
-M, N_ = 60, 14; vs, cs, Q = [], [], []
+DARK, GOLD = C(44, 28, 34), C(240, 178, 22); M, N_ = 97, 27; RI, RO = .606, .655; HA, HZ, HW, HH = .273, 4.56, .205, .128      # a dark band; the holes sit where Faces.luau draws the eyes
+def edge(t): at = abs(t); return 4.385 + .2 * max(0, at - .6), 4.79 + .05 * at + .62 * max(0, at - .55) ** 1.3
+def hole(a, z): d = (abs(a) - HA) / HW, (z - HZ) / HH; return math.hypot(*d)
+pts, keep = {}, []
 for i in range(M):
-    t = -1 + 2 * i / (M - 1); a = t * 1.32; at = abs(t); top = .17 + .06 * at + .24 * max(0, at - .62) ** 1.1 * 2.2; bot = -.1 + .05 * math.cos(t * 9) * (at < .55) - .02 * at + .13 * max(0, at - .7)
-    for j in range(N_):
-        u = j / (N_ - 1); z = 4.62 + bot + (top - bot) * u; r = .604 + .012 * math.sin(math.pi * min(1, max(0, u))) ** .5 * (1 - at ** 8); vs.append((r * math.sin(a), -r * math.cos(a), z)); e = min(u, 1 - u, (1 - at) * 6); cs.append(C(196, 146, 40) if e < .1 else WHI)
-for i in range(M - 1):
-    for j in range(N_ - 1): Q.append((i * N_ + j, (i + 1) * N_ + j, (i + 1) * N_ + j + 1, i * N_ + j + 1))
-mk("mask", vs, Q, np.array(cs), foam); mk("mask", np.array(vs) * (.985, .985, 1), [q[::-1] for q in Q], np.array(cs) * .5, foam)
+    t = -1 + 2 * i / (M - 1); lo, hi = edge(t)
+    for j in range(N_): pts[i, j] = [t * 1.3, lo + (hi - lo) * j / (N_ - 1)]
+keep = [(i, j) for i in range(M - 1) for j in range(N_ - 1) if hole((pts[i, j][0] + pts[i + 1, j + 1][0]) / 2, (pts[i, j][1] + pts[i + 1, j + 1][1]) / 2) > 1]
+from collections import Counter
+E = Counter(frozenset(e) for i, j in keep for e in (((i, j), (i + 1, j)), ((i + 1, j), (i + 1, j + 1)), ((i + 1, j + 1), (i, j + 1)), ((i, j + 1), (i, j)))); rim = [e for e, n in E.items() if n == 1]
+for p in {p for e in rim for p in e}:                                         # the holes' stepped edge pulled onto a clean oval
+    a, z = pts[p]; h = hole(a, z)
+    if h < 1.6: s = math.copysign(1, a); pts[p] = [s * (HA + (abs(a) - HA) / h), HZ + (z - HZ) / h]
+used = sorted({p for i, j in keep for p in ((i, j), (i + 1, j), (i, j + 1), (i + 1, j + 1))}); ix = {p: k for k, p in enumerate(used)}; n = len(used); vs, cs = [], []
+for r in (RO, RI):
+    for p in used: a, z = pts[p]; i, j = p; g = min(j, N_ - 1 - j) < 2 or hole(a, z) < 1.02; vs.append((r * math.sin(a), -r * math.cos(a), z)); cs.append(GOLD if g and r == RO else DARK if r == RO else DARK * .5)
+Q = [(ix[i, j], ix[i + 1, j], ix[i + 1, j + 1], ix[i, j + 1]) for i, j in keep]; Q += [tuple(k + n for k in q[::-1]) for q in Q]
+D_ = {(q[k], q[(k + 1) % 4]) for q in Q[:len(keep)] for k in range(4)}; Q += [(b, a, a + n, b + n) for a, b in D_ if (b, a) not in D_]
+mk("mask", vs, Q, np.array(cs), foam)
 SK = C(226, 174, 136); f = S.Field((-.6, -1.05, 3.6), (.6, -.1, 4.4), .014); box(f, (0, -.5, 4.05), (.23, .16, .085), .07, .04); f.cap((0, -.675, 4.1), (0, -.675, 3.98), .018, .018, .02, cut=True)
 v, q = f.mesh(); v = S.smooth(q, v, 3); n = S.normals(v, q); o = mk("chin", v, q, mix(np.tile(SK, (len(v), 1)), SK * .55, np.clip(1 - np.abs(v[:, 0]) / .045, 0, 1) * .6 * (v[:, 1] < -.6)), foam); m = o.modifiers.new("d", "DECIMATE"); m.ratio = min(1, 1400 / (2 * len(q))); say("mask, chin")
 for p in PARTS:

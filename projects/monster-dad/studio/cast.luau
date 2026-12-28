@@ -5,7 +5,7 @@ local LIGHT, WARM = C(238, 190, 152), C(226, 174, 136) local YEL, WHITE = C(255,
 local CAST = {
 	Boy = { skin = LIGHT, k = .75, head = 1.28, hair = { 14318742619 }, shirt = 4053627486, pants = 13188099605, shoe = C(232, 232, 236) },
 	Dad = { skin = WARM, k = 1, head = 1.14, hair = { 15477920750 }, shirt = 9987208809, pants = 12858190817, shoe = C(84, 62, 48), stubble = true },
-	Ray = { skin = WARM, k = 1, head = 1.14, hair = { 14318713535 }, bolt = true, chin = true },
+	Ray = { skin = WARM, k = 1, head = 1.14, hair = { 14318713535 }, lift = .13, back = .03, bolt = true, chin = true },
 }
 CAST.RayPlain = { skin = WARM, k = 1, head = 1.14, hair = { 14318713535 }, shirt = 5453420005, pants = 13891359601, shoe = C(70, 56, 50) }      -- Ray without the suit (s38)
 for _, q in _G.HAIRTEST or {} do local b = table.clone(CAST[q[2]]) b.hair = { q[3] } b.lift = q[4] b.back = q[5] CAST[q[1]] = b end
@@ -33,7 +33,7 @@ for name, s in CAST do
 			local rest = limb.Name == "Head" and CF(0, -4.5, 0) or limb.Name == "Torso" and CF(0, -3, 0) or o:sub(1, 3) == "arm" and CF(side * 1.5, -3, 0) or CF(side * .5, -1, 0)
 			p.Material = (p.Name:find("cloth") and Enum.Material.Plaster or Enum.Material.SmoothPlastic) p.Anchored = false p.CanCollide = false p.Massless = true
 			local w = Instance.new("Weld") w.Part0 = limb w.Part1 = p w.C0 = rest * CF(p:GetAttribute("Mid")) w.Parent = p if o == "mask" then p.Name = "Mask" p.Parent = r elseif o == "chin" then p.Name = "Chin" p.Parent = r elseif o ~= "cape" then limb.Transparency = 1 end end end end
-	Faces.add(r, { up = -.06, lift = s.chin and .035 or nil })
+	Faces.add(r, { up = s.bolt and -.015 or -.06, low = s.bolt and .05 or 0, lift = s.chin and .035 or nil })
 	-- a bigger head, so faces read on a phone: the head and everything on it grow together
 	local hs, hm = s.head, r.Head:FindFirstChildOfClass("SpecialMesh") if hm then hm.Scale *= hs else r.Head.Size *= hs end r.Torso.Neck.C0 += V(0, .6 * (hs - 1), 0)
 	for _, w in r:GetDescendants() do if w:IsA("Weld") and w.Part0 == r.Head and w.Part1 then local q = w.Part1 local sm = q:FindFirstChildOfClass("SpecialMesh") if sm then sm.Scale *= hs else q.Size *= hs end w.C0 = w.C0.Rotation + w.C0.Position * hs end end

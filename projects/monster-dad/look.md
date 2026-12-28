@@ -41,7 +41,6 @@ Each set differs from the one before: dark and tight, bright and wide, warm and 
 | Uncle Ray / Captain Bolt | thin, big chin, big cape | sculpted yellow suit with a white bolt; ordinary shirt and jeans under it | cape too long for him |
 | Suit monster | blocky R6 body, big horned head | purple, pink muzzle | foam copy of the real one: zip down the back, one orange button eye, big hand stitches |
 | Real monster | 45 studs tall, same shape | same purple, wrinkled hide, spikes | two living eyes: slits when angry, round and wet when soft; breath, no zip |
-| Mum | bun, big glasses | green coat | only in s40, glaring at the cast |
 
 How the eye tells them apart: suit = blocky, button eye, stitches, zip. Real = wrinkled hide, two living eyes, breath, size.
 
