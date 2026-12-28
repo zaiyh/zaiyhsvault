@@ -15,7 +15,7 @@ description: Writes and fixes scripts, titles and hooks for zaiyh's Roblox story
 2. One rule, at most three named characters, one secret, one twist said in one plain sentence.
 3. A question is always open. A new turn every 5-8 s, never 12 s without one.
 4. Fair play: 2-3 clues are on screen before the reveal. Everything planted is paid off. Nothing else is planted.
-5. The last line answers the first. The ending gets about 15% of the words and a pause.
+5. The last line answers the first. The ending gets about 15% of the words; any pause goes before the last line, never after it.
 6. It sounds like a person telling a friend, never like a machine being clever.
 
 ## Method

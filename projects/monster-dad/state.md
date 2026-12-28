@@ -4,7 +4,7 @@
 "Moon Animator handoff test shot" chat is finished with it. Next stop for zaiyh: FIRST CLIP.
 **Approved (quoted, dated):** story: 2026-12-28 "Yeah, we'll do number 1." | look: | finished:
 **Locked by those:** the 158 words in `script.txt`, title My Dad Is The Monster 👹 (as headed in what he picked).
-**Limit from zaiyh:** no more than 50 seconds, end hold included. Now 47.2 s with a 1.5 s hold.
+**Limit from zaiyh:** no more than 50 seconds, end hold included. Now 46.0 s: cut 0.3 s after the last word (zaiyh, 2026-12-28).
 **Song:** "use the sound using the most recent video" = Candles = the upbeat One More Second song; his right to use it: 2026-12-27 "Yes I have the right".
 **Voice:** take 1, voice_check PASS (45.7 s, 209 wpm). Not heard by anyone.
 **Passed hard samples:** none
@@ -43,3 +43,5 @@
 - zaiyh, 2026-12-28: compare day with day, inside with inside, night with night. The older "his shadows are far deeper (24% near black, ours 2%)" note did not say which frames it used: do not act on it. Redone like with like: day near-black 4-47% his, about 5% ours; burnt white 0.5% his, about 9% ours (Bolt's whites); lamplit rooms median .46 his, .27 ours, and his are warmer. Only two frames of ours per kind.
 - Movement review of the first take: FAIL 40. Fix: s6 punch (no contact, reads as a kick), s1 tugs, s10 dealing, s9 bite, s2 faces on the words, s4 stomp weight and stall, s5 roar, s7 crowd throwing, s3 eyes to the door.
 - Rough take sent because zaiyh asked to see it ("can I just see how it looks with the low movement?"), marked NOT PASSED. Not STOP 2; no yes to it counts as v1_yes unless zaiyh says so about the real clip.
+- Re-animated after the review: s1 tugs, s2 low angle and look up, s3 look to the door, s4 stomp, dust and stall kick, s5 gather and roar, s6 real punch, s7 throwing, s8, s9 bite, s10 dealing. Lighting: town whites down, garage brighter and warmer. All four checks PASS on 617676918bf4. Second take recording to out/monster-dad/v2.
+- zaiyh on the rough take, 2026-12-28: "I think this is a big change for the better compared to our older videos. But like I said, chasing perfection, so let's keep going." Encouragement, not the STOP 2 yes.

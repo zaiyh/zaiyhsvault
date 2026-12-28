@@ -1,7 +1,7 @@
 ﻿"""Counts a paper shot plan against the voice (stage 5 "Count it on paper").
 usage: python plan_count.py projects/<video>/shots.md projects/<video>/words.json [--write]
 Each table row's `words` cell must hold the next words of the script, in order (quotes/punctuation ignored). A shot runs
-from its first word to the next shot's first word; the last runs to speech_end + 1.5 s (the hold). --write fills `s`.
+from its first word to the next shot's first word; the last runs to speech_end + 0.3 s (zaiyh 2026-12-28: cut right when it is over). --write fills `s`.
 Reports: words that don't line up, median/max shot, no-face inserts over 1 s, size mix, setups 3 in a row."""
 import sys, re, json, statistics
 
@@ -20,7 +20,7 @@ for i in rows:
         k += 1
 if k != len(W): bad.append(("end", f"{k} of {len(W)} words covered", ""))
 if bad: print("WORDS DON'T LINE UP:", bad[:5]); sys.exit(1)
-end = J["speech_end"] + 1.5
+end = J["speech_end"] + 0.3
 secs = [round((W[starts[j + 1]]["t"] if j + 1 < len(starts) else end) - (W[starts[j]]["t"] if j else 0.0), 2) for j in range(len(rows))]
 sizes, sets = [], []
 for i, s in zip(rows, secs):

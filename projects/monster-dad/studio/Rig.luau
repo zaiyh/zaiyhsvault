@@ -6,6 +6,7 @@ function R.j(r, k, f, o, t) local m = r.Torso[N[k]] local b = m:GetAttribute("Ba
 	m.C0 = CF(b.Position) * rot * b.Rotation end
 function R.at(r, cf) r.HumanoidRootPart.CFrame = cf end
 function R.sm(a, b, t) local u = math.clamp((t - a) / (b - a), 0, 1) return u * u * (3 - 2 * u) end
+function R.bump(a, b, c, t) return R.sm(a, b, t) * (1 - R.sm(b, c, t)) end
 function R.out(a, b, t) return 1 - (1 - math.clamp((t - a) / (b - a), 0, 1)) ^ 3 end
 function R.hit(t0, t) if t < t0 then return 0 end local h = t - t0 return math.exp(-5 * h) * math.cos(16 * h) end   -- jolt, overshoot, settle
 function R.cam(p, look, fov, roll) local c = workspace.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = fov local cf = CFrame.lookAt(p, look) * A(0, 0, rad(roll or 0)) c.CFrame = cf c.Focus = cf * CF(0, 0, -8) end   -- without Focus the edit camera re-aims at the old one and drops the roll
