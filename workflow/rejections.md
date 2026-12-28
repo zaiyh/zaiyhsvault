@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, Candles, full draft (draft 5, 41.87 s)
+**zaiyh:** "It's good for now. Just make sure we have perfect quality. Exactly what I like, so I wouldn't put this in as a great video, but it's too late to finish now. We'll just start on a new project."
+**Wrong:** he did not name a shot. The draft passed every script and the reviewer at exactly the pass mark (80), and he does not call it a great video.
+**Cause:** not known yet, ask him before the next video's first clip. What we can see ourselves: held things do not sit in the hand (s19, s27, s28), the torch lights nothing (s24, s25), s36 closes in fast.
+**Change:** none made. A pass at 80 is not the same as what he likes: say so when sending.
+**Tested:** no.
+
 ## 2026-12-27, Candles, first clip take 4 (s1-s3 faces, s4-s6 street)
 **zaiyh:** "I feel like you need to do more with the faces. [...] My birthday cake had one candle on it. I was turning 10. Don't look the best. [...] The bakery shop is the same size as the two people walking out of it. It's small stuff like that"; then: "Like their mouths are so small you can't even see them." The voice is clear, the sound is good, the bakery stays.
 **Wrong:** in s1-s3 the three children share one pair of eyes, and grin, puzzled and hurt differ only by a tiny mouth and thin brows. The shop door is 5.4 studs high and an adult is about 5.4 tall, so two people hide the shop.
