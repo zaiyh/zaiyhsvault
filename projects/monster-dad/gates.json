@@ -8,6 +8,11 @@
   "reviewer_run": "",
   "v2_yes": "",
   "v3_yes": "",
-  "sent": {},
-  "paper_review": "2026-12-28: reviewer FAILED the first plan, 65/100, 2 Critical and 7 Major; every fault answered in the 43-shot plan; the fixed plan has NOT been reviewed (stage 3: one paper round, then stop). plan_yes stays empty until a reviewer passes it"
+  "sent": {
+    "Monster heads.jpg": "2026-12-28, progress picture: both heads looked at from the front and 3/4 in Blender light, 450 px each. Not Studio, not the final look, not reviewed. Known: the real one is sweet, its scary face is not made yet; bodies not made.",
+    "Scary monster sculpt 1.jpg": "2026-12-28, progress picture after the rejection: front and close three-quarter looked at at 900x1000 each, Blender light. Head and shoulders only. Faults seen: ears ragged, shoulders too round, chest skin softer than the face, mouth inside is plain black. Not reviewed, not in Studio, soft face for the ending not made.",
+    "Dad costume beside the monster.jpg": "2026-12-28, progress picture: four views looked at, 900x1000 each (monster; costume front; arms and legs turned; head off). Six rigid R6 pieces, head 18,572 tris, torso 10,272, limbs under 5,700 each. Faults seen: chest stitches uneven, nostrils nearly gone, his raised arm is hidden behind the head. Dad's head is a stand-in. Blender only: not in Studio, not reviewed.",
+    "Monster in Roblox.jpg": "2026-12-28, asked for by zaiyh: three Studio screenshots looked at, 600x623 each (full height with the costume, scary face, gentle face). Seen: gentle face stares and its lower teeth are hidden, waist joint shows a ledge, Studio's axis lines at the edge. Plain ground, test light. Not reviewed."
+  },
+  "paper_review": "2026-12-28: reviewer FAILED the plan twice on paper, 65 then 75 (80 passes; 0 Critical, 3 Major left the second time). Its last three Major and the row Minors were then edited exactly as it asked and NOT reviewed again. s43 still needs one grey-box frame (two hooks, window, eye in one tall picture)."
 }

@@ -1,6 +1,6 @@
 # My Dad Is The Monster: state
 
-**Now (2026-12-28 evening):** stage 3 nearly done on paper. Next: the reviewer's recheck of the fixed plan, then the bodies of both monsters, then Studio (its own new place) once the
+**Now (2026-12-28 evening):** stage 3 nearly done on paper. Next: a grey-box frame of s43, the bodies of both monsters, then Studio (its own new place) once the
 "Moon Animator handoff test shot" chat is finished with it. Next stop for zaiyh: FIRST CLIP.
 **Approved (quoted, dated):** story: 2026-12-28 "Yeah, we'll do number 1." | look: | finished:
 **Locked by those:** the 158 words in `script.txt`, title My Dad Is The Monster 👹 (as headed in what he picked).
@@ -9,6 +9,14 @@
 **Voice:** take 1, voice_check PASS (45.7 s, 209 wpm). Not heard by anyone.
 **Passed hard samples:** none
 **Made:** `mo_suit_head` and `mo_real_head` (Blender, `scripts/blender/props/monster_kit.py`; pictures with `studio/head_test.py`). Looked at front and 3/4 in Blender light only. Not in Studio, not reviewed.
-**Open faults:** first paper review 65, FAIL; all faults answered, recheck running. The real monster is sweet from the start: s17, s18 and s25 need lowered lids and brow so it is a threat first.
+**REJECTED by zaiyh 2026-12-28:** both monster heads: "too goofy and the model is like super undetailed". Do not use mo_suit_head or mo_real_head. Next: design pictures for his pick, then a detailed model.
+**Monster direction approved 2026-12-28:** "Awesome, I like it. However, we got to make sure we can get a custom that looks somewhat similar, that still fits the Roblox." Read as: Dad's costume must look like this monster and fit a blocky R6 body. Not a yes to a finished model or to the V1 look.
+**The monster:** sculpted in Blender by `studio/beast.py` with `scripts/blender/props/sculpt.py`, his words: "an actual good-looking, scary monster in Blender". Head and shoulders only. After his yes: full body, hands, closed-mouth soft face, a low-detail copy with baked textures for Studio, and a suit that copies it.
+**Costume approved 2026-12-28:** "Alright, yeah, that's fine. Keep going, build the monster's full body, then continue on with the rest of the video. Make sure this will be able to transfer into Roblox Studio."
+**The costume:** `studio/suit.py`, six rigid pieces on an R6 body, all under 20,000 tris. Next: prove it in Studio on a real R6 rig, then the monster's own Studio version, full body and gentle face.
+**Monster in Studio, 2026-12-28:** whole body, 37 pieces, 376,780 tris, works in its own local place `studio/place/monster-dad.rbxlx` (not saved by me). Rebuild: `monster.py` sculpt then join, `to_studio.py`, `push.py monster-dad monster`, `beastlua.py`, `show.luau`. Costume: `suit.py`, `push.py monster-dad suit`, `wear.luau`.
+**Monster faults left:** gentle face stares, waist joint has a ledge.
+**Waiver note:** the hook read "Alright, yeah, that's fine." as a 12 hour waiver of everything. It was an answer about the costume, so all checks still run and the first clip still goes to zaiyh.
+**Open faults:** paper reviews 65 and 75, both FAIL (80 passes); the last faults were edited as asked and not reviewed again; `plan_yes` stays empty. The real monster is sweet from the start: s17, s18 and s25 need lowered lids and brow so it is a threat first.
 **Unchecked:** movement, light, Studio look, sound by ear
 **Hours used / budget:** about 0.5 / about 4
