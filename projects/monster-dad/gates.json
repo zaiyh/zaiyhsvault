@@ -1,6 +1,6 @@
 {
   "script_yes": "zaiyh 2026-12-28: \"Yeah, we'll do number 1.\", answering \"Which one do you want, and is there anything you'd change in it?\" (My Dad Is The Monster, 158 words = 0:47; told before the yes: the news clip is a bit convenient, a few lines trimmed after the last cold read)",
-  "plan_yes": "",
+  "plan_yes": "reviews/2026-12-28 shot plan.md",
   "voice_yes": "voice_check PASS 2026-12-28 (45.7 s, 209 wpm, median pause 0.28 s, 0 clipped); zaiyh handed voice over 2026-12-14",
   "look_stills": "",
   "v1_yes": "",
@@ -15,7 +15,8 @@
     "Monster in Roblox.jpg": "2026-12-28, asked for by zaiyh: three Studio screenshots looked at, 600x623 each (full height with the costume, scary face, gentle face). Seen: gentle face stares and its lower teeth are hidden, waist joint shows a ledge, Studio's axis lines at the edge. Plain ground, test light. Not reviewed.",
     "Opening with the new faces.jpg": "2026-12-28: four Studio stills, each 350 px wide in the capture and scaled to 400 (s1 first frame, s1 0.8 s, s2 1.0 s, s3 1.1 s). Seen: faces clear on Dad; boy hidden behind the head after the first half second; opening tilt lost by Studio's edit camera; Studio axis lines at the right edge of s3; moustache paler than his hair. Stills only, no motion seen, not reviewed.",
     "Dad stubble and hair fixed.jpg": "2026-12-28: four Studio stills (s1 0.8 s, s1 1.7 s, s2 1.0 s, s3 1.1 s) looked at. Seen: hair seated with no nudge, stubble, boy's face clear in s2; in s3 the fringe hides most of the guilty brows; Studio axis line at the right edge. Stills only, no motion seen, not reviewed.",
-    "Town, clothes and Bolt - before and after.jpg": "Stills only, seen by me: s4, s7, Bolt three-quarter, s9, s10. Brick and stone town hall, catalog clothes on all townspeople and the boy, sculpted suit and sandwich. Still flatter light than Old Souls (dark areas 2% against 24%). Not reviewed, not in motion, plan review still failed."
+    "Town, clothes and Bolt - before and after.jpg": "Stills only, seen by me: s4, s7, Bolt three-quarter, s9, s10. Brick and stone town hall, catalog clothes on all townspeople and the boy, sculpted suit and sandwich. Still flatter light than Old Souls (dark areas 2% against 24%). Not reviewed, not in motion, plan review still failed.",
+    "Opening - boy visible.jpg": "Four stills of s1-s2 seen by me: boy visible from the first frame, straining, laughing, then shocked with Dad. The boy light was turned down a little after this picture. No motion yet."
   },
   "paper_review": "2026-12-28: reviewer FAILED the plan twice on paper, 65 then 75 (80 passes; 0 Critical, 3 Major left the second time). Its last three Major and the row Minors were then edited exactly as it asked and NOT reviewed again. s43 still needs one grey-box frame (two hooks, window, eye in one tall picture)."
 }

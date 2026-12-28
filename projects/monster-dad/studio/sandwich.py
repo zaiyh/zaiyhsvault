@@ -36,13 +36,13 @@ dg = bpy.context.evaluated_depsgraph_get(); L = PARTS["sandwich"]
 for o in L:
     if o.modifiers: me = bpy.data.meshes.new_from_object(o.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg); o.modifiers.clear(); o.data = me
 with bpy.context.temp_override(active_object=L[0], selected_editable_objects=L): bpy.ops.object.join()
-BITES = ((.24, -.5, .27), (.0, -.58, .2), (.48, -.58, .2)); BC = np.array((.24, -1.1)); ca = next(iter(L[0].data.color_attributes)); assert ca.domain == "POINT", ca.domain      # a bite: every layer pushed back to the same scalloped wall
+BITES = ((.24, -.5, .38), (-.08, -.6, .26), (.56, -.6, .26)); BC = np.array((.24, -1.1)); ca = next(iter(L[0].data.color_attributes)); assert ca.domain == "POINT", ca.domain      # a bite: every layer pushed back to the same scalloped wall
 for v in L[0].data.vertices:
     p = np.array(v.co[:2]); d = p - BC; l = np.linalg.norm(d); d = d / l; far = l
     for x, y, r in BITES:
         m = np.array((x, y)) - BC; b = d @ m; h = r * r - (m @ m - b * b)
         if h > 0: far = max(far, b + h ** .5)
-    if any(math.hypot(p[0] - x, p[1] - y) < r for x, y, r in BITES) or (far > l and l < .9):
+    if any(math.hypot(p[0] - x, p[1] - y) < r for x, y, r in BITES) or (far > l and l < 1.0):
         w = BC + d * (far - .004 * (v.index % 3)); v.co.x, v.co.y = w; z = v.co.z
         if z < -.12 or z > .17: ca.data[v.index].color = (.86, .68, .42, 1)
 L[0].name = "sandwich"; assert np.isfinite([c for v in L[0].data.vertices for c in v.co]).all(); bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "sandwich.blend")); say("saved")
