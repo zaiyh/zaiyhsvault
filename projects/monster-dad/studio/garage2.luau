@@ -17,7 +17,7 @@ function O.pose(n, t) local g = R.g local X, d, r, b, h = g.X, g.Dad, g.Ray, g.B
 		for i = 1, 10 do local q = t - .08 - i * .045 if q > 0 then local p = r.Head.CFrame * CF(-.3 + (i * .37) % .6, -.32, -.85) X["Crumb" .. i].CFrame = CF(p.Position + V((i % 3 - 1) * .5 * q, .5 * q - 9 * q * q, -.5 * q)) * A(q * 9, i, q * 7) end end
 		R.cam((G * CF(1.5 - .2 * R.sm(.4, 1, t), 4.7, -7.3 + .55 * R.sm(.4, 1, t))).Position, (G * CF(0, 4.25, -.4)).Position, 42, 0)
 	else local up = R.sm(1.12, 1.26, t) local jolt = R.hit(1.2, t) lamp(3.1, 3 * sin(t * 4.2 + 1))
-		X.Table.CFrame = G * CF(-.55, 2.42, 1.4) X.TableF.CFrame = G * CF(-.55, 1.2, 1.4) for i = 1, 3 do X["Slat" .. i].CFrame = G * CF(-.55, .35 + (i - 1) * .8, 1.4) end X.Crate.CFrame = G * CF(3.05, .75, 2.4) h:PivotTo(G * CF(-.55, 5.1, 5.5) * A(rad(-10), rad(12), rad(38))) X.Crate.CFrame = G * CF(-.55, 3.55, 5.7)
+		X.Table.CFrame = G * CF(-.55, 2.42, 1.4) X.TableF.CFrame = G * CF(-.55, 1.2, 1.4) for i = 1, 3 do X["Slat" .. i].CFrame = G * CF(-.55, .35 + (i - 1) * .8, 1.4) end X.Crate.CFrame = G * CF(3.05, .75, 2.4) h:PivotTo(G * CF(-.5, 5.62, 5.5) * A(0, rad(14), 0)) X.Crate.CFrame = G * CF(-.5, 4.87, 5.7)
 		-- Dad deals: one note every 0.18 s, left pile, right pile
 		local k = math.min(t, 1.12) / .18 local i0 = math.floor(k) local u = k - i0 if t >= 1.12 then u = 1 end local side = i0 % 2 == 0 and 1 or -1
 		R.at(d, G * CF(.75, 3 + .1 * jolt, 3.25) * A(rad(-6 + 5 * up), rad(side * -3 * (1 - up)), 0)) R.at(r, G * CF(-1.75, 3 + .1 * jolt, 3.3) * A(rad(-3 + 3 * up), rad(-12 + 8 * up), 0))

@@ -17,4 +17,9 @@ function R.print(p) for _, f in { Enum.NormalId.Top, Enum.NormalId.Bottom } do l
 	local b = Instance.new("Frame") b.BackgroundTransparency = 1 b.Size = UDim2.new(1, -20, 1, -20) b.Position = UDim2.fromOffset(10, 10) b.Parent = g local s = Instance.new("UIStroke") s.Thickness = 5 s.Color = ink s.Parent = b
 	local o = Instance.new("Frame") o.Size = UDim2.fromOffset(66, 66) o.AnchorPoint = Vector2.new(.5, .5) o.Position = UDim2.fromScale(.5, .5) o.BackgroundColor3 = ink o.Parent = g local c = Instance.new("UICorner") c.CornerRadius = UDim.new(1, 0) c.Parent = o
 	for i, x in { .5, .16, .84 } do local l = Instance.new("TextLabel") l.BackgroundTransparency = 1 l.AnchorPoint = Vector2.new(.5, .5) l.Size = UDim2.fromOffset(i == 1 and 60 or 44, i == 1 and 60 or 40) l.Position = UDim2.fromScale(x, .5) l.Text = i == 1 and "$" or "10" l.TextScaled = true l.Font = Enum.Font.GothamBlack l.TextColor3 = i == 1 and Color3.fromRGB(206, 232, 190) or ink l.Parent = g end end end
+-- put an arm's end on a world point: searches lift and spread, returns the gap in studs and what is still missing. Works on a scaled rig
+function R.reach(r, k, p) local s = k == "LA" and -1 or 1 local u = r:GetScale() local root = r.HumanoidRootPart.CFrame local best, bf, bo, be = 1e9, 0, 0, p
+	local function try(f, o) local rot = A(rad(f), 0, 0) * A(0, 0, s * rad(o)) local e = root * ((Vector3.new(s, .5, 0) + rot * Vector3.new(s * .5, -1.5, 0)) * u) local d = (e - p).Magnitude if d < best then best, bf, bo, be = d, f, o, e end end
+	for f = -20, 180, 10 do for o = -70, 70, 10 do try(f, o) end end for _, st in { 4, 1.5, .5 } do local f0, o0 = bf, bo for i = -3, 3 do for j = -3, 3 do try(f0 + i * st, o0 + j * st) end end end
+	R.j(r, k, bf, bo) return best, p - be end
 return R
