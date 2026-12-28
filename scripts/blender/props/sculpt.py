@@ -36,7 +36,9 @@ class Field:
         for i in range(len(pts) - 1): s.cap(pts[i], pts[i + 1], rs[i], rs[i + 1], k, **o)
     def mesh(s):
         g = openvdb.FloatGrid(); g.background = 9.0; g.copyFromArray(np.clip(s.d, -3 * s.res, 3 * s.res), tolerance=0)
-        g.background = 3 * s.res; v, q = g.convertToQuads(isovalue=0); v = v.astype(F) * s.res + s.lo; q = q[:, ::-1].astype(np.int32); return v, q
+        g.background = 3 * s.res; v, q = g.convertToQuads(isovalue=0); v = v.astype(F) * s.res + s.lo; q = q.astype(np.int32)
+        a, b, c, e = (v[q[:, i]].astype(float) for i in range(4)); vol = (np.einsum("ij,ij->i", a, np.cross(b, c)) + np.einsum("ij,ij->i", a, np.cross(c, e))).sum()
+        return v, (q if vol > 0 else q[:, ::-1].copy())                       # faces point OUT: Roblox hides the back of a face, Blender does not
 def normals(v, q):
     a = np.cross(v[q[:, 2]] - v[q[:, 0]], v[q[:, 3]] - v[q[:, 1]]); n = np.zeros_like(v)
     for i in range(4): n += np.stack([np.bincount(q[:, i], a[:, j], len(v)) for j in range(3)], 1)
