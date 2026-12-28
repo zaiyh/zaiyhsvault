@@ -46,7 +46,7 @@ end
 local function skirt(r, col, trim, long)                                            -- four flared panels: the legs swing inside
   local t = r.Torso.Size; local h = long and 1.86 or 1.5
   for _, a in { 0, 90, 180, 270 } do local side = a % 180 ~= 0; local w, d = side and t.Z or t.X, side and t.X or t.Z
-    on(r, "Torso", "Skirt", V(w + 0.42, h, 0.1), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - 0.02) * ANG(rad(side and -7 or -19), 0, 0) * CF(0, 0, -0.02), col); on(r, "Torso", "Hem", V(w + 0.44, 0.12, 0.12), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - 0.02) * ANG(rad(side and -7 or -19), 0, 0) * CF(0, -h / 2 + 0.1, -0.02), trim) end
+    on(r, "Torso", "Skirt", V(w + 0.42, h, 0.1), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - (side and 0.02 or 0.16)) * ANG(rad(side and -7 or -25), 0, 0) * CF(0, 0, -0.02), col); on(r, "Torso", "Hem", V(w + 0.44, 0.12, 0.12), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - (side and 0.02 or 0.16)) * ANG(rad(side and -7 or -25), 0, 0) * CF(0, -h / 2 + 0.1, -0.02), trim) end
   on(r, "Torso", "Band", V(t.X + 0.08, 0.2, t.Z + 0.08), CF(0, -t.Y / 2 + 0.06, 0), trim)
 end
 local DRESS = {

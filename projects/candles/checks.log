@@ -212,3 +212,9 @@
 2026-12-28 00:13:50 video_check PASS out/candles/v12/graded --cuts projects/candles/studio/cuts_v1.txt | 
 2026-12-28 00:14:10 look_check PASS out/candles/v12/graded | blown 0.00%
 2026-12-28 00:17:15 review FAIL projects/candles|Candles first clip.mp4 | score 68, 0 critical, 2 major, 15 minor: score 68 under 80; 0 Critical and 2 Major still open; the reviewer did not say PASS
+2026-12-28 09:37:55 overlap_check PASS projects/candles/studio/CAShots.lua | 0 LENS shots, 0 to fix
+2026-12-28 09:38:00 tech_check PASS  | tech_check: 13 shots, 14 actors, 0 images (0 warned), 0 faults
+2026-12-28 09:38:04 shot_mix FAIL projects/candles/shots.md | W23 F54 M23 C0 I0, 1 closer, part
+2026-12-28 09:38:05 zfight PASS projects/candles | set SET_DINING: zfight_scan: 422 block parts under SET_DINING, 0 same-plane overlapping pairs that look different and lie open (+ 18 covered and 0 buried or small undersides, not listed)
+2026-12-28 09:38:06 zfight PASS projects/candles | set SET_STREET: zfight_scan: 876 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)
+2026-12-28 09:38:13 shot_mix PASS projects/candles/shots.md | W23 F54 M23 C0 I0, 0 closer, part

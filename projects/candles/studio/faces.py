@@ -55,6 +55,11 @@ def baby():                                                         # drawn clea
         x = 256 + s * 72; d.ellipse([(x - 31) * K, 262 * K, (x + 31) * K, 340 * K], fill=F.INK); d.ellipse([(x - 18) * K, 272 * K, (x + 6) * K, 298 * K], fill=(255, 255, 255)); d.ellipse([(x + 4) * K, 312 * K, (x + 16) * K, 325 * K], fill=(255, 255, 255))
         F.brush(d, F.bez([(x - 20, 238), (x - 8, 228), (x + 8, 228), (x + 20, 238)]), 4, 7, 4, (120, 78, 56))
     mouth(im, "grin", 256, 366, (96, 38, 40), .72); return im
+def baker_no():                                                     # his fringe hides brows drawn at the usual height and his moustache hides the mouth: eyes lower, heavy sad brows right above them
+    im = adult("memory-shop/F3_pity", HL, "frown", 388, MAN); sk = im.getpixel((256 * K, 200 * K)); eyes = im.crop((92 * K, 224 * K, 422 * K, 322 * K)); d = ImageDraw.Draw(im); d.rectangle([90 * K, 176 * K, 424 * K, 322 * K], fill=sk)
+    m = Image.new("L", eyes.size, 0); ImageDraw.Draw(m).rectangle([8 * K, 8 * K, eyes.size[0] - 8 * K, eyes.size[1] - 8 * K], fill=255); im.paste(eyes, (92 * K, 250 * K), m.filter(ImageFilter.GaussianBlur(3 * K)))
+    for s in (-1, 1): F.brush(d, F.bez([(256 + s * 44, 226), (256 + s * 78, 226), (256 + s * 122, 246), (256 + s * 160, 278)]), 15, 19, 8, (118, 110, 106))
+    return im
 def smear():                                                        # not a face: yellow icing wiped across a white cuff, see-through round it. Solid blobs read as bananas
     n = 512; m = Image.new("L", (n, n), 0); d = ImageDraw.Draw(m)
     for x, y, a, b in ((120, 150, 78, 44), (200, 172, 92, 50), (300, 150, 100, 38), (396, 168, 66, 26), (452, 160, 34, 12), (150, 214, 40, 40), (322, 196, 30, 30)): d.ellipse([x - a, y - b, x + a, y + b], fill=255)
@@ -64,7 +69,7 @@ def smear():                                                        # not a face
     h = np.asarray(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10))).astype(float) / 255; yy, xx = np.mgrid[0:n, 0:n]; h = h + 0.035 * np.sin(yy / 5.5 + 2.2 * np.sin(xx / 70)); gy, gx = np.gradient(h)
     s = np.clip(1 - 7 * (-gy * 0.9 - gx * 0.4), 0.74, 1.12)[..., None]; c = np.clip(np.array([250, 206, 84]) * s, 0, 255)
     return Image.fromarray(np.dstack([c, a * 255]).astype("uint8"), "RGBA")
-ALL = {**{f"{w}_{e}": (lambda w=w, e=e: kid(w, e)) for w in EYES for e in ("grin", "unsure", "puzzled", "worry", "shock")}, **{n: (lambda a=a: adult(*a)) for n, a in ADULT.items()}, "Old_laugh": laugh, "Baby_new": baby, "Icing_smear": smear}
+ALL = {**{f"{w}_{e}": (lambda w=w, e=e: kid(w, e)) for w in EYES for e in ("grin", "unsure", "puzzled", "worry", "shock")}, **{n: (lambda a=a: adult(*a)) for n, a in ADULT.items()}, "Old_laugh": laugh, "Baby_new": baby, "Baker_no": baker_no, "Icing_smear": smear}
 if __name__ == "__main__":
     if "--upload" in sys.argv: mod("raffle_faces", os.path.join(R, "projects/raffle/studio/faces.py")).send(D, list(ALL)); sys.exit()
     S = Image.new("RGB", (7 * 230, 5 * 230))

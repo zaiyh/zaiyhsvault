@@ -17,12 +17,13 @@ def layer(kind, a, b, gain): S.append({"type": kind, "t": round(a, 3), "gain": g
 def steps(gain, *ts):
     for t in ts: hit(f"step_{len(S) * 5 % 6 + 1}", t, gain)   # each step a different sound
 # ---- his birthday tea: the chatter dies as they see the one candle
-layer("classroom_chatter", 0, c(2) + .25, -8); layer("classroom_chatter", c(2) + .25, c(3), -16); hit("book_thud", .4, -14)
+layer("classroom_chatter", 0, c(2) + .25, -8); layer("classroom_chatter", c(2) + .25, c(3), -16); hit("book_thud", .4, -14); hit("crowd_cheer", 0, -15, len=.6, fade=.3)   # they cheer it in: the first half second was almost silent
 hit("party_blower", c(2) + .55, -14); steps(-14, c(3) + .4, c(3) + .8)
 # ---- the baker's street
 layer("town_crowd", c(4), c(8), -8); hit("baby_giggle", c(5) + .15, -10); hit("book_thud", c(7) + .52, -14)   # Gran drops into the chair (c(n) counts rows: there is no s7, so row 7 is s8)
 steps(-12, c(10) + .1, c(10) + .36, c(10) + .62, c(11) + .12, c(11) + .36); hit("book_thud", c(11) + .62, -10)   # she hurries off, he runs after, the doors shut on him
 hit("door_creak", c(12), -14, len=.5, fade=.2); hit("book_thud", c(12) + .22, -12); steps(-14, c(12) + .5); hit("book_thud", c(13) + .36, -10)   # doors burst open; the big cake lands
+layer("clock_soft", c(7), c(12), -18)                                           # the quiet room: a clock, never digital silence
 layer("fire", c(12) + .1, c(17) + .5, -12)                                      # 41 flames
 hit("crowd_cheer", c(15), -8, len=round(c(16) + .3 - c(15), 3), fade=.4); hit("party_blower", c(15) + .35, -14)
 hit("candles_blow", c(16) - .25, -4)                                            # breath in under "cheered", out from 0.45 s into s16
