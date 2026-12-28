@@ -47,11 +47,15 @@ ADULT = {"Mom_happy": ("eyesdown/Mom_happy", ML, "smile", 372, MOM), "Mom_happy_
          "Kemp_sad": ("eyesdown/Kemp_happy", KL, "frown", 394, KEMP), "Husband_sad": ("memory-shop/Husband_lost", HL, "frown", 388, MAN),
          "F3_pity": ("memory-shop/F3_pity", HL, "frown", 388, MAN), "Husband_lost": ("memory-shop/Husband_lost", HL, "o", 392, MAN), "Husband_glad": ("memory-shop/Husband_glad", (190, 384, 326, 430), "grin", 388, MAN), "QOldMan_calm": ("memory-shop/QOldMan_calm", HL, "smile", 392, MAN)}
 def laugh(): im = adult("memory-shop/QOldMan_calm", HL, "grin", 386, MAN, 1.05); sk = im.getpixel((256 * K, 200 * K)); d = ImageDraw.Draw(im); [d.rectangle([a * K, 226 * K, b * K, 322 * K], fill=sk) for a, b in ((98, 222), (290, 414))]; arcs(d, lambda s: 256 + s * 96, 284, 46, 46, 13, (42, 30, 32)); return im
-def baby():
-    im = F.kid("grin").resize((512 * K,) * 2, Image.LANCZOS); X = lambda s, x: 260.5 + s * x
-    for s in (-1, 1): F.erase(im, (min(X(s, 14), X(s, 150)), 160, max(X(s, 14), X(s, 150)), 352), F.SKIN, 14)
-    arcs(ImageDraw.Draw(im), lambda s: 260.5 + s * 74, 318, 34, 44, 13, F.INK); return im
-ALL = {**{f"{w}_{e}": (lambda w=w, e=e: kid(w, e)) for w in EYES for e in ("grin", "unsure", "puzzled", "worry", "shock")}, **{n: (lambda a=a: adult(*a)) for n, a in ADULT.items()}, "Old_laugh": laugh, "Baby_laugh": baby}
+def baby():                                                         # drawn clean: rubbing the boy's eyes out left lines that read as wrinkles
+    im = Image.new("RGB", (512 * K,) * 2, F.SKIN); b = Image.new("L", im.size, 0); d = ImageDraw.Draw(b)
+    for s in (-1, 1): d.ellipse([(256 + s * 112 - 38) * K, 338 * K, (256 + s * 112 + 38) * K, 390 * K], fill=120)
+    im.paste((236, 130, 124), (0, 0), b.filter(ImageFilter.GaussianBlur(12 * K))); d = ImageDraw.Draw(im)
+    for s in (-1, 1):
+        x = 256 + s * 72; d.ellipse([(x - 31) * K, 262 * K, (x + 31) * K, 340 * K], fill=F.INK); d.ellipse([(x - 18) * K, 272 * K, (x + 6) * K, 298 * K], fill=(255, 255, 255)); d.ellipse([(x + 4) * K, 312 * K, (x + 16) * K, 325 * K], fill=(255, 255, 255))
+        F.brush(d, F.bez([(x - 20, 238), (x - 8, 228), (x + 8, 228), (x + 20, 238)]), 4, 7, 4, (120, 78, 56))
+    mouth(im, "grin", 256, 366, (96, 38, 40), .72); return im
+ALL = {**{f"{w}_{e}": (lambda w=w, e=e: kid(w, e)) for w in EYES for e in ("grin", "unsure", "puzzled", "worry", "shock")}, **{n: (lambda a=a: adult(*a)) for n, a in ADULT.items()}, "Old_laugh": laugh, "Baby_new": baby}
 if __name__ == "__main__":
     if "--upload" in sys.argv: mod("raffle_faces", os.path.join(R, "projects/raffle/studio/faces.py")).send(D, list(ALL)); sys.exit()
     S = Image.new("RGB", (7 * 230, 5 * 230))
