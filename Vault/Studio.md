@@ -11,6 +11,7 @@ How a video gets made. Back to [[00 Start Here|Start Here]].
 ## Workflow
 - [[workflow/MASTER|Master]]: the loop, stages 0-11, three approvals. One file per stage in `workflow/stages/`.
 - **[[library/scene-match/README|Scene match]]: the norm for animating, building and lighting** ([[.claude/skills/scene-match/SKILL|skill]], [[lab/reports/scene-match-test-2026-12-28|the test]]).
+- **[[library/actions/index|Moves]]: the norm for walking, running, stopping, standing and talking** (`library/actions/Moves.lua`).
 - Skills in `.claude/skills/`: scene-match, story-craft, art-direction, set-building, materials, lighting, characters, animation, physical-contact, camera,
   vfx, edit-and-sound, artistic-review.
 - [[workflow/decisions|What zaiyh decided]], [[workflow/mistakes|Mistakes]], [[workflow/rejections|Rejections]], [[workflow/learning|How we learn]],

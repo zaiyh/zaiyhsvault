@@ -1,6 +1,6 @@
 # Stage 6: camera and animation
 
-Skills: **`scene-match` first (the norm)**, then `camera`, `animation`, `physical-contact`, `vfx`. Mistakes: M16-M21.
+Skills: **`scene-match` first (the norm)**, then `camera`, `animation`, `physical-contact`, `vfx`. Walk, stop, stand, talk: `library/actions/Moves.lua`. Mistakes: M16-M21.
 
 **Every shot, from the first sample on, three questions:** Is there one clear action, then a hold or a repeat (quick, unless the scene is calm)? Is the person brighter than the room? In a
 sad moment, is the face clear of props and arms? A no is fixed before the next shot.

@@ -9,6 +9,7 @@ Move a row up only with the video, shot and zaiyh's words or the reviewer's repo
 | Frame-by-frame recorder at DSR size, raw first, graded after | approved finals |
 | Locked voice at ~205 wpm | approved videos |
 | Approved-clip compare, late-cut scan, wall-flicker scan, sound match, overlap check | each caught real faults |
+| Moves (`library/actions/Moves.lua`), on a 10 s test clip only | zaiyh 2026-12-28: "Yes, this is the new animations. I love them." Not yet in a finished video |
 | Scene match (`library/scene-match/`), on a 4 s practice clip only | zaiyh 2026-12-28: "this is the best thing you've done by far". Not yet in a finished video |
 | Independent reviewer that sets its eye on an approved clip first | failed clips zaiyh rejected |
 

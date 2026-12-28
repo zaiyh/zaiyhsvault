@@ -5,6 +5,8 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
 **Newest (2026-12-28)**
+- **`library/actions/Moves.lua` is the way people walk, run, stop, turn, stand and talk.** "Yes, this is the new animations. I love them." It answers, on Memory Shop:
+  "some of the characters just walk and they just stop". It replaces gait and the calm-room walk in new videos; finished ones stay as they are.
 - **Scene match is the norm** for animating, building and lighting (`scene-match` skill, `library/scene-match/`). "this is the best thing you've done by far"; "this
   needs to affect the main or whatever I'm currently using in the vault to animate with. This needs to be in there and the new norm." From a 4 s practice clip:
   the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.

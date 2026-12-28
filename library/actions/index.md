@@ -51,9 +51,9 @@ camera kit with `overlap_check` clean (no limb through a body, chair, counter or
 ## From One More Second (2026-12-24)
 The approved Old Souls run/jog/walk (`gait.lua`), the rig helpers (`OMSRig.lua`) and an index of every animation that video made, with file and function: [[library/actions/one-more-second|one-more-second.md]].
 
-## Moves.lua (2026-12-28): made to flow, WAITING for zaiyh's yes, not yet used in a video
+## Moves.lua (2026-12-28): THE NORM for walk, run, stop, turn, stand, talk (zaiyh: "Yes, this is the new animations. I love them.")
 Walk, run, stop, turn, stand, talk, listen, startled, wave from one score per person (how to: top of `Moves.lua`). Made after zaiyh, on Memory Shop: "some of the characters
 just walk and they just stop". Cause: the body was slid with `lerp` while the leg swing faded. Now legs come from the distance covered, the last step is a real step, body, arms
-and head sit on springs, and standing is an uneven stance that breathes and shifts weight. Until his yes, `gait.lua` stays the approved walk and run.
-Test `moves-test/run.py`, 10 s, old against new: walker's planted feet slid 37.4 studs, now 4.7; biggest jerk between frames 3.12, now 0.23. Weak: small gap at the waist when startled.
+and head sit on springs, and standing is an uneven stance that breathes and shifts weight. `gait.lua` stays for videos already using it. Not yet used in a finished video.
+Test `moves-test/run.py`, 10 s, old against new: walker's planted feet slid 37.4 studs, now 4.7; biggest jerk between frames 3.12, now 0.23. The waist gap when startled was fixed after his yes.
 Does not do: carrying, hugging, sitting, stairs, curved paths.

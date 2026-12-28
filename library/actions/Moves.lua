@@ -204,7 +204,8 @@ function Mv.pose(r, S, t)
   local root = CF(w.x, w.y + 3 * k, w.z) * A(0, yaw, 0); r.HumanoidRootPart.CFrame = root
   local h = w.DY + w.HOP
   local hip = CF(w.SX, h - 1, 0)                                                  -- the body bends at the hips, so the feet do not move with it
-  local torso = hip * A(0, rad(w.BT), 0) * A(-rad(w.BF), 0, rad(w.BR)) * CF(0, 1 + (w.DYb or 0), 0)
+  local sink = 0.03 + 0.55 * math.max(0, sin(rad(-w.BF)))                         -- leaning back opens the waist at the front: the body sits down into the legs
+  local torso = hip * A(0, rad(w.BT), 0) * A(-rad(w.BF), 0, rad(w.BR)) * CF(0, 1 + (w.DYb or 0) - sink, 0)
   local function arm(s, u, o) return torso * CF(1.5 * s, 0.5, 0) * A(rad(u), 0, 0) * A(0, 0, rad(o) * s) * CF(0, -0.5, 0) end
   local function leg(s, a, y, l) return CF(0, h - 1 + l, 0) * A(0, rad(y), 0) * CF(0.5 * s, 0, 0) * A(a, 0, 0) * CF(0, -1, 0) end
   local head = torso * CF(0, 1, 0) * A(0, rad(w.HT), 0) * A(rad(w.HU), 0, rad(w.HR)) * CF(0, 0.5, 0)

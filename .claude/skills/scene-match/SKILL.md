@@ -25,7 +25,7 @@ generic models; do not put that scene in a video.
    colours and materials, no painted textures. Clear things are SmoothPlastic, not Glass.
 5. **Light, in this order.** Everything off. Night clock, Brightness 0. Ambient low and warm. One shadowed SpotLight as key with a pale pool on
    the person. One warm light per wall that must read. Small shadowless fill. Then bloom low. Numbers below.
-6. **Act from code.** `pose(shot, t)` places everything for one time: joints, face, lens, light, effect. Any frame can be redone alone.
+6. **Act from code.** `pose(shot, t)` places everything for one time: joints, face, lens, light, effect. Any frame can be redone alone. People walk, stop, stand and talk with `library/actions/Moves.lua`.
 7. **Faces:** each eye and the mouth on its own plate lying on the head's curve. Proportions below. Turn the head 10-15 degrees to the lens.
 8. **Compare:** `match.py ... stills faces`. Reference on top, ours below. Write the differences as a list, biggest first, fix them all, look again.
    Three to five rounds is normal. Change light and colour in rounds of their own.
