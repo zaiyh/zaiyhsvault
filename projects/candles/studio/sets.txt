@@ -1,0 +1,1 @@
+s1=tea,s2=tea,s3=tea,s4=street,s5=street,s6=street,s8=tea,s9=tea,s10=tea,s11=tea,s12=tea,s13=tea,s14=tea,s15=tea,s16=tea,s17=tea,s18=night,s19=night,s20=night,s21=night,s22=night,s23=night,s24=night,s25=night,s26=night,s27=night,s28=night,s29=morning,s30=morning,s31=morning,s32=morning,s33=morning,s34=morning,s35=morning,s36=morning

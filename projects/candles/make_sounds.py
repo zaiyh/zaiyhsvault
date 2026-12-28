@@ -24,18 +24,19 @@ layer("town_crowd", c(4), c(8), -8); hit("baby_giggle", c(5) + .15, -10); hit("b
 steps(-12, c(10) + .1, c(10) + .36, c(10) + .62, c(11) + .12, c(11) + .36); hit("book_thud", c(11) + .62, -10)   # she hurries off, he runs after, the doors shut on him
 hit("door_creak", c(12), -14, len=.5, fade=.2); hit("book_thud", c(12) + .22, -12); steps(-14, c(12) + .5); hit("book_thud", c(13) + .36, -10)   # doors burst open; the big cake lands
 layer("clock_soft", c(7), c(12), -18)                                           # the quiet room: a clock, never digital silence
-layer("fire", c(12) + .1, c(17) + .5, -12)                                      # 41 flames
+c = lambda n: CUTS[n - 2] if n > 7 else CUTS[n - 1]                             # from here on c(n) is shot sn itself (no s7), staged 2026-12-28
+layer("fire", c(13) + .1, c(17) + .6, -12)                                      # 41 flames, until the last one is out
 hit("crowd_cheer", c(15), -8, len=round(c(16) + .3 - c(15), 3), fade=.4); hit("party_blower", c(15) + .35, -14)
-hit("candles_blow", c(16) - .25, -4)                                            # breath in under "cheered", out from 0.45 s into s16
+hit("candles_blow", c(16) + .12, -4)                                            # breath in, then out from 0.4 s into s16
 # ---- the kitchen at night: the room goes quiet so the drip and the clock can be heard
 layer("clock_soft", c(18), c(28), -8); hit("door_creak", c(18), -14, len=.7, fade=.2); hit("drip", c(18) + .7, -12); hit("drip", c(20) + .3, -14)
-steps(-20, c(18) + .4, c(18) + .75); steps(-14, c(20) + .8); hit("page_turn", c(21) + .02, -14); hit("click", c(22) + 1.0, -14)
-hit("page_turn", c(23), -14); hit("book_thud", c(23) + .4, -14); hit("drip", c(25) + 1.1, -14)
-hit("page_turn", c(27) + .5, -16)                                               # the tissue; then nothing at all under "one candle. Mine."
+steps(-20, c(18) + .3, c(18) + .62); steps(-14, c(20) + .2, c(20) + .55); hit("click", c(19) + .1, -14); hit("page_turn", c(21) + .02, -14); hit("click", c(22) + 1.05, -14)   # glass cover, hop onto the step, ribbon, torch laid down
+hit("page_turn", c(23), -14); hit("book_thud", c(23) + .72, -14); hit("drip", c(25) + 1.1, -14)   # box off, box down
+hit("page_turn", c(27) + .4, -16)                                               # the tissue; then nothing at all under "one candle. Mine."
 # ---- the morning: the family sings, low, then her one breath
 hit("forest_birds", c(29), -16, **{"from": 19.5, "len": round(c(34) - c(29), 3), "fade": .4})
-hit("family_sing", c(29), -11, len=round(c(31) + .3 - c(29), 3), fade=.5); hit("candles_blow", c(31) + .4, -12, **{"from": .7, "len": .7, "fade": .3})
-layer("classroom_chatter", c(34), CUTS[-1], -16); hit("drip", c(35) + .6, -18); hit("pop_soft", c(36) + .05, -14)
+hit("family_sing", c(29), -11, len=round(c(31) + .3 - c(29), 3), fade=.5); hit("candles_blow", c(31) + .36, -12, **{"from": .7, "len": .7, "fade": .3})
+layer("classroom_chatter", c(33), CUTS[-1], -16); hit("pop_soft", c(35) + .82, -14)   # they clap and talk on; the stub lands
 # ---- one song all the way (zaiyh 2026-12-26), eased down with the voice; levels come from studio/mix_parts.py
-for t, level in ((c(9), 3.0), (c(15), 1.0), (c(22), -1.5), (c(29), -2.0)): S.append({"type": "bed", "t": round(t, 3), "level": level, "fade": 2.0})
+for t, level in ((CUTS[8], 3.0), (c(15), 1.0), (c(22), -1.5), (c(29), -2.0)): S.append({"type": "bed", "t": round(t, 3), "level": level, "fade": 2.0})
 if __name__ == "__main__": json.dump(sorted(S, key=lambda s: s["t"]), open(P("sounds.json"), "w"), indent=1); print(len(S), "cues to", round(CUTS[-1], 2))

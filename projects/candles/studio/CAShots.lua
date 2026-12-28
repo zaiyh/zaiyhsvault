@@ -182,7 +182,7 @@ shot("s5 four days old", "street", "Mother", function(t, u, d, T)               
 end)
 shot("s6 ninety-three", "street", "Old", function(t, u, d, T)                         -- MEDIUM: two candles, two nods, then he laughs and lifts it
   local n = (t > 0.22 and t < 0.86) and 24 * math.max(0, S_(t - 0.22, 1 / 0.32)) or 0; local up = ease((t - 0.86) / 0.2); local g = ease(t / 0.4); local o, b = rig("Old"), rig("Baker"); local j = up * 0.05 * S_(t, 7)
-  put(o, 0.1, 2.4, 0, 180, { RA = { GRIP + 10 * up, -15 }, LA = { GRIP + 10 * up, -15 }, HU = -4 * (1 - up) - n + 14 * up, BF = 3 - 13 * up, BS = 6 * up * S_(t, 3) }); face(o, up > 0.3 and "Old_laugh" or "QOldMan_calm"); tray("w2", 2, 0.1, 0.62 + 0.08 * up, 1.95 + 0.3 * up + j, T, { k = 0.66, glow = 0.4, wind = -6 + 20 * up })
+  put(o, 0.1, 2.4, 0, 180, { RA = { GRIP + 10 * up, -28 }, LA = { GRIP + 10 * up, -28 }, HU = -4 * (1 - up) - n + 14 * up, BF = 3 - 13 * up, BS = 6 * up * S_(t, 3) }); face(o, up > 0.3 and "Old_laugh" or "QOldMan_calm"); tray("w2", 2, 0.1, 0.62 + 0.08 * up, 1.95 + 0.3 * up + j, T, { k = 0.66, glow = 0.4, wind = -6 + 20 * up })
   put(b, -3.4 - 1.6 * g, 3.6 + 1.2 * g, 0, 110 + 40 * g, stride(b, -2.0 * g, 0.45, g < 1 and 1 or 0, { RA = { 62 - 46 * g, 0 }, LA = { 62 - 46 * g, 0 }, BF = 8 * (1 - g) })); face(b, "F3_pity")
   return lens({ 0.9, -5.6, 5.1 }, { 0.05, 1.8, 3.75 }, 45, 0.2, u, T)
 end)
@@ -197,12 +197,12 @@ end)
 shot("s9 got it wrong", "tea", "Mum", function(t, u, d, T)                            -- MEDIUM, across the table: she pushes in, sweeps an arm at the cake, then reaches for it; a smile much too bright
   local w = ease((t + 0.1) / 0.5); local m = rig("Mum"); local a = key(t, { 0, 0, 0.3, 0, 0.5, 1, 0.9, 1 }); local r = ease((t - 0.9) / 0.2); local sw = ease((t - 0.52) / 0.34); lamp(-8.6, 6.6, 6.4, 0.6, 13); cake("his", "one", 0, -0.2, 2.02, T, { glow = 0.8 })
   put(m, lerp(-4.6, -2.0, w), lerp(4.6, 2.85, w), 0, lerp(120, 156, w) - 14 * r, stride(m, 3.4 * w, 0.5, 1 - w, { RA = { lerp(16 + 34 * a, 60, r), 8 * a * (1 - sw) - 14 * math.max(r, sw) }, LA = { lerp(12, 56, r), 6 - 14 * r }, HT = 16 * S_(t, 0.9), HU = 2, BF = 14 * r, BS = 6 * a })); face(m, ({ "Mom_happy_talk_1", "Mom_happy_talk_2", "Mom_happy_talk_1", "Mom_happy" })[math.floor(t * 7) % 4 + 1])
-  face(put(rig("Boy"), 0.3, 3.4, 1.2, 214, { HT = -20, HU = 4, RA = { 10, 4 }, LA = { 10, 4 } }), "Boy_worry"); face(put(rig("N2"), -4.4, 7.6, 0, 150, { HT = -16 * w }), "Husband_lost")
+  face(put(rig("Boy"), 0.3, 3.4, 1.2, 214, { HT = -20, HU = 4, RA = { 10, 4 }, LA = { 10, 4 } }), "Boy_worry"); face(put(rig("N2"), -2.9, 7.4, 0, 172, { HT = -16 * w }), "Husband_lost")
   return lens({ 3.4, -5.6, 5.0 }, { -1.3, 2.4, 3.6 }, 48, 0.16, u, T)
 end)
 shot("s10 he shakes his head", "tea", "Baker", function(t, u, d, T)                   -- FULL past Mum: the Baker, cap in both hands, shakes his head: he was not wrong
   away(DIN.Table, true); away(DIN.Step, true); local b = rig("Baker"); put(b, -8.8, -1.5, 0, 92, { RA = { 26, -14 }, LA = { 26, -14 }, HT = key(t, { 0, 30, 0.2, -34, 0.4, 34, 0.56, -20, 0.64, -20 }), HU = 3, BF = 2 }); face(b, "Baker_no")
-  local cp = CAKE.cap; if not cp then cp = clone("ca_cap", P, 0.95); CAKE.cap = cp end; settle(b); local mid = (hand(b, "R") + hand(b, "L")) / 2; cp:PivotTo(CF(mid + V(0.35, -0.1, 0)) * CFrame.Angles(0, rad(90), 0) * CFrame.Angles(rad(-20), 0, 0))
+  local cp = CAKE.cap; if not cp then cp = clone("ca_cap", P, 0.95); for _, q in cp:GetDescendants() do if q:IsA("BasePart") then q.Color = q.Color:Lerp(C(92, 98, 94), 0.85) end end; CAKE.cap = cp end; settle(b); local mid = (hand(b, "R") + hand(b, "L")) / 2; cp:PivotTo(CF(mid + V(0.35, -0.1, 0)) * CFrame.Angles(0, rad(90), 0) * CFrame.Angles(rad(-20), 0, 0))
   lamp(-6.2, -4.6, 5.6, 0.9, 11, C(255, 196, 140));
   return lens({ -1.6, -2.5, 5.0 }, { -8.7, -1.6, 4.0 }, 41, 0.1, u, T)
 end)
@@ -220,15 +220,15 @@ shot("s12 to the kitchen", "tea", "Mum", function(t, u, d, T)                   
   return lens({ 6.4, -5.4, 4.2 }, { 5.0, 11, 3.9 }, 54, 0.14, u, T)
 end)
 shot("s13 she came out", "tea", "Mum", function(t, u, d, T)                           -- FULL: the doors burst open, she walks out through them, and the room turns gold
-  away(DIN.Table, true); chairs(true); away(DIN.Step, true); bow(false); gift(-0.35, -2.3, true); local gd = ease((t - 0.08) / 0.4); room(0.6 - 0.1 * gd, C(lerp(66, 90, gd), lerp(58, 60, gd), lerp(56, 40, gd))); lamp(-0.8, 8.4, 7.6, 2.6 * gd, 7, C(255, 124, 56)); lamp(9.6, 8.4, 9.4, 2.0 * gd, 6, C(255, 124, 56), "Gold lamp"); lamp(2.6, 3.6, 0.6, 0.5 * gd, 4, C(255, 140, 60), "Floor lamp"); local by = rig("Boy"); face(step(by, 2.3 - 0.25 * gd, 6.4 - 1.0 * gd, -1.1 * gd, 24, 0.5, { HU = 4 + 10 * gd, BF = -8 * gd, RA = { 4, 0 }, LA = { 8 + 10 * gd, 4 } }) or by, "Boy_puzzled"); doors(100 * out((t + 0.03) / 0.27)); lamp(1.4, 6.4, 8.2, 0.4 - 0.35 * gd, 11, C(255, 176, 118), "Door lamp"); local a = 7.0 * t; local m = rig("Mum"); step(m, 4.75, 14.5 - a, a, 180, 0.62, hold({ BF = -3, HU = 6 })); face(m, "Mom_happy_talk_2")
+  away(DIN.Table, true); chairs(true); away(DIN.Step, true); bow(false); gift(-0.35, -2.3, true); local gd = ease((t - 0.08) / 0.4); room(0.72 - 0.2 * gd, C(lerp(86, 90, gd), lerp(76, 60, gd), lerp(72, 40, gd))); lamp(-0.8, 8.4, 7.6, 2.6 * gd, 7, C(255, 124, 56)); lamp(9.6, 8.4, 9.4, 2.0 * gd, 6, C(255, 124, 56), "Gold lamp"); lamp(2.6, 3.6, 0.6, 0.5 * gd, 4, C(255, 140, 60), "Floor lamp"); local by = rig("Boy"); face(step(by, 2.2 - 0.25 * gd, 7.3 - 1.0 * gd, -1.1 * gd, 24, 0.5, { HU = 4 + 10 * gd, BF = -8 * gd, RA = { 4, 0 }, LA = { 8 + 10 * gd, 4 } }) or by, "Boy_puzzled"); doors(100 * out((t + 0.03) / 0.27)); lamp(1.4, 6.4, 8.2, 0.4 - 0.35 * gd, 11, C(255, 176, 118), "Door lamp"); local a = 7.0 * t; local m = rig("Mum"); step(m, 4.75, 14.5 - a, a, 180, 0.62, hold({ BF = -3, HU = 6 })); face(m, "Mom_happy_talk_2")
   icing(m); tray("hers41", "forty", 4.75, 12.75 - a, 2.14, T, { k = 0.76, glow = 1.4 * gd, range = 11, col = C(255, 140, 74), wind = 24 }); face(put(rig("Gran"), 0.2, 9.2, 0, 100, { RA = { 90, 30 }, LA = { 90, 30 }, BF = -8 }), "Kemp_shocked")
   return lens({ 2.1, -2.6, 3.3 }, { 4.6, 11.0, 3.9 }, 52, -0.04, u, T)
 end)
 shot("s14 forty-one", "tea", "Mum", function(t, u, d, T)                              -- INSERT: she lands it at the lens: rings of yellow
   local l = clamp(t / 0.36); l = clamp(l * l * (2 - l)); local z = 0.55 * (1 - l); local land = t > 0.36 and math.exp(-(t - 0.36) * 9) * math.cos((t - 0.36) * 34) or 0
-  room(0.4, C(92, 60, 36)); lamp(-3.2, 7.8, 5.6, 0.7, 12, C(255, 158, 58)); lamp(3.6, 7.8, 5.6, 0.5, 12, C(255, 158, 58), "Gold lamp"); cake("forty", "forty", 0, -0.2, 2.02 + z, T, { glow = 1.65, range = 10, col = C(255, 146, 80), wind = 26 * (1 - l) + 40 * land, tip = 3 * land }); away(DIN.Step, true); local m = rig("Mum"); put(m, 0.2, 2.75, 0, 182, { RA = { lerp(82, 46, l), -10 }, LA = { lerp(82, 46, l), -10 }, BF = lerp(2, 12, l) - 8 * ease((t - 0.6) / 0.4), HU = -4, HT = 10 * S_(t, 0.5) }); face(m, t < 0.5 and "Mom_happy_talk_1" or "Mom_happy")
+  room(0.4, C(92, 60, 36)); lamp(-3.2, 7.8, 5.6, 0.7, 12, C(255, 190, 120)); lamp(3.6, 7.8, 5.6, 0.5, 12, C(255, 190, 120), "Gold lamp"); cake("forty", "forty", 0, -0.2, 2.02 + z, T, { glow = 1.4, range = 10, col = C(255, 172, 112), wind = 26 * (1 - l) + 40 * land, tip = 3 * land }); away(DIN.Step, true); local m = rig("Mum"); put(m, 0.2, 2.75, 0, 182, { RA = { lerp(82, 46, l), -10 }, LA = { lerp(82, 46, l), -10 }, BF = lerp(2, 12, l) - 8 * ease((t - 0.6) / 0.4), HU = -4, HT = 10 * S_(t, 0.5) }); face(m, t < 0.5 and "Mom_happy_talk_1" or "Mom_happy")
   face(put(rig("F1"), -3.0, 5.0 - 0.8 * l, 0, 146, { RA = { 90 * l, 20 }, LA = { 90 * l, 20 }, HU = 4, BF = 8 * l }), "Pal_shock"); face(put(rig("N2"), 4.3, 7.0, 0, 212, {}), "Husband_glad")
-  icing(m); return lens({ -1.7, -5.8, 5.2 }, { 0.05, 1.2, 3.75 }, 45, 0.24, u, T, 1.5)
+  icing(m); return lens({ -1.7, -6.2, 5.2 }, { 0.05, 1.2, 3.7 }, 47, 0.2, u, T, 1.5)
 end)
 
 ---------------------------------------------------------------- the night kitchen and the next morning
@@ -253,8 +253,8 @@ local function torch(from, aim, b, ang)
   local e = tpart("torch eye", Vector3.one * 0.1, C(255, 255, 255), cf * CF(0, 0, -0.9)); e.Transparency = 1; local l = e:FindFirstChildOfClass("SpotLight"); if not l then l = Instance.new("SpotLight"); l.Face = Enum.NormalId.Front; l.Color = C(255, 232, 190); l.Shadows = true; l.Parent = e end; l.Brightness = b or 4; l.Range = 26; l.Angle = ang or 58
 end
 local function grip(q, side, aim, b, ang) settle(q); torch(hand(q, side), aim, b, ang) end
-local function smoke(id, x, y, z, age, T, n) if age <= 0 then return end; local f = clamp(1 - (age - 0.5) / 1.1); for i = 0, (n or 5) - 1 do local h = i * 0.2; if h < age * 2.4 then local a = V(0.1 * math.sin(h * 5 - T * 5) * h * 1.6, 0, 0); local c = V(0.1 * math.sin((h + 0.2) * 5 - T * 5) * (h + 0.2) * 1.6, 0, 0); local p0, p1 = W(x, y, z + h) + a, W(x, y, z + h + 0.21) + c
-  local s = tpart("smoke" .. id .. i, V(0.035 + 0.007 * i, 0.035 + 0.007 * i, 0.23), C(232, 228, 220), CFrame.lookAt((p0 + p1) / 2, p1)); s.Transparency = clamp(1 - f * (0.62 - 0.07 * i)); s.CastShadow = false end end end
+local function smoke(id, x, y, z, age, T, n, k) k = k or 1; if age <= 0 then return end; local f = clamp(1 - (age - 0.5) / 1.1); for i = 0, (n or 5) - 1 do local h = i * 0.2; if h < age * 2.4 then local a = V(0.1 * math.sin(h * 5 - T * 5) * math.min(h, 0.5) * 1.6, 0, 0); local c = V(0.1 * math.sin((h + 0.2) * 5 - T * 5) * math.min(h + 0.2, 0.5) * 1.6, 0, 0); local p0, p1 = W(x, y, z + h) + a, W(x, y, z + h + 0.21) + c
+  local s = tpart("smoke" .. id .. i, V((0.035 + 0.007 * i) * k, (0.035 + 0.007 * i) * k, 0.23), C(232, 228, 220), CFrame.lookAt((p0 + p1) / 2, p1)); s.Transparency = clamp(1 - f * (0.62 - 0.07 * i)); s.CastShadow = false end end end
 local function confetti(n, t, x0, x1, y0, y1, top) for i = 1, n do local r = function(k) return (math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 end; local z = top - 2.2 * r(1) - (1.6 + 1.6 * r(2)) * t; if z > 0.1 then local long = i % 4 == 0
   local c = tpart("bit" .. i, long and V(0.12, 0.03, 0.9) or V(0.24, 0.03, 0.17), ({ C(206, 60, 52), C(104, 150, 98), C(246, 236, 210), C(236, 142, 112) })[i % 4 + 1], at3(lerp(x0, x1, r(3)) + 0.3 * math.sin(3 * t + i), lerp(y0, y1, r(4)), z) * CFrame.Angles(5 * t * (r(5) + 0.4) + i, 4 * t * r(6) + i * 2, i)); c.CastShadow = false end end end
 local function plate(cf) tpart("plate", V(0.08, 1.15, 1.15), C(240, 236, 224), cf * CFrame.Angles(0, 0, rad(90)), nil, Enum.PartType.Cylinder) end
@@ -273,7 +273,7 @@ shot("s15 everybody cheered", "tea", "Boy", function(t, u, d, T)                
   local j = ease(t / 0.36); face(put(rig("Boy"), 0, 3.3, 1.2 * j + 0.8 * math.sin(math.pi * clamp(t / 0.4)) + (t > 0.45 and hop(0.1, 0.35) or 0), 180, up(0)), "Boy_grin")
   face(put(rig("F1"), -3.0, 4.2, hop(0.3), 160, up(0.3)), "Pal_grin"); face(put(rig("F2"), 2.9, 4.4, hop(0.62), 200, up(0.6)), "Kit_grin"); face(put(rig("Mum"), 3.0, 7.3, 0.5, 194, { RA = { 74 + 16 * S_(t, 4), -18 }, LA = { 74 - 16 * S_(t, 4), -18 } }), "Mom_happy")
   face(put(rig("Gran"), -5.0, 7.4, 0, 158, { RA = { 74 + 16 * S_(t, 4, 0.4), -20 }, LA = { 74 - 16 * S_(t, 4, 0.4), -20 } }), "Kemp_happy"); face(put(rig("N2"), 1.0, 8.6, hop(0.15, 0.6), 184, up(0.15)), "Husband_glad"); face(put(rig("Baker"), -2.15, 8.6, 0.7, 176, { RA = { 26, -14 }, LA = { 26, -14 }, HU = -6 }), "Baker_no")
-  confetti(46, t, -5, 5, -3, 7, 9.6); return lens({ -0.9, -10.6, 3.9 }, { 0.0, 4, 4.5 }, 62, 0.2, u, T, 1.5 * (1 - u))
+  confetti(46, t, -5, 5, -3, 7, 9.6); return lens({ -0.9, -12.9, 4.0 }, { 0.0, 4, 4.3 }, 66, 0.16, u, T, 1.5 * (1 - u))
 end)
 shot("s16 blew out", "tea", "Boy", function(t, u, d, T)                              -- MEDIUM: he rocks back with full cheeks and throws himself at the candles
   room(0.55, C(96, 66, 44)); lamp(1.6, -0.6, 5.4, 0.9, 7, C(255, 190, 130), "Boy lamp"); lamp(-3.2, 7.2, 6.2, 0.7, 11, C(255, 170, 96)); local f = key(t, { 0, -13, 0.24, -16, 0.42, 20, 0.98, 24 }); local bl = ease((t - 0.4) / 0.1)
@@ -290,7 +290,7 @@ end)
 local function nlamp(x, y, z, b, r, c, n) lamp(x, y, z, b * 0.85, r, c, n) end   -- night: the torch is the light, these only carry it to the face
 shot("s18 that night", "night", PJ, function(t, u, d, T)                             -- WIDE: he edges round the door on tiptoe, torch in one hand, plate in the other
   kitchen(T); local a = 2.7 * t; local b = rig(PJ); local y = -10.7 + a; face(step(b, -0.3, y, a, 4, 0.34, { HOP = 0.09 * math.abs(S_(t, 1.6)), BF = 10, HU = 4, HT = 16 * S_(t, 0.8), RA = { 62, -4 }, LA = { 52, 6 } }) or b, "Boy_sneak")
-  grip(b, "R", W(lerp(3.4, -0.6, ease(t / d)), -2.4, lerp(0.6, 2.6, u)), 6.5); plate(CF(hand(b, "L") + V(0, 0.1, 0))); nlamp(-0.6, y + 2.6, 4.6, 1.7, 8, C(255, 214, 160), "Boy lamp"); return lens({ -4.0, 4.6, 2.7 }, { -0.1, -9, 3.1 }, 56, 0.14, u, T)
+  grip(b, "R", W(lerp(3.4, -0.6, ease(t / d)), -2.4, lerp(0.6, 2.6, u)), 6.5); plate(CF(hand(b, "L") + V(0, 0.1, 0))); nlamp(-0.6, y + 2.6, 4.6, 1.7, 8, C(255, 214, 160), "Boy lamp"); return lens({ -4.6, 7.4, 3.0 }, { -0.1, -9, 3.0 }, 66, 0.1, u, T)
 end)
 shot("s19 another slice", "night", PJ, function(t, u, d, T)                          -- FULL: he lifts the glass cover off his own cake: burnt yellow stubs, one slice gone
   local l = ease((t + 0.12) / 0.5); kitchen(T, { cover = false }); local b = rig(PJ); local cv = V(-7.2 - 1.75 * l, 4.4 + 0.75 * l, 2.0 + 1.5 * math.sin(math.pi / 2 * l)); bit("cover", "ca_cover", KZ, at3(cv.X, cv.Y, cv.Z) * CFrame.Angles(0, 0, rad(16 * l)))
@@ -318,7 +318,7 @@ shot("s23 the icing was full", "night", PJ, function(t, u, d, T)                
   torch(W(2.2, -1.25, 2.14), W(-0.2, 0.1, 2.9), 4.0, 74); nlamp(1.7, -1.6, 5.4, 1.0, 7, C(255, 214, 160), "Boy lamp"); return lens({ 2.9, -5.6, 4.9 }, { 0, 1.3, 3.6 }, 45, 0.14, u, T)
 end)
 shot("s24 little holes", "night", PJ, function(t, u, d, T)                           -- INSERT: the light goes round ring after ring of small empty holes
-  kitchen(T, { box = false }); hers("hersnight", 0, 0, 2.02, T, { out = true, glow = 0, sink = true }); tissue(at3(0, 0, TOP) * CFrame.Angles(0, 0.3, 0)); local s = key(t, { 0, -1, 0.62, 0.55, 1.47, 1 }); local b = rig(PJ)
+  kitchen(T, { box = false }); away(KIT.ca_step, true); hers("hersnight", 0, 0, 2.02, T, { out = true, glow = 0, sink = true }); tissue(at3(0, 0, TOP) * CFrame.Angles(0, 0.3, 0)); local s = key(t, { 0, -1, 0.62, 0.55, 1.47, 1 }); local b = rig(PJ)
   put(b, 0.75, 2.6, 0.55, 186, { BF = 20, HU = 4, HT = -18 * s, RA = { 80, 0 }, LA = { 30, 12 } }); face(b, "Boy_puzzled"); reach(b, "R", W(lerp(-1.0, -0.3, clamp(s)), 0.9, 3.9), 1); grip(b, "R", W(0.75 * s, -0.55, 2.7), 2.4, 60); nlamp(1.9 * s, -1.9, 3.5, 1.1, 4.2, C(255, 214, 160), "Box lamp"); nlamp(1.2, 0.2, 4.6, 0.4, 3.5, C(255, 214, 160), "Boy lamp")
   return lens({ -0.5, -4.5, 4.35 }, { 0.1, 0.1, 3.0 }, 39, 0.12, u, T)
 end)
@@ -328,8 +328,8 @@ shot("s25 counted twice", "night", PJ, function(t, u, d, T)                     
   return lens({ -0.9, -5.2, 4.9 }, { 0, 1.8, 3.85 }, 43, 0.17, u, T)
 end)
 shot("s26 forty-one", "night", PJ, function(t, u, d, T)                              -- CLOSE from the side: he rocks back; his own cake, full of yellow stubs, comes out behind his head
-  kitchen(T, { cover = false, box = false }); bit("cover", "ca_cover", KZ, at3(-9.6, 1.0, 0)); local a = ease(t / 0.42); local b = rig(PJ); put(b, 0.1, 2.5 + 0.35 * a, 1.05, 108, { BF = lerp(16, -9, a), HU = lerp(-10, 4, a), HT = 6, RA = { 30, 6 }, LA = { 30, 6 } }); face(b, t < 0.36 and "Boy_count_b" or "Boy_shock")
-  nlamp(-5.6, 2.6, 4.2, 1.5, 5, C(255, 214, 150), "Box lamp"); nlamp(2.4, 1.1, 4.2 + 0.05 * S_(t, 6), 1.05, 5, C(255, 214, 160), "Boy lamp"); return lens({ 4.5, 0.9, 5.0 }, { 0.3, 2.95, 4.2 }, 38, 0.12, u, T)
+  kitchen(T, { cover = false, box = false }); bit("cover", "ca_cover", KZ, at3(-9.6, 1.0, 0)); local a = ease(t / 0.42); local b = rig(PJ); put(b, 0.1, 2.5 + 0.35 * a, 1.05, 122, { BF = lerp(16, -9, a), HU = lerp(-10, 4, a), HT = 6, RA = { 30, 6 }, LA = { 30, 6 } }); face(b, t < 0.36 and "Boy_count_b" or "Boy_shock")
+  nlamp(-5.4, 2.4, 4.6, 3.2, 6, C(255, 214, 150), "Box lamp"); nlamp(2.4, 1.1, 4.2 + 0.05 * S_(t, 6), 1.05, 5, C(255, 214, 160), "Boy lamp"); return lens({ 4.4, -0.2, 5.2 }, { 0.1, 2.2, 4.0 }, 45, 0.12, u, T)
 end)
 shot("s27 in the middle", "night", PJ, function(t, u, d, T)                          -- INSERT: his arm brushes the twist of tissue off the top: something thin and blue
   kitchen(T, { box = false }); local g = clamp((t - 0.38) / 0.62); hers("hersnight", 0, 0, 2.02, T, { out = true, glow = 0, sink = g <= 0.03 }); local go = out(g); tissue(at3(1.35 * go, 0.1, TOP + 0.75 * math.sin(math.pi * 0.6 * go)) * CFrame.Angles(0, 1.5 * go, rad(-70 * go)))
@@ -340,7 +340,7 @@ shot("s28 one candle mine", "night", PJ, function(t, u, d, T)                   
   if t >= 1.238 and t < 2.0 then local q = t - 1.238; AMB = C(112, 92, 72); lamp(0, 1.0, 7.4, 0.9, 13, C(255, 206, 150)); lamp(0.4, -3.0, 5.2, 0.42, 8, C(255, 214, 164), "Boy lamp"); WHO = "Mum"; local dn = ease(q / 0.34)
     cake("yell", "forty", -1.3, -0.1, 2.02, T, { k = 0.8, glow = 0, out = true }); hers("hersflash", 1.3, -0.1, 2.02, T, { k = 0.8, glow = 0, out = true, lit = nil }); away(KIT.ca_step, true); local m = rig("Mum"); put(m, 0.55, 3.0, 0, 176, { BF = 7, HU = -1, HT = 12, RA = { 34, -10 }, LA = { 70, 0 } }); face(m, "Mom_low"); reach(m, "L", W(1.3, 0.55, 3.62 + 0.5 * (1 - dn) + 0.55 * ease((q - 0.45) / 0.25)), 1)
     local c = CAKE.hersflash; if dn < 1 then c.sticks[1][2]:PivotTo(at3(1.3, -0.1, 2.02 + 0.93 + 0.55 * (1 - dn))) end; return lens({ 0.6, -6.6, 5.2 }, { 0.15, 1.2, 3.5 }, 46, 0.12, q / 0.76, T) end
-  kitchen(T, { box = false }); hers("hersnight", 0, -0.2, 2.02, T, { out = true, glow = 0 }); local a = ease((t + 0.1) / 0.5); local late = t >= 2.0; local dim = ease((t - 0.9) / 1.2); local b = rig(PJ)
+  kitchen(T, { box = false }); away(KIT.ca_step, true); hers("hersnight", 0, -0.2, 2.02, T, { out = true, glow = 0 }); local a = ease((t + 0.1) / 0.5); local late = t >= 2.0; local dim = ease((t - 0.9) / 1.2); local b = rig(PJ)
   put(b, lerp(0.6, 0, a), 3.0, lerp(0.7, -0.3, a), 180, { BF = 9 + 2 * a, HU = 9, HT = lerp(-12, 0, a), RA = { 24 * (1 - dim), 8 }, LA = { 20, 8 } }); face(b, (late or t > 0.75) and (late and "Boy_lost" or "Boy_still") or "Boy_puzzled"); nlamp(0.9, -2.4, 4.9, 1.15 - 0.35 * dim, 5.5, C(255, 216, 166), "Boy lamp"); nlamp(-1.6, 0.9, 3.6, 0.5, 4, C(255, 206, 150), "Box lamp")
   return lens({ 0, -5.0, 4.15 }, { 0, 1.6, 3.55 }, 38, 0.24, u, T)
 end)
@@ -352,7 +352,7 @@ shot("s29 in the morning", "morning", "Mum", function(t, u, d, T)               
   day(T, { south = 2.5, y = -2.7, c = { wind = 14 * S_(t, 1.3) } }); local a = ease((t + 0.12) / 0.74); local y = lerp(6.4, 2.7, a); local m = rig("Mum"); put(m, 0, y, 0, 180, stride(m, 3.7 * a, 0.55, 1 - ease((a - 0.8) / 0.2), { RA = { 16, 20 }, LA = { 16, 20 }, BF = -5 * (1 - a), HU = 2 })); face(m, "Mom_happy_talk_2"); local gd = ease((t - 0.7) / 0.2)
   for q, n in { [-1] = "F1", [1] = "F2" } do local f = rig(n); put(f, q * 2.45, y - 0.35, 0, 180 + q * 8, stride(f, 3.7 * a, 0.6, 1 - ease((a - 0.8) / 0.2), { RA = { q < 0 and 20 or 40, 10 }, LA = { q < 0 and 40 or 20, 10 }, HT = q * 24 })); settle(m); reach(f, q < 0 and "L" or "R", hand(m, q < 0 and "R" or "L"), 1 - gd); face(f, n == "F1" and (gd < 0.5 and "Pal_grin" or "Pal_worry") or (gd < 0.5 and "Kit_grin" or "Kit_worry")) end
   face(put(rig("Gran"), -3.5, 6.9, 0, 158, { RA = { 60 + 14 * S_(t, 3), -20 }, LA = { 60 - 14 * S_(t, 3), -20 } }), gd < 0.5 and "Kemp_happy" or "Kemp_sad"); face(put(rig("N2"), 3.3, 7.8, 0, 200, { RA = { 60, -16 }, LA = { 60, -16 } }), gd < 0.5 and "Husband_glad" or "Husband_sad"); face(put(rig("Baker"), -1.7, 9.2, 0, 174, { RA = { 26, -14 }, LA = { 26, -14 } }), "Baker_no")
-  face(put(rig(GOWN), 3.9, 4.6, 0, 212, { RA = { 6, 4 }, LA = { 6, 4 }, HU = -8 }), "Boy_lost"); return lens({ 0.15, -8.4, 4.9 }, { 0.05, 1.6, 4.1 }, 62, 0.14, u, T)
+  face(put(rig(GOWN), 3.9, 4.6, 0, 212, { RA = { 6, 4 }, LA = { 6, 4 }, HU = -8 }), "Boy_lost"); return lens({ 0.15, -12.8, 5.4 }, { 0.05, 1.6, 4.0 }, 66, 0.12, u, T)
 end)
 shot("s30 all sang", "morning", "Gran", function(t, u, d, T)                         -- FULL along the row: everyone sings with wet eyes; the boy, nearest, does not
   day(T, { south = -2.0, x = -0.4, y = 3.3, c = { wind = 10 * S_(t, 0.9) } }); chairs(true); local sw = 5 * S_(t, 0.65); face(put(rig("Mum"), 0.75, 5.0, 0, 250, { RA = { 30, -16 }, LA = { 30, -16 } }), "Mom_happy"); local function sing(n, x, y, fc, f, ph, o) face(put(rig(n), x, y, 0, fc, with({ BS = sw, HU = 8 + 5 * S_(t, 1.3, ph), RA = { 34, -20 }, LA = { 34, -20 } }, o or {})), f) end
@@ -360,12 +360,12 @@ shot("s30 all sang", "morning", "Gran", function(t, u, d, T)                    
   face(put(rig(GOWN), -3.3, 1.75, 0, 84, { HU = -10, RA = { 4, 2 }, LA = { 4, 2 } }), "Boy_lost"); return lens({ 3.6, 2.6, 5.5 }, { -4.2, 2.9, 3.3 }, 54, 0.12, u, T)
 end)
 shot("s31 her wish", "morning", "Mum", function(t, u, d, T)                          -- MEDIUM: eyes shut, she leans over the table and blows out the blue candle
-  local bl = t > 0.42; day(T, { c = { wind = t > 0.28 and 60 or 0, out = bl, glow = bl and 0 or 0.8 } }); local le = ease((t + 0.1) / 0.42); face(put(rig("Mum"), 0.1, 3.4, 0, 184, { BF = lerp(6, 21, le), HU = 6, RA = { 36, 4 }, LA = { 36, 4 } }), "Mom_wish"); if bl then smoke("w", 0, -0.2, 2.02 + 1.1 + 0.55, t - 0.42, T, 7) end
-  face(put(rig(GOWN), -2.35, 5.0, 0, 160, { HU = -4, RA = { 4, 2 }, LA = { 4, 2 } }), "Boy_lost"); face(put(rig("Gran"), 3.0, 8.0, 0, 200, { RA = { 40, -24 }, LA = { 40, -24 }, HT = -8 }), "Kemp_sad"); face(put(rig("F2"), 2.7, 5.4, 0, 206, { RA = { 30, -14 }, LA = { 30, -14 } }), "Kit_worry")
-  return lens({ -1.7, -5.6, 4.9 }, { 0.25, 1.9, 3.8 }, 45, 0.18, u, T)
+  local bl = t > 0.42; day(T, { c = { wind = t > 0.28 and 60 or 0, out = bl, glow = bl and 0 or 0.8 } }); local le = ease((t + 0.1) / 0.42); face(put(rig("Mum"), 0.45, 3.4, 0, 188, { BF = lerp(6, 21, le), HU = 6, RA = { 36, 4 }, LA = { 36, 4 } }), "Mom_wish"); if bl then smoke("w", 0, -0.2, 2.02 + 1.1 + 0.55, t - 0.42, T, 7) end
+  face(put(rig(GOWN), -2.35, 4.0, 0, 166, { HU = -4, RA = { 4, 2 }, LA = { 4, 2 } }), "Boy_lost"); face(put(rig("Gran"), 3.0, 8.0, 0, 200, { RA = { 40, -24 }, LA = { 40, -24 }, HT = -8 }), "Kemp_sad"); face(put(rig("F2"), 2.7, 5.4, 0, 206, { RA = { 30, -14 }, LA = { 30, -14 } }), "Kit_worry")
+  return lens({ -1.0, -6.0, 5.0 }, { -0.25, 1.9, 3.7 }, 50, 0.16, u, T)
 end)
 shot("s32 looked straight", "morning", "Mum", function(t, u, d, T)                   -- CLOSE: her head comes up out of the smoke; her eyes open on us
-  day(T, { y = -0.6, c = { out = true, glow = 0 } }); local a = ease((t + 0.06) / 0.42); face(put(rig("Mum"), 0, 3.1, 0, 180, { BF = lerp(20, 4, a), HU = lerp(-6, 3, a), RA = { 30, 2 }, LA = { 30, 2 } }), t < 0.3 and "Mom_wish" or "Mom_soft"); for i = -1, 1 do smoke("c" .. i, 0.12 * i, -0.4, 3.5, 0.45 + t * 0.8 + 0.1 * i, T + i, 9) end
+  day(T, { y = -0.6, c = { out = true, glow = 0 } }); local a = ease((t + 0.06) / 0.42); face(put(rig("Mum"), 0, 3.1, 0, 180, { BF = lerp(20, 4, a), HU = lerp(-6, 3, a), RA = { 30, 2 }, LA = { 30, 2 } }), t < 0.3 and "Mom_wish" or "Mom_soft"); smoke("c", -0.3, 1.2, 3.3, 0.6 + t * 0.5, T, 11, 0.6); smoke("d", 0.28, 1.4, 3.3, 0.55 + t * 0.5, T + 2, 9, 0.5)
   face(put(rig("Gran"), -2.7, 8.4, 0, 164, { RA = { 62 + 14 * S_(t, 3), -20 }, LA = { 62 - 14 * S_(t, 3), -20 } }), "Kemp_happy"); face(put(rig("N2"), 2.6, 8.8, 0, 196, { RA = { 62 - 14 * S_(t, 3), -20 }, LA = { 62 + 14 * S_(t, 3), -20 } }), "Husband_glad"); return lens({ 0.35, -2.9, 4.75 }, { 0, 2.9, 4.35 }, 36, 0.1, u, T)
 end)
 shot("s33 at me", "morning", GOWN, function(t, u, d, T)                              -- MEDIUM: he steps back and shoves one hand behind him; everyone else claps
@@ -387,9 +387,9 @@ end)
 shot("s36 give them back", "morning", GOWN, function(t, u, d, T)                     -- WIDE, pulling back: a paper bag of stubs against his chest; Mum holds out a hand; he does not take it
   day(T, { y = -1.4, south = 1.2, c = { out = true, glow = 0 } }); chairs(true); bit("stub", "ca_stub", 1.5, at3(-0.75, -2.85, 2.1) * CFrame.Angles(0, 0.7, rad(90))); local a = ease((t - 0.05) / 0.45); local b = rig(GOWN); tpart("stool", V(2.0, 0.75, 1.3), C(110, 78, 54), at3(0, 2.4, 0.375), Enum.Material.Wood)
   put(b, 0, 2.4, 0.75, 180, { BF = 6 - 5 * a, HU = lerp(-22, 4, a), RA = { 56, -22 }, LA = { 56, -22 } }); settle(b); face(b, "Boy_lost"); local h = (hand(b, "R") + hand(b, "L")) / 2; bit("bag", "ca_bag", 1.5, CF(h + V(0, -0.45, 0.1))); local da = 7 * S_(t, 1.0); local r = ease((t - 0.7) / 0.4)
-  local m = rig("Mum"); face(put(m, 2.35, 5.9, 0, lerp(150, 206, r), { BS = da * (1 - r), RA = { lerp(80, 66, r), lerp(10, 6, r) }, LA = { lerp(80, 26, r), 8 }, HT = 8 * r }), "Mom_happy"); face(put(rig("Gran"), 3.4, 7.8, 0, 200, { BS = -da, RA = { 84, 10 }, LA = { 84, 10 } }), "Kemp_happy")
+  local m = rig("Mum"); face(put(m, 2.35, 5.9, 0, lerp(150, 206, r), { BS = da * (1 - r), RA = { lerp(80, 66, r), lerp(10, 6, r) }, LA = { lerp(80, 26, r), 8 }, HT = 8 * r }), "Mom_happy"); reach(m, "R", W(1.35, 3.6, 4.1), r); face(put(rig("Gran"), 3.4, 7.8, 0, 200, { BS = -da, RA = { 84, 10 }, LA = { 84, 10 } }), "Kemp_happy")
   face(put(rig("F1"), -2.5, 6.2, 0.25 * math.abs(S_(t, 1)), 150, { RA = { 130 + 20 * S_(t, 2), 8 }, LA = { 60, 8 } }), "Pal_grin"); face(put(rig("F2"), -3.6, 7.8, 0.25 * math.abs(S_(t, 1, 0.3)), 140, { RA = { 60, 8 }, LA = { 130 - 20 * S_(t, 2), 8 } }), "Kit_grin"); face(put(rig("N2"), 1.0, 9.2, 0, 180, { RA = { 62 + 12 * S_(t, 3), -20 }, LA = { 62 - 12 * S_(t, 3), -20 } }), "Husband_glad")
-  return lens({ 0.1, -7.6, 5.1 }, { 0, 2.0, 3.8 }, 56, -0.14, u, T)
+  return lens({ 0.1, -11.5, 5.5 }, { 0, 2.0, 3.8 }, 66, -0.12, u, T)
 end)
 
 -- the same dining room by day: pale sky, lamps off, banner down, the front chain half fallen, balloons and his crown on the floor
