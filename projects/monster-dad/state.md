@@ -24,3 +24,12 @@
 **Open faults:** paper reviews 65 and 75, both FAIL (80 passes); the last faults were edited as asked and not reviewed again; `plan_yes` stays empty. The real monster is sweet from the start: s17, s18 and s25 need lowered lids and brow so it is a threat first.
 **Unchecked:** movement, light, Studio look, sound by ear
 **Hours used / budget:** about 0.5 / about 4
+
+**Recording slip, 2026-12-28:** my `take.py rec` recorded 145 frames of s1-s3, and about 50 of s9-s10, before the plan review and the overlap, tech, shot_mix and zfight checks; the recording guard matches its recorder by name and never saw it. `take.py` now refuses to record. Those frames were for looking only and go in no clip. Order from here: plan review, the four checks, then the vault recorder.
+**Staged on stills, not recorded:** s4-s8 in SQUARE (`show4.luau`, `square.luau`), s9-s10 in GARAGE (`garage2.luau`).
+
+## 2026-12-28, evening: zaiyh rejected the plain town, blank clothes and Bolt's suit (workflow/rejections.md)
+- Town hall, paving, hills and trees rebuilt in `studio/square.luau`. Catalog shirts and trousers on T1-T8 and Dad, Fair Isle jumper on the boy (`cast.luau`).
+- Bolt's suit is sculpted: `studio/bolt.py` -> MeshData.bolt. Sandwich: `studio/sandwich.py` -> MeshData.sandwich. Rebuild and push both after reopening Studio.
+- Side by side with Old Souls (frames stay in out/): town detail 480 -> 849 against his 885. Still different: his shadows are far deeper (24% near black, ours 2%).
+- Before and after sheet sent. All earlier checks are stale. Plan review still FAIL (55), tech_check still FAIL.

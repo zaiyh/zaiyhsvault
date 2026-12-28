@@ -10,6 +10,7 @@ def cap(n,t,p,rest):
     s.luau(f'_G.S.pose("{n}",{t:.4f}) return 1'); time.sleep(rest); b=s.capture()
     if len(b)<5000: time.sleep(.5); b=s.capture()
     open(p,'wb').write(b)
+if mode!='stills': sys.exit('take.py only takes stills. Clips go through the vault recorder, after plan review, overlap_check, tech_check, shot_mix and zfight pass (scripts/hooks/rec_gate.py).')
 if mode=='stills':
     s.luau('_G.S.pose("%s",0) return 1'%q[0].split(':')[0]); time.sleep(1.5); P=[]
     for i,x in enumerate(q): n,t=x.split(':'); P.append(f'{L}look/tk{i}.png'); cap(n,float(t),P[-1],.35)
