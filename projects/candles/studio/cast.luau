@@ -50,7 +50,7 @@ local function skirt(r, col, trim, long)                                        
   on(r, "Torso", "Band", V(t.X + 0.08, 0.2, t.Z + 0.08), CF(0, -t.Y / 2 + 0.06, 0), trim)
 end
 local DRESS = {
-  Mum = function(r) skirt(r, C(150, 84, 70), C(206, 150, 120)); local KNIT, FAB, t = C(232, 188, 96), Enum.Material.Fabric, r.Torso.Size   -- a plain knit cardigan: the catalog one stretched into wood grain
+  Mum = function(r) local KNIT, FAB, t = C(232, 188, 96), Enum.Material.Fabric, r.Torso.Size   -- a plain knit cardigan: the catalog one stretched into wood grain
     for _, s in { -1, 1 } do on(r, "Torso", "Cardigan", V(t.X * 0.3, t.Y + 0.02, t.Z + 0.12), CF(s * (t.X * 0.35 + 0.03), 0, 0), KNIT, FAB) end; on(r, "Torso", "Cardigan back", V(t.X, t.Y, 0.08), CF(0, 0, t.Z / 2 + 0.03), KNIT, FAB)
     for _, n in { "Left Arm", "Right Arm" } do local a = r[n].Size; on(r, n, "Sleeve", V(a.X + 0.07, a.Y - 0.5, a.Z + 0.07), CF(0, 0.27, 0), KNIT, FAB) end; for _, n in { "Left Arm", "Right Arm" } do local a = r[n].Size; on(r, n, "Cuff", V(a.X + 0.12, 0.42, a.Z + 0.12), CF(0, -a.Y / 2 + 0.42, 0), WHITE); on(r, n, "Hand", V(a.X + 0.02, 0.22, a.Z + 0.02), CF(0, -a.Y / 2 + 0.1, 0), FAM) end end,
   Gran = function(r) skirt(r, C(98, 84, 110), C(76, 64, 88), true); local t, LIL = r.Torso.Size, C(178, 154, 204)

@@ -1,51 +1,51 @@
 {
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798468675.6814513,
-  "at": "2026-12-28 09:37:55",
+  "unix": 1798470437.458983,
+  "at": "2026-12-28 10:07:17",
   "target": "projects/candles/studio/CAShots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "shot_mix": {
   "result": "PASS",
-  "unix": 1798468693.264272,
-  "at": "2026-12-28 09:38:13",
+  "unix": 1798470446.2130668,
+  "at": "2026-12-28 10:07:26",
   "target": "projects/candles/shots.md",
   "summary": "W23 F54 M23 C0 I0, 0 closer, part"
  },
  "zfight": {
   "result": "PASS",
-  "unix": 1798468686.592989,
-  "at": "2026-12-28 09:38:06",
+  "unix": 1798470448.319614,
+  "at": "2026-12-28 10:07:28",
   "target": "projects/candles",
   "summary": "set SET_STREET: zfight_scan: 876 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798468680.0358367,
-  "at": "2026-12-28 09:38:00",
+  "unix": 1798470441.809896,
+  "at": "2026-12-28 10:07:21",
   "target": "",
-  "summary": "tech_check: 13 shots, 14 actors, 0 images (0 warned), 0 faults"
+  "summary": "tech_check: 13 shots, 13 actors, 0 images (0 warned), 0 faults"
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1798434830.103386,
-  "at": "2026-12-28 00:13:50",
-  "target": "out/candles/v12/graded --cuts projects/candles/studio/cuts_v1.txt",
+  "unix": 1798470044.484623,
+  "at": "2026-12-28 10:00:44",
+  "target": "out/candles/v13/graded --cuts projects/candles/studio/cuts_v1.txt",
   "summary": ""
  },
  "look_check": {
   "result": "PASS",
-  "unix": 1798434850.0795567,
-  "at": "2026-12-28 00:14:10",
-  "target": "out/candles/v12/graded",
+  "unix": 1798470064.3058808,
+  "at": "2026-12-28 10:01:04",
+  "target": "out/candles/v13/graded",
   "summary": "blown 0.00%"
  },
  "review": {
   "result": "FAIL",
-  "unix": 1798435035.6113794,
-  "at": "2026-12-28 00:17:15",
+  "unix": 1798470233.08627,
+  "at": "2026-12-28 10:03:53",
   "target": "projects/candles|Candles first clip.mp4",
-  "summary": "score 68, 0 critical, 2 major, 15 minor: score 68 under 80; 0 Critical and 2 Major still open; the reviewer did not say PASS"
+  "summary": "score 66, 0 critical, 2 major, 9 minor: score 66 under 80; 0 Critical and 2 Major still open; the reviewer did not say PASS"
  }
 }
