@@ -1,4 +1,4 @@
-wide 20% full 17% waist 60% close 2% insert 0% (of 35)
+wide 20% full 22% waist 54% close 2% insert 0% (of 35)
 s1 0.37 full
 s2 1.09 waist
 s3 0.76 waist
@@ -15,11 +15,11 @@ s14 0.86 waist
 s15 0.33 wide
 s16 0.98 waist
 s17 0.91 waist
-s18 0.30 wide
+s18 0.32 wide
 s19 0.76 waist
 s20 0.63 full
 s21 0.86 waist
-s22 0.78 waist
+s22 0.74 full
 s23 0.89 waist
 s24 1.25 waist
 s25 0.84 waist
@@ -28,9 +28,9 @@ s27 1.40 waist
 s28 0.75 full
 s29 0.33 wide
 s30 0.87 waist
-s31 0.76 waist
+s31 0.75 full
 s32 1.67 close
 s33 1.17 waist
 s34 0.86 waist
-s35 1.26 waist
+s35 1.18 waist
 s36 0.33 wide

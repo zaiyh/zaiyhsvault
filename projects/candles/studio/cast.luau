@@ -44,11 +44,10 @@ local function prop(r, part, name, off, k, only)                                
   local m = SS.CA_Props[name]:Clone(); if only then for _, d in m:GetDescendants() do if d:IsA("BasePart") and not d.Name:find("^" .. only .. "__") then d:Destroy() end end end
   m.WorldPivot = CF(); if only then m.WorldPivot = CF(only == "hat" and -1.7 or 0, 0, 0) end; m:ScaleTo(k); m:PivotTo(r[part].CFrame * off); m:SetAttribute("On", part); m.Name = "Wear " .. name; m.Parent = r; return m
 end
-local function skirt(r, col, trim, long)                                            -- four flared panels: the legs swing inside
-  local t = r.Torso.Size; local h = long and 1.86 or 1.5
-  for _, a in { 0, 90, 180, 270 } do local side = a % 180 ~= 0; local w, d = side and t.Z or t.X, side and t.X or t.Z
-    on(r, "Torso", "Skirt", V(w + 0.42, h, 0.1), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - (side and 0.02 or 0.16)) * ANG(rad(side and -7 or -25), 0, 0) * CF(0, 0, -0.02), col); on(r, "Torso", "Hem", V(w + 0.44, 0.12, 0.12), CF(0, -t.Y / 2 + 0.06, 0) * ANG(0, rad(a), 0) * CF(0, -h / 2, -d / 2 - (side and 0.02 or 0.16)) * ANG(rad(side and -7 or -25), 0, 0) * CF(0, -h / 2 + 0.1, -0.02), trim) end
-  on(r, "Torso", "Band", V(t.X + 0.08, 0.2, t.Z + 0.08), CF(0, -t.Y / 2 + 0.06, 0), trim)
+local function skirt(r, col, trim, long)                                            -- one closed skirt in three steps, a little wider each time (four loose panels gaped at the corners)
+  local t, l = r.Torso.Size, r["Left Leg"].Size.Y * (long and 0.9 or 0.6)
+  for k = 0, 2 do on(r, "Torso", "Skirt", V(t.X + 0.16 + 0.14 * k, l / 3 + 0.02, t.Z + 0.2 + 0.16 * k), CF(0, -t.Y / 2 + 0.06 - l * (k + 0.5) / 3, 0), col) end
+  on(r, "Torso", "Hem", V(t.X + 0.48, 0.12, t.Z + 0.56), CF(0, -t.Y / 2 + 0.06 - l + 0.05, 0), trim)
 end
 local DRESS = {
   Mum = function(r) local KNIT, FAB, t = C(232, 188, 96), Enum.Material.Fabric, r.Torso.Size   -- a plain knit cardigan: the catalog one stretched into wood grain
