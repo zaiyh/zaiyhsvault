@@ -264,7 +264,8 @@ def extract(a, video, batches, t0):
     def save1(i, fr):
         im = Image.fromarray(fr)
         if im.size != (1080, 1920): im = im.resize((1080, 1920), Image.LANCZOS)
-        im = polish(im, lift=next((l for f0, f1, l in LIFTS if f0 <= i < f1), None)); im.save(os.path.join(a.out, f"{i:04d}.jpg"), quality=92)
+        if studio_rec.POLISH: im = polish(im, lift=next((l for f0, f1, l in LIFTS if f0 <= i < f1), None))   # REC_POLISH=0: Studio's own picture, as in studio_rec (ignored here until 2026-12-28)
+        im.save(os.path.join(a.out, f"{i:04d}.jpg"), quality=92)
         if a.check:   # sync proof: the frame must match its own reference better than the neighbours' references
             x = np.asarray(im.resize((135, 240)), np.float32); d = {}
             for o in (-1, 0, 1):

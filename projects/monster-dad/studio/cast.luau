@@ -17,7 +17,7 @@ local function add(r, limb, n, s, cf, col, cls, mat) local p = Instance.new(cls 
 	local w = Instance.new("Weld") w.Part0 = r[limb] w.Part1 = p w.C0 = cf w.Parent = p p.Parent = r return p end
 for name, s in CAST do
 	local d = Instance.new("HumanoidDescription") for _, k in { "HeadColor", "TorsoColor", "LeftArmColor", "RightArmColor", "LeftLegColor", "RightLegColor" } do d[k] = s.skin end
-	local r = game.Players:CreateHumanoidModelFromDescription(d, Enum.HumanoidRigType.R6) r.Name = name r.HumanoidRootPart.Anchored = true
+	local r = game.Players:CreateHumanoidModelFromDescription(d, Enum.HumanoidRigType.R6) r.Name = name r.HumanoidRootPart.Anchored = true local hum = r:FindFirstChildOfClass("Humanoid") hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None hum.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 	for _, x in r:GetDescendants() do if x:IsA("Decal") and x.Parent.Name == "Head" then x:Destroy() elseif x:IsA("LuaSourceContainer") then x:Destroy() end end
 	for _, id in s.hair do local a = load(id) local h = a and a:FindFirstChild("Handle") if h then
 			for _, x in a:GetDescendants() do if x:IsA("JointInstance") or x:IsA("LuaSourceContainer") then x:Destroy() end end
