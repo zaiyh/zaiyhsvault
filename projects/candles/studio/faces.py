@@ -55,7 +55,16 @@ def baby():                                                         # drawn clea
         x = 256 + s * 72; d.ellipse([(x - 31) * K, 262 * K, (x + 31) * K, 340 * K], fill=F.INK); d.ellipse([(x - 18) * K, 272 * K, (x + 6) * K, 298 * K], fill=(255, 255, 255)); d.ellipse([(x + 4) * K, 312 * K, (x + 16) * K, 325 * K], fill=(255, 255, 255))
         F.brush(d, F.bez([(x - 20, 238), (x - 8, 228), (x + 8, 228), (x + 20, 238)]), 4, 7, 4, (120, 78, 56))
     mouth(im, "grin", 256, 366, (96, 38, 40), .72); return im
-ALL = {**{f"{w}_{e}": (lambda w=w, e=e: kid(w, e)) for w in EYES for e in ("grin", "unsure", "puzzled", "worry", "shock")}, **{n: (lambda a=a: adult(*a)) for n, a in ADULT.items()}, "Old_laugh": laugh, "Baby_new": baby}
+def smear():                                                        # not a face: yellow icing wiped across a white cuff, see-through round it. Solid blobs read as bananas
+    n = 512; m = Image.new("L", (n, n), 0); d = ImageDraw.Draw(m)
+    for x, y, a, b in ((120, 150, 78, 44), (200, 172, 92, 50), (300, 150, 100, 38), (396, 168, 66, 26), (452, 160, 34, 12), (150, 214, 40, 40), (322, 196, 30, 30)): d.ellipse([x - a, y - b, x + a, y + b], fill=255)
+    for x, y0, y1, w in ((146, 200, 356, 17), (320, 180, 286, 12), (222, 190, 256, 11)): d.rectangle([x - w, y0, x + w, y1], fill=255); d.ellipse([x - w * 1.4, y1 - w * 1.6, x + w * 1.4, y1 + w * 1.5], fill=255)
+    for x, y, a in ((420, 236, 13), (86, 262, 10), (452, 214, 7)): d.ellipse([x - a, y - a, x + a, y + a], fill=255)
+    a = np.asarray(m.filter(ImageFilter.GaussianBlur(9))).astype(float); a = np.clip((a - 118) / 20, 0, 1)
+    h = np.asarray(Image.fromarray((a * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(10))).astype(float) / 255; yy, xx = np.mgrid[0:n, 0:n]; h = h + 0.035 * np.sin(yy / 5.5 + 2.2 * np.sin(xx / 70)); gy, gx = np.gradient(h)
+    s = np.clip(1 - 7 * (-gy * 0.9 - gx * 0.4), 0.74, 1.12)[..., None]; c = np.clip(np.array([250, 206, 84]) * s, 0, 255)
+    return Image.fromarray(np.dstack([c, a * 255]).astype("uint8"), "RGBA")
+ALL = {**{f"{w}_{e}": (lambda w=w, e=e: kid(w, e)) for w in EYES for e in ("grin", "unsure", "puzzled", "worry", "shock")}, **{n: (lambda a=a: adult(*a)) for n, a in ADULT.items()}, "Old_laugh": laugh, "Baby_new": baby, "Icing_smear": smear}
 if __name__ == "__main__":
     if "--upload" in sys.argv: mod("raffle_faces", os.path.join(R, "projects/raffle/studio/faces.py")).send(D, list(ALL)); sys.exit()
     S = Image.new("RGB", (7 * 230, 5 * 230))
