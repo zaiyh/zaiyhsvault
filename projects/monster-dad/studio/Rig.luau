@@ -12,4 +12,9 @@ function R.cam(p, look, fov, roll) local c = workspace.CurrentCamera c.CameraTyp
 -- people in workspace.Actors, everything else in workspace.ShotProps (where the vault's checks look); R.g finds either by name
 function R.stage() local out = {} for _, n in { "Actors", "ShotProps" } do local o = workspace:FindFirstChild(n) or Instance.new("Folder") o.Name = n o:ClearAllChildren() o.Parent = workspace table.insert(out, o) end return out[1], out[2] end
 R.g = setmetatable({}, { __index = function(_, k) return workspace.Actors:FindFirstChild(k) or workspace.ShotProps:FindFirstChild(k) end })
+-- a printed banknote: border, a round seal and a number, on both big faces
+function R.print(p) for _, f in { Enum.NormalId.Top, Enum.NormalId.Bottom } do local g = Instance.new("SurfaceGui") g.Face = f g.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize g.CanvasSize = Vector2.new(210, 112) g.LightInfluence = 1 g.Parent = p local ink = Color3.fromRGB(38, 84, 52)
+	local b = Instance.new("Frame") b.BackgroundTransparency = 1 b.Size = UDim2.new(1, -20, 1, -20) b.Position = UDim2.fromOffset(10, 10) b.Parent = g local s = Instance.new("UIStroke") s.Thickness = 5 s.Color = ink s.Parent = b
+	local o = Instance.new("Frame") o.Size = UDim2.fromOffset(66, 66) o.AnchorPoint = Vector2.new(.5, .5) o.Position = UDim2.fromScale(.5, .5) o.BackgroundColor3 = ink o.Parent = g local c = Instance.new("UICorner") c.CornerRadius = UDim.new(1, 0) c.Parent = o
+	for i, x in { .5, .16, .84 } do local l = Instance.new("TextLabel") l.BackgroundTransparency = 1 l.AnchorPoint = Vector2.new(.5, .5) l.Size = UDim2.fromOffset(i == 1 and 60 or 44, i == 1 and 60 or 40) l.Position = UDim2.fromScale(x, .5) l.Text = i == 1 and "$" or "10" l.TextScaled = true l.Font = Enum.Font.GothamBlack l.TextColor3 = i == 1 and Color3.fromRGB(206, 232, 190) or ink l.Parent = g end end end
 return R

@@ -1,5 +1,5 @@
 -- The timeline the vault's checks and recorder read. Written by sync.py; the line below changes whenever a scene file does.
--- FILES 8ffb269a1574
+-- FILES 8a17ac5645f2
 local SS, M, BUILT = game.ServerStorage, { view = {} }, nil
 local LIST = { { "s1", "Opening", "GARAGE", 57 }, { "s2", "Opening", "GARAGE", 40 }, { "s3", "Opening", "GARAGE", 48 }, { "s4", "Show4", "SQUARE", 34 }, { "s5", "Show4", "SQUARE", 31 }, { "s6", "Show4", "SQUARE", 37 }, { "s7", "Show4", "SQUARE", 39 }, { "s8", "Show4", "SQUARE", 20 }, { "s9", "Garage2", "GARAGE", 32 }, { "s10", "Garage2", "GARAGE", 55 } }
 for _, n in { "Actors", "ShotProps" } do local o = workspace:FindFirstChild(n) or Instance.new("Folder") o.Name = n o.Parent = workspace end M.ACTORS, M.PROPS = workspace.Actors, workspace.ShotProps

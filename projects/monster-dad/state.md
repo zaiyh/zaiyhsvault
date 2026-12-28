@@ -33,3 +33,4 @@
 - Bolt's suit is sculpted: `studio/bolt.py` -> MeshData.bolt. Sandwich: `studio/sandwich.py` -> MeshData.sandwich. Rebuild and push both after reopening Studio.
 - Side by side with Old Souls (frames stay in out/): town detail 480 -> 849 against his 885. Still different: his shadows are far deeper (24% near black, ours 2%).
 - Before and after sheet sent. Since then: deeper light in the square, boy shown from frame 0, plaid shirt for the boy, plan rows rewritten (hood, Ray's direction). overlap, shot_mix (part) and zfight (both sets) run on these files; tech_check still FAIL (needs its own change).
+- Fourth plan review FAIL (50/100; judged parts 45/70). Fixed since: jawless hood for the boy (`studio/hood.py`, MeshData.hood, `Suit.hood`), costume size on the boy (.82), s9 and s10 restaged, printed notes, s4 arms moved out, 42 rows now (s25 and s26 merged). Fifth review running. `plan_yes` stays empty until it passes.

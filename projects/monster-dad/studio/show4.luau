@@ -22,10 +22,10 @@ local function face(m, look) return CFrame.lookAt(m, look) end
 function O.pose(n, t) local g = R.g local X, m, b, cart = g.X, g.Monster, g.Bolt, g.Cart none(X) R.at(m, AWAY) R.at(b, AWAY) cart:PivotTo(AWAY)
 	if n == "s4" then      -- it stomps down the square at us and kicks the fruit cart over at 0.62
 		local u = t / 1.14 local bob, roll = stomp(m, t, 1) local k = math.clamp((t - .5) / .24, 0, 1) if t > .5 then R.j(m, "RL", 74 * sin(k * pi), 0) end
-		R.at(m, G * CF(1.7 - 1.3 * u, 3 + bob, 9.5 - 6 * u) * A(0, rad(-4), 0) * A(rad(-7), 0, rad(roll)))  R.j(m, "NK", 6, 9 * sin(t * 8))
+		R.at(m, G * CF(1.7 - 1.3 * u, 3 + bob, 7.5 - 6.4 * u) * A(0, rad(-4), 0) * A(rad(-7), 0, rad(roll)))  R.j(m, "NK", 6, 9 * sin(t * 8))
 		local f = R.out(.62, 1.05, t) cart:PivotTo(G * CF(-4.7 - 1.2 * f, .2 * sin(f * pi) * 5, 3.4 + .3 * f) * A(0, rad(168), rad(-78 * f)))
 		for i = 1, 16 do local q = t - .62 - (i % 4) * .015 if q > 0 then local vx, vz, vy = -3 + (i * 2.7) % 9, -5 - (i * 1.9) % 8, 7 + (i * 3.1) % 6 local y = 3.4 + vy * q - 19 * q * q X["Orange" .. i].CFrame = G * CF(-4 + (vx + 2) * q, math.max(.32, y), 3 + vz * q) end end
-		local L = { { 3.6, -8 }, { 6.4, -.6 }, { -3.2, -8.4 }, { 5.6, -3.4 }, { -6.6, -2.6 }, { 6.5, 2 }, { 7.6, 5 }, { -7.4, 7 }, { -8.6, 3 }, { 8.4, 9 } } for i = 1, 10 do local q = L[i] cheer(g["P" .. i], i, q[1], q[2], i <= 5 and 180 or (q[1] > 0 and 90 or -90), t, i <= 5 and .15 + .85 * R.sm(.55, .75, t) or 1, "shock") end hide(g, 11, 16)
+		local L = { { 4.7, -7.4 }, { 6.4, -.6 }, { -4.3, -7.8 }, { 5.6, -3.4 }, { -6.6, -2.6 }, { 6.5, 2 }, { 7.6, 5 }, { -7.4, 7 }, { -8.6, 3 }, { 8.4, 9 } } for i = 1, 10 do local q = L[i] cheer(g["P" .. i], i, q[1], q[2], i <= 5 and 180 or (q[1] > 0 and 90 or -90), t, i <= 5 and .15 + .85 * R.sm(.55, .75, t) or 1, "shock") end hide(g, 11, 16)
 		local sh = t > .62 and .12 * math.exp(-7 * (t - .62)) * sin(t * 70) or 0 R.cam((G * CF(.4, 2.9 + sh, -16.5 + 1.6 * u)).Position, (G * CF(.2, 6.6 + sh, 6)).Position, 58, 0)
 	elseif n == "s5" then      -- rears up and roars; on the hill beside its horn two round eyes rise, blink, duck
 		local up = R.out(0, .24, t) local sk = t > .2 and sin(t * 62) * 1.6 or 0 stand(m, 1, 0, -4, 1, .1 * up) m.HumanoidRootPart.CFrame *= A(rad(9 * up + sk * .5), 0, rad(sk)) R.j(m, "RA", 128 * up + sk * 2, 34 * up) R.j(m, "LA", 128 * up - sk * 2, 34 * up) R.j(m, "RL", 9 * up, 12) R.j(m, "LL", -8 * up, 12) R.j(m, "NK", 13 * up + sk, 7 * sin(t * 9))
