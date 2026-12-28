@@ -1,7 +1,7 @@
 # Candles: state
 
 **FINAL in the making (2026-12-28).** His yes to draft 5: "No. I need it at full quality so we can get started on something else." (`gates.json` v2_yes). The final is his STOP 4.
-Draft 5 is `out/candles/draft5` (keep the frames). First fix s27 (tissue passes through the candle), s19 (cover not held), s24 and s25 (no torch light on the cake), s28 (candle beside the palm), s36 (push too fast); see [the review](reviews/2026-12-28%201333%20Candles%20draft.md). Then the checks, a review and the final with `--tiles`, frames 0 to 1256.
+**14:17: the final records into `out/candles/final/raw` (`studio_rec.py ... --tiles --from 0 --to 1256`, REC_POLISH=0), then `studio/finish_final.sh final "Candles.mp4"`, a last review and STOP 4.** Reviews after draft 5: draft 6 FAIL 72 (tissue flew off the hand), draft 7 PASS 80. After the recording, two small ranges to redo: s22 (light jumps at 647) and s28 start (his face resets at 867). Draft 5 is `out/candles/draft5` (keep the frames). First fix s27 (tissue passes through the candle), s19 (cover not held), s24 and s25 (no torch light on the cake), s28 (candle beside the palm), s36 (push too fast); see [the review](reviews/2026-12-28%201333%20Candles%20draft.md). Then the checks, a review and the final with `--tiles`, frames 0 to 1256.
 
 **Opening built (2026-12-27, zaiyh: "Ok now finish it"):** dining room (tea) and the Baker's street, the whole cast, the boy's grin, unsure and puffed faces, and shots s1 to s14, which are the first clip (13.3 s).
 Rebuild order: `push_glb.py` ca_ props into `CA_Props`, `scripts/roblox/push_anims.py`, `studio/cast.luau`, `studio/build_sets.py dining street`, `zfight_fix.py` with ZF_ROOT=SET_DINING then SET_STREET, `studio/mkshots.py`.

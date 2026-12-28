@@ -345,3 +345,8 @@
 2026-12-28 14:04:48 zfight PASS projects/candles | set SET_KITCHEN: zfight_scan: 225 block parts under SET_KITCHEN, 0 same-plane overlapping pairs that look different and lie open (+ 2 covered and 2 buried or small undersides, not listed)
 2026-12-28 14:04:49 zfight PASS projects/candles | set SET_DINING: zfight_scan: 422 block parts under SET_DINING, 0 same-plane overlapping pairs that look different and lie open (+ 18 covered and 0 buried or small undersides, not listed)
 2026-12-28 14:04:50 zfight PASS projects/candles | set SET_STREET: zfight_scan: 884 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)
+2026-12-28 14:11:40 video_check PASS out/candles/draft7/graded --cuts projects/candles/studio/cuts_motion.txt | 
+2026-12-28 14:12:25 look_check PASS out/candles/draft7/graded | blown 0.00%
+2026-12-28 14:12:25 sound_match PASS out/candles/draft7/Candles draft.mp4 | Candles draft.mp4
+2026-12-28 14:12:26 phone_mix PASS out/candles/v1/stem | 1 sections
+2026-12-28 14:16:07 review PASS projects/candles|Candles draft.mp4 | score 80, 0 critical, 0 major, 7 minor
