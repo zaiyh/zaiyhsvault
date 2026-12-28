@@ -1,14 +1,14 @@
-"""Candles: graded frames of the first scene + voice + effects -> a clip. No music (its licence is not written down yet).
+"""Candles: graded frames of the first scene + voice + effects + the song -> a clip. Song: the upbeat One More Second song, as in Class Photo (zaiyh 2026-12-28: "Use the same music as the last video"; his right to use it: 2026-12-27).
 usage: clip.py <graded dir> <out.mp4>     frame n is n / 30 s, the voice's own clock; "sound" as the only argument makes just the wav"""
 import glob, json, os, subprocess, sys, wave
 import numpy as np, imageio_ffmpeg
 O = "out/candles/v1/"; os.makedirs(O, exist_ok=True); FF = imageio_ffmpeg.get_ffmpeg_exe(); END = float(os.environ.get("CLIP_END", 13.3))
-cues = [c for c in json.load(open("projects/candles/sounds.json")) if c["t"] < END - .3 and c["type"] != "bed" and abs(c["t"] - 7.647) > .01]   # 7.647 was Gran sitting down: she stands in this staging
+cues = [c for c in json.load(open("projects/candles/sounds.json")) if c["t"] < END - .3 and abs(c["t"] - 7.647) > .01]   # 7.647 was Gran sitting down: she stands in this staging
 json.dump(cues, open(O + "sounds.json", "w"))
-subprocess.run([sys.executable, "scripts/mix_audio.py", "audio/candles/narration.wav", "projects/candles/words.json", O + "all.wav", "--sounds", O + "sounds.json", "--stems", O + "stem"] + (["--tail", "%.3f" % (END - 39.491)] if END > 40 else []), check=True)
+subprocess.run([sys.executable, "scripts/mix_audio.py", "audio/candles/narration.wav", "projects/candles/words.json", O + "all.wav", "--music", "audio/one-more-second/music_upbeat_beginning.m4a", "--bed-db", os.environ.get("BED", "5"), "--sounds", O + "sounds.json", "--stems", O + "stem"] + (["--tail", "%.3f" % (END - 39.491)] if END > 40 else []), check=True)
 def load(n):
     w = wave.open(O + n); assert w.getsampwidth() == 2; return w.getframerate(), np.frombuffer(w.readframes(int(END * w.getframerate())), np.int16).reshape(-1, w.getnchannels()).astype(np.float32)
-sr, x = load("stem_voice.wav"); x = x + load("stem_fx.wav")[1]; ch = x.shape[1]; f = int(.12 * sr); x[-f:] *= np.linspace(1, 0, f)[:, None]; x *= min(1, 19500 / abs(x).max())   # stems: leaves out the made-up music pad
+sr, x = load("stem_voice.wav"); x = x + load("stem_fx.wav")[1] + load("stem_music.wav")[1]; ch = x.shape[1]; f = int(.12 * sr); x[-f:] *= np.linspace(1, 0, f)[:, None]; x *= min(1, 19500 / abs(x).max())
 with wave.open(O + "clip.wav", "wb") as v: v.setnchannels(ch); v.setsampwidth(2); v.setframerate(sr); v.writeframes(x.astype(np.int16).tobytes())
 print("sound %.2f s, peak %.2f" % (len(x) / sr, abs(x).max() / 32768))
 if sys.argv[1] != "sound":

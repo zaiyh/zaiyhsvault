@@ -59,7 +59,7 @@ stub lands clear of MUM; no shop bell.
 Nothing in an approved row was changed for these; each change goes to zaiyh first.
 
 **Missing for V2:**
-- Song licence: none written down. V2 says no licence, no use. It is the One More Second opening song, whose rights are still an open question for zaiyh.
+- Song: zaiyh 2026-12-28, "Use the same music as the last video" = the upbeat One More Second song, as in Class Photo; his right to use it: 2026-12-27 "Yes I have the right". In `studio/clip.py`.
 
 **Hard shots, first reading of the plan (each needs one of the six stagings of `physical-contact`):** s23 both arms lift the lid; s35 the stub let go and falling; s19 lifting the glass
 cover; s11 carrying the cake at the lens; s1 the cake set down; s15 the whole room jumping; s5 two people carrying one cake.
