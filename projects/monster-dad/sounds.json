@@ -1,0 +1,143 @@
+[
+ {
+  "type": "lantern_creak",
+  "t": 0.25,
+  "gain": -6.0,
+  "len": 0.5,
+  "fade": 0.2
+ },
+ {
+  "type": "lantern_creak",
+  "t": 0.95,
+  "gain": -6.0,
+  "len": 0.4,
+  "fade": 0.2
+ },
+ {
+  "type": "pop",
+  "t": 1.42,
+  "gain": 0.0
+ },
+ {
+  "type": "book_thud",
+  "t": 1.851,
+  "gain": -6.0
+ },
+ {
+  "type": "town_crowd",
+  "t": 4.833,
+  "gain": -6.0,
+  "dur": 4.7
+ },
+ {
+  "type": "thud_pile",
+  "t": 4.883,
+  "gain": -4.0,
+  "len": 0.4,
+  "fade": 0.2
+ },
+ {
+  "type": "thud_pile",
+  "t": 5.233,
+  "gain": -4.0,
+  "len": 0.4,
+  "fade": 0.2
+ },
+ {
+  "type": "wood_collapse",
+  "t": 5.453,
+  "gain": -2.0,
+  "len": 0.8,
+  "fade": 0.3
+ },
+ {
+  "type": "crowd_panic",
+  "t": 5.967,
+  "gain": -2.0,
+  "len": 0.95,
+  "fade": 0.3
+ },
+ {
+  "type": "whoosh_quick",
+  "t": 7.38,
+  "gain": -6.0
+ },
+ {
+  "type": "boom_deep",
+  "t": 7.5,
+  "gain": 0.0,
+  "len": 0.7,
+  "fade": 0.4
+ },
+ {
+  "type": "crowd_cheer",
+  "t": 8.133,
+  "gain": 0.0,
+  "len": 1.967,
+  "fade": 0.4
+ },
+ {
+  "type": "money",
+  "t": 8.733,
+  "gain": -6.0
+ },
+ {
+  "type": "chomp",
+  "t": 10.26,
+  "gain": -2.0
+ },
+ {
+  "type": "chomp",
+  "t": 10.5,
+  "gain": -4.0
+ },
+ {
+  "type": "page_turn",
+  "t": 11.287,
+  "gain": -8.0,
+  "len": 0.16,
+  "fade": 0.05
+ },
+ {
+  "type": "page_turn",
+  "t": 11.467,
+  "gain": -12.0,
+  "len": 0.16,
+  "fade": 0.05
+ },
+ {
+  "type": "page_turn",
+  "t": 11.647,
+  "gain": -12.0,
+  "len": 0.16,
+  "fade": 0.05
+ },
+ {
+  "type": "page_turn",
+  "t": 11.827,
+  "gain": -12.0,
+  "len": 0.16,
+  "fade": 0.05
+ },
+ {
+  "type": "page_turn",
+  "t": 12.007,
+  "gain": -12.0,
+  "len": 0.16,
+  "fade": 0.05
+ },
+ {
+  "type": "page_turn",
+  "t": 12.187,
+  "gain": -12.0,
+  "len": 0.16,
+  "fade": 0.05
+ },
+ {
+  "type": "page_turn",
+  "t": 12.367,
+  "gain": -12.0,
+  "len": 0.16,
+  "fade": 0.05
+ }
+]
