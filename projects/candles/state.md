@@ -1,7 +1,7 @@
 # Candles: state
 
-**FINAL SENT, waiting for STOP 4 (2026-12-28 about 16:15).** `out/candles/final/Candles.mp4` (1256 frames, 41.87 s): every check PASS, approved_check FAILs only on the six changes he approved; review PASS 80 (first final FAIL 74: stubs hung in the missing slice; kept in `out/candles/final1`). His yes goes into `v3_yes`. Never delete frames before it. Uploading is a separate yes.
-**How the final was made:** all frames with `--tiles`, then ranges finA-finF re-recorded and copied over `raw`, then `studio/finish_final.sh final "Candles.mp4"`.
+**FINISHED 2026-12-28.** zaiyh: "Yes, candles are finished." Phone copy and thumbnail in `renders/candles/`; full-quality file `out/candles/final/Candles.mp4` on this PC.
+Next: nothing to make. Uploading needs its own yes. Thumbnail is made by `thumb.py`.
 
 **Opening built (2026-12-27, zaiyh: "Ok now finish it"):** dining room (tea) and the Baker's street, the whole cast, the boy's grin, unsure and puffed faces, and shots s1 to s14, which are the first clip (13.3 s).
 Rebuild order: `push_glb.py` ca_ props into `CA_Props`, `scripts/roblox/push_anims.py`, `studio/cast.luau`, `studio/build_sets.py dining street`, `zfight_fix.py` with ZF_ROOT=SET_DINING then SET_STREET, `studio/mkshots.py`.

@@ -31,7 +31,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - **Class Photo** (`projects/class-photo`): final approved 2026-12-27, not uploaded. Song rights confirmed by zaiyh. Thumbnail approved. Title confirmed. Waits for: upload. [[projects/class-photo/state|State]].
 - **Memory Shop** (`projects/memory-shop`): final approved 2026-12-27; title 1 and thumbnail A picked, not uploaded; song rights not confirmed. [[projects/memory-shop/state|State]].
 - **Raffle** (`projects/raffle`): plan approved, waits for Studio. [[projects/raffle/state|State]].
-- **Candles** (`projects/candles`): story approved, waits for Studio. [[projects/candles/state|State]].
+- **Candles** (`projects/candles`): finished 2026-12-28, not uploaded. [[projects/candles/state|State]].
 - **Blue Door** (`projects/blue-door`): waits for zaiyh's note on the script. Do not rework it without the note.
 - Spare script ideas: [[workflow/story-ideas-2026-12-26|ideas]].
 - **New video, under 50 s (2026-12-28):** three scripts sent, waits for zaiyh to pick: [[workflow/story-ideas-2026-12-28|scripts]].
