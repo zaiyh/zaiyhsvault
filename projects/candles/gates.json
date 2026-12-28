@@ -4,7 +4,7 @@
  "voice_yes": "voice_check PASS 2026-12-26 (39.5 s, 193 wpm, median pause 0.29 s, 0 clipped); zaiyh handed voice over 2026-12-14",
  "look_stills": "take 14, all six opened at full size 2026-12-28: Still 1 bakery street, Still 2 party room, Still 3 the boy, Still 4 the baker, Still 5 Mum, Still 6 kitchen and candle light",
  "v1_yes": "zaiyh 2026-12-28: \"Yes, start the full draft\", answering \"Is this first clip a yes, or what should I change?\" (take 14, reviewer PASS 80; told before the yes: small faults listed, sound not heard, no music, the yes locks characters, party room, bakery street and look)",
- "storyboard_sent": "",
+ "storyboard_sent": "2026-12-28 11:20: renders/candles/Candles storyboard.jpg, all 35 shots, sent as test stills before the reviewer's answer; no reply needed",
  "reviewer_run": "",
  "v3_yes": "",
  "plan_change_1": "zaiyh 2026-12-26: \"Ok\", answering \"Are you OK with both changes, and should I start the rough timed versions?\" (s11 and s13: Mum carries the cake at belt height, not held high)",
@@ -23,6 +23,7 @@
   "Still 4 the baker.jpg": "f0288 at full size: sad brows and moustache read; the apron is a large plain area.",
   "Still 5 Mum.jpg": "f0398 at full size: calm smile, icing on her cuff, everything orange.",
   "Still 6 kitchen and candle light.jpg": "f0359 at full size: her face glows, the box open behind; the boy's back is a big dark shape, a hair tip shows in his crown.",
-  "Beside Old Souls.jpg": "four of ours over four reference party frames, looked at whole."
+  "Beside Old Souls.jpg": "four of ours over four reference party frames, looked at whole.",
+  "Candles storyboard.jpg": "2026-12-28: whole board looked at, 35 middle frames at 270 px wide, first and last frames looked at on pages. Test stills, NOT reviewed yet (reviewer is looking at the same stills). Known: the boy is small in 18 and 36, 21 and 22 are mostly box, movement not judged."
  }
 }

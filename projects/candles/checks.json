@@ -1,17 +1,17 @@
 {
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798473344.7116787,
-  "at": "2026-12-28 10:55:44",
+  "unix": 1798474139.8971345,
+  "at": "2026-12-28 11:08:59",
   "target": "projects/candles/studio/CAShots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "shot_mix": {
-  "result": "FAIL",
-  "unix": 1798473304.4830132,
-  "at": "2026-12-28 10:55:04",
+  "result": "PASS",
+  "unix": 1798473937.1415606,
+  "at": "2026-12-28 11:05:37",
   "target": "projects/candles/shots.md",
-  "summary": "W9 F57 M34 C0 I0, 4 closer"
+  "summary": "W20 F46 M34 C0 I0, 0 closer"
  },
  "zfight": {
   "result": "PASS",
@@ -22,8 +22,8 @@
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798473179.1207664,
-  "at": "2026-12-28 10:52:59",
+  "unix": 1798473941.8284316,
+  "at": "2026-12-28 11:05:41",
   "target": "",
   "summary": "tech_check: 35 shots, 15 actors, 0 images (0 warned), 0 faults"
  },

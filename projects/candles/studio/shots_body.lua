@@ -202,8 +202,8 @@ shot("s16 blew out", "tea", "Boy", function(t, u, d, T)                         
   confetti(16, t + 0.9, -4, 4, 2, 8, 9.6); return lens({ 2.0, -5.0, 5.3 }, { 0.05, 2.4, 4.15 }, 44, 0.18, u, T)
 end)
 shot("s17 every single one", "tea", "Mum", function(t, u, d, T)                      -- INSERT: the flames go out right to left; Mum's face goes dark with them, the smile a second too long
-  local w = clamp((t - 0.02) / 0.66); room(lerp(0.5, 0.3, w), C(lerp(92, 58, w), lerp(62, 56, w), lerp(42, 54, w))); lamp(-1.6, -1.6, 5.2, 0.34, 8, C(210, 190, 170), "Boy lamp"); local n = 0
-  cake("forty", "forty", 0, -0.2, 2.02, T, { glow = 1.8 * (1 - w), range = 9, col = C(255, 146, 80), wind = 30, lit = function(i, p) local o = 0.04 + 0.6 * (0.95 - p[1]) / 1.9; if t > o and i % 2 == 0 then n += 1; smoke("a" .. i .. "_", p[1], -0.2 + p[2], 2.02 + p[3] + 0.5, t - o + 0.05, T + i, 4) end; return t <= o end })
+  local w = clamp((t - 0.02) / 0.66); room(lerp(0.5, 0.38, w), C(lerp(92, 76, w), lerp(62, 70, w), lerp(42, 66, w))); lamp(-1.6, -1.6, 5.2, 0.34, 8, C(210, 190, 170), "Boy lamp"); local n = 0
+  cake("forty", "forty", 0, -0.2, 2.02, T, { glow = 1.8 * (1 - w), range = 9, col = C(255, 146, 80), wind = 30, lit = function(i, p) local o = 0.04 + 0.6 * (0.95 - p[1]) / 1.9; if t > o and i % 2 == 0 then n += 1; smoke("a" .. i .. "_", p[1], -0.2 + p[2], 2.02 + p[3] + 0.5, t - o + 0.05, T + i, 4, 0.5) end; return t <= o end })
   chairs(true); away(DIN.Step, true); face(put(rig("Mum"), 1.5, 3.4, 0, 204, { RA = { 34, -18 }, LA = { 34, -18 }, HU = -8, BF = 6 }), t < 0.66 and "Mom_happy" or "Mom_low"); face(put(rig("N2"), 4.2, 7.4, 0, 212, { RA = { 60, -16 }, LA = { 60, -16 } }), "Husband_glad")
   return lens({ -2.1, -5.4, 4.5 }, { 0.5, 1.4, 3.7 }, 42, 0.15, u, T)
 end)
@@ -218,7 +218,7 @@ shot("s19 another slice", "night", PJ, function(t, u, d, T)                     
   torch(W(-5.75, 2.9, 2.16), W(-7.0 + 0.5 * S_(t, 1.1) * math.exp(-t), 4.8, 2.7), 3.6, 74); nlamp(-5.8, 2.2, 4.4, 1.7, 8, C(255, 214, 160), "Boy lamp"); return lens({ -4.7, -1.9, 4.3 }, { -7.15, 4.8, 3.45 }, 47, 0.12, u, T)
 end)
 shot("s20 a second cake", "night", PJ, function(t, u, d, T)                          -- FULL: he swings round after the beam and hops up onto the step: the white box
-  kitchen(T); local a = ease((t + 0.08) / 0.62); local b = rig(PJ); local x, y = lerp(-3.6, -0.25, a), lerp(3.9, 2.95, a); local z = 1.2 * ease((a - 0.45) / 0.4) + 0.5 * math.sin(math.pi * clamp((a - 0.3) / 0.7)); put(b, x, y, z, lerp(120, 178, a), stride(b, 3.4 * a, 0.7, 1 - ease((a - 0.75) / 0.25), { RA = { 62, 0 }, LA = { 30, 20 }, HU = -6 * a, BF = 6 })); face(b, "Boy_puzzled")
+  kitchen(T); local a = ease((t + 0.08) / 0.62); local b = rig(PJ); local x, y = lerp(-3.0, -0.25, a), lerp(3.3, 2.95, a); local z = 0.7 + 0.5 * ease((a - 0.3) / 0.5) + 0.5 * math.sin(math.pi * clamp((a - 0.3) / 0.7)); put(b, x, y, z, lerp(120, 178, a), stride(b, 3.4 * a, 0.7, 1 - ease((a - 0.75) / 0.25), { RA = { 62, 0 }, LA = { 30, 20 }, HU = -6 * a, BF = 6 })); face(b, "Boy_puzzled")
   grip(b, "R", W(lerp(-4.4, 0.2, ease(t / 0.45)), -0.6, lerp(1.2, 3.2, a)), 5.5); nlamp(x + 0.9, y - 2.6, z + 4.0, 1.0, 6, C(255, 214, 160), "Boy lamp"); nlamp(1.6, -3.2, 4.4, 0.9 * ease((t - 0.25) / 0.2), 6, C(255, 224, 180), "Box lamp")
   for i = 0, 3 do tpart("dish" .. i, V(0.07, 1.2, 1.2), C(236, 230, 214):Lerp(C(196, 80, 66), i % 2 * 0.5), at3(1.95, -0.95, 2.05 + i * 0.09) * CFrame.Angles(0, 0, rad(90)), nil, Enum.PartType.Cylinder) end; return lens({ 2.6, -8.6, 4.5 }, { -0.35, 1.6, 3.7 }, 48, 0.15, u, T)
 end)
@@ -243,13 +243,13 @@ shot("s24 little holes", "night", PJ, function(t, u, d, T)                      
   return lens({ -0.5, -4.5, 4.35 }, { 0.1, 0.1, 3.0 }, 39, 0.12, u, T)
 end)
 shot("s25 counted twice", "night", PJ, function(t, u, d, T)                          -- MEDIUM: he counts right round one way; a jump on 'twice'; faster back the other way
-  kitchen(T, { box = false }); hers("hersnight", 0, 0, 2.02, T, { out = true, glow = 0, sink = true }); tissue(at3(0, 0, TOP)); local x = t < 0.552 and key(t, { 0, -0.95, 0.5, 0.75 }) or key(t, { 0.552, 0.95, 1.05, -0.95, 1.47, -0.3 }); local b = rig(PJ)
+  kitchen(T, { box = false }); hers("hersnight", 0, 0, 2.02, T, { out = true, glow = 0, sink = true }); tissue(at3(0, 0, TOP)); local x = t < 0.552 and key(t, { 0, -0.6, 0.5, 0.65 }) or key(t, { 0.552, 0.7, 1.05, -0.6, 1.47, -0.2 }); local b = rig(PJ)
   put(b, 0.75 * x, 2.6, 1.05, 180, { BF = 18, HU = -6, BS = -13 * x, HT = 12 * x, RA = { 66, -6 + 6 * x }, LA = { 40, 10 } }); face(b, math.floor(t * 8) % 2 == 0 and "Boy_count_a" or "Boy_count_b"); grip(b, "R", W(0.7 * x, -0.5, 2.75), 3.0, 60); nlamp(1.5 * x, -2.1, 4.0, 0.9, 5, C(255, 214, 160), "Box lamp"); nlamp(0.75 * x + 0.5, -0.6, 5.2, 0.7, 5, C(255, 214, 160), "Boy lamp")
   return lens({ -0.9, -5.2, 4.9 }, { 0, 1.8, 3.85 }, 43, 0.17, u, T)
 end)
 shot("s26 forty-one", "night", PJ, function(t, u, d, T)                              -- CLOSE from the side: he rocks back; his own cake, full of yellow stubs, comes out behind his head
-  kitchen(T, { cover = false, box = false }); bit("cover", "ca_cover", KZ, at3(-9.6, 1.0, 0)); local a = ease(t / 0.42); local b = rig(PJ); put(b, 0.1, 2.5 + 0.35 * a, 1.05, 122, { BF = lerp(16, -9, a), HU = lerp(-10, 4, a), HT = 6, RA = { 30, 6 }, LA = { 30, 6 } }); face(b, t < 0.36 and "Boy_count_b" or "Boy_shock")
-  nlamp(-5.4, 2.4, 4.6, 3.2, 6, C(255, 214, 150), "Box lamp"); nlamp(2.4, 1.1, 4.2 + 0.05 * S_(t, 6), 1.05, 5, C(255, 214, 160), "Boy lamp"); return lens({ 4.4, -0.2, 5.2 }, { 0.1, 2.2, 4.0 }, 45, 0.12, u, T)
+  kitchen(T, { cover = false, box = false }); bit("cover", "ca_cover", KZ, at3(-9.6, 1.0, 0)); local a = ease(t / 0.42); local b = rig(PJ); put(b, 0.1, 2.5 + 0.35 * a, 1.05, 122, { BF = lerp(16, -9, a), HU = lerp(-10, 4, a), HT = 6, RA = { 8, 2 }, LA = { 8, 2 } }); face(b, t < 0.36 and "Boy_count_b" or "Boy_shock")
+  nlamp(-5.4, 2.4, 4.6, 3.2, 6, C(255, 214, 150), "Box lamp"); nlamp(2.4, 1.1, 4.2 + 0.05 * S_(t, 6), 1.05, 5, C(255, 214, 160), "Boy lamp"); return lens({ 4.9, -0.3, 5.2 }, { 0.1, 2.12, 4.0 }, 47, 0.08, u, T)
 end)
 shot("s27 in the middle", "night", PJ, function(t, u, d, T)                          -- INSERT: his arm brushes the twist of tissue off the top: something thin and blue
   kitchen(T, { box = false }); local g = clamp((t - 0.38) / 0.62); hers("hersnight", 0, 0, 2.02, T, { out = true, glow = 0, sink = g <= 0.03 }); local go = out(g); tissue(at3(1.35 * go, 0.1, TOP + 0.75 * math.sin(math.pi * 0.6 * go)) * CFrame.Angles(0, 1.5 * go, rad(-70 * go)))
@@ -277,7 +277,7 @@ end)
 shot("s30 all sang", "morning", "Gran", function(t, u, d, T)                         -- FULL along the row: everyone sings with wet eyes; the boy, nearest, does not
   day(T, { south = -2.0, x = -0.4, y = 3.3, c = { wind = 10 * S_(t, 0.9) } }); chairs(true); local sw = 5 * S_(t, 0.65); face(put(rig("Mum"), 0.75, 5.0, 0, 250, { RA = { 30, -16 }, LA = { 30, -16 } }), "Mom_happy"); local function sing(n, x, y, fc, f, ph, o) face(put(rig(n), x, y, 0, fc, with({ BS = sw, HU = 8 + 5 * S_(t, 1.3, ph), RA = { 34, -20 }, LA = { 34, -20 } }, o or {})), f) end
   sing("Baker", -5.2, 2.0, 82, "Baker_sing", 0, { RA = { 28, -14 }, LA = { 28, -14 } }); sing("Gran", -4.7, 4.3, 92, "Kemp_sing", 0.3, { RA = { 40, 14 }, LA = { 40, -18 } }); sing("N2", -6.8, 5.6, 98, "Husband_sing", 0.6); sing("F1", -3.0, 5.7, 110, "Pal_sing", 0.2); sing("F2", -6.6, 0.6, 78, "Kit_sing", 0.5)
-  face(put(rig(GOWN), -3.3, 1.75, 0, 84, { HU = -10, RA = { 4, 2 }, LA = { 4, 2 } }), "Boy_lost"); return lens({ 3.6, 2.6, 5.5 }, { -4.2, 2.9, 3.3 }, 54, 0.12, u, T)
+  face(put(rig(GOWN), -3.3, 1.75, 0, 84, { HU = 2, RA = { 4, 2 }, LA = { 4, 2 } }), "Boy_lost"); return lens({ 3.6, 2.6, 5.5 }, { -4.2, 2.9, 3.3 }, 54, 0.12, u, T)
 end)
 shot("s31 her wish", "morning", "Mum", function(t, u, d, T)                          -- MEDIUM: eyes shut, she leans over the table and blows out the blue candle
   local bl = t > 0.42; day(T, { c = { wind = t > 0.28 and 60 or 0, out = bl, glow = bl and 0 or 0.8 } }); local le = ease((t + 0.1) / 0.42); face(put(rig("Mum"), 0.45, 3.4, 0, 188, { BF = lerp(6, 21, le), HU = 6, RA = { 36, 4 }, LA = { 36, 4 } }), "Mom_wish"); if bl then smoke("w", 0, -0.2, 2.02 + 1.1 + 0.55, t - 0.42, T, 7) end
