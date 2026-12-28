@@ -1,44 +1,44 @@
 {
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798478982.931201,
-  "at": "2026-12-28 12:29:42",
+  "unix": 1798480592.9923756,
+  "at": "2026-12-28 12:56:32",
   "target": "projects/candles/studio/CAShots.lua",
   "summary": "0 LENS shots, 0 to fix"
  },
  "shot_mix": {
   "result": "PASS",
-  "unix": 1798478944.9677067,
-  "at": "2026-12-28 12:29:04",
+  "unix": 1798480602.2065587,
+  "at": "2026-12-28 12:56:42",
   "target": "projects/candles/shots.md",
   "summary": "W20 F51 M29 C0 I0, 0 closer"
  },
  "zfight": {
   "result": "PASS",
-  "unix": 1798478991.1767042,
-  "at": "2026-12-28 12:29:51",
+  "unix": 1798480605.4415748,
+  "at": "2026-12-28 12:56:45",
   "target": "projects/candles",
   "summary": "set SET_STREET: zfight_scan: 884 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798478987.869458,
-  "at": "2026-12-28 12:29:47",
+  "unix": 1798480597.7312756,
+  "at": "2026-12-28 12:56:37",
   "target": "",
   "summary": "tech_check: 35 shots, 15 actors, 0 images (0 warned), 0 faults"
  },
  "video_check": {
-  "result": "FAIL",
-  "unix": 1798478280.80747,
-  "at": "2026-12-28 12:18:00",
-  "target": "out/candles/draft1/graded --cuts projects/candles/studio/cuts.txt",
+  "result": "PASS",
+  "unix": 1798481255.9574974,
+  "at": "2026-12-28 13:07:35",
+  "target": "out/candles/draft3/graded --cuts projects/candles/studio/cuts_motion.txt",
   "summary": ""
  },
  "look_check": {
-  "result": "FAIL",
-  "unix": 1798478338.4360626,
-  "at": "2026-12-28 12:18:58",
-  "target": "out/candles/draft1/graded",
+  "result": "PASS",
+  "unix": 1798481241.0798929,
+  "at": "2026-12-28 13:07:21",
+  "target": "out/candles/draft3/graded",
   "summary": "blown 0.00%"
  },
  "review": {
@@ -57,8 +57,8 @@
  },
  "phone_mix": {
   "result": "PASS",
-  "unix": 1798478565.2253165,
-  "at": "2026-12-28 12:22:45",
+  "unix": 1798481281.5799718,
+  "at": "2026-12-28 13:08:01",
   "target": "out/candles/v1/stem",
   "summary": "1 sections"
  }

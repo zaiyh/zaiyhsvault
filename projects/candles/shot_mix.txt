@@ -31,6 +31,6 @@ s30 0.79 waist
 s31 0.75 full
 s32 1.54 waist
 s33 1.17 waist
-s34 0.86 waist
+s34 0.82 waist
 s35 1.18 waist
 s36 0.34 wide
