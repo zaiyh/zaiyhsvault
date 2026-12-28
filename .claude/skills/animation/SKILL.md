@@ -6,7 +6,7 @@ description: Acts and animates Roblox R6 characters for story videos - thought b
 # Animation and acting
 
 **Job:** a viewer with the sound off knows what the person noticed, felt and did.
-**Works with:** `physical-contact` for anything touched, `characters` for faces.
+**Works with:** `scene-match` (the norm: act from code, beside the reference), `physical-contact` for anything touched, `characters` for faces.
 
 ## Principles
 1. **Notice, think, act, react.** Eyes first, then head, then body, then the action, then what it cost.

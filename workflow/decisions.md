@@ -4,7 +4,12 @@ Carried over from the full history on 2026-12-26. These stand until zaiyh change
 Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = old-souls-numbers, RM = recurring-mistakes, all under
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
-**Newest (2026-12-26)**
+**Newest (2026-12-28)**
+- **Scene match is the norm** for animating, building and lighting (`scene-match` skill, `library/scene-match/`). "this is the best thing you've done by far"; "this
+  needs to affect the main or whatever I'm currently using in the vault to animate with. This needs to be in there and the new norm." From a 4 s practice clip:
+  the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
+
+**2026-12-26 and 27**
 - V2 replaces the old workflow and is the only one; old files are archived, not deleted.
 - "if it kept giving us issues that means it needs to be replaced in the new workflow". Keep only what finished work proves.
 - Switching V2 on: "Yes it's a ok".

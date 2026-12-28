@@ -1,0 +1,10 @@
+{
+  "reference": "reference videos/old-souls.mp4",
+  "shots": [
+    {"shot": "dive",  "frames": 57, "ref_start": 101},
+    {"shot": "laugh", "frames": 40, "ref_start": 158},
+    {"shot": "jump",  "frames": 24, "ref_start": 271}
+  ],
+  "stills": [["dive", 3], ["dive", 49], ["laugh", 22], ["jump", 3], ["jump", 12], ["jump", 21]],
+  "faces": [["dive", 3, 180, 1010], ["dive", 17, 180, 1010], ["dive", 17, 600, 800], ["laugh", 18, 260, 760]]
+}

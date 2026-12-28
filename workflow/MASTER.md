@@ -3,6 +3,9 @@
 zaiyh directs. Claude does the work and finds its own mistakes. If another file disagrees with this folder, this folder wins, except
 zaiyh's newest words, which always win. Quality is judged by looking at pictures and movement. Scripts only support that.
 
+**The norm since 2026-12-28 (zaiyh): every set, first clip, hard shot and lighting setup is made with the `scene-match` skill:** camera solved from the
+reference, built and lit beside it, compared side by side. It is how steps 2-5 below are done. Techniques only, never his sets or characters.
+
 ## The loop, every time
 1. **Aim.** Say in one line what the viewer must see, understand and feel.
 2. **Retrieve.** Load the skill for the job and open 2-4 matching entries in `library/references/index.md`. Look at the frames, not only the words.
@@ -30,7 +33,7 @@ zaiyh's newest words, which always win. Quality is judged by looking at pictures
 Read only the current stage file. 7 and 8 also run on each sample in 4, 5 and 6; they are not only a step at the end.
 
 ## Skills (load the one the job needs)
-story-craft, art-direction, set-building, materials, lighting, characters, animation, physical-contact, camera, vfx, edit-and-sound,
+**scene-match (the norm for stages 4-6)**, story-craft, art-direction, set-building, materials, lighting, characters, animation, physical-contact, camera, vfx, edit-and-sound,
 artistic-review.
 
 ## Approvals

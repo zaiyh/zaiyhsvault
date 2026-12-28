@@ -34,6 +34,8 @@ Distilled 2026-12-11 from github.com/laSenu/roblox-in-this-town (MIT); only the 
 - Reactions start 6-8 frames after the event; head first, body 3-6 frames later. Extras: random phase, smaller motion, never in sync.
 
 ## Faces
+- Newest (2026-12-28): a face on one flat card slides off a round head from a low or side lens. Drawn faces go on three plates on the head's curve: `R.faces` in
+  `library/scene-match/example/room.luau`. The card below is for picture faces seen from the front.
 - Sharp faces: an image on a card in front of the head, not a decal (decals render blocky):
 ```lua
 local card = Instance.new("Part"); card.Size = Vector3.new(1.25, 1.25, 0.05); card.Transparency = 1; card.CanCollide = false; card.Massless = true
@@ -394,3 +396,9 @@ PointLight in front left square edges on skin.
 - A held prop goes dark as it turns: a small shadowless light on the lens side. A gait starts and ends through its `k` weight, never by switching clips in one frame.
 - shot_mix.luau reads the build Studio loaded last: run overlap_check first after a rebuild.
 - Tiled recording smudges walls: the soft shading (ambient occlusion) of the last camera tilt stays on the next one for over a second, as a jagged dark patch. Waiting 0.4 s does not clear it. In the shot file's `M.tile`, look 85 degrees away for 4 renders, then at the tile (Candles s2, 2026-12-27).
+
+## Found 2026-12-28 (scene match test)
+- Blender mesh into Studio with no import: vertices as text, `AssetService:CreateEditableMesh`, `CreateMeshPartAsync` (`library/scene-match/`). 22 models in about 2 s. They vanish when the
+  place is closed, so the data stays in the place and is rebuilt. A StringValue holds under 200,000 characters.
+- After a clip preview, `Motor6D.Transform` can keep the old pose although it reads as zero, and code poses on C0 look wrong. New Motor6Ds and a new Animator fix it.
+- A Studio crash or crash save can store the place with test lighting on. Keep the place's own light in attributes, as `M.look` does, so it can go back.

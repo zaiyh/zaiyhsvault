@@ -25,6 +25,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - [[workflow/MASTER|The workflow]]: the one way a video is made. Old workflow: `archive/v1/`, history only.
 
 ## Right now
+- **New norm (2026-12-28): [[library/scene-match/README|scene match]]**, the way every new set, first clip and hard shot is animated, built and lit.
 - **The new workflow (V2) replaced the old one on 2026-12-26.** What is proven and what is not: [[workflow/proof|proof]].
 - **Class Photo** (`projects/class-photo`): final approved 2026-12-27, not uploaded. Song rights confirmed by zaiyh. Thumbnail approved. Title confirmed. Waits for: upload. [[projects/class-photo/state|State]].
 - **Memory Shop** (`projects/memory-shop`): final approved 2026-12-27; title 1 and thumbnail A picked, not uploaded; song rights not confirmed. [[projects/memory-shop/state|State]].
