@@ -4,6 +4,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 
 ## 2026-12-28, Candles, full draft (draft 5, 41.87 s)
 **zaiyh:** "It's good for now. Just make sure we have perfect quality. Exactly what I like, so I wouldn't put this in as a great video, but it's too late to finish now. We'll just start on a new project."
+I took that as "stop" and parked it; he corrected me: "No. I need it at full quality so we can get started on something else."
 **Wrong:** he did not name a shot. The draft passed every script and the reviewer at exactly the pass mark (80), and he does not call it a great video.
 **Cause:** not known yet, ask him before the next video's first clip. What we can see ourselves: held things do not sit in the hand (s19, s27, s28), the torch lights nothing (s24, s25), s36 closes in fast.
 **Change:** none made. A pass at 80 is not the same as what he likes: say so when sending.

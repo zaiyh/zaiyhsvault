@@ -1,7 +1,7 @@
 # Candles: state
 
-**PARKED 2026-12-28 at STOP 3.** zaiyh on draft 5: "It's good for now. Just make sure we have perfect quality. Exactly what I like, so I wouldn't put this in as a great video, but it's too late to finish now. We'll just start on a new project." This is NOT v2_yes: no final recording until he comes back to it.
-To pick it up: draft 5 is `out/candles/draft5` (keep the frames). First fix s27 (tissue passes through the candle), s19 (cover not held), s24 and s25 (no torch light on the cake), s28 (candle beside the palm), s36 (push too fast); see [the review](reviews/2026-12-28%201333%20Candles%20draft.md). Then a new clip review, his yes, and the final with `--tiles`, frames 0 to 1256.
+**FINAL in the making (2026-12-28).** His yes to draft 5: "No. I need it at full quality so we can get started on something else." (`gates.json` v2_yes). The final is his STOP 4.
+Draft 5 is `out/candles/draft5` (keep the frames). First fix s27 (tissue passes through the candle), s19 (cover not held), s24 and s25 (no torch light on the cake), s28 (candle beside the palm), s36 (push too fast); see [the review](reviews/2026-12-28%201333%20Candles%20draft.md). Then the checks, a review and the final with `--tiles`, frames 0 to 1256.
 
 **Opening built (2026-12-27, zaiyh: "Ok now finish it"):** dining room (tea) and the Baker's street, the whole cast, the boy's grin, unsure and puffed faces, and shots s1 to s14, which are the first clip (13.3 s).
 Rebuild order: `push_glb.py` ca_ props into `CA_Props`, `scripts/roblox/push_anims.py`, `studio/cast.luau`, `studio/build_sets.py dining street`, `zfight_fix.py` with ZF_ROOT=SET_DINING then SET_STREET, `studio/mkshots.py`.
