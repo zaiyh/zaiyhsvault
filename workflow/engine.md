@@ -402,3 +402,8 @@ PointLight in front left square edges on skin.
   place is closed, so the data stays in the place and is rebuilt. A StringValue holds under 200,000 characters.
 - After a clip preview, `Motor6D.Transform` can keep the old pose although it reads as zero, and code poses on C0 look wrong. New Motor6Ds and a new Animator fix it.
 - A Studio crash or crash save can store the place with test lighting on. Keep the place's own light in attributes, as `M.look` does, so it can go back.
+- Painted models (point colours) go into Studio through `library/mesh/`: `EditableMesh:AddColor` + `SetFaceColors` keep the paint. A 376,000 triangle creature in 62 meshes builds in about 2.5 s.
+- A face that points inward looks fine in Blender and is a hole in Roblox. Check the signed volume of each closed mesh is above zero.
+- A blank .rbxlx opens as a place, but with `GlobalShadows` off and `LightingStyle` Soft. Set shadows on, Realistic and `PrioritizeLightingQuality` first, or everything looks like flat shiny plastic.
+- Slate on a painted skin, with the part colour just off white, reads as hide; SmoothPlastic reads as wet plastic.
+- An R6 model's pivot is not at its root part: move `HumanoidRootPart.CFrame`, not `PivotTo`, to stand it on the ground.
