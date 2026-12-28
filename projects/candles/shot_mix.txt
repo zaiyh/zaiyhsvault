@@ -25,7 +25,7 @@ s24 1.15 waist
 s25 0.80 waist
 s26 1.37 waist
 s27 1.40 waist
-s28 0.75 full
+s28 0.70 full
 s29 0.33 wide
 s30 0.79 waist
 s31 0.75 full
@@ -33,4 +33,4 @@ s32 1.54 waist
 s33 1.17 waist
 s34 0.82 waist
 s35 1.18 waist
-s36 0.77 waist
+s36 0.78 waist

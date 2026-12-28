@@ -327,3 +327,14 @@
 2026-12-28 13:30:38 approved_check FAIL out/candles/draft5/graded | 399 frames, changed: [70, 71, 72, 73, 74, 75, 106, 107]
 2026-12-28 13:33:42 review PASS projects/candles|Candles draft.mp4 | score 80, 0 critical, 0 major, 10 minor
 2026-12-28 13:34:04 sound_match PASS out/candles/draft5/Candles draft phone copy.mp4 out/candles/draft5/Candles draft.mp4 | Candles draft phone copy.mp4
+2026-12-28 13:43:11 overlap_check PASS projects/candles/studio/CAShots.lua | 0 LENS shots, 0 to fix
+2026-12-28 13:43:15 tech_check PASS  | tech_check: 35 shots, 15 actors, 0 images (0 warned), 0 faults
+2026-12-28 13:43:20 shot_mix PASS projects/candles/shots.md | W20 F51 M29 C0 I0, 0 closer
+2026-12-28 13:43:21 zfight PASS projects/candles | set SET_KITCHEN: zfight_scan: 225 block parts under SET_KITCHEN, 0 same-plane overlapping pairs that look different and lie open (+ 2 covered and 2 buried or small undersides, not listed)
+2026-12-28 13:43:22 zfight PASS projects/candles | set SET_DINING: zfight_scan: 422 block parts under SET_DINING, 0 same-plane overlapping pairs that look different and lie open (+ 18 covered and 0 buried or small undersides, not listed)
+2026-12-28 13:43:23 zfight PASS projects/candles | set SET_STREET: zfight_scan: 884 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)
+2026-12-28 13:56:12 video_check PASS out/candles/draft6/graded --cuts projects/candles/studio/cuts_motion.txt | 
+2026-12-28 13:57:11 look_check PASS out/candles/draft6/graded | blown 0.00%
+2026-12-28 13:57:11 sound_match PASS out/candles/draft6/Candles draft.mp4 | Candles draft.mp4
+2026-12-28 13:57:12 phone_mix PASS out/candles/v1/stem | 1 sections
+2026-12-28 13:57:19 approved_check FAIL out/candles/draft6/graded | 399 frames, changed: [70, 71, 72, 73, 74, 75, 106, 107]
