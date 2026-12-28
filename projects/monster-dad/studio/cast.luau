@@ -7,6 +7,7 @@ local CAST = {
 	Dad = { skin = WARM, k = 1, head = 1.14, hair = { 15477920750 }, shirt = 9987208809, pants = 12858190817, shoe = C(84, 62, 48), stubble = true },
 	Ray = { skin = WARM, k = 1, head = 1.14, hair = { 14318713535 }, bolt = true, chin = true },
 }
+CAST.RayPlain = { skin = WARM, k = 1, head = 1.14, hair = { 14318713535 }, shirt = 5453420005, pants = 13891359601, shoe = C(70, 56, 50) }      -- Ray without the suit (s38)
 for _, q in _G.HAIRTEST or {} do local b = table.clone(CAST[q[2]]) b.hair = { q[3] } b.lift = q[4] b.back = q[5] CAST[q[1]] = b end
 -- townspeople: catalog shirts and trousers (zaiyh, 2026-12-28: never plain blocks), no purple and no full yellow (those belong to the monster and to Bolt)
 for i, q in { { 15535097701, 8411879788, 5367086289 }, { 15279529519, 135809179324023, 13891359601 }, { 14376846168, 8388976547, 12858190817 }, { 15474908416, 6464387683, 14597504556 }, { 14354590833, 7216070573, 13188099605 }, { 14629879440, 138990463, 5367086289 }, { 15013035996, 111325779186528, 13188099605 }, { 15748990308, 100002125045018, 12858190817 } } do

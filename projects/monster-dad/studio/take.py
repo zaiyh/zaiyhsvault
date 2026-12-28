@@ -3,7 +3,7 @@ import sys,time,os,subprocess; sys.path[:0]=['library/mesh','scripts/roblox']; f
 D='projects/monster-dad/studio/'; f,mode,*q=sys.argv[1:]; s=find('monster-dad'); L='out/monster-dad/'
 def mod(n,p): s.luau('local m=game.ServerStorage:FindFirstChild("%s") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="%s" m.Source=[==[%s]==] m.Parent=game.ServerStorage return 1'%(n,n,open(D+p,encoding='utf8').read()))
 if os.environ.get('SET'): print('set',s.luau(open(D+os.environ['SET'],encoding='utf8').read()))
-for n,p in (('Faces','Faces.luau'),('Suit','Suit.luau'),('Mood','mood.luau'),('Rig','Rig.luau'),('Scene',f)): mod(n,p)
+for n,p in (('Faces','Faces.luau'),('Suit','Suit.luau'),('Mood','mood.luau'),('Rig','Rig.luau'),('Beast','Beast.luau'),('Scene',f)): mod(n,p)
 if os.environ.get('CAST'): print(s.luau(open(D+'cast.luau',encoding='utf8').read()))
 print('built',s.luau('_G.S=require(game.ServerStorage.Scene:Clone()) return _G.S.build()'))
 def cap(n,t,p,rest):

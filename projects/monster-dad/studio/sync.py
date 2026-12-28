@@ -3,7 +3,7 @@
 import hashlib, os, runpy, sys; from pathlib import Path
 V = Path(__file__).resolve().parents[3]; D = V / "projects/monster-dad/studio"; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]
 import studio_mcp; from push import find
-MODS = dict(Faces="Faces.luau", Suit="Suit.luau", Mood="mood.luau", Rig="Rig.luau", Opening="opening.luau", Show4="show4.luau", Garage2="garage2.luau")
+MODS = dict(Faces="Faces.luau", Suit="Suit.luau", Mood="mood.luau", Rig="Rig.luau", Beast="Beast.luau", Opening="opening.luau", Show4="show4.luau", Garage2="garage2.luau")
 rd = lambda f: (D / f).read_text(encoding="utf8"); s = find("monster-dad"); os.environ["STUDIO_ID"] = os.environ["REC_STUDIO"] = s.sid; s.timeout = 600
 stamp = hashlib.sha1("".join(rd(f) for f in [*MODS.values(), "square.luau", "garage.luau", "cast.luau"]).encode()).hexdigest()[:12]
 want = rd("shots_head.lua.txt") % stamp; F = D / "Shots.lua"

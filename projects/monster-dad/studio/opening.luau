@@ -13,13 +13,14 @@ function O.build() require(SS.Mood:Clone()).set("GARAGE") workspace.GARAGE.Key.S
 local function steam(g, t, c, amt) for i = 1, 12 do local p = g["Puff" .. i] local a = i * 2.4 local life = .9 local u = ((t + i * .137) % life) / life local s = (.5 + 1.3 * u) p.CFrame = CF(c + V(math.cos(a) * (.45 + .7 * u), .1 + 1.7 * u, math.sin(a) * (.3 + .4 * u))) p.BillboardGui.Size = UDim2.fromScale(s * 7, s * 7) p.BillboardGui.ImageLabel.ImageTransparency = 1 - amt * .26 * (1 - u) * math.min(1, u * 6) end end
 local function lamp(a) local l = workspace.GARAGE.Lamp l:PivotTo(CF(0, 11, 404.8) * A(0, 0, rad(a))) end
 local function blink(t, a) return t > a and t < a + .1 end
-function O.pose(n, t) local g = R.g local d, b, h = g.Dad, g.Boy, g.SuitHead local T = n == "s1" and t or n == "s2" and 1.9 + t or 3.233 + t
+local POP = 1.42      -- the head comes off on the word "off" (1.48 s); before that, two slow tugs
+function O.pose(n, t) local g = R.g local d, b, h = g.Dad, g.Boy, g.SuitHead local T = n == "s1" and (t < POP and t / POP * .55 or .55 + (t - POP) * 1.25) or n == "s2" and 1.9 + t or 3.233 + t
 	-- the lamp was knocked by the pop at 0.55 and keeps swinging, slower and slower, through all three shots
 	lamp(3 * sin(T * 4) * math.min(1, T * 3) * (T < .55 and .4 or 0) + (T >= .55 and 9 * math.exp(-.42 * (T - .55)) * sin((T - .55) * 4.4) or 0))
 	-- the pull: tug, tug, pop, up; then its weight tips the boy back
 	local tug = T < .55 and .34 * math.abs(sin(T * 11.5)) + .28 * T or 0 local up = T < .55 and .22 + tug or .55 + .72 * R.out(.55, .95, T) + .22 * R.hit(.8, T) local back = R.sm(.6, 1.15, T) local w = .75 * sin((T - 1) * 8) * math.exp(-1.5 * math.max(0, T - 1)) * (T > 1 and 1 or 0)
 	local hc = V(-1.15 * back + w * .3, 3.98 + up - .8 * back, .02 + 1.15 * back) h:PivotTo(G * CF(hc) * A(rad(-4 * back + (T < .55 and 5 * sin(T * 23) or 0)), rad(-6 * back), rad(-9 * back + w * 14 + (T < .55 and 4 * sin(T * 17) or 0))))
-	R.at(b, G * CF(1.05 - .35 * back + w * .35, H + 2.25 + .32 - (T < .55 and .1 * (1 - tug * 2) or 0), 1.72 + .95 * back) * A(rad(-16 + 22 * back + 4 * w), rad(0), rad(w * 10)))
+	R.at(b, G * CF(1.05 - .35 * back + w * .35, H + 2.25 + .72 - (T < .55 and .1 * (1 - tug * 2) or 0), 1.72 + .95 * back) * A(rad(-16 + 22 * back + 4 * w), rad(0), rad(w * 10)))
 	local reach = 34 + 12 * R.sm(.55, 1, T) R.j(b, "RA", reach + 10, -34 + 8 * back) R.j(b, "LA", reach + 4, -8 + 14 * back) R.j(b, "RL", 8 - 24 * back + 14 * w, 5) R.j(b, "LL", -4 + 14 * back - 14 * w, 5)
 	R.j(b, "NK", n == "s1" and -14 + 6 * back or -8 - 10 * R.sm(1.95, 2.2, T), 0, n == "s1" and 6 * sin(T * 12) * (T < .55 and 1 or 0) or 0) F.set(b, T < .55 and "angry" or T < 1.95 and "laugh" or blink(T, 2.75) and "blink" or "shock")
 	-- Dad: jerked up by each tug, drops when it lets go, then freezes when he sees who it was
@@ -29,7 +30,7 @@ function O.pose(n, t) local g = R.g local d, b, h = g.Dad, g.Boy, g.SuitHead loc
 	local see = R.sm(2.3, 2.42, T) local door = R.sm(4.1, 4.2, T) - R.sm(4.52, 4.62, T) R.j(d, "NK", n == "s3" and 10 + 3 * sin(T * 13) * (T < 3.95 and 1 or 0) or (4 + (T > .75 and T < 1.9 and 5 * sin(T * 16) or 0)) * (1 - see) + 9 * see, n == "s3" and -3 + 15 * door or (T > .75 and T < 1.9 and 16 * sin(T * 21) * (1 - R.sm(1.35, 1.75, T)) or 0) - 6 * see, n == "s3" and 5 or 0)
 	local fc = "daze" if n == "s2" then fc = t < .12 and "daze" or t < .24 and "calm" or t < .34 and "blink" or t < .46 and "calm" or "shock" elseif n == "s3" then if t < .1 then fc = "guilty" elseif t < .7 then fc = (t * 7.5) % 1 < .55 and "whisper" or "whisper2" elseif t > .87 and t < 1.36 then fc = "guiltyside" else fc = "guilty" end end F.set(d, fc)
 	steam(g, T, V(0, 4.1, 400) + (n == "s3" and V(0, 0, -.6) or V()), T < .5 and .5 or math.max(.25, 1.25 - (T - .55) * .45))
-	if n == "s1" then local k = R.sm(0, .2, t) local z = R.sm(.45, 1.9, t) R.cam((G * CF(3.4 - 1.9 * z, 4.5 - .6 * z, -8.3 - 1.5 * z)).Position, (G * CF(.25, 5 - .1 * z, .5)).Position, 47 - 3 * z, 15 * (1 - k) + .8 * R.hit(.55, t))
+	if n == "s1" then local k = R.sm(0, .2, t) local z = R.sm(.2, 1.9, t) R.cam((G * CF(3.4 - 1.9 * z, 4.5 - .6 * z, -8.3 - 1.5 * z)).Position, (G * CF(.25, 5 - .1 * z, .5)).Position, 47 - 3 * z, 15 * (1 - k) + .8 * R.hit(POP, t))
 	elseif n == "s2" then local z = t / 1.333 R.cam((G * CF(.45, 5.6, -7.1 + .7 * z)).Position, (G * CF(-.08, 6.0 - .1 * z, .2)).Position, 47, 0)
 	else local z = R.sm(0, 1.6, t) R.cam((G * CF(-2.1, 4.75, -4.9 + .35 * z)).Position, (G * CF(-.05, 4.55, -.6)).Position, 40, -2) end end
 return O

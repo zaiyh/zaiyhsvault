@@ -9,7 +9,7 @@ function O.build() require(SS.Mood:Clone()).set("SQUARE") local act, g = R.stage
 	for i = 1, 16 do part("Orange" .. i, V(.62, .62, .62), i % 4 == 0 and C(214, 74, 58) or C(240, 140, 50), X, Enum.PartType.Ball) end
 	for i = 1, 46 do local n = i % 3 ~= 0 part("Cash" .. i, n and V(1.05, .04, .55) or V(.09, .5, .5), n and C(120, 178, 112) or C(255, 206, 84), X, not n and Enum.PartType.Cylinder or nil) end
 	for i = 1, 14 do part("Ray" .. i, V(.3, 3, .3), C(255, 255, 250), X, nil, Enum.Material.Neon) end part("Boom", V(1, 1, 1), C(255, 255, 250), X, Enum.PartType.Ball, Enum.Material.Neon) for i = 1, 2 do part("Glint" .. i, V(.1, .1, .02), C(255, 255, 255), X, nil, Enum.Material.Neon) end
-	for i = 1, 2 do part("Eye" .. i, V(4.6, 4.6, 4.6), C(255, 176, 40), X, Enum.PartType.Ball, Enum.Material.Neon) part("Pupil" .. i, V(2.9, 2.9, 2.9), C(20, 16, 18), X, Enum.PartType.Ball) part("Spark" .. i, V(.9, .9, .9), C(255, 255, 255), X, Enum.PartType.Ball, Enum.Material.Neon) end
+	O.far = require(SS.Beast:Clone()).build(X.Parent, 4) O.far:place(AWAY)      -- the real one, watching from behind the hill
 	part("Hat", V(.3, 1.9, 1.9), C(222, 96, 78), X, Enum.PartType.Cylinder) return #g:GetDescendants() end
 local function stand(r, x, z, yaw, k, y) R.at(r, G * CF(x, 3 * k + (y or 0), z) * A(0, rad(yaw), 0)) end
 local KID = { [3] = .78, [7] = .78 } local function kid(i) return KID[(i - 1) % 8 + 1] or 1 end
@@ -20,17 +20,18 @@ local function stomp(m, t, amt) local p = t / .38 * pi local s = sin(p) R.j(m, "
 local function none(X) for _, p in X:GetChildren() do p.CFrame = AWAY end end
 local function face(m, look) return CFrame.lookAt(m, look) end
 function O.pose(n, t) local g = R.g local X, m, b, cart = g.X, g.Monster, g.Bolt, g.Cart none(X) R.at(m, AWAY) R.at(b, AWAY) cart:PivotTo(AWAY)
+	if n ~= "s5" then O.far:place(AWAY) end
 	if n == "s4" then      -- it stomps down the square at us and kicks the fruit cart over at 0.62
 		local u = t / 1.14 local bob, roll = stomp(m, t, 1) local k = math.clamp((t - .5) / .24, 0, 1) if t > .5 then R.j(m, "RL", 74 * sin(k * pi), 0) end
 		R.at(m, G * CF(1.7 - 1.3 * u, 3 + bob, 7.5 - 6.4 * u) * A(0, rad(-4), 0) * A(rad(-7), 0, rad(roll)))  R.j(m, "NK", 6, 9 * sin(t * 8))
-		local f = R.out(.62, 1.05, t) cart:PivotTo(G * CF(-4.7 - 1.2 * f, .2 * sin(f * pi) * 5, 3.4 + .3 * f) * A(0, rad(168), rad(-78 * f)))
-		for i = 1, 16 do local q = t - .62 - (i % 4) * .015 if q > 0 then local vx, vz, vy = -3 + (i * 2.7) % 9, -5 - (i * 1.9) % 8, 7 + (i * 3.1) % 6 local y = 3.4 + vy * q - 19 * q * q X["Orange" .. i].CFrame = G * CF(-4 + (vx + 2) * q, math.max(.32, y), 3 + vz * q) end end
-		local L = { { 4.7, -7.4 }, { 6.4, -.6 }, { -4.3, -7.8 }, { 5.6, -3.4 }, { -6.6, -2.6 }, { 6.5, 2 }, { 7.6, 5 }, { -7.4, 7 }, { -8.6, 3 }, { 8.4, 9 } } for i = 1, 10 do local q = L[i] cheer(g["P" .. i], i, q[1], q[2], i <= 5 and 180 or (q[1] > 0 and 90 or -90), t, i <= 5 and .15 + .85 * R.sm(.55, .75, t) or 1, "shock") end hide(g, 11, 16)
+		local f = R.out(.62, 1.05, t) cart:PivotTo(G * CF(-6.1 - 1.2 * f, .2 * sin(f * pi) * 5, 3.4 + .3 * f) * A(0, rad(168), rad(-78 * f)))
+		for i = 1, 16 do local q = t - .62 - (i % 4) * .015 if q > 0 then local vx, vz, vy = -3 + (i * 2.7) % 9, -5 - (i * 1.9) % 8, 7 + (i * 3.1) % 6 local y = 3.4 + vy * q - 19 * q * q X["Orange" .. i].CFrame = G * CF(-5 + (vx + 2.6) * q, math.max(.32, y), 3 + vz * q) end end
+		local L = { { 5.3, -6.8 }, { 6.4, -.6 }, { -5.2, -7 }, { 5.6, -3.4 }, { -6.6, -2.6 }, { 6.5, 2 }, { 7.6, 5 }, { -7.4, 7 }, { -8.6, 3 }, { 8.4, 9 } } for i = 1, 10 do local q = L[i] cheer(g["P" .. i], i, q[1], q[2], i <= 5 and 180 or (q[1] > 0 and 90 or -90), t, i <= 5 and .15 + .85 * R.sm(.55, .75, t) or 1, "shock") end hide(g, 11, 16)
 		local sh = t > .62 and .12 * math.exp(-7 * (t - .62)) * sin(t * 70) or 0 R.cam((G * CF(.4, 2.9 + sh, -16.5 + 1.6 * u)).Position, (G * CF(.2, 6.6 + sh, 6)).Position, 58, 0)
 	elseif n == "s5" then      -- rears up and roars; on the hill beside its horn two round eyes rise, blink, duck
 		local up = R.out(0, .24, t) local sk = t > .2 and sin(t * 62) * 1.6 or 0 stand(m, 1, 0, -4, 1, .1 * up) m.HumanoidRootPart.CFrame *= A(rad(9 * up + sk * .5), 0, rad(sk)) R.j(m, "RA", 128 * up + sk * 2, 34 * up) R.j(m, "LA", 128 * up - sk * 2, 34 * up) R.j(m, "RL", 9 * up, 12) R.j(m, "LL", -8 * up, 12) R.j(m, "NK", 13 * up + sk, 7 * sin(t * 9))
 		hide(g, 1, 16) local e = R.sm(.22, .42, t) - R.sm(.86, .98, t) local bl = (t > .6 and t < .7) and .12 or 1 local cam = (G * CF(-.5, 2.7, -11 + .7 * t)).Position
-		for i = 1, 2 do local c = (G * CF(-13.6 + (i == 1 and 3.1 or -3.1), 46 + 9 * e, 95)).Position local f = CFrame.lookAt(c, cam) X["Eye" .. i].Size = V(5.6, 5.6 * bl, 5.6) X["Eye" .. i].CFrame = f X["Pupil" .. i].Size = V(3.7, 3.9 * bl, 3) X["Pupil" .. i].CFrame = f * CF(0, 0, -1.7) X["Spark" .. i].Size = V(1, 1 * bl, 1) X["Spark" .. i].CFrame = f * CF(.8, .9 * bl, -3) end
+		O.far:place(G * CF(-10.4, -11.4 + 9 * e, 101) * A(0, rad(-7), 0))
 		local q = t - .3 if q > 0 then X.Hat.CFrame = G * CF(4.5 - 9 * q, 1.6 + 5 * q - 8 * q * q, -2) * A(q * 9, q * 7, 1.4) end R.cam(cam, (G * CF(-.25, 5.5, 1)).Position, 40, 0)
 	elseif n == "s6" then      -- Bolt steps in, winds up; burst at 0.5; the suit is already in the air
 		local H = .5 local w = R.sm(.05, .36, t) local p = R.out(.42, H, t) stand(b, 3 - 1.6 * p + .4 * w * (1 - p), 0, 90, 1, 0) b.HumanoidRootPart.CFrame *= A(rad(10 * w - 26 * p), rad(-34 * w + 62 * p), 0) R.j(b, "RA", -56 * w * (1 - p) + 94 * p, 6) R.j(b, "LA", 62 * w - 86 * p, 12) R.j(b, "RL", -26 * w - 12 * p, 4) R.j(b, "LL", 24 * w + 16 * p, 4) R.j(b, "NK", 4, 24 * w - 44 * p) F.set(b, t < H and "angry" or "grin")

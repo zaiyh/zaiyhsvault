@@ -28,7 +28,8 @@
 | GARAGE | Dad and Uncle Ray, in secret | a wall chart WHO WINS: BOLT 41, MONSTER 0; two mugs; spare purple cloth and thread | one hanging work lamp | the WHO WINS chart |
 | SQUARE | the whole town | claw marks from past Fridays with plasters painted on; a stand selling yellow capes; seats set out for the show | high sun, then the monster's shade | the town hall and its clock |
 | LIVING ROOM | the family | crisps, a calendar with every Friday ringed, a telly | big window, warm | the window, with the town hall in it, between two coat hooks where the suit lives |
-| HILL | the real monster | a flattened patch where it sits; trees bent aside | night, glow from the town's big screen | two round eyes over the ridge |
+| HILL | the real monster | a flattened patch where it sits; trees bent aside | night, glow from the town's big screen | a horned head over the ridge |
+| ROAD | Ray, running | his mask and ripped cape on a hedge | clean early morning | the long hedge |
 
 Each set differs from the one before: dark and tight, bright and wide, warm and small, night and empty.
 
@@ -40,7 +41,7 @@ Each set differs from the one before: dark and tight, bright and wide, warm and 
 | Uncle Ray / Captain Bolt | thin, big chin, big cape | sculpted yellow suit with a white bolt; ordinary shirt and jeans under it | cape too long for him |
 | Suit monster | blocky R6 body, big horned head | purple, pink muzzle | foam copy of the real one: zip down the back, one orange button eye, big hand stitches |
 | Real monster | 45 studs tall, same shape | same purple, wrinkled hide, spikes | two living eyes: slits when angry, round and wet when soft; breath, no zip |
-| Mum | bun, big glasses | green coat | only in s39, tapping her foot |
+| Mum | bun, big glasses | green coat | only in s40, glaring at the cast |
 
 How the eye tells them apart: suit = blocky, button eye, stitches, zip. Real = wrinkled hide, two living eyes, breath, size.
 
