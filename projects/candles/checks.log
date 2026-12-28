@@ -316,3 +316,12 @@
 2026-12-28 13:18:52 zfight PASS projects/candles | set SET_KITCHEN: zfight_scan: 225 block parts under SET_KITCHEN, 0 same-plane overlapping pairs that look different and lie open (+ 2 covered and 2 buried or small undersides, not listed)
 2026-12-28 13:18:53 zfight PASS projects/candles | set SET_DINING: zfight_scan: 422 block parts under SET_DINING, 0 same-plane overlapping pairs that look different and lie open (+ 18 covered and 0 buried or small undersides, not listed)
 2026-12-28 13:18:54 zfight PASS projects/candles | set SET_STREET: zfight_scan: 884 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)
+2026-12-28 13:28:03 look_check PASS out/candles/draft4/graded | blown 0.00%
+2026-12-28 13:28:19 video_check FAIL out/candles/draft4/graded --cuts projects/candles/studio/cuts_motion.txt | 
+2026-12-28 13:28:19 sound_match FAIL out/candles/draft4/Candles draft.mp4 | Candles draft.mp4
+2026-12-28 13:28:19 phone_mix PASS out/candles/v1/stem | 1 sections
+2026-12-28 13:30:15 look_check PASS out/candles/draft5/graded | blown 0.00%
+2026-12-28 13:30:30 video_check PASS out/candles/draft5/graded --cuts projects/candles/studio/cuts_motion.txt | 
+2026-12-28 13:30:30 sound_match PASS out/candles/draft5/Candles draft.mp4 | Candles draft.mp4
+2026-12-28 13:30:31 phone_mix PASS out/candles/v1/stem | 1 sections
+2026-12-28 13:30:38 approved_check FAIL out/candles/draft5/graded | 399 frames, changed: [70, 71, 72, 73, 74, 75, 106, 107]

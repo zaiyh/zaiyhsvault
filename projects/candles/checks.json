@@ -29,16 +29,16 @@
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1798481255.9574974,
-  "at": "2026-12-28 13:07:35",
-  "target": "out/candles/draft3/graded --cuts projects/candles/studio/cuts_motion.txt",
+  "unix": 1798482630.4452722,
+  "at": "2026-12-28 13:30:30",
+  "target": "out/candles/draft5/graded --cuts projects/candles/studio/cuts_motion.txt",
   "summary": ""
  },
  "look_check": {
   "result": "PASS",
-  "unix": 1798481241.0798929,
-  "at": "2026-12-28 13:07:21",
-  "target": "out/candles/draft3/graded",
+  "unix": 1798482615.3838966,
+  "at": "2026-12-28 13:30:15",
+  "target": "out/candles/draft5/graded",
   "summary": "blown 0.00%"
  },
  "review": {
@@ -57,23 +57,23 @@
  },
  "phone_mix": {
   "result": "PASS",
-  "unix": 1798481281.5799718,
-  "at": "2026-12-28 13:08:01",
+  "unix": 1798482631.1220143,
+  "at": "2026-12-28 13:30:31",
   "target": "out/candles/v1/stem",
   "summary": "1 sections"
  },
  "sound_match": {
   "result": "PASS",
-  "unix": 1798481291.954413,
-  "at": "2026-12-28 13:08:11",
-  "target": "out/candles/draft3/Candles draft.mp4",
+  "unix": 1798482630.7831435,
+  "at": "2026-12-28 13:30:30",
+  "target": "out/candles/draft5/Candles draft.mp4",
   "summary": "Candles draft.mp4"
  },
  "approved_check": {
   "result": "FAIL",
-  "unix": 1798481299.3726306,
-  "at": "2026-12-28 13:08:19",
-  "target": "out/candles/draft3/graded",
+  "unix": 1798482638.6925826,
+  "at": "2026-12-28 13:30:38",
+  "target": "out/candles/draft5/graded",
   "summary": "399 frames, changed: [70, 71, 72, 73, 74, 75, 106, 107]"
  }
 }

@@ -14,5 +14,6 @@ print("sound %.2f s, peak %.2f" % (len(x) / sr, abs(x).max() / 32768))
 if sys.argv[1] != "sound":
     ns = sorted(int(os.path.basename(f)[:-4]) for f in glob.glob(sys.argv[1] + "/[0-9]*.jpg")); assert ns == list(range(len(ns))), "frames missing"
     w = len(os.path.basename(glob.glob(sys.argv[1] + "/[0-9]*.jpg")[0])) - 4
-    subprocess.run([FF, "-v", "error", "-y", "-framerate", "30", "-i", f"{sys.argv[1]}/%0{w}d.jpg", "-i", O + "clip.wav", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                    "-vf", ("fade=t=out:st=%.2f:d=0.35," % (END - .35) if END > 40 else "") + "scale=out_color_matrix=bt709:out_range=tv", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", sys.argv[2]], check=True); print(sys.argv[2], len(ns), "frames")
+    subprocess.run([os.path.abspath("node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe"), "-v", "error", "-y", "-i", O + "clip.wav", "-c:a", "libfdk_aac", "-b:a", "192k", O + "clip_sound.mp4"], check=True)   # ffmpeg's own aac adds short glitches (sound_match)
+    subprocess.run([FF, "-v", "error", "-y", "-framerate", "30", "-i", f"{sys.argv[1]}/%0{w}d.jpg", "-i", O + "clip_sound.mp4", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                    "-vf", ("fade=t=out:st=%.2f:d=0.35," % (END - .35) if END > 40 else "") + "scale=out_color_matrix=bt709:out_range=tv", "-c:a", "copy", "-movflags", "+faststart", sys.argv[2]], check=True); print(sys.argv[2], len(ns), "frames")
