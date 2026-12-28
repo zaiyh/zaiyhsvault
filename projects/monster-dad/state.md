@@ -1,11 +1,14 @@
 # My Dad Is The Monster: state
 
-**Now:** stages 2 and 3 on paper, then the voice. Studio is left alone while another chat uses it.
+**Now (2026-12-28 evening):** stage 3 nearly done on paper. Next: the reviewer's recheck of the fixed plan, then the bodies of both monsters, then Studio (its own new place) once the
+"Moon Animator handoff test shot" chat is finished with it. Next stop for zaiyh: FIRST CLIP.
 **Approved (quoted, dated):** story: 2026-12-28 "Yeah, we'll do number 1." | look: | finished:
 **Locked by those:** the 158 words in `script.txt`, title My Dad Is The Monster 👹 (as headed in what he picked).
-**Limit from zaiyh:** no more than 50 seconds, end hold included.
+**Limit from zaiyh:** no more than 50 seconds, end hold included. Now 47.2 s with a 1.5 s hold.
 **Song:** "use the sound using the most recent video" = Candles = the upbeat One More Second song; his right to use it: 2026-12-27 "Yes I have the right".
+**Voice:** take 1, voice_check PASS (45.7 s, 209 wpm). Not heard by anyone.
 **Passed hard samples:** none
-**Open faults:** none yet
-**Unchecked:** everything after the script
-**Hours used / budget:** 0 / about 4
+**Made:** `mo_suit_head` and `mo_real_head` (Blender, `scripts/blender/props/monster_kit.py`; pictures with `studio/head_test.py`). Looked at front and 3/4 in Blender light only. Not in Studio, not reviewed.
+**Open faults:** first paper review 65, FAIL; all faults answered, recheck running. The real monster is sweet from the start: s17, s18 and s25 need lowered lids and brow so it is a threat first.
+**Unchecked:** movement, light, Studio look, sound by ear
+**Hours used / budget:** about 0.5 / about 4

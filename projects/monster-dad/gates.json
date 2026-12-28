@@ -8,5 +8,6 @@
   "reviewer_run": "",
   "v2_yes": "",
   "v3_yes": "",
-  "sent": {}
+  "sent": {},
+  "paper_review": "2026-12-28: reviewer FAILED the first plan, 65/100, 2 Critical and 7 Major; every fault answered in the 43-shot plan; the fixed plan has NOT been reviewed (stage 3: one paper round, then stop). plan_yes stays empty until a reviewer passes it"
 }
