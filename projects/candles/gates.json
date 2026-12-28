@@ -2,7 +2,7 @@
  "script_yes": "zaiyh 2026-12-26: \"Yes\", answering \"Do you say yes to the Candles script, title and shot plan, with \"Mine.\" added?\" (126 words, title Never Count Your Birthday Candles; told before the yes: reviewer failed the plan twice on paper, 55 then 74, script scored 8s and 9s, last lens fix not reviewed)",
  "plan_yes": "zaiyh 2026-12-26: \"Yes\", answering \"Do you say yes to the Candles script, title and shot plan, with \"Mine.\" added?\" (36 shots; his additions list with the blue and yellow candles, the baker, the singing and the falling stub was in the message; one song, the same as Raffle)",
  "voice_yes": "voice_check PASS 2026-12-26 (39.5 s, 193 wpm, median pause 0.29 s, 0 clipped); zaiyh handed voice over 2026-12-14",
- "look_stills": "",
+ "look_stills": "take 14, all six opened at full size 2026-12-28: Still 1 bakery street, Still 2 party room, Still 3 the boy, Still 4 the baker, Still 5 Mum, Still 6 kitchen and candle light",
  "v1_yes": "",
  "storyboard_sent": "",
  "reviewer_run": "",
@@ -15,6 +15,14 @@
   "look.jpg": "2026-12-26 stage 2 look page, on paper: plain-block Blender sketches, not the look. Whole page looked at at 620 px wide; sketches looked at in colour and in black and white at 120 px. Reviewer who did not know the story described the FIRST sketches; the changed ones were not shown to it again. Known: Mum's held-out hand hardly shows in s36; belt-height carry in s11/s13 needs his yes.",
   "reel.jpg": "2026-12-26 stage 3 picture sheet of the timed reel: one frame per shot read back from the finished file, looked at whole at 1219 px wide. Plain blocks, NOT the look. Every shot starts on its first word (assembled from words.json). Reviewer watched the reel before the last fixes (order understood, twist understood, FAIL on pace and staging); the fixed sketches were not shown to it again. Sound not heard. Redone after his \"Yeah\": s6 (one shot, takes the cake, counts, laughs) looked at as 4 frames. 35 shots. Known: s22 to s25 long and alike; the tissue is not understood; s12 the cake is half hidden.",
   "Candles first clip take 4, NOT PASSED.mp4": "2026-12-27, asked for by zaiyh (\"Let me see it\"). NOT PASSED: reviewer 50/100, 1 Critical and 13 Major open. All 13 shots looked at in movement on the contact pages of this exact file. Known faults: ribbon and icing in s13 read as yellow bars and balls, 41 flames give no glow, his candle small in frame 0, guests close with open mouths in s8, Mum not in s10, posed street with blank sky, red-brown room. Nobody has heard the sound.",
-  "Candles new faces and shop, test stills.jpg": "Looked at full size (12 stills, 1440x1920). Progress photo, not reviewed. Mouths read on every face; friends have green and brown eyes; shop door well above the adults. Known: Mum is only a sleeve beside the Baker, faces still small in the first party shot, street still was widened after this picture."
+  "Candles new faces and shop, test stills.jpg": "Looked at full size (12 stills, 1440x1920). Progress photo, not reviewed. Mouths read on every face; friends have green and brown eyes; shop door well above the adults. Known: Mum is only a sleeve beside the Baker, faces still small in the first party shot, street still was widened after this picture.",
+  "Candles first clip.mp4": "take 14, 2026-12-28: reviewer PASS 80/100, 0 Critical, 0 Major, 16 Minor on this exact file. 40 frames across the re-recorded shots looked at on one page, f0308 and f0359 at full size; the street (s4-s6) is unchanged from take 13. Known: old man's hands beside the plate in s6, one orange cast in s14, blank street sky, plain apron in s10, doors open by themselves. Nobody has heard the sound.",
+  "Still 1 bakery street.jpg": "f0120 at full size: shop well above the people, bread inside, blank cream sky.",
+  "Still 2 party room.jpg": "f0232 at full size: all faces sad and readable, Mum at the right, window dusk; friend at the right has a foot under the chair line.",
+  "Still 3 the boy.jpg": "f0060 at full size: big puzzled mouth, one blue candle, orange flame.",
+  "Still 4 the baker.jpg": "f0288 at full size: sad brows and moustache read; the apron is a large plain area.",
+  "Still 5 Mum.jpg": "f0398 at full size: calm smile, icing on her cuff, everything orange.",
+  "Still 6 kitchen and candle light.jpg": "f0359 at full size: her face glows, the box open behind; the boy's back is a big dark shape, a hair tip shows in his crown.",
+  "Beside Old Souls.jpg": "four of ours over four reference party frames, looked at whole."
  }
 }

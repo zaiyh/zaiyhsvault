@@ -29,23 +29,23 @@
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1798470044.484623,
-  "at": "2026-12-28 10:00:44",
-  "target": "out/candles/v13/graded --cuts projects/candles/studio/cuts_v1.txt",
+  "unix": 1798471493.8236916,
+  "at": "2026-12-28 10:24:53",
+  "target": "out/candles/v14/graded --cuts projects/candles/studio/cuts_v1.txt",
   "summary": ""
  },
  "look_check": {
   "result": "PASS",
-  "unix": 1798470064.3058808,
-  "at": "2026-12-28 10:01:04",
-  "target": "out/candles/v13/graded",
+  "unix": 1798471513.6430774,
+  "at": "2026-12-28 10:25:13",
+  "target": "out/candles/v14/graded",
   "summary": "blown 0.00%"
  },
  "review": {
-  "result": "FAIL",
-  "unix": 1798470233.08627,
-  "at": "2026-12-28 10:03:53",
+  "result": "PASS",
+  "unix": 1798471703.1916623,
+  "at": "2026-12-28 10:28:23",
   "target": "projects/candles|Candles first clip.mp4",
-  "summary": "score 66, 0 critical, 2 major, 9 minor: score 66 under 80; 0 Critical and 2 Major still open; the reviewer did not say PASS"
+  "summary": "score 80, 0 critical, 0 major, 16 minor"
  }
 }

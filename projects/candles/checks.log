@@ -226,3 +226,6 @@
 2026-12-28 10:07:26 shot_mix PASS projects/candles/shots.md | W23 F54 M23 C0 I0, 0 closer, part
 2026-12-28 10:07:27 zfight PASS projects/candles | set SET_DINING: zfight_scan: 422 block parts under SET_DINING, 0 same-plane overlapping pairs that look different and lie open (+ 18 covered and 0 buried or small undersides, not listed)
 2026-12-28 10:07:28 zfight PASS projects/candles | set SET_STREET: zfight_scan: 876 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)
+2026-12-28 10:24:53 video_check PASS out/candles/v14/graded --cuts projects/candles/studio/cuts_v1.txt | 
+2026-12-28 10:25:13 look_check PASS out/candles/v14/graded | blown 0.00%
+2026-12-28 10:28:23 review PASS projects/candles|Candles first clip.mp4 | score 80, 0 critical, 0 major, 16 minor
