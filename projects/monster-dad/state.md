@@ -18,6 +18,8 @@
 **Monster in Roblox approved 2026-12-28:** "Yep, that's good. You can save studio." (asked: happy with how it looks in Roblox, so the video can be built around it). Its look is locked; the gentle face and the waist were named as still to fix.
 **Gentle face:** remade 2026-12-28 (head tilt, bigger pupils, inner brows up), looked at in Studio, not shown to zaiyh yet. **Monster fault left:** waist joint has a ledge.
 **Waiver note:** the hook read "Alright, yeah, that's fine." as a 12 hour waiver of everything. It was an answer about the costume, so all checks still run and the first clip still goes to zaiyh.
+**Stage 4-6 so far (2026-12-28):** cast (`cast.luau`), costume module, GARAGE (`garage.luau`, `mood.luau`) and the acting for s1-s3 (`opening.luau`, posed by time; stills with `take.py opening.luau stills s1:0 ...`, frames with `rec`). Faces are the Old Souls study's, on zaiyh's word (decisions.md).
+**Left on s1-s3:** boy hidden behind the head from about 0.5 s; opening tilt is stripped by the edit camera (type falls back to Fixed), so roll it in the grade; Studio axis lines at the right edge; steam; then motion, blind look, reviewer. SQUARE, LIVING ROOM, HILL and Mum not started.
 **Open faults:** paper reviews 65 and 75, both FAIL (80 passes); the last faults were edited as asked and not reviewed again; `plan_yes` stays empty. The real monster is sweet from the start: s17, s18 and s25 need lowered lids and brow so it is a threat first.
 **Unchecked:** movement, light, Studio look, sound by ear
 **Hours used / budget:** about 0.5 / about 4
