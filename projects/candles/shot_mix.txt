@@ -1,14 +1,14 @@
-wide 23% full 23% waist 53% close 0% insert 0% (of 13)
-s1 0.38 full
+wide 23% full 15% waist 61% close 0% insert 0% (of 13)
+s1 0.37 full
 s2 1.09 waist
 s3 0.76 waist
 s4 0.32 wide
-s5 0.53 full
+s5 0.54 full
 s6 1.03 waist
 s8 0.34 wide
 s9 0.81 waist
 s10 0.94 waist
 s11 0.83 waist
 s12 0.34 wide
-s13 0.48 full
+s13 0.80 waist
 s14 0.96 waist
