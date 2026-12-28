@@ -270,3 +270,4 @@
 2026-12-28 11:51:58 zfight PASS projects/candles | set SET_KITCHEN: zfight_scan: 225 block parts under SET_KITCHEN, 0 same-plane overlapping pairs that look different and lie open (+ 2 covered and 2 buried or small undersides, not listed)
 2026-12-28 11:51:59 zfight PASS projects/candles | set SET_DINING: zfight_scan: 422 block parts under SET_DINING, 0 same-plane overlapping pairs that look different and lie open (+ 18 covered and 0 buried or small undersides, not listed)
 2026-12-28 11:52:00 zfight PASS projects/candles | set SET_STREET: zfight_scan: 884 block parts under SET_STREET, 0 same-plane overlapping pairs that look different and lie open (+ 0 covered and 2 buried or small undersides, not listed)
+2026-12-28 11:55:42 review_stills PASS projects/candles|board | score 80, 0 critical, 0 major, 12 minor

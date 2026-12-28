@@ -49,10 +49,10 @@
   "summary": "score 80, 0 critical, 0 major, 16 minor"
  },
  "review_stills": {
-  "result": "FAIL",
-  "unix": 1798476220.6449394,
-  "at": "2026-12-28 11:43:40",
+  "result": "PASS",
+  "unix": 1798476942.526827,
+  "at": "2026-12-28 11:55:42",
   "target": "projects/candles|board",
-  "summary": "score 74, 0 critical, 1 major, 7 minor: score 74 under 80; 0 Critical and 1 Major still open; the reviewer did not say PASS"
+  "summary": "score 80, 0 critical, 0 major, 12 minor"
  }
 }
