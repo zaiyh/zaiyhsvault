@@ -34,4 +34,6 @@ M.S = {
 }
 function M.pose(n) local mood = M.MOOD[n] O = Mood.SETS[mood].at or Vector3.zero Act, Pr = R.stage() M.S[n]() Mood.set(mood) return n end
 M.MOOD = { s1 = "DAY", s4 = "DAY", s6 = "DAY", s12 = "DAY", s3 = "BANK", s5 = "BANK", s7 = "OVEN", s14 = "POND", s16 = "NIGHT", s17 = "NIGHT", s19 = "GOLD", s20 = "GREY", s29 = "ROAD", s34 = "MORNING", s35 = "MORNING" }
+function M.begin(mood) O = Mood.SETS[mood].at or Vector3.zero Act, Pr = R.stage() Mood.set(mood) end
+M.H = { W = W, who = who, prop = prop, part = part, to = to, box = box, pie = pie, smooth = smooth, R = R, F = F, Mood = Mood, BROWN = BROWN, TOP = TOP, O = function() return O end, Pr = function() return Pr end }
 return M

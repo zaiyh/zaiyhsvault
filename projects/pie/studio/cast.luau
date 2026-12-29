@@ -8,6 +8,7 @@ local CAST = {
 	Finch = { skin = PALE, k = 1.08, head = 1.12, hair = { 72408495408490 }, shirt = 13808688552, legs = C(98, 98, 102), shoe = C(40, 38, 42), finch = true },
 	Bell = { skin = PALE, k = .92, head = 1.16, hair = { 14376846168 }, tint = C(176, 170, 176), shirt = 6976536969, legs = C(150, 120, 178), shoe = C(92, 70, 110), bun = true },
 }
+CAST.BoyRob = table.clone(CAST.Boy) CAST.BoyRob.cap = { 72408495408490, CF(0, .34, .2) * A(rad(20), 0, 0) }
 for i, q in _G.HAIRTEST or {} do local b = table.clone(CAST.Boy) b.hair = { q } CAST["H" .. i] = b end
 for i, q in { { 98588731108499, 8411879788, 5367086289 }, { 15279529519, 135809179324023, 13891359601 }, { 14763639823, 8388976547, 12858190817 }, { 14789515051, 6464387683, 14597504556 }, { 14629879440, 138990463, 5367086289 }, { 15013035996, 111325779186528, 13188099605 }, { 15748990308, 100002125045018, 12858190817 }, { 14841713876, 11841965545, 14597504556 } } do
 	CAST["T" .. i] = { skin = ({ LIGHT, WARM, C(150, 104, 76) })[i % 3 + 1], k = i % 4 == 3 and .92 or 1, head = 1.14, hair = { q[1] }, shirt = q[2], pants = q[3], shoe = C(70, 56, 50) } end
@@ -19,11 +20,12 @@ for name, s in CAST do
 	local d = Instance.new("HumanoidDescription") for _, k in { "HeadColor", "TorsoColor", "LeftArmColor", "RightArmColor", "LeftLegColor", "RightLegColor" } do d[k] = s.legs and k:find("Leg") and s.legs or k == "TorsoColor" and s.bun and C(232, 222, 240) or s.skin end
 	local r = game.Players:CreateHumanoidModelFromDescription(d, Enum.HumanoidRigType.R6) r.Name = name r.HumanoidRootPart.Anchored = true local hum = r:FindFirstChildOfClass("Humanoid") hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None hum.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 	for _, x in r:GetDescendants() do if x:IsA("Decal") and x.Parent.Name == "Head" then x:Destroy() elseif x:IsA("LuaSourceContainer") then x:Destroy() end end
-	for _, id in s.hair do local a = load(id) local h = a and a:FindFirstChild("Handle") if h then
+	local wear = table.clone(s.hair) if s.cap then table.insert(wear, s.cap[1]) end
+	for _, id in wear do local cap = s.cap and id == s.cap[1] local a = load(id) local h = a and a:FindFirstChild("Handle") if h then
 			for _, x in a:GetDescendants() do if x:IsA("JointInstance") or x:IsA("LuaSourceContainer") then x:Destroy() end end
 			local ha = h:FindFirstChildOfClass("Attachment") local ba = ha and r.Head:FindFirstChild(ha.Name) h.Anchored = false h.CanCollide = false h.Massless = true
 			if s.tint then local m = h:FindFirstChildOfClass("SpecialMesh") if m then m.TextureId = "" elseif h:IsA("MeshPart") then h.TextureID = "" end local sa = h:FindFirstChildOfClass("SurfaceAppearance") if sa then sa:Destroy() end h.Color = s.tint end
-			local w = Instance.new("Weld") w.Part0 = r.Head w.Part1 = h w.C0 = CF(0, s.lift or 0, s.back or 0) * (ba and ba.CFrame * ha.CFrame:Inverse() or CF(0, .5, 0) * a.AttachmentPoint:Inverse()) w.Parent = h h.Name = "Hair" h.Parent = r else table.insert(rep, name .. " hair " .. id .. " FAILED") end end
+			local w = Instance.new("Weld") w.Part0 = r.Head w.Part1 = h w.C0 = (cap and s.cap[2] or CF(0, s.lift or 0, s.back or 0)) * (ba and ba.CFrame * ha.CFrame:Inverse() or CF(0, .5, 0) * a.AttachmentPoint:Inverse()) if cap then local m = h:FindFirstChildOfClass("SpecialMesh") if m then m.Scale *= 1.2 else h.Size *= 1.2 end end w.Parent = h h.Name = cap and "Cap" or "Hair" h.Parent = r else table.insert(rep, name .. " hair " .. id .. " FAILED") end end
 	for k, cls in { shirt = "Shirt", pants = "Pants" } do if s[k] then local x = load(s[k]) if x and x:IsA(cls) then x.Parent = r else table.insert(rep, name .. " " .. cls .. " " .. s[k] .. " FAILED") end end end
 	if s.shoe then for _, l in { "Left Leg", "Right Leg" } do add(r, l, "Shoe", V(1.08, .34, 1.24), CF(0, -.84, -.08), s.shoe) add(r, l, "Sole", V(1.12, .12, 1.3), CF(0, -.96, -.08), s.sole or C(60, 50, 48)) end end
 	if s.napkin then local N = C(252, 250, 244)      -- a big white napkin: band, a triangle on the chest, a knot with two tails behind

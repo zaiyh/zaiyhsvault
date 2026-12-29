@@ -3,7 +3,7 @@ local L, M, C = game.Lighting, {}, Color3.fromRGB
 -- lamps: { brightness, range, colour, shadows, angle }
 M.SETS = {
 	DAY = { set = "KITCHEN", clock = 15.4, lat = -24, bright = 2.4, exp = .05, amb = C(92, 78, 60), out = C(126, 116, 100), env = .12, bloom = { .3, 22, 2.0 }, tint = C(255, 246, 226), con = .13, sat = .1,
-		lamps = { WinKey = { 2.0, 30, C(255, 226, 170), true, 74 }, DoorKey = { .7, 26, C(255, 232, 190), false, 80 }, FillN = { .45, 30, C(255, 222, 176), false, 100 }, FillS = { .45, 30, C(255, 222, 176), false, 100 }, StairL = { .6, 16, C(255, 210, 150) } } },
+		lamps = { WinKey = { 2.0, 30, C(255, 226, 170), true, 74 }, DoorKey = { .7, 26, C(255, 232, 190), false, 80 }, FillN = { .45, 30, C(255, 222, 176), false, 100 }, FillS = { .45, 30, C(255, 222, 176), false, 100 }, StairL = { .6, 16, C(255, 210, 150) }, LaneL = { 1.3, 46, C(255, 236, 200), true, 56 } } },
 	NIGHT = { set = "KITCHEN", clock = 0, bright = .4, exp = .3, amb = C(34, 44, 82), out = C(44, 56, 100), env = .1, bloom = { .5, 24, 1.5 }, tint = C(224, 230, 250), con = .15, sat = .02,
 		lamps = { FridgeL = { .85, 24, C(196, 226, 255), true, 96 }, Moon = { 1.3, 30, C(130, 164, 255), true, 70 }, NightFill = { .8, 30, C(120, 150, 250), false, 90 } } },
 	MORNING = { set = "KITCHEN", clock = 8.6, lat = -24, bright = 2.4, exp = -.02, amb = C(92, 80, 64), out = C(130, 120, 102), env = .14, bloom = { .35, 24, 1.9 }, tint = C(255, 246, 220), con = .13, sat = .1,

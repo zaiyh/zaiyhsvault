@@ -1,0 +1,48 @@
+[
+{
+"type": "chomp",
+"t": 0.3,
+"gain": 9
+},
+{
+"type": "alarm_ring",
+"t": 2.2,
+"gain": 2,
+"len": 1.03,
+"fade": 0.08
+},
+{
+"type": "gulp",
+"t": 3.72,
+"gain": 5
+},
+{
+"type": "alarm_ring",
+"t": 4.0,
+"gain": -2,
+"len": 0.98,
+"fade": 0.08
+},
+{
+"type": "pop_soft",
+"t": 8.09,
+"gain": 9
+},
+{
+"type": "chomp",
+"t": 8.87,
+"gain": 8
+},
+{
+"type": "plastic_snap",
+"t": 9.57,
+"gain": 12
+},
+{
+"type": "door_creak",
+"t": 10.25,
+"gain": 6,
+"len": 0.9,
+"fade": 0.3
+}
+]
