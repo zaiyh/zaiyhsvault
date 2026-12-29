@@ -35,3 +35,6 @@ How a video gets made. Back to [[00 Start Here|Start Here]].
 
 ## Reviews
 - Scores: `lab/scores.csv` (also in [[Vault/Videos|Videos]]); reports in `lab/reports/`
+
+## Branding
+- [[assets/branding/youtube-banner/README|YouTube banner]]: the approved channel banner and its source files.
