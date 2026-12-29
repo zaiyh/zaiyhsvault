@@ -418,3 +418,6 @@ PointLight in front left square edges on skin.
 - Fix seats and hand-holds on stills before the first full check run. A full run is about 10 minutes, one shot is seconds.
 - **Studio grew to 17 GB and checks failed with "Unable to add new triangle" or empty results.** Cause: an EditableMesh is never freed, and the 62-mesh monster was rebuilt for
   every scene. `library/mesh/PaintedMesh.luau` now builds a model once per session and copies it. An empty check log means Studio broke, not that the scene is bad: look at its memory first.
+- A new face in `Faces.luau` shows as a BLANK face until the cast is rebuilt (`reopen.py cast.luau`): the plates are made with the cast.
+- A costume hung up as a prop goes outside `workspace.Actors`, or tech_check asks it for a face. For a limp look, scale its parts and their weld offsets to half depth.
+- When a two-bone arm cannot reach its target the hand stops short, and whoever sits in it sinks or floats. Moving the giant's head moves the shoulder: re-run `support_check.py` on that shot.

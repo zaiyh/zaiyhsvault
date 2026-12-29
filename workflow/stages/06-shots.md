@@ -17,7 +17,16 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
    locks, what is unchecked. Fill `look_stills` before sending. Quote the yes into `v1_yes`.
 4. The notes on it apply to every later scene. Write them in `state.md`.
 5. Stage the rest scene by scene. Each scene: blind look at every shot, `shot_mix`, `overlap_check`, hand distances, then the reviewer.
-   One scene passes before the next is staged.
+   One scene passes before the next is staged. Skipped on My Dad Is The Monster (2026-12-29): 32 shots were staged first, and the reviewer then found
+   3 critical and 13 major faults at once.
+   **What made unclear pictures clear there** (seen on stills, not yet proven in a finished video):
+   - *An empty costume* must look empty: body flattened, on a visible hanger, feet off the floor, head apart and upside down. A whole suit with its head on reads as a live monster.
+   - *"There was no X"* never shows X looking alive.
+   - *A plaster cast* is filmed from above with the other, normal leg beside it, bare toes and one short word. From the front it is a white box.
+   - *A giant's pat* is one fingertip coming straight down on the head. A whole hand or forearm reads as a bar across the picture.
+   - *A tiny action seen from far away* needs a long lens on it, and both people still in frame after the hit.
+   - *An eye with something reflected in it* needs the snout or brow in frame, or it reads as a hole.
+   - *A person who left the story in a costume* keeps wearing it, so the viewer knows them.
 6. Storyboard of the whole video to zaiyh, to look at if he wants. Not a stop: keep working; fix any note before the long recording.
 
 **Exit:** every shot passed on stills, hard kinds passed in motion, storyboard sent.

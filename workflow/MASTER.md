@@ -11,6 +11,7 @@ reference, built and lit beside it, compared side by side. It is how steps 2-5 b
 2. **Retrieve.** Load the skill for the job and open 2-4 matching entries in `library/references/index.md`. Look at the frames, not only the words.
 3. **Hardest first.** Make ONE finished sample of the riskiest kind of thing. Nothing else of that kind is built until it passes.
 4. **Look blind.** Open the full-size frame. Write what a stranger sees BEFORE rereading the plan row. Then compare. A mismatch is a fault.
+   Cover the caption when you do it: a picture that needs its caption, or says the opposite of it, fails.
 5. **Fix the cause.** Two failed fixes with one approach means change the approach: other staging, other angle, other prop, other action.
 6. **Then scale.** Build the rest from the passed sample.
 
