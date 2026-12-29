@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, My Dad Is The Monster, take eight (clock, crowd, whole map)
+**zaiyh:** "making that clock a better model. The clock model's kind of trash." / "in the crowd of people throwing money at Captain Bolt, you have two of the same exact people in front of each other." / "look at mostly every speck of this map [...] look at our references, because it's obvious if you actually analyze our references, our past videos that passed, and then what you have now to see what you can fix."
+**Wrong:** the clock was plain bars on a white disc; 8 people were each used twice for a crowd of 16; the town was evenly lit with pale flat paving, near-white houses, a bare green dome for a hill and bunting across heads.
+**Cause:** 4 bad judgement, 6 wrong check. Detail was added and counted, but our town was never laid beside Old Souls' day frames and Memory Shop in one picture. Nothing checks for the same person twice.
+**Change:** modelled clock and slate roof (`town_kit.py`); 16 different people; herringbone paving with dark joints; harder sun and deeper shade; wooded hill; white walls toned down; bunting out; the gold statue (it read as a second hero) moved off the hero's shot.
+**Tested:** stills of every town shot. Near-black by day 2.3% to 5.5% (Old Souls about 8-14%), near-white 2.5% to 1.2%. Not judged by zaiyh yet.
+
 ## 2026-12-28, My Dad Is The Monster, takes seven and eight
 **zaiyh:** "this is taking you way too long to get this done. 8 takes should not be happening after the new workflow at all." Then: "do not sacrifice quality to get it done faster, though."
 **Wrong:** the whole 13 s clip was recorded again for faults that stills or one short test would show. Take six was thrown away because the city was rebuilt right after it.

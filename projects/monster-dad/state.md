@@ -51,3 +51,7 @@
 - shot_mix.py skips the first line of its input: keep the "wide ..." header line or s1 is never checked.
 - LIVING ROOM built: studio/living.luau at (600, 0, -600), mood LIVING, furniture kit library/props/lr_* (scripts/blender/props/living_kit.py). Fabric material turns pale cloth into dark knitting: SmoothPlastic. Next: hill, road, then s11-s42.
 - out/monster-dad/clip.sh <n> runs the four checks, then records, assembles and measures; view.py photographs a set.
+- 2026-12-28 night: takes 7 and 8 sent on zaiyh's word, both NOT PASSED. Take 8 reviewed: 70 weighted, lowest part 60, FAIL. zaiyh then asked for a better clock, no repeated people and a study of the whole map against the references and our approved videos.
+- Done since, checked on stills: clock and roof models (`town_clock`, `town_spire`: push with `library/mesh/push_props.py monster-dad TownKit ...` after reopening Studio, then rebuild square, hill, city in that order), 16 people, paving, light, hill, white walls. s1-s3: the head goes up over the boy's own head and s3 is filmed from the other side. s9: Ray side-on to the sandwich. s10: money pressed onto the table. s6 and s8 cameras slower.
+- Night windows and the monster facing the TV (s29) are done on stills, not recorded. zaiyh picks between take five's intro and the newer one.
+- A change to a few shots only: `out/monster-dad/part.sh <new> <base> "from-to ..."` runs every check and records just those frames.
