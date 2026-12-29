@@ -1,9 +1,10 @@
 # Never Eat A Pie With No Name: state
 
-**Now (2026-12-29):** script, plan and voice done (48.0 s). Stage 4 and 5 under way in this video's own Studio file (`studio/place/pie.rbxlx`, not in git). All six sets and the whole cast are built from code and seen on stills only.
-Rebuild after reopening Studio: `studio/props.py` (models into ServerStorage.PieKit), then `studio/look.py build=kitchen.luau,places.luau,cast.luau <name> MOOD:shot=lens>aim@fov`. Light: `studio/mood.luau`. Staged stills of 16 shots: `studio/stage.luau`. Flicker fixes are made on the live parts, so run `zfight_fix.py` again after every rebuild.
-Next: flicker scan clean on all six, support check, face stills, then the opening staged, recorded, and STOP 2 to zaiyh.
-**Approved (quoted, dated):** story and title: zaiyh 2026-12-29: "Yep. Go ahead. In the beginning, we animate this. I want to see him biting the pie and showing a quick flashback of robbing a bank." | look: | finished:
+**Now (2026-12-29):** script, plan and voice done (48.0 s). The first look was rejected; the kitchen was rebuilt from store models and catalog clothes and zaiyh said yes to it. The other sets and cast are being rebuilt the same way.
+Approved kitchen: `studio/kitchen_ref.luau`, clothes `studio/outfits.luau` + `outfits_boy_finch.txt`, store models `studio/audition.py`. Cameras: `library/camera/AngleFinder.lua` through `studio/find_angle.py`, then look at the winners. Compare with `studio/ref_frame.py` and `ref_score.py`.
+Rejected, do not use for the look: `kitchen.luau`, `places.luau`, `cast.luau`, `props.py` (Blender).
+Next: oven room, bank, garden and lane, pond, road; Dad, Miss Bell, the queue, Biscuit; new cameras for all shots with real wides; then the opening recorded, STOP 2.
+**Approved (quoted, dated):** story and title: zaiyh 2026-12-29: "Yep. Go ahead. In the beginning, we animate this. I want to see him biting the pie and showing a quick flashback of robbing a bank." | look: zaiyh 2026-12-29, on "Pie kitchen corner angles.jpg" (corner angle, other side, new hair): "Yes, continue. It looks great." This is the look of the kitchen, the boy and Mr. Finch, NOT the first clip (v1_yes stays open) | finished:
 **Locked by those:** every word of `script.txt` (168 words), the title, and the opening: he bites the pie, then a quick flashback of him robbing a bank.
 **Limit from zaiyh:** under a minute.
 **Passed hard samples:** none
