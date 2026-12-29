@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, My Dad Is The Monster, the new city while it was being built (pictures)
+**zaiyh:** "Those trees aren't going to cut it. We want the trees to almost look realistic." / "I want it to look like a lived-in city, not a set to where it just cuts off the grass around it" / "when we get wide zooms out of the monster, you're just going to see grass, a plain grass field that makes no sense." / "don't forget to check old source set to make sure you're not overcrowding anything."
+**Wrong:** trees were balls on a stick; the city stopped at the square with a field on the monster's side; then the rebuilt fronts each had their own colour, brick, corner stones and shutters.
+**Cause:** 4 bad judgement. The set was built only for the shots at hand, though s29, s32 and s34 look over all of it, and detail was added without putting it beside the reference.
+**Change:** trees grown by `scripts/roblox/grow_trees.py` (trunk, limbs, thousands of modelled leaves); streets, parks, cars and washing in every direction to a skyline and far hills; one brick hero building, everything else one family of pale stone with navy, as Old Souls does by day. set-building skill updated.
+**Tested:** looked at from the hill, from a high pull-back and through s4-s8; flicker check passes on SQUARE, CITY and HILL. Background busyness (share of small blocks holding an edge): Old Souls' day street 83-85%, ours s4 79, s5 68, s7 97, so s7 is still busier. zaiyh has the pictures and has not judged them yet.
+
 ## 2026-12-28, Monster Dad, take five (first 13 s): the city and the camera
 **zaiyh:** "stop and assess the reason why you're failing. Is it the background" [...] "the background's very, very plain with boring models, especially like the city itself. The city is very small, boring, and there's not much camera movement, but it does look good." Then: "for the intro, I do think the intro looks good. So keep that in mind. You can try moving it around. Definitely try fixing stuff. But I'll be the final judge of what I want to be in the intro."
 **Wrong:** the "city" is one small square with a few houses, hills straight behind it, and every town shot faces the same town hall. The camera zooms at 4.6% a second against 15.4% in Old Souls' first 13 s (background tracking, `out/monster-dad/cammove.py`; few readings in some shots); s5, s7 and s10 barely move.

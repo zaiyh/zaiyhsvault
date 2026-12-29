@@ -55,3 +55,6 @@ In Studio the templates live in `ServerStorage.CaveKit` and the Sky Drill cave i
 **Clock tower** (2026-12-14, Star Gap): `library/sets/clock_tower/build.luau`, a part-built tower (plinth, quoins, lit arched windows, 4 round clock faces with numerals and hands, belfry + bell, stepped roof, star finial), 296 parts, ~63 studs tall. Set O / PARENT / TIME at the top and run it in Studio.
 
 **Dress lights** (2026-12-14, Star Gap): `library/sets/dress_lights/dress.luau` turns flat Neon blocks into detail on any set (ROOT at the top): lit windows get mullions, curtains and a sill; lamp cubes get a lantern cage; bulb cubes become round. Idempotent. Lit-window glow reads amber, not lemon, at rgb(150,88,40) under the Star Gap grade.
+
+**Near-realistic trees:** `library/nature/real_street_a`, `real_street_b` (13-15 studs, near the lens), `real_oak`, `real_pine`, `real_bush`, and `_far` versions for distance. Made by `scripts/roblox/grow_trees.py`; how to load them is at its top.
+**City generator:** `projects/monster-dad/studio/city.luau`: `B()` detailed building, `far()` simple one, `tower()`, `car()`.

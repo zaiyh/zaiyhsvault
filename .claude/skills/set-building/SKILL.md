@@ -33,6 +33,10 @@ description: Designs and builds environments, towns, rooms and hero props in Rob
 **Towns:** fronts on one line facing the street with even gaps; houses differ, their placing does not wander. Nothing stands in the road.
 Both sides built for the whole street. Ordinary people outnumber the cast.
 
+**Cities (zaiyh, 2026-12-28):** a lived-in city, never a set that ends in grass. Build every direction a planned wide can see, with simple far buildings to a skyline, before dressing the
+middle. One hero building has its own material; all others share one pale family and one dark accent, so people are the strongest colour. Put the shot beside Old Souls by day to check
+crowding. Trees: `library/nature/real_*` (grown by `scripts/roblox/grow_trees.py`), never balls on a trunk. Keep new trees off any sightline the story needs.
+
 **Where models come from, in order:** `library/`, our own Blender build, Studio's mesh tool for background things, catalog. Meshy costs credits:
 ask zaiyh first. Strip scripts from any store model. Everything reusable goes to `library/` with a picture and size.
 
