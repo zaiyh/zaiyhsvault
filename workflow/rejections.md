@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, Never Eat A Pie, the pie slice (store model 883564043, seen while being tried out, never in a shot)
+**zaiyh:** "Man that cherry pie looks horrible", then "No the slice you've got" and "The e once you made in blender in the other scene is fine"
+**Wrong:** the store slice is a small plain wedge, a few flat shapes with no filling to see. It is what he bites in the first second.
+**Cause:** 4 bad judgement. I chose it from a small try-out picture because its colours matched the pie, without a close still. I also first read his words as the whole pie.
+**Change:** the slice is our own Blender one again (`pie_slice`, `pie_slice_bit`). Store models are the normal choice, not a rule: a better one of our own wins.
+**Tested:** not yet.
+
 ## 2026-12-29, Never Eat A Pie With No Name, opening and all six sets (stopped before the first clip)
 **zaiyh:** "This looks horrible. It doesn't look anything like the past videos I've made. The models are super undetailed. ... the whole point of having Roblox Studio is to make it look like Roblox. This just looks like a bunch of untextured, undetailed mess ... the textures, everything doesn't look right. ... you made everything in Blender, and that's not how I wanted it."
 **Wrong:** counted in Studio: 3,968 of 4,398 set parts (90%) are SmoothPlastic, plain colour with no surface. Walls, floors, vault, lawn and curtains are flat. The own props are Blender shapes in flat colours. Old Souls and our past videos show wood grain, brick, stone and cloth in nearly every frame.
