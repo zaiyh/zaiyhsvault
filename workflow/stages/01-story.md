@@ -28,6 +28,7 @@ Skill: `story-craft`. Mistakes: M03, M04.
 
 1. Keep everything zaiyh's idea names. Write three takes on it in a line each (safe, ambitious, unexpected) and pick one with the reason.
 2. Write the spine: the question, the one rule, the person who pays for it, the clues, the twist, the last image.
+   **The last line is the spike** (zaiyh, 2026-12-29): the twist and all explaining come before the strongest moment, and nothing comes after it.
 3. Compare the premise and ending with our past videos. A repeat gets a new angle.
    **Leave holes people will argue about** (zaiyh, 2026-12-29: "leave some sort of holes in the plot to get comments"): two to four open questions that do not hurt
    the story. Close any hole that makes the twist, the rule or the ending confusing. List both kinds for him with the script.
