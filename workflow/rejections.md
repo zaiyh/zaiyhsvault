@@ -2,6 +2,14 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, My Dad Is The Monster, draft (the eye shot, s33)
+**zaiyh:** "That scene where it shows him on top of the I function. What is that? Doesn't make any sense."
+**Read as:** s33, the giant eye with a tiny Bolt and a tiny costume in the pupil ("I" = eye, from dictation).
+**Wrong:** the reflection reads as two small people standing on an eyeball. The line is only "it had watched Captain Bolt".
+**Cause:** 4 bad judgement. A clever picture was kept although the note on the earlier stills already said "the small Bolt stands in the eye".
+**Change:** no reflection. The face watches and flinches, then the next shot shows what it sees.
+**Tested:** not yet.
+
 ## 2026-12-29, My Dad Is The Monster, stills of s11-s42 (one camera direction, one set)
 **zaiyh:** "it looks like all of our frames are facing one way with no variation of camera work. Please do some research on it. And it also looks like we're in the same set the whole time. Not the whole time, but most of the video."
 **Wrong:** measured: 35 of 42 shots face within 30 degrees of one direction. 19 of the 28 cuts inside one place turn the lens less than 30 degrees. The square is 22.9 of 46 s; there are 4 places in all. Old Souls uses about 20 in a longer video, and changes side and height inside one room.
