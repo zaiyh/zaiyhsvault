@@ -30,3 +30,14 @@ No pictures of his are kept here. Technique only; never his story, people or pla
 **Why ours looked still:** every shot of Pie's first clip used one helper that only pushes straight in. Sideways travel was 0-2.6% in all twelve.
 **Now:** `glide(p, l, t, frames, closer, arc, climb)` in `projects/pie/studio/opening.luau`; the chosen framing is the middle of the move. Check with `scripts/roblox/cam_motion.py <frames or video>`.
 Limit: the numbers say how much the picture moves, not whether the move is good. Look at first, middle and last still: an arc the wrong way hid Mr. Finch and the boy's sad face.
+
+## His run (added 2026-12-29)
+zaiyh: "all of his animations in general have the same walking animations and the same running animations [...] his are a lot more fluid than ours." Two runs read frame by frame at 30 fps: The Hand 66.2 s (the boy, "I ran outside") and The Big Claw 31.4 s (Mum running in).
+- One left-right cycle is about 20-22 frames, so a step is about 0.35 s. The big poses are **held** 3-5 frames and the legs snap through the middle. It is not an even swing.
+- Body leans in 15-20 degrees the whole way, drops on the landing and rises between.
+- The back leg kicks up almost level behind; the front leg reaches only 30-40 degrees (Mum: about 50 each way).
+- Arms swing far, against the legs, a frame or two late. Chest twists with them. Head keeps looking ahead.
+- The ground passes fast and the lens travels along.
+
+**Ours: `R.run` in `projects/pie/studio/Rig.luau`.** Same poses and holds, but a cycle of 12 frames, quicker than his, because the shot is only 1.05 s and must show more than one stride. 16 studs a second for a full-size body. Before: 3.6 studs a second with even swings, feet sliding. Not in `Moves.lua` yet: it goes there if zaiyh likes it.
+His walk has not been studied this way yet.

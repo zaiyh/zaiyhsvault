@@ -17,11 +17,16 @@
 "gain": 5
 },
 {
-"type": "alarm_ring",
-"t": 4.0,
-"gain": -2,
-"len": 0.98,
-"fade": 0.08
+"type": "click",
+"t": 4.21,
+"gain": 21
+},
+{
+"type": "crowd_gasp",
+"t": 4.44,
+"gain": 7,
+"len": 0.5,
+"fade": 0.12
 },
 {
 "type": "pop_soft",

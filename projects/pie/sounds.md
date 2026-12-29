@@ -5,7 +5,9 @@ Picked by name and licence, not by ear: nobody has heard them against the pictur
 | Shots | Sound (`sfx/`) | Use | Licence | Source |
 |---|---|---|---|---|
 | s1, s9, s22 | chomp | bite; s22 quieter | CC0 1.0 (public domain) | https://freesound.org/people/wadaltmon/sounds/275015 |
-| s3, s5 | alarm_ring | bank alarm; s5 8 dB lower | CC0 1.0 (public domain) | https://freesound.org/people/Ozzie321/sounds/238075 |
+| s3 | alarm_ring | bank alarm, the boy only | CC0 1.0 (public domain) | https://freesound.org/people/Ozzie321/sounds/238075 |
+| s5 | click | the torch snaps on | the user's own sound pack | clip 19 of pack_1103 |
+| s5 | crowd_gasp | he is caught | CC0 1.0 (public domain) | https://freesound.org/people/jayfrosting/sounds/333396 |
 | s6 | coat_zip | cap and cloth | own work | Coat zip |
 | s8 | pop_soft | lid pats down | the user's own sound pack | clip 11 of pack_1103 |
 | s10 | plastic_snap | thread snaps | CC0 1.0 (public domain) | https://freesound.org/people/Lucky_Diamond555/sounds/319730 |

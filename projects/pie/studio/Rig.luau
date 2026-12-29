@@ -26,4 +26,14 @@ function R.reach(r, k, p) local s = k == "LA" and -1 or 1 local u = r:GetScale()
 -- ground(rig, hop, set): after posing, the lowest corner of the lower foot goes to hop studs above what is under it in that set. floor = true only lifts a sunk foot, never lowers
 function R.ground(r, hop, set, floor) local P = RaycastParams.new() P.FilterType = Enum.RaycastFilterType.Include P.FilterDescendantsInstances = { set } local gap = 1e9 for _, n in { "Left Leg", "Right Leg" } do local l = r[n] local s = l.Size / 2 for _, x in { -1, 1 } do for _, z in { -1, 1 } do local w = (l.CFrame * CFrame.new(s.X * x * .9, -s.Y, s.Z * z * .9)).Position local h = workspace:Raycast(w + Vector3.new(0, 2, 0), Vector3.new(0, -12, 0), P) if h then gap = math.min(gap, w.Y - h.Position.Y) end end end end
 	if gap < 1e8 and not (floor and gap >= hop) then r.HumanoidRootPart.CFrame += Vector3.new(0, hop - gap, 0) end end
+-- the run (zaiyh 2026-12-29: "more fluid ... kicking his feet"), timed on Gneef's: lab/reports/gneef-camera.md "His run". One left-right cycle is 12 frames; big poses held 2-3 frames, then a snap through the middle;
+-- the back leg kicks up almost level, the front knee side reaches less; arms near level and one frame late; the body leans in, drops on the landing, and the wide legs lift the feet between. Ground speed fits the stride, so feet grip.
+-- run(rig, ground CFrame facing the way he goes (-Z), t, { k = share of full power, RA / LA = { up, out } keeps that arm for carrying }). R.RUN = studs a second for a scale 1 body
+R.RUN, R.CYCLE = 16, .4
+function R.run(r, cf, t, q) q = q or {} local k, p = r:GetScale(), q.k or 1 local w = t / R.CYCLE * 2 * math.pi
+	local function hold(x) local s = math.sin(x) return math.sign(s) * math.abs(s) ^ .62 end local function leg(x) local s = hold(x) return (s > 0 and 42 * s or 74 * s) * p end
+	local a, late = hold(w), hold(w - .5) local fly, land = math.abs(math.sin(w)) ^ 1.4, math.abs(math.cos(w)) ^ 3 local lean = 17 * p
+	R.at(r, cf * CF(0, (3 - .10 * land * p + .02 * fly * p) * k, 0) * A(0, rad(-9 * a * p), 0) * A(rad(-lean), 0, rad(3 * a * p)))
+	R.j(r, "RL", leg(w) + lean * .55, 0) R.j(r, "LL", leg(w + math.pi) + lean * .55, 0) if q.RA then R.j(r, "RA", q.RA[1] + 5 * land, q.RA[2]) else R.j(r, "RA", -78 * late * p + 8, 6) end if q.LA then R.j(r, "LA", q.LA[1] + 5 * land, q.LA[2]) else R.j(r, "LA", 78 * late * p + 8, 6) end
+	R.j(r, "NK", lean * .75 - 4 * land, 9 * a * p, -2 * a * p) return a, land end
 return R
