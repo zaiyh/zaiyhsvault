@@ -27,6 +27,9 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
    - *Waving, running to or looking at something* has that thing in the picture, and the eyes on it: go behind the shoulder and look up at it.
    - *A thing on a screen* fills the screen, and the screen fills the frame. A paw in front of it only hid it.
    - *Running away* shows what he runs from, behind him, in a place the viewer already knows.
+   **Lens direction and places are planned and measured, not only size** (zaiyh, 2026-12-29: "all of our frames are facing one way" and "in the same set"). Write the heading and the
+   place in every plan row. Two shots in a row in one place turn the lens 30 degrees or more, unless it is a deliberate push. Look at every built side of a set before staging in it.
+   Measure with `projects/monster-dad/studio/cam_dir.luau`.
    **Before fixing a list of faults, sort it by cause** (prop, lens side, eye line, light) and fix the cause (zaiyh, 2026-12-29: "make sure the camera angles are right before
    fixing stop and analyze").
    - *A giant's pat* is one fingertip coming straight down on the head. A whole hand or forearm reads as a bar across the picture.

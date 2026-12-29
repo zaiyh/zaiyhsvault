@@ -4,9 +4,9 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 
 ## 2026-12-29, My Dad Is The Monster, stills of s11-s42 (one camera direction, one set)
 **zaiyh:** "it looks like all of our frames are facing one way with no variation of camera work. Please do some research on it. And it also looks like we're in the same set the whole time. Not the whole time, but most of the video."
-**Wrong:** being measured: lens direction and place of all 42 shots against the references.
-**Cause:** being worked out.
-**Change:** none yet. Nothing is recorded.
+**Wrong:** measured: 35 of 42 shots face within 30 degrees of one direction. 19 of the 28 cuts inside one place turn the lens less than 30 degrees. The square is 22.9 of 46 s; there are 4 places in all. Old Souls uses about 20 in a longer video, and changes side and height inside one room.
+**Cause:** 6 wrong check, 4 bad judgement. Every scene was staged facing the town hall, so the lens stayed on one side. shot_mix measures size only; nothing measures direction or places. The other sides of the town are built (shops, hill road) and were almost never filmed.
+**Change:** `cam_dir.luau` prints every lens heading; rule in stage 6. New lens sides and places for s11-s42 proposed to zaiyh. Nothing is recorded.
 **Tested:** not yet.
 
 ## 2026-12-29, My Dad Is The Monster, stills of s11-s42 (camera angles, mediocre work)

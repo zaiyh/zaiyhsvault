@@ -1,0 +1,3 @@
+-- Which way the lens faces on the first and last frame of every shot. Run through sync.py + run_luau.py. Columns: shot frame set heading tilt x y z fov. Heading 0 = the way most shots face.
+local M=require(game.ServerStorage.Shots:Clone()) local o,c={},{} for l in M.cuts():gmatch("[^\n]+") do local a,f=l:match("^(%S+) (%d+)") c[#c+1]={a,tonumber(f)} end
+for k,q in c do local n=(c[k+1] and c[k+1][2] or M.count()) for _,f in {q[2],n-1} do local r=M.frame(f) local cf=M.view.cf local v=cf.LookVector o[#o+1]=string.format("%s %d %s %.0f %.0f %.1f %.1f %.1f %.0f",q[1],f,r:match("set=(%S+)"),math.deg(math.atan2(v.X,v.Z)),math.deg(math.asin(v.Y)),cf.X,cf.Y,cf.Z,M.view.vfov) end end M.finish() return table.concat(o,"\n")
