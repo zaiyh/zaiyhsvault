@@ -83,7 +83,7 @@
  },
  {
   "type": "chomp",
-  "t": 10.32,
+  "t": 10.3,
   "gain": -1.0
  },
  {
@@ -93,56 +93,28 @@
  },
  {
   "type": "page_turn",
-  "t": 11.367,
+  "t": 11.527,
   "gain": -7.0,
   "len": 0.2,
   "fade": 0.06
  },
  {
   "type": "thud_pile",
-  "t": 11.467,
+  "t": 11.627,
   "gain": -11.0,
   "len": 0.25,
   "fade": 0.12
  },
  {
   "type": "page_turn",
-  "t": 11.647,
-  "gain": -9.0,
-  "len": 0.2,
-  "fade": 0.06
- },
- {
-  "type": "thud_pile",
-  "t": 11.747,
-  "gain": -11.0,
-  "len": 0.25,
-  "fade": 0.12
- },
- {
-  "type": "page_turn",
-  "t": 11.927,
-  "gain": -9.0,
-  "len": 0.2,
-  "fade": 0.06
- },
- {
-  "type": "thud_pile",
   "t": 12.027,
-  "gain": -11.0,
-  "len": 0.25,
-  "fade": 0.12
- },
- {
-  "type": "page_turn",
-  "t": 12.207,
   "gain": -9.0,
   "len": 0.2,
   "fade": 0.06
  },
  {
   "type": "thud_pile",
-  "t": 12.307,
+  "t": 12.127,
   "gain": -11.0,
   "len": 0.25,
   "fade": 0.12

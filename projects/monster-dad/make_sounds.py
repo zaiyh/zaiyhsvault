@@ -11,6 +11,6 @@ for i, t in enumerate((.136, .536)): hit("thud_pile", c(4) + t, -12, len=.4, fad
 hit("wood_collapse", c(4) + .64, -10, len=.8, fade=.3); hit("crowd_panic", c(5) + .1, -10, len=.88, fade=.3)   # the stall goes over; it rears up
 hit("whoosh_quick", c(6) + .38, -14); hit("boom_deep", c(6) + .5, -8, len=.7, fade=.4)                    # the punch lands
 hit("crowd_cheer", c(7) - .1, -8, len=round(c(9) - c(7), 3), fade=.4); hit("money", c(7) + .5, -14)
-hit("chomp", c(9) + .12, -9); hit("chomp", c(9) + .4, -14)
-for i, t in enumerate((.2, .48, .76, 1.04)): hit("page_turn", c(10) + t - .1, -17 if i else -15, len=.2, fade=.06); hit("thud_pile", c(10) + t, -19, len=.25, fade=.12)          # four bundles slapped down
+hit("chomp", c(9) + .1, -9); hit("chomp", c(9) + .4, -14)
+for i, t in enumerate((.36, .86)): hit("page_turn", c(10) + t - .1, -17 if i else -15, len=.2, fade=.06); hit("thud_pile", c(10) + t, -19, len=.25, fade=.12)          # two bundles slapped down
 if __name__ == "__main__": json.dump(sorted(S, key=lambda s: s["t"]), open(os.path.join(HERE, "sounds.json"), "w"), indent=1); print(len(S), "cues")

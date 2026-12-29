@@ -38,7 +38,7 @@ function F.stubble(rig) local rnd, r = Random.new(11), .6 local step, H = 12, .4
 		local w = Instance.new("Weld") w.Part0 = rig.Head w.Part1 = p w.C0 = CFrame.Angles(0, math.rad(a), 0) * CFrame.new(0, -.25, -r - .005) w.Parent = p p.Parent = rig
 		local g = Instance.new("SurfaceGui") g.Face = Enum.NormalId.Front g.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize g.CanvasSize = V2(100, 346) g.LightInfluence = 1 g.ClipsDescendants = true g.Parent = p
 		local top = 70 + 95 * math.clamp((math.abs(a) - 18) / 26, 0, 1) - 150 * math.clamp((math.abs(a) - 52) / 30, 0, 1)       -- over the lip, dips on the cheek, climbs to the hair
-		local s = fr(g, 50, (top + 346) / 2, 102, 346 - top, D) s.BackgroundTransparency = .86 local q = Instance.new("UIGradient") q.Rotation = 90 q.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.25, 0), NumberSequenceKeypoint.new(1, 0) }) q.Parent = s
-		for _ = 1, 17 do local d = fr(g, rnd:NextNumber(4, 96), rnd:NextNumber(top + 12, 338), 6, 9, D, rnd:NextNumber(-14, 14), 2, 2) d.BackgroundTransparency = .35 end end end
+		local s = fr(g, 50, (top + 346) / 2, 100, 346 - top, D) s.BackgroundTransparency = .88 local q = Instance.new("UIGradient") q.Rotation = 90 q.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.25, 0), NumberSequenceKeypoint.new(1, 0) }) q.Parent = s
+		for _ = 1, 26 do local k = rnd:NextNumber(3.5, 6) local d = fr(g, rnd:NextNumber(2, 98), rnd:NextNumber(top + 6, 342), k, k * 1.3, D, rnd:NextNumber(-30, 30), 3, 2) d.BackgroundTransparency = rnd:NextNumber(.45, .7) end end end
 function F.set(rig, n) assert(F.SETS[n], "no face called " .. tostring(n)) for _, p in rig:GetChildren() do if p.Name == "FacePlate" then for _, g in p:GetChildren() do if g:IsA("SurfaceGui") then g.Enabled = g.Name == n end end end end rig:SetAttribute("Face", n) end
 return F
