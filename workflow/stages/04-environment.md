@@ -2,6 +2,8 @@
 
 Skills: **`scene-match` first (the norm)**, then `set-building`, `materials`, `lighting`. Mistakes: M08-M12.
 
+0. **Start from the recipe zaiyh approved on Pie** ("Yes, continue. It looks great.", 2026-12-29), hard samples included: Roblox store models (`projects/pie/studio/audition.py`), catalog hair, shirt and trousers on
+   everyone (`tryon.py`, `outfits.luau`), drawn faces (`Faces.luau`), one lamp as the strong light, corner lens from `AngleFinder`, then beside Old Souls (`ref_frame.py`, `ref_score.py`). Search Graphify (`recall`) first. Never photograph bare block people.
 1. Order: hardest or most-seen set first. The rest wait until it passes.
 2. **Layout:** grey blocks with a person for scale. Look from above and at eye level, beside a reference of the same kind of place.
 3. **Light the grey set:** key, subject light, source, dark areas. If grey boxes have no mood, detail will not add it.

@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, My Dad Has Three Words Left, wrist number test (stand-in figures, seen while being made)
+**zaiyh:** "Yeah, no, I don't know what you're making, but it doesn't look good at all. Are you using Zay's Vault? Because it seems like you just kind of skipped over everything. Did you check the Graphify? Did you check anything before you did this?" Then: "Please check how the pie video is being made currently. Then you'll understand."
+**Wrong:** bare block people, flat colours, no hair, printed clothes or real faces, an empty street and a blue desk of ice. The same flat look zaiyh rejected on Pie the same afternoon.
+**Cause:** 8 out of order: Graphify never searched, no reference frame opened, no camera solved, lighting, vfx and characters skills not loaded, and the test was called "the look". Also 2 not retrieved: the recipe zaiyh approved on Pie was only in Pie's own notes, not in stage 4.
+**Change:** `stages/04-environment.md` now names that recipe as the start of every set. The block test is dropped as a look; only the way the digits are drawn is kept, to be judged again on a real arm in a real set.
+**Tested:** not yet. It would have caught this: the first step is now store models and catalog clothes beside a reference, so no block figure gets photographed.
+
 ## 2026-12-29, Never Eat A Pie, first clip V1 (s1-s12)
 **zaiyh:** "The pie's in his face, and like I said, I don't like that piece of pie. It's super undetailed." "I don't really like too many repeated scenes [...] it has the same exact sound effect and it has the same exact scene [...] that causes people to scroll from the video." "fix the pie. The piece of pie and the pie itself, it doesn't look that good. But the new camera angles are looking nice." Then: "the running in the first [scene] is like too slow. It needs to be more fluid, and it just looks like he's just kind of like kicking his feet and moving."
 **Wrong:** the slice cuts into the boy's face (s1, s9) and is a few flat shapes; the whole pie is plain too; s5 is s3 again with another person: same set, run, camera path and sound.
