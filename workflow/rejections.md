@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, Monster Dad, take five (first 13 s): the city and the camera
+**zaiyh:** "stop and assess the reason why you're failing. Is it the background" [...] "the background's very, very plain with boring models, especially like the city itself. The city is very small, boring, and there's not much camera movement, but it does look good." Then: "for the intro, I do think the intro looks good. So keep that in mind. You can try moving it around. Definitely try fixing stuff. But I'll be the final judge of what I want to be in the intro."
+**Wrong:** the "city" is one small square with a few houses, hills straight behind it, and every town shot faces the same town hall. The camera zooms at 4.6% a second against 15.4% in Old Souls' first 13 s (background tracking, `out/monster-dad/cammove.py`; few readings in some shots); s5, s7 and s10 barely move.
+**Cause:** 8 out of order, and 6 wrong check. The set was never judged as a city, in wides, before acting was recorded on it; it is the second time he calls it plain. Five takes then went into hands, faces and props. The reviewer called the square "as dense and finished as the reference", and no check measures camera movement.
+**Change:** the city is rebuilt and shown to him in pictures before any more recording; camera movement is measured per shot beside the reference before a take. The intro (s1-s3) of take five is kept: any change to it goes to him beside the old one.
+**Tested:** not yet. The camera measure does fail take five. The new city has not been built.
+
 ## 2026-12-28, Monster Dad, the town square, the crowd and Captain Bolt (seen by zaiyh in Studio, before the first clip)
 **zaiyh:** "some of these models don't look good at all. Like some of the buildings look super undetailed. And the clothing on some of the characters is all just blank. I told you I'm supposed to get stuff out of the catalog for that." and "bolt suit is not detailed enough." and "I hope you're comparing this stuff to Old Soul's quality".
 **Wrong:** the town hall is flat boxes with no stone, frames or trim; eight townspeople, Dad and Bolt wear plain coloured blocks instead of printed catalog clothes; no Old Souls frame was put beside the new sets until zaiyh asked.
