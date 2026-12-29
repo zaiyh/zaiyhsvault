@@ -56,3 +56,14 @@ W wide, F full, M waist, I insert, C close. Every lens creeps and arcs, a new di
 | s39 | This time, Dad | 1.57 | F | LAKE | Dad throwing himself off the jetty onto the ice | runs two steps, dives flat, slides towards us | ice dust, coat | white, gold streak | slide | HARD |
 | s40 | didn't look at his wrist. | 1.5 | M | LAKE | his eyes locked on Alfie, the 3 glowing where he does not look | crawls flat out, eyes on the lens side, never down | ice water, breath | white, gold | breath | |
 | s41 | "Alfie, lie flat!" | 1.82 | M | LAKE | Dad shouting for the first time; 3, 2, 1, 0 on his arm | flat on the ice, arm stretched to the lens, mouth wide; one digit gone per word; on 0 the gold goes out. CUT. | digits, ice chips, snow | gold dies to white | the ice, then nothing | HARD |
+
+## Lens direction and move (zaiyh, 2026-12-29: "I updated the camera settings", "New angles too")
+Rules: `lab/reports/gneef-camera.md`, `workflow/stages/06-shots.md`. Heading is the way the lens looks inside its own set, tilt is up (+) or down (-). The framing is the MIDDLE of the move.
+Every shot creeps in 10-14% and arcs 12-16 degrees at even speed, the other way from the shot before. s8 (wrist) and s13 (note) only creep. Neighbours in one place turn 30 degrees or more: first rough version had 19 that did not, now 0 (`studio/angle_turns.py`).
+In Studio: `AngleFinder` proposes, eyes choose; keep at least these turns.
+
+- **STREET** (heading/tilt): s1 360/0, s2 46/-3, s3 5/3, s4 39/-2, s5 319/-13, s6 16/-44, s7 48/1, s8 0/-4
+- **KITCHEN** (heading/tilt): s9 349/-2, s10 61/-11, s11 10/-2, s16 3/-22, s17 294/-1, s18 346/-6, s19 287/-2, s20 64/0, s21 103/-7, s22 68/-14, s23 15/-2
+- **SCHOOL** (heading/tilt): s12 312/-9, s13 48/-13, s14 8/-1, s15 328/-1
+- **LAKE** (heading/tilt): s24 29/-1, s25 350/-10, s26 188/2, s27 9/-11, s28 327/3, s35 187/2, s36 14/-14, s37 319/-53, s38 171/4, s39 218/-4, s40 141/-6, s41 182/-5
+- **HOSPITAL** (heading/tilt): s29 6/-11, s30 39/-11, s31 315/-20, s32 66/-6, s33 14/-16, s34 333/-26

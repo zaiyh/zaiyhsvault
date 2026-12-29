@@ -26,6 +26,7 @@
 |---|---|---|---|---|---|
 | STREET | townspeople | snow shovelled badly, a snowman with a gold number 9 | dusk, shop windows | clock post | opening |
 | KITCHEN | the family | lunchbox, stack of carrot notes, birthday cake, height marks on the door frame | low lamp, window blue behind | back door with the lake in its glass | cold to warm |
+| SCHOOL | pupils | lunch tables, coats on hooks, one carrot; the gate outside in snow | cool even daylight | the note; outside, Dad's raised hand | warm and small to pale and loud |
 | HOSPITAL | Dad, a year of nights | towers of finished books, a chair with a dented cushion | one lamp | the bed | white and huge to dark and tiny |
 | LAKE | nobody | one old rowing boat frozen in, a jetty | flat white sky, low sun behind pines | the jetty | small and warm to huge and cold |
 
