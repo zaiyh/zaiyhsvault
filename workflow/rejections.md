@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, My Dad Is The Monster, take eleven (the boy floats; fixes make it worse)
+**zaiyh:** "I'm looking at take 11, and the kid above him just keeps moving around in the air. He's floating on nothing. This is what I mean by we keep fixing stuff and making it worse, because that's what you keep doing."
+**Wrong:** in s1-s3 the boy sways in the air above Dad with nothing seen under him. zaiyh had said of take five "I do think the intro looks good"; the intro was then restaged anyway, to clear other faults.
+**Cause:** 4 bad judgement, 6 wrong check. No check asks what holds a person up. The review called it "reads as standing on Dad's head" and nobody measured it. A changed shot was never compared with the version zaiyh liked.
+**Change:** being tested: a check of what is under every person on every frame, and a changed shot replaces a liked one only if it is better side by side.
+**Tested:** not yet.
+
 ## 2026-12-28, My Dad Is The Monster, take eleven (too many takes)
 **zaiyh:** "11 takes is not good"
 **Wrong:** full recordings were used to find faults. Take ten still had hands short of the head, a man cut off by the frame, a stiff pose and two shots that went still.
