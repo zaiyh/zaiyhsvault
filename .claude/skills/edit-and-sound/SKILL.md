@@ -25,7 +25,7 @@ description: Edits, times, captions, mixes and exports Roblox story videos - tim
    be blocked everywhere.
 8. **Effects:** from `sfx/`, matched to a visible thing. No risers, transition whooshes, dings or hard clicks near the start. Repeated sounds sit about 8 dB lower.
 9. **Mix:** voice clear, music 8-14 dB under it through a 350 Hz high-pass, peaks near -1 dBFS. Cut lows on a bass-heavy track instead of turning it up.
-10. **Ending (zaiyh, 2026-12-28):** cut right when it is over. The file ends 0.3 s after the last word, caption still on, as Old Souls does. The last picture is up before the last line ends
+10. **Ending (zaiyh, 2026-12-28):** cut right when it is over. **The file ends as the last word goes quiet** (about 0.1 s after its timestamp), caption still on. zaiyh 2026-12-29: "Last word it keeps my retention higher". The last picture is up before the last line ends
     and its action happens under those words. No hold, no music fade, no end card after it: that dead second is where people swipe.
 11. **Export:** Remotion with PNG frames, bt709, CRF 10 master; libfdk_aac, never ffmpeg's own aac. Phone copy up to 30 MB from the master, tagged hvc1, named as
     compressed. `sound_match.py` on both.

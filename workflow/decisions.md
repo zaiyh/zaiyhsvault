@@ -17,7 +17,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 **2026-12-29**
 - **The reviewer agent is out of the workflow.** "I've realized the reviewer is the reason why my videos take long usually it makes my quality worse find a workaround it". Replaced by my own
   look, two fix rounds at most, one on grey blocks (`stages/07-artistic-review.md`). The technical scripts and the four stops stay. Overrides every older line that says the reviewer stays.
-- **Pie ends on the last cut**, no tail after the last word. "No I want the vid to end at the last cut".
+- **Every video ends on the last word**, no tail, hold or fade after it. "No I want the vid to end at the last cut"; "Last word it keeps my retention higher". Overrides the older 0.3 s tail and "hold the music at the end".
 
 **2026-12-26 and 27**
 - V2 replaces the old workflow and is the only one; old files are archived, not deleted.
