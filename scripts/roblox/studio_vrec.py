@@ -30,6 +30,8 @@ svc:SetDeviceAsync(id); task.wait(0.3)
 svc:SetOrientationAsync(Enum.ScreenOrientation.Portrait); task.wait(0.3)
 svc:SetScalingModeAsync(Enum.DeviceSimulatorScalingMode.ActualResolution); task.wait(0.8)
 game:GetService("Selection"):Set({})
+-- the Select tool draws a white dot with axis lines (its snap guide) into the picture, even with the mouse elsewhere: hidden while recording
+pcall(function() for _, x in game.CoreGui.DraggerUI:GetDescendants() do pcall(function() x.Visible = false end) end for _, x in game.CoreGui:GetDescendants() do if x.Name == "SnapTo" or x.Name == "OnTop" or x.Name == "Underneath" then pcall(function() x.Visible = false end) end end end)
 local f = workspace:FindFirstChild("SyncFlash") or Instance.new("Part")
 f.Name = "SyncFlash"; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.CastShadow = false
 f.Material = Enum.Material.Neon; f.Color = Color3.new(1, 1, 1); f.Size = Vector3.new(40, 40, 0.2)
@@ -42,6 +44,7 @@ pcall(function() svc:SetScalingModeAsync(Enum.DeviceSimulatorScalingMode.FitToWi
 pcall(function() svc:SetOrientationAsync(Enum.ScreenOrientation.LandscapeLeft) end); task.wait(0.2)
 pcall(function() svc:StopSimulationAsync() end)
 local f = workspace:FindFirstChild("SyncFlash"); if f then f:Destroy() end
+pcall(function() for _, x in game.CoreGui.DraggerUI:GetDescendants() do pcall(function() x.Visible = true end) end end)
 return 1"""
 
 # one batch: flash, then each pose held HOLD s; returns each pose's start, seconds after the flash went away
@@ -57,6 +60,7 @@ local function pose(i)                         -- unrolled: the viewport is port
   local o = Q.sample(i, A, P); o.shot = sh; o.set = info:match("set=(%%S+)"); o.wait = w; o.queue = q; qa[#qa + 1] = HS:JSONEncode(o)
   return sh
 end
+local guide = game:GetService("RunService").PreRender:Connect(function() pcall(function() for _, x in game.CoreGui.DraggerUI:GetDescendants() do pcall(function() x.Visible = false end) end end) end)   -- the Select tool makes its guide again after every camera jump
 local shot = pose(%d); task.wait(%f); f.CFrame = cam.CFrame * CFrame.new(0, 0, -1); task.wait(0.5)
 f.CFrame = CFrame.new(0, -5000, 0); task.wait(); local c0 = os.clock()
 local ts = {}
@@ -70,6 +74,7 @@ for _, i in {%s} do
 end
 f.CFrame = cam.CFrame * CFrame.new(0, 0, -1); task.wait(); local c1 = os.clock() - c0; task.wait(0.5)
 f.CFrame = CFrame.new(0, -5000, 0)
+guide:Disconnect()
 return HS:JSONEncode({ ts = ts, c1 = c1, qa = qa })"""
 
 

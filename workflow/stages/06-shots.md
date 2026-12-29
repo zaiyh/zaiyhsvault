@@ -36,6 +36,12 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
    - *A tiny action seen from far away* needs a long lens on it, and both people still in frame after the hit.
    - *An eye with something reflected in it* needs the snout or brow in frame, or it reads as a hole.
    - *A person who left the story in a costume* keeps wearing it, so the viewer knows them.
+   **Give the camera change a reason** (My Dad Is The Monster, 2026-12-29; zaiyh has not judged it yet): the fake show is filmed straight on like a stage, and the lens
+   leaves the front once the real monster comes.
+   - *Turning the lens to a new side* must keep the giant's face in frame when its feeling is the line. New angles that lost the face were the main fault of the first try.
+   - *A shadow that must read as a shape* (horned head on the ground): flat plates held level across the sunlight. The body's own shadow is a blob.
+   - *After the recording* look at the corners of one full-size frame per shot, and at burnt white per shot. Small stills hid an editor marker, and s20 went to 28% white while its
+     stills looked usable.
 6. Storyboard of the whole video to zaiyh, to look at if he wants. Not a stop: keep working; fix any note before the long recording.
 
 **Exit:** every shot passed on stills, hard kinds passed in motion, storyboard sent.

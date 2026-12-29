@@ -421,3 +421,9 @@ PointLight in front left square edges on skin.
 - A new face in `Faces.luau` shows as a BLANK face until the cast is rebuilt (`reopen.py cast.luau`): the plates are made with the cast.
 - A costume hung up as a prop goes outside `workspace.Actors`, or tech_check asks it for a face. For a limp look, scale its parts and their weld offsets to half depth.
 - When a two-bone arm cannot reach its target the hand stops short, and whoever sits in it sinks or floats. Moving the giant's head moves the shoulder: re-run `support_check.py` on that shot.
+
+## Editor marker in the recording (My Dad Is The Monster, 2026-12-29)
+- A white dot with thin axis lines near the top left of recorded frames is Studio's own guide (`CoreGui.DraggerUI`), not part of the scene. Moving the mouse away and clearing the selection did not
+  remove it. Hiding it once was not enough either: it came back in a later frame. `studio_vrec.py` now hides it on every render step and shows it again afterwards. Nine test frames came out clean.
+- Parked people keep the last pose they were given, and it leaks into their next shot. Put them back to a plain stance when they are parked (`R.at` in `projects/monster-dad/studio/Rig.luau`).
+- White stones under a story lamp burn: s20 fell from 28% to 0.2% burnt white with the lamps cut from 1.6 and 3 to 0.3 and 0.7.

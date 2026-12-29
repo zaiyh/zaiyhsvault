@@ -7,7 +7,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** measured: 35 of 42 shots face within 30 degrees of one direction. 19 of the 28 cuts inside one place turn the lens less than 30 degrees. The square is 22.9 of 46 s; there are 4 places in all. Old Souls uses about 20 in a longer video, and changes side and height inside one room.
 **Cause:** 6 wrong check, 4 bad judgement. Every scene was staged facing the town hall, so the lens stayed on one side. shot_mix measures size only; nothing measures direction or places. The other sides of the town are built (shops, hill road) and were almost never filmed.
 **Change:** `cam_dir.luau` prints every lens heading; rule in stage 6. New lens sides and places for s11-s42 proposed to zaiyh. Nothing is recorded.
-**Tested:** not yet.
+**Tested:** measured on the restaged stills, before the last five fixes: 21 of 42 shots face one way (was 35), 6 cuts barely turn the lens (was 19), 6 places (was 4). The square is still about 21 of 46 s. zaiyh has not judged the draft yet.
 
 ## 2026-12-29, My Dad Is The Monster, stills of s11-s42 (camera angles, mediocre work)
 **zaiyh:** "Fix it and make sure the camera angles are right before fixing stop and analyze remember your not a employee just pushing mediocre work your a creator pushing the best"
