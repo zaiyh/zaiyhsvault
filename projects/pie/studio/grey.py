@@ -41,7 +41,9 @@ def person(at, yaw, top, s=1.0, hair=(110, 74, 48), arms=(None, None), look=0, m
         d = Vector(d or (0, 0, -1)).normalized(); Q = d.to_track_quat("-Z", "Y").to_matrix().to_4x4(); A = B @ T(x, 0, 3.5) @ Q; box(A @ T(0, 0, -.2), (1, 1, 1.4), top); box(A @ T(0, 0, -1.2), (.98, .98, .6), SKIN); ends.append((A @ T(0, 0, -1.5), A))
     N = B @ T(0, 0, 4.0) @ R("Z", -look) @ R("X", -nod); box(N @ T(0, 0, .6), (1.2, 1.2, 1.2), SKIN); box(N @ T(0, -.12, 1.12), (1.36, 1.3, .5), hair); box(N @ T(0, -.5, .7), (1.36, .5, 1.0), hair)
     for x in (-.27, .27): box(N @ T(x, .61, .66), (.17, .04, .3), (25, 22, 28)); box(N @ T(x, .62, .93) @ R("Y", (18 if x < 0 else -18) * -abs(mood)), (.3, .04, .07), (60, 40, 30))
-    box(N @ T(0, .61, .25), (.3, .04, .07) if mood >= 0 else (.24, .04, .2), (120, 40, 40)); return ends
+    box(N @ T(0, .61, .25), (.3, .04, .07) if mood >= 0 else (.24, .04, .2), (120, 40, 40))
+    if sum(hair) >= 440: [box(N @ T(x, .1, .62), (.16, .7, .62), (244, 244, 246)) for x in (-.68, .68)]; [box(N @ T(x, .66, .4) @ R("Y", 24 if x > 0 else -24), (.4, .12, .13), (150, 150, 156)) for x in (-.17, .17)]       # Mr. Finch: white side tufts and moustache, in every shot
+    return ends
 def shoot(name, at, aim, fov, roll=0):
     cam.location = at; d = Vector(aim) - Vector(at); cam.rotation_euler = (d.to_track_quat("-Z", "Y").to_matrix() @ Matrix.Rotation(math.radians(roll), 3, "Z")).to_euler(); cam.data.angle = math.radians(fov); sun.rotation_euler = (d.to_track_quat("-Z", "Y") @ Matrix.Rotation(math.radians(-38), 3, "X").to_quaternion()).to_euler()
     sc.render.filepath = str(out / f"{name}.png"); bpy.ops.render.render(write_still=True); print(f"[grey] {name} heading {math.degrees(math.atan2(d.x, d.y)) % 360:.0f} dist {d.length:.1f}")
@@ -73,8 +75,8 @@ def s21():
     boy(tuple(r * -2.45 + f * .6), 120, mood=1); box(T(*(r * .9 - f * .2 + z * .55)) @ R("Z", -30), (3.4, 2.0, 1.1), (150, 146, 140)); E = person(tuple(r * .9 + z * 1.1), 120, GREEN, 1.0, arms=(None, (.32, .55, -.72)), look=-58, hair=(84, 58, 40))
     prop("gold_watch", E[1][1] @ T(0, 0, -1.12) @ R("Z", 180)); shoot("s21", tuple(f * 9 + z * 5.1), tuple(r * -.68 + z * 3.9), 65)
 def s35():
-    kitchen(); table(); boy((0, -3.0, .7), 0, arms=(None, (-.35, .9, -.5)), mood=-1); person((-1.05, 3.9, 0), 180, GREEN, 1.0, hair=(84, 58, 40), arms=((.1, .85, -.5), None)); prop("pie_cut", T(.15, -.7, TOP + .05) @ R("Z", 145)); prop("pie_tin", T(.15, -.7, TOP + .05))
-    a, b = Vector((.35, 2.35, 3.2)), Vector((-.1, -.35, 3.3)); q = (a - b).to_track_quat("Y", "Z").to_matrix().to_4x4(); prop("big_fork", Matrix.Translation(b) @ q @ Matrix.Scale(1.35, 4) @ T(0, 1.08, 0)); shoot("s35", (1.0, 8.7, 6.4), (-.12, -2.0, 2.75), 37)
+    kitchen(); table(); boy((0, -3.0, .7), 0, arms=(None, (-.35, .9, -.5)), mood=-1); person((-1.05, 3.9, 0), 180, GREEN, 1.0, hair=(84, 58, 40), arms=((.1, .85, -.5), None)); prop("pie_cut", T(.15, -.7, TOP + .05) @ R("Z", 80)); prop("pie_tin", T(.15, -.7, TOP + .05))
+    a, b = Vector((.0, 2.35, 3.2)), Vector((.3, -.3, 3.3)); q = (a - b).to_track_quat("Y", "Z").to_matrix().to_4x4(); prop("big_fork", Matrix.Translation(b) @ q @ Matrix.Scale(1.35, 4) @ T(0, 1.08, 0)); shoot("s35", (1.0, 8.7, 6.4), (-.12, -2.0, 2.75), 37)
 def thread(P, w=.07):
     P = [Vector(q) for q in P]
     for a, b in zip(P, P[1:]): d = b - a; box(Matrix.Translation((a + b) / 2) @ d.to_track_quat("X", "Z").to_matrix().to_4x4(), (d.length + .04, w, w), (220, 20, 30), 1)
