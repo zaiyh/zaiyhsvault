@@ -1,8 +1,10 @@
 # My Dad Has Three Words Left: state
 
-**Now (2026-12-29):** stage 1. Script sent to zaiyh, waiting for STOP 1. Nothing else may be made. No `gates.json` yet, so the session brief stays on Pie; make it when he says yes.
+**Now (2026-12-29):** stage 3. Script, voice, look page (`look.md`) and shot plan (`shots.md`, 41 shots) done. Next: timed reel, sound list with licences, then stage 4, testing the glowing wrist number FIRST. STOP 2 is the first clip.
 **Brief from zaiyh (2026-12-29):** "Let's follow the sad side again. That did very good following the sad video." The sad video is Never Sell Your Worst Day (Memory Shop), his most viewed.
-**Approved (quoted, dated):** story: | look: | finished:
+**Approved (quoted, dated):** story and title: zaiyh 2026-12-29: "Yeah, go ahead with the script and the title." | look: | finished:
+**Sound, from zaiyh 2026-12-29:** "use the Fallen Down soundtrack"; "when the dialogue is very emotional, make the emotion show in the not the soundtrack, but the script". Read as: the VOICE carries the emotion, the song stays even.
+**Song:** the full Fallen Down file is not on this PC. In use: `short Roblox story soundboard/knights_background.wav`, 72 s of the same cover, with level dips at 42-44 s. Known YouTube claim risk; rights not confirmed for this video.
 
 ## Four opening lines
 1. First 10 seconds, what we see: Dad's wrist glowing 3, his mouth shut; other people's numbers ticking down as they talk.
