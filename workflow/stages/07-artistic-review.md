@@ -2,13 +2,13 @@
 
 Skill: `artistic-review` (method, rubric, examples). Mistakes: M22.
 
-Runs on the first sample of anything, then each scene, then the whole. The maker never gives the pass.
+**No reviewer agent (zaiyh, 2026-12-29).** "the reviewer is the reason why my videos take long usually it makes my quality worse". It runs only when he asks for it.
+zaiyh judges at the four stops; between them I check my own work once and move on.
 
-1. The maker does the blind look first and fixes what it finds.
-2. A fresh reviewer gets the frames or clip, the plan rows, an approved clip to set its eye, and the reference entries. It does not get the
-   maker's opinion.
-3. It describes each picture before reading its row, then scores against the rubric with a frame for every point taken.
-4. File the words unedited with `scripts/review_record.py`.
-5. Fix Critical, then Major. Next round: changed shots only. Three rounds at most; two without progress means a new approach.
+1. Blind look at each picture: write what a stranger sees, then read the row.
+2. Fix only what hides the story or looks broken: wrong person, hidden thing, hand not touching, caption over the point.
+3. **Two fix rounds at most, changed shots only.** Taste and small faults go on the open list in `state.md`; they never start a round.
+4. Grey blocks and rough cuts get ONE round. They judge order and pace; the rest is fixed in the real set.
+5. The biggest fault left is named first when it goes to zaiyh.
 
-**Exit:** no Critical, no Major, 80 or more, on the exact file that goes forward.
+**Exit:** the story reads without the script, nothing looks broken, open faults written down. No score.

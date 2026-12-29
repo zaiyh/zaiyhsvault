@@ -14,6 +14,11 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
   needs to affect the main or whatever I'm currently using in the vault to animate with. This needs to be in there and the new norm." From a 4 s practice clip:
   the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
 
+**2026-12-29**
+- **The reviewer agent is out of the workflow.** "I've realized the reviewer is the reason why my videos take long usually it makes my quality worse find a workaround it". Replaced by my own
+  look, two fix rounds at most, one on grey blocks (`stages/07-artistic-review.md`). The technical scripts and the four stops stay. Overrides every older line that says the reviewer stays.
+- **Pie ends on the last cut**, no tail after the last word. "No I want the vid to end at the last cut".
+
 **2026-12-26 and 27**
 - V2 replaces the old workflow and is the only one; old files are archived, not deleted.
 - "if it kept giving us issues that means it needs to be replaced in the new workflow". Keep only what finished work proves.
@@ -43,7 +48,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - Say plainly when a check failed. MP:107. Lead with the biggest visible fault. L:665
 - First line of a send: looks like Old Souls, yes or no. send-check:9
 - Rejections are logged at once, before the fix. MP:132
-- Reviewer at most 3 rounds; change approach after two. MP:26; "7 reviews is a lot" L:711
+- No reviewer agent unless he asks (2026-12-29, see Newest). Own fixes: two rounds at most. Before: "7 reviews is a lot" L:711
 - Refilm differently instead of adjusting poses; know when a shot is ready. N(memory-shop):224
 - Recorded right the first time; no recording with known faults. S7:27-30; S8:9-12
 - Budget ~4 h for 1 min, ~5.5 h for 2 min. MP:112-122; 25-30 h is "Very high" L:188

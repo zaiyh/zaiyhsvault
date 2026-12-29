@@ -11,7 +11,6 @@ Move a row up only with the video, shot and zaiyh's words or the reviewer's repo
 | Approved-clip compare, late-cut scan, wall-flicker scan, sound match, overlap check | each caught real faults |
 | Moves (`library/actions/Moves.lua`), on a 10 s test clip only | zaiyh 2026-12-28: "Yes, this is the new animations. I love them." Not yet in a finished video |
 | Scene match (`library/scene-match/`), on a 4 s practice clip only | zaiyh 2026-12-28: "this is the best thing you've done by far". Not yet in a finished video |
-| Independent reviewer that sets its eye on an approved clip first | failed clips zaiyh rejected |
 
 | Unproven | What proves it |
 |---|---|
@@ -19,12 +18,13 @@ Move a row up only with the video, shot and zaiyh's words or the reviewer's repo
 | New hand contact method | one pick-up passes at full size, in motion |
 | Library actions other than walk and run | each one, in an approved shot |
 | New lighting method | one interior and one night set pass |
-| Reviewer's score as a ranking | it agrees with zaiyh's yes or no on the next two videos. Blind test 2026-12-26: caught 4 of 4 failures, but failed 3 of 4 approved moments |
 | Blind look, timed reel, colour strip | the next video needs fewer review rounds than the last two |
+| Own check with a two-round limit, no reviewer (2026-12-29) | the next two videos: hours spent, and how many faults zaiyh finds that I had not named |
 | V2 as a whole | the next finished video. Until then nobody says it looks better |
 
 | Retired | Why |
 |---|---|
 | OSCam as the way to choose a shot | first clear angle, not the best; its moves went unused in six of eight recent videos |
+| Reviewer agent as a gate | zaiyh 2026-12-29: slow, makes quality worse. Blind test 2026-12-26: caught 4 of 4 failures but failed 3 of 4 moments he had approved. Pie had 7 rounds against a limit of 3 |
 | look_check and tune_check as pass or fail | passed bad pictures; 0 passes in 270 runs on five earlier videos. Diagnosis only |
 | Matching the reference's numbers within 5% as proof of quality | shots matched numbers and still failed review |

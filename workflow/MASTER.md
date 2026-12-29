@@ -21,11 +21,11 @@ reference, built and lit beside it, compared side by side. It is how steps 2-5 b
 | 0 | Session start | right video, right rules, right next step | `stages/00-session.md` |
 | 1 | Story and retention | **STOP 1: SCRIPT**, zaiyh's yes before anything is made | `stages/01-story.md` |
 | 2 | Visual development | the look on paper: colour strip, sets, hard shots | `stages/02-visual-development.md` |
-| 3 | Shot plan, voice, timed reel | plan passed by the reviewer (no stop for zaiyh), voice and reel | `stages/03-preproduction.md` |
+| 3 | Shot plan, voice, timed reel | plan passes my own check (no stop for zaiyh), voice and reel | `stages/03-preproduction.md` |
 | 4 | Environments | every set passes its look sample | `stages/04-environment.md` |
 | 5 | Characters | cast passes close stills and a walk | `stages/05-characters.md` |
 | 6 | Camera and animation | hard samples, **STOP 2: FIRST CLIP**, then the rest | `stages/06-shots.md` |
-| 7 | Artistic review | independent reviewer passes every shot | `stages/07-artistic-review.md` |
+| 7 | Artistic review | my own look at every shot, once | `stages/07-artistic-review.md` |
 | 8 | Technical validation | the scripts find nothing broken | `stages/08-technical.md` |
 | 9 | Recording, edit, sound | **STOP 3: DRAFT** | `stages/09-post.md` |
 | 10 | Final review | **STOP 4: FINAL** | `stages/10-final.md` |

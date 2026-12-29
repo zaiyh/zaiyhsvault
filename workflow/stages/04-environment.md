@@ -7,7 +7,7 @@ Skills: **`scene-match` first (the norm)**, then `set-building`, `materials`, `l
 3. **Light the grey set:** key, subject light, source, dark areas. If grey boxes have no mood, detail will not add it.
 4. **Build and dress** where the planned lenses look, plus what lies past the frame. Three pieces of evidence visible.
 5. **Hero props:** a close still each before their scene.
-6. **Look sample:** the set's planned shots, cast in place, beside a reference frame of the same kind (`scene-match`), opened full size and in greyscale. Blind look. Then the reviewer.
+6. **Look sample:** the set's planned shots, cast in place, beside a reference frame of the same kind (`scene-match`), opened full size and in greyscale. Blind look, by me.
 7. Grade last, per set. A light fault is fixed with light.
 8. `zfight_fix.py` on this set's folder. Raycast floor, ceiling and walls.
 9. Anything reusable goes in `library/` with a picture and its size.
