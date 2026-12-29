@@ -25,6 +25,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - [[workflow/MASTER|The workflow]]: the one way a video is made. Old workflow: `archive/v1/`, history only.
 
 ## Right now
+- **My Dad Is The Monster** (`projects/monster-dad`): first clip passed 2026-12-29; the other 32 shots are being made; next stop is the draft. [[projects/monster-dad/state|State]].
 - **New animations (2026-12-28): [[library/actions/index|Moves]]**, how everyone walks, runs, stops, stands and talks.
 - **New norm (2026-12-28): [[library/scene-match/README|scene match]]**, the way every new set, first clip and hard shot is animated, built and lit.
 - **The new workflow (V2) replaced the old one on 2026-12-26.** What is proven and what is not: [[workflow/proof|proof]].

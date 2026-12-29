@@ -7,6 +7,8 @@ NAMES = {"Mum", "Dad", "Dad's", "Friday", "Fridays", "Captain", "Bolt", "Bolt's"
 def bare(s): return re.sub(r"[^\w'\u2019-]", "", s).replace("\u2019", "'").strip("'")
 def text(w): b = bare(w); return b if b in NAMES or b == "I" or b.startswith("I'") else b.lower()
 caps = [{"w": text(w["w"]), "f": round(w["t"] * FPS)} for w in words]; caps[0]["f"] = min(caps[0]["f"], 2)
+for c in caps:
+    if c["w"] == "and" and c["f"] == 759: c["f"] = 756      # the word list puts this "and" at 25.30; in the sound it starts at 25.20
 assert all(c["w"] for c in caps) and all(b["f"] - a["f"] >= 2 for a, b in zip(caps, caps[1:]))
 json.dump(caps, open(os.path.join(HERE, "captions.json"), "w", encoding="utf8"), indent=0)
 json.dump({"frames": "blender/monster-dad", "count": N, "captions": caps, "audio": "audio/monster-dad.wav", "captionStyle": "oldsouls", "raised": []}, open(os.path.join(HERE, "blender_final.json"), "w", encoding="utf8"))

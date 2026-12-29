@@ -5,6 +5,9 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
 **Newest (2026-12-28)**
+- **2026-12-29, the score is in doubt, nothing replaced yet.** "our grading system is flawed because this is the best thing we've ever made. [...] We might have to devise a new grading system".
+  Said of the Monster Dad first clip, which zaiyh then passed although two picture checks failed. A replacement was proposed; zaiyh has not answered it. Until then, checks and
+  the reviewer run as before and are reported, and zaiyh decides what passes.
 - **`library/actions/Moves.lua` is the way people walk, run, stop, turn, stand and talk.** "Yes, this is the new animations. I love them." It answers, on Memory Shop:
   "some of the characters just walk and they just stop". It replaces gait and the calm-room walk in new videos; finished ones stay as they are.
 - **Scene match is the norm** for animating, building and lighting (`scene-match` skill, `library/scene-match/`). "this is the best thing you've done by far"; "this

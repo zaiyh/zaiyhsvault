@@ -1,5 +1,13 @@
 # My Dad Is The Monster: state
 
+**NOW (2026-12-29): the first clip is passed.** zaiyh: "Yes, it passes, move on to the rest". Take 12 (s1-s10, frames 0-392, `out/monster-dad/v12`), the look and the cast are LOCKED; compare everything else with it.
+- s11-s42 are staged: `studio/home.luau` (house, plus s11 in the garage), `studio/giant.luau` (the square), `studio/hilltop.luau` (hill, news screen, road). All 42 shots are in `shots_head.lua.txt`: 1381 frames.
+- The giant's hands reach real points with `Beast:palm`, `:curl`, `:headAt`. The clock folds with `Mood.clock`.
+- Next: every check on the whole timeline, stills to the reviewer as advice, record 393-1380 once, assemble, STOP 3 (the draft, with every small shot change listed).
+- After Studio is reopened all models are empty: run `studio/reopen.py` first (about 90 s). Close or restart Studio before the Remotion render: at 30 GB it made the render fail.
+- Take 12 went out with video_check and look_check failing, told to zaiyh, and passed. It has no filed review.
+- Older lines below are history.
+
 **Now (2026-12-28 evening):** stage 3 nearly done on paper. Next: a grey-box frame of s43, the bodies of both monsters, then Studio (its own new place) once the
 "Moon Animator handoff test shot" chat is finished with it. Next stop for zaiyh: FIRST CLIP.
 **Approved (quoted, dated):** story: 2026-12-28 "Yeah, we'll do number 1." | look: | finished:

@@ -6,8 +6,8 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **zaiyh:** "I'm looking at take 11, and the kid above him just keeps moving around in the air. He's floating on nothing. This is what I mean by we keep fixing stuff and making it worse, because that's what you keep doing."
 **Wrong:** in s1-s3 the boy sways in the air above Dad with nothing seen under him. zaiyh had said of take five "I do think the intro looks good"; the intro was then restaged anyway, to clear other faults.
 **Cause:** 4 bad judgement, 6 wrong check. No check asks what holds a person up. The review called it "reads as standing on Dad's head" and nobody measured it. A changed shot was never compared with the version zaiyh liked.
-**Change:** being tested: a check of what is under every person on every frame, and a changed shot replaces a liked one only if it is better side by side.
-**Tested:** not yet.
+**Change:** went back to take five, kept its intro frame for frame and re-recorded only its town shots. `support_check.py` measures what is under every person on every frame. A liked shot is locked (stage 6).
+**Tested:** zaiyh passed that version (take 12) on 2026-12-29: "Yes, it passes, move on to the rest".
 
 ## 2026-12-28, My Dad Is The Monster, take eleven (too many takes)
 **zaiyh:** "11 takes is not good"

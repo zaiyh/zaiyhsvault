@@ -4,8 +4,10 @@ M.SETS = { MORNING = { clock = 9.2, lat = -32, bright = 2.3, exp = .08, amb = C(
 	NIGHT = { clock = 0, bright = .5, exp = .55, amb = C(52, 60, 92), out = C(62, 72, 110), env = .1, bloom = { .5, 24, 1.5 }, tint = C(214, 226, 255), con = .14, sat = .06 },
 	LIVING = { clock = 13, lat = -20, bright = 1.1, exp = -.1, amb = C(84, 76, 70), out = C(120, 118, 112), env = .1, bloom = { .35, 22, 1.9 }, tint = C(255, 248, 236), con = .12, sat = .08 },
 	GARAGE = { clock = 0, bright = 0, exp = .42, amb = C(82, 76, 66), bloom = { .4, 22, 1.8 }, tint = C(255, 243, 222), con = .12, sat = .08 },
+	SHADE = { clock = 10.6, lat = -32, bright = 1.9, exp = .05, amb = C(58, 66, 92), out = C(84, 96, 128), env = .12, bloom = { .2, 20, 2.4 }, tint = C(236, 243, 255), con = .18, sat = .1, haze = .45 },      -- the same square under the giant's cloud
+	GOLD = { clock = 16.3, lat = -32, bright = 2.5, exp = .06, amb = C(72, 60, 70), out = C(104, 90, 104), env = .12, bloom = { .3, 24, 2.1 }, tint = C(255, 238, 210), con = .13, sat = .12, haze = .4 },
 	SQUARE = { clock = 10.6, lat = -32, bright = 2.9, exp = 0, amb = C(48, 52, 64), out = C(70, 78, 98), env = .1, bloom = { .2, 20, 2.4 }, tint = C(255, 253, 249), con = .16, sat = .1, haze = .45 } }
-function M.set(n) local s = M.SETS[n] M.windows(n == "NIGHT") L.GlobalShadows = true L.LightingStyle = Enum.LightingStyle.Realistic L.PrioritizeLightingQuality = true L.ShadowSoftness = .15 L.ClockTime = s.clock L.GeographicLatitude = s.lat or 0 L.Brightness = s.bright L.ExposureCompensation = s.exp L.Ambient = s.amb L.OutdoorAmbient = s.out or s.amb L.EnvironmentDiffuseScale = s.env or 0 L.EnvironmentSpecularScale = s.env or 0
+function M.set(n) local s = M.SETS[n] M.windows(n == "NIGHT") M.clock(0) L.GlobalShadows = true L.LightingStyle = Enum.LightingStyle.Realistic L.PrioritizeLightingQuality = true L.ShadowSoftness = .15 L.ClockTime = s.clock L.GeographicLatitude = s.lat or 0 L.Brightness = s.bright L.ExposureCompensation = s.exp L.Ambient = s.amb L.OutdoorAmbient = s.out or s.amb L.EnvironmentDiffuseScale = s.env or 0 L.EnvironmentSpecularScale = s.env or 0
 	for _, k in { "BloomEffect", "ColorCorrectionEffect" } do if not L:FindFirstChildOfClass(k) then Instance.new(k, L) end end local b, c = L:FindFirstChildOfClass("BloomEffect"), L:FindFirstChildOfClass("ColorCorrectionEffect")
 	b.Intensity, b.Size, b.Threshold = s.bloom[1], s.bloom[2], s.bloom[3] c.TintColor = s.tint c.Contrast = s.con c.Saturation = s.sat c.Brightness = 0
 	local at = L:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere", L) at.Density = s.haze or 0 at.Offset = .1 at.Haze = s.haze and .6 or 0 at.Glare = 0 at.Color = C(204, 220, 238) at.Decay = C(150, 176, 206) end      -- soft air: the far city sits behind the people
@@ -17,4 +19,9 @@ function M.windows(on) for _, root in { "CITY", "SQUARE" } do local F = workspac
 		if on then local q = p.Position local h = math.abs(math.sin(q.X * 12.9898 + q.Y * 78.233 + q.Z * 37.719) * 43758.5453) % 1
 			if h < w[1] then p:SetAttribute("DayC", p.Color) p:SetAttribute("DayM", p.Material.Name) p.Color = p.Color:Lerp(LAMP[math.floor(h * 997) % 4 + 1], w[2]) p.Material = Enum.Material.Neon end
 		elseif p:GetAttribute("DayC") then p.Color = p:GetAttribute("DayC") p.Material = Enum.Material[p:GetAttribute("DayM")] p:SetAttribute("DayC", nil) p:SetAttribute("DayM", nil) end end end end end end
+-- the town clock: 0 = as built, 1 = folded by the giant's hand. Every set() puts it back
+function M.clock(k) local m = workspace:FindFirstChild("SQUARE") and workspace.SQUARE:FindFirstChild("Clock") if not m or (m:GetAttribute("Bent") or 0) == k then return end m:SetAttribute("Bent", k)
+	local O = CFrame.new(6, 20, 1000 + 27 - 4.02) for _, p in m:GetDescendants() do if p:IsA("BasePart") then local c0, z0 = p:GetAttribute("C0"), p:GetAttribute("Z0") if not c0 then c0, z0 = p.CFrame, p.Size p:SetAttribute("C0", c0) p:SetAttribute("Z0", z0) end
+		local c = O:ToObjectSpace(c0) local q = Vector3.new(1 - .3 * k, 1 + .06 * k, 1) p.CFrame = O * CFrame.new(.5 * k, -.35 * k, -.55 * k) * CFrame.Angles(math.rad(-7 * k), math.rad(24 * k), math.rad(15 * k)) * CFrame.new(c.Position * q) * c.Rotation
+		local x = c:VectorToObjectSpace(Vector3.xAxis) p.Size = z0 * Vector3.new(1 - .3 * k * math.abs(x.X), 1 - .3 * k * math.abs(x.Y), 1 - .3 * k * math.abs(x.Z)) end end end
 return M

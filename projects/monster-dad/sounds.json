@@ -118,5 +118,314 @@
   "gain": -11.0,
   "len": 0.25,
   "fade": 0.12
+ },
+ {
+  "type": "wheel_spin",
+  "t": 13.18,
+  "gain": -8.0,
+  "len": 0.4,
+  "fade": 0.2
+ },
+ {
+  "type": "thud_pile",
+  "t": 13.72,
+  "gain": 0.0,
+  "len": 0.4,
+  "fade": 0.2
+ },
+ {
+  "type": "spoon_mug",
+  "t": 13.787,
+  "gain": -10.0,
+  "len": 0.3,
+  "fade": 0.15
+ },
+ {
+  "type": "lantern_creak",
+  "t": 15.417,
+  "gain": -8.0,
+  "len": 0.7,
+  "fade": 0.3
+ },
+ {
+  "type": "boom_deep",
+  "t": 16.267,
+  "gain": 3.0,
+  "len": 0.9,
+  "fade": 0.5
+ },
+ {
+  "type": "metal_clatter",
+  "t": 16.367,
+  "gain": -9.0,
+  "len": 0.4,
+  "fade": 0.2
+ },
+ {
+  "type": "crowd_gasp",
+  "t": 16.95,
+  "gain": -8.0,
+  "len": 0.7,
+  "fade": 0.3
+ },
+ {
+  "type": "crowd_panic",
+  "t": 17.7,
+  "gain": -7.0,
+  "dur": 4.3
+ },
+ {
+  "type": "wood_collapse",
+  "t": 17.82,
+  "gain": -1.0,
+  "len": 0.9,
+  "fade": 0.4
+ },
+ {
+  "type": "clock_tick",
+  "t": 18.833,
+  "gain": -10.0,
+  "len": 0.3,
+  "fade": 0.1
+ },
+ {
+  "type": "metal_clatter",
+  "t": 19.153,
+  "gain": -1.0,
+  "len": 0.6,
+  "fade": 0.3
+ },
+ {
+  "type": "step_1",
+  "t": 19.847,
+  "gain": -9.0
+ },
+ {
+  "type": "step_2",
+  "t": 20.147,
+  "gain": -9.0
+ },
+ {
+  "type": "step_3",
+  "t": 20.447,
+  "gain": -9.0
+ },
+ {
+  "type": "step_4",
+  "t": 20.747,
+  "gain": -9.0
+ },
+ {
+  "type": "step_5",
+  "t": 21.047,
+  "gain": -9.0
+ },
+ {
+  "type": "step_6",
+  "t": 21.347,
+  "gain": -9.0
+ },
+ {
+  "type": "step_1",
+  "t": 21.647,
+  "gain": -9.0
+ },
+ {
+  "type": "cloth_rip",
+  "t": 23.567,
+  "gain": -14.0,
+  "len": 0.3,
+  "fade": 0.2
+ },
+ {
+  "type": "thud_pile",
+  "t": 23.887,
+  "gain": -7.0,
+  "len": 0.3,
+  "fade": 0.2
+ },
+ {
+  "type": "crowd_panic",
+  "t": 24.533,
+  "gain": -8.0,
+  "dur": 0.767
+ },
+ {
+  "type": "step_1",
+  "t": 24.563,
+  "gain": -7.0
+ },
+ {
+  "type": "step_2",
+  "t": 24.753,
+  "gain": -7.0
+ },
+ {
+  "type": "step_3",
+  "t": 24.943,
+  "gain": -7.0
+ },
+ {
+  "type": "step_4",
+  "t": 25.133,
+  "gain": -7.0
+ },
+ {
+  "type": "whoosh_quick",
+  "t": 26.3,
+  "gain": -7.0
+ },
+ {
+  "type": "thud_pile",
+  "t": 26.6,
+  "gain": -2.0,
+  "len": 0.4,
+  "fade": 0.2
+ },
+ {
+  "type": "plastic_snap",
+  "t": 26.9,
+  "gain": -5.0
+ },
+ {
+  "type": "wind_soft",
+  "t": 27.367,
+  "gain": -12.0,
+  "len": 1.8,
+  "fade": 0.8
+ },
+ {
+  "type": "thud_pile",
+  "t": 29.407,
+  "gain": -9.0,
+  "len": 0.25,
+  "fade": 0.15
+ },
+ {
+  "type": "thud_pile",
+  "t": 29.787,
+  "gain": -6.0,
+  "len": 0.25,
+  "fade": 0.15
+ },
+ {
+  "type": "radio_tune",
+  "t": 30.25,
+  "gain": -14.0,
+  "len": 1.2,
+  "fade": 0.4
+ },
+ {
+  "type": "lantern_creak",
+  "t": 31.867,
+  "gain": -13.0,
+  "len": 0.9,
+  "fade": 0.4
+ },
+ {
+  "type": "forest_birds",
+  "t": 32.967,
+  "gain": -12.0,
+  "len": 1.2,
+  "fade": 0.5
+ },
+ {
+  "type": "whoosh_quick",
+  "t": 35.813,
+  "gain": -7.0
+ },
+ {
+  "type": "boom_deep",
+  "t": 35.933,
+  "gain": -2.0,
+  "len": 0.6,
+  "fade": 0.4
+ },
+ {
+  "type": "money",
+  "t": 35.983,
+  "gain": -9.0
+ },
+ {
+  "type": "crunch",
+  "t": 36.053,
+  "gain": -4.0
+ },
+ {
+  "type": "boom_deep",
+  "t": 37.333,
+  "gain": -3.0,
+  "len": 0.6,
+  "fade": 0.4
+ },
+ {
+  "type": "step_1",
+  "t": 39.093,
+  "gain": -5.0
+ },
+ {
+  "type": "step_2",
+  "t": 39.293,
+  "gain": -5.0
+ },
+ {
+  "type": "step_3",
+  "t": 39.493,
+  "gain": -5.0
+ },
+ {
+  "type": "step_4",
+  "t": 39.693,
+  "gain": -5.0
+ },
+ {
+  "type": "step_5",
+  "t": 39.893,
+  "gain": -5.0
+ },
+ {
+  "type": "step_6",
+  "t": 40.093,
+  "gain": -5.0
+ },
+ {
+  "type": "crowd_cheer",
+  "t": 40.387,
+  "gain": -4.0,
+  "len": 1.55,
+  "fade": 0.5
+ },
+ {
+  "type": "page_turn",
+  "t": 42.267,
+  "gain": -5.0,
+  "len": 0.3,
+  "fade": 0.1
+ },
+ {
+  "type": "thud_pile",
+  "t": 43.533,
+  "gain": -3.0,
+  "len": 0.4,
+  "fade": 0.2
+ },
+ {
+  "type": "step_3",
+  "t": 43.833,
+  "gain": -6.0
+ },
+ {
+  "type": "lantern_creak",
+  "t": 44.433,
+  "gain": -10.0,
+  "len": 0.6,
+  "fade": 0.3
+ },
+ {
+  "type": "wind_gust",
+  "t": 45.283,
+  "gain": -1.0,
+  "len": 0.7,
+  "fade": 0.25
  }
 ]

@@ -59,4 +59,18 @@ end
 function M:pose(t) for k, c in t do local p = c.Position self.J[k].C0 = self.rest[k] * CFrame.new(p * self.S) * c.Rotation end end
 function M:face(kind) self:pose(kind == "soft" and M.SOFT or M.SCARY) for _, s in { "L", "R" } do for _, p in self.meshes["eye" .. s] do p.Transparency = kind == "soft" and 1 or 0 end for _, p in self.meshes["soft" .. s] do p.Transparency = kind == "soft" and 0 or 1 end end end
 function M:place(cf, lean) self.A.torso.CFrame = cf * self.base * (lean or CFrame.new()) end
+-- ARMS THAT REACH. palm(side, point, fingers, normal, hint): the middle of the palm lands on a world point, fingers and palm facing the two directions; the elbow bends toward hint. at = "tip" puts the middle fingertip there instead. Returns how far short it is (studs)
+local function basis(x, y) return CFrame.fromMatrix(Vector3.zero, x, y, x:Cross(y)) end
+function M:palm(s, p, fingers, normal, hint, at) local k, S = s == "R" and 1 or -1, self.S local f = fingers.Unit local n = (normal - f * normal:Dot(f)).Unit local H = basis(n * -k, -f)
+	local off = at == "tip" and Vector3.new(.3 * k, -4.5, -.15) or Vector3.new(-.5 * k, -1.35, -.1) local w = p - H * (off * S) local T = self.A.torso.CFrame
+	local ru, rf, rh = self.rest["uarm" .. s], self.rest["farm" .. s], self.rest["hand" .. s] local a = T * ru.Position local L1, L2 = rf.Position.Magnitude, rh.Position.Magnitude local d = w - a local D = math.clamp(d.Magnitude, math.abs(L1 - L2) + .05, L1 + L2 - .02) local u = d.Unit
+	local q = (L1 * L1 - L2 * L2 + D * D) / (2 * D) local h = math.sqrt(math.max(0, L1 * L1 - q * q)) local e = hint or (T.RightVector * k - Vector3.yAxis * .6 - T.LookVector * .3) e = (e - u * e:Dot(u)).Unit local el = a + u * q + e * h local wr = a + u * D
+	local function aim(rest, from, to, side) local y0 = rest.Unit local x0 = (Vector3.zAxis - y0 * Vector3.zAxis:Dot(y0)).Unit local y1 = (to - from).Unit local x1 = side - y1 * side:Dot(y1) x1 = (x1.Magnitude < .05 and T.LookVector * -1 or x1).Unit return basis(x1, y1) * basis(x0, y0):Inverse() end
+	local side = (el - a):Cross(wr - el) side = side.Magnitude < .05 and T.LookVector * -1 or side.Unit if side:Dot(T.LookVector) > 0 then side = -side end
+	local U, Fo = aim(rf.Position, a, el, -T.LookVector), aim(rh.Position, el, wr, -H.LookVector) local TR = T.Rotation
+	self.J["uarm" .. s].C0 = CFrame.new(ru.Position) * TR:Inverse() * U self.J["farm" .. s].C0 = CFrame.new(rf.Position) * U:Inverse() * Fo self.J["hand" .. s].C0 = CFrame.new(rh.Position) * Fo:Inverse() * H return (w - a).Magnitude - D end
+-- curl(side, degrees at the knuckles, at the middle joints, thumb): 0 = flat hand
+function M:curl(s, a, b, th) local k = s == "R" and -1 or 1 for i = 1, 3 do self:pose({ ["f" .. i .. "a" .. s] = CFrame.Angles(0, 0, math.rad(k * a)), ["f" .. i .. "b" .. s] = CFrame.Angles(0, 0, math.rad(k * (b or a))) }) end self:pose({ ["tha" .. s] = CFrame.Angles(0, 0, math.rad(k * (th or a) * .7)) }) end
+-- the whole body follows the head: head pivot (base of the skull) at cf, body turned as given. Call after face()
+function M:headAt(cf, body) body = body.Rotation local r = self.rest.head.Position self.A.torso.CFrame = CFrame.new(cf.Position - body * r) * body self.J.head.C0 = CFrame.new(r) * body:Inverse() * cf.Rotation end
 return M
