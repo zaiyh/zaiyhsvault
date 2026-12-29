@@ -22,6 +22,6 @@ function M.windows(on) for _, root in { "CITY", "SQUARE" } do local F = workspac
 -- the town clock: 0 = as built, 1 = folded by the giant's hand. Every set() puts it back
 function M.clock(k) local m = workspace:FindFirstChild("SQUARE") and workspace.SQUARE:FindFirstChild("Clock") if not m or (m:GetAttribute("Bent") or 0) == k then return end m:SetAttribute("Bent", k)
 	local O = CFrame.new(6, 20, 1000 + 27 - 4.02) for _, p in m:GetDescendants() do if p:IsA("BasePart") then local c0, z0 = p:GetAttribute("C0"), p:GetAttribute("Z0") if not c0 then c0, z0 = p.CFrame, p.Size p:SetAttribute("C0", c0) p:SetAttribute("Z0", z0) end
-		local c = O:ToObjectSpace(c0) local q = Vector3.new(1 - .3 * k, 1 + .06 * k, 1) p.CFrame = O * CFrame.new(.5 * k, -.35 * k, -.55 * k) * CFrame.Angles(math.rad(-7 * k), math.rad(24 * k), math.rad(15 * k)) * CFrame.new(c.Position * q) * c.Rotation
-		local x = c:VectorToObjectSpace(Vector3.xAxis) p.Size = z0 * Vector3.new(1 - .3 * k * math.abs(x.X), 1 - .3 * k * math.abs(x.Y), 1 - .3 * k * math.abs(x.Z)) end end end
+		local c = O:ToObjectSpace(c0) local q = Vector3.new(1 - .44 * k, 1 + .06 * k, 1) p.CFrame = O * CFrame.new(.5 * k, -.35 * k, -.55 * k) * CFrame.Angles(math.rad(-7 * k), math.rad(26 * k), math.rad(24 * k)) * CFrame.new(c.Position * q) * c.Rotation
+		local x = c:VectorToObjectSpace(Vector3.xAxis) p.Size = z0 * Vector3.new(1 - .44 * k * math.abs(x.X), 1 - .44 * k * math.abs(x.Y), 1 - .44 * k * math.abs(x.Z)) end end end
 return M

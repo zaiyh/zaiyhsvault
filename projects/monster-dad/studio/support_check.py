@@ -2,7 +2,7 @@
 Feet, seat and the undersides of the legs are measured straight down to the first solid thing that is not a person, a loose scrap or something worn. The giant counts: its hand can hold someone. FLOAT: nothing within .15 studs. SUNK: more than .3 inside. Nothing found at all counts as FLOAT.
 AIR names the few who are meant to be off the ground, and why; they are printed, never hidden."""
 import sys,json; sys.path[:0]=['library/mesh','scripts/roblox']; from push import find
-AIR={('s11','SuitDad'):'falls off the skateboard',('s16','Dad'):'hopping on his good leg',('s15','Dad'):'thrown off the sofa',('s15','Boy'):'thrown off the sofa',('s33','TinyBolt'):'a reflection in the eye',('s34','FarSuit'):'knocked through the air',**{('s39',f'P{i}'):'cheering hops' for i in range(1,13)},('s14','HungSuit'):'hangs on its hook',('s42','HungSuit'):'hangs on its hook'}
+AIR={('s14','HungBody'):'hangs on its hanger',('s11','SuitDad'):'falls off the skateboard',('s16','Dad'):'hopping on his good leg',('s15','Dad'):'thrown off the sofa',('s15','Boy'):'thrown off the sofa',('s33','TinyBolt'):'a reflection in the eye',('s34','FarSuit'):'knocked through the air',**{('s39',f'P{i}'):'cheering hops' for i in range(1,13)},('s14','HungSuit'):'hangs on its hook',('s42','HungSuit'):'hangs on its hook'}
 D='projects/monster-dad/studio/'; f,*q=sys.argv[1:]; s=find('monster-dad')
 def mod(n,p): s.luau('local m=game.ServerStorage:FindFirstChild("%s") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="%s" m.Source=[==[%s]==] m.Parent=game.ServerStorage return 1'%(n,n,open(p,encoding='utf8').read()))
 for n,p in (('Faces','Faces.luau'),('Suit','Suit.luau'),('Mood','mood.luau'),('Rig','Rig.luau'),('Beast','Beast.luau')): mod(n,D+p)
