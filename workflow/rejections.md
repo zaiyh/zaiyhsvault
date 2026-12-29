@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, My Dad Is The Monster, stills of s11-s42 (camera angles, mediocre work)
+**zaiyh:** "Fix it and make sure the camera angles are right before fixing stop and analyze remember your not a employee just pushing mediocre work your a creator pushing the best"
+**Wrong:** the reviewer gave the stills 55 (12 major faults) and small fixes had only moved it from 50. The broken clock looked whole, the cast looked like a box, Ray waved at the lens and not at the giant.
+**Cause:** 4 bad judgement. Faults were patched one at a time. Three causes were behind most of them: props that could not show the story, a lens on the side that hides the shape, people acting to the lens instead of to each other.
+**Change:** all faults sorted by cause first, then fixed by cause: five new models (crushed clock, leg cast, bowl, two crisps), new lens sides, eye lines onto the thing in the line. Rules in stage 6.
+**Tested:** stills only, looked at by me. Reviewer and zaiyh have not judged them yet.
+
 ## 2026-12-28, My Dad Is The Monster, take eleven (the boy floats; fixes make it worse)
 **zaiyh:** "I'm looking at take 11, and the kid above him just keeps moving around in the air. He's floating on nothing. This is what I mean by we keep fixing stuff and making it worse, because that's what you keep doing."
 **Wrong:** in s1-s3 the boy sways in the air above Dad with nothing seen under him. zaiyh had said of take five "I do think the intro looks good"; the intro was then restaged anyway, to clear other faults.

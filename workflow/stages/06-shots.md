@@ -22,7 +22,13 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
    **What made unclear pictures clear there** (seen on stills, not yet proven in a finished video):
    - *An empty costume* must look empty: body flattened, on a visible hanger, feet off the floor, head apart and upside down. A whole suit with its head on reads as a live monster.
    - *"There was no X"* never shows X looking alive.
-   - *A plaster cast* is filmed from above with the other, normal leg beside it, bare toes and one short word. From the front it is a white box.
+   - *A plaster cast* needs a modelled foot, toes and wrap, filmed from beside the leg so it runs hip to foot. From the front or the toes it is a white box.
+   - *Broken* means a second, crushed model swapped in on the hit. A whole prop squeezed or tilted still looks whole.
+   - *Waving, running to or looking at something* has that thing in the picture, and the eyes on it: go behind the shoulder and look up at it.
+   - *A thing on a screen* fills the screen, and the screen fills the frame. A paw in front of it only hid it.
+   - *Running away* shows what he runs from, behind him, in a place the viewer already knows.
+   **Before fixing a list of faults, sort it by cause** (prop, lens side, eye line, light) and fix the cause (zaiyh, 2026-12-29: "make sure the camera angles are right before
+   fixing stop and analyze").
    - *A giant's pat* is one fingertip coming straight down on the head. A whole hand or forearm reads as a bar across the picture.
    - *A tiny action seen from far away* needs a long lens on it, and both people still in frame after the hit.
    - *An eye with something reflected in it* needs the snout or brow in frame, or it reads as a hole.

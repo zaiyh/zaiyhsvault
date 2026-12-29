@@ -3,7 +3,7 @@
 import runpy, sys, time; from pathlib import Path
 V = Path(__file__).resolve().parents[3]; D = V / "projects/monster-dad/studio"; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]
 from push import find
-KIT = [f"library/town/{n}" for n in "townhouse_b townhouse_c cottage_a market_stall fountain lamp_post flower_bed".split()] + [f"library/props/{n}" for n in "lr_sofa lr_curtain lr_window lr_window_small lr_telly lr_table lr_chair lr_lamp lr_rail town_clock town_spire".split()] \
+KIT = [f"library/town/{n}" for n in "townhouse_b townhouse_c cottage_a market_stall fountain lamp_post flower_bed".split()] + [f"library/props/{n}" for n in "lr_sofa lr_curtain lr_window lr_window_small lr_telly lr_table lr_chair lr_lamp lr_rail town_clock town_clock_broken town_spire leg_cast crisp_a crisp_b crisp_bowl".split()] \
     + [f"library/nature/{n}" for n in "real_bush real_street_a real_street_b real_oak real_oak_far real_pine real_pine_far".split()]
 only = sys.argv[1:]; t = time.time()
 if not only: sys.argv = ["push_props.py", "monster-dad", "TownKit", *KIT]; runpy.run_path(str(V / "library/mesh/push_props.py"), run_name="__main__")

@@ -3,7 +3,9 @@
 **NOW (2026-12-29): the first clip is passed.** zaiyh: "Yes, it passes, move on to the rest". Take 12 (s1-s10, frames 0-392, `out/monster-dad/v12`), the look and the cast are LOCKED; compare everything else with it.
 - s11-s42 are staged: `studio/home.luau` (house, plus s11 in the garage), `studio/giant.luau` (the square), `studio/hilltop.luau` (hill, news screen, road). All 42 shots are in `shots_head.lua.txt`: 1381 frames.
 - The giant's hands reach real points with `Beast:palm`, `:curl`, `:headAt`. The clock folds with `Mood.clock`.
-- Next: every check on the whole timeline, stills to the reviewer as advice, record 393-1380 once, assemble, STOP 3 (the draft, with every small shot change listed).
+- 2026-12-29, round three on the stills: zaiyh said "make sure the camera angles are right before fixing stop and analyze". New models (crushed clock, leg cast, bowl, two crisps: `scripts/blender/props/md_kit.py`), new lens sides for s11-s13, s20, s21, s27, s28, s30, s36, s38, s41, s42. s38 now runs down the real south road, not the ROAD set.
+- Next: reviewer on `out/monster-dad/sb`. PASS: record 393-1380 once (`out/monster-dad/rec_rest.sh`), assemble, STOP 3. FAIL: stills and faults to zaiyh, no recording without his typed waiver.
+- zaiyh asked (2026-12-29) to also see the monster's animations: send a clip of only its shots, normal and half speed, with the draft.
 - After Studio is reopened all models are empty: run `studio/reopen.py` first (about 90 s). Close or restart Studio before the Remotion render: at 30 GB it made the render fail.
 - Take 12 went out with video_check and look_check failing, told to zaiyh, and passed. It has no filed review.
 - Older lines below are history.
