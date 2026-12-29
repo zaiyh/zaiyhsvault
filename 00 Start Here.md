@@ -35,7 +35,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - **Candles** (`projects/candles`): finished 2026-12-28, not uploaded. [[projects/candles/state|State]].
 - **Blue Door** (`projects/blue-door`): waits for zaiyh's note on the script. Do not rework it without the note.
 - Spare script ideas: [[workflow/story-ideas-2026-12-26|ideas]].
-- **My Dad Is The Monster** (`projects/monster-dad`): finished 2026-12-29, not uploaded. [[projects/monster-dad/state|State]].
+- **My Dad Is The Monster** (`projects/monster-dad`): finished and posted 2026-12-29. [[projects/monster-dad/state|State]].
 - Waiting for zaiyh: the [[lab/reports/shorts-swipe-study-2026-12-24|retention proposals]]; the right to use the songs in Streetlight and One More Second.
 - **Games:** Monster Lab, [[game-design/steal-tycoon/HANDOFF|its handoff]]. Beast train is paused, [[game-design/beast-game/HANDOFF|its handoff]].
 - Finished videos: [[Vault/Videos|Videos]].
