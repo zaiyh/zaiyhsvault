@@ -8,13 +8,13 @@ check scripts, see scripts/roblox/checklog.py). The video = the projects/<video>
   - EVERY clip needs plan_yes and fresh PASSes of overlap_check, tech_check AND shot_mix, fresh = newer than the shot
     file being recorded (zaiyh 2026-12-24, One More Second: 25 shots recorded closer than the plan, zero wides).
   - a short clip (<= 450 frames) before v1_yes is the V1 first scene: nothing more.
-  - after v1_yes, clips before storyboard_sent AND reviewer_run share ONE allowance of 450 frames in total, counted in
+  - after v1_yes, clips before storyboard_sent share ONE allowance of 450 frames in total, counted in
     projects/<video>/rec_ledger.json (2026-12-24: seven scenes of under 450 frames each were recorded several times
     over, the whole video in pieces, before the storyboard existed).
-  - a longer run (the V2 draft) needs v1_yes, storyboard_sent and reviewer_run
+  - a longer run (the V2 draft) needs v1_yes and storyboard_sent (no reviewer since 2026-12-29, zaiyh: "waive rules: drop the reviewer")
   - a full-quality --tiles run longer than 450 frames (the final) also needs v2_yes, zaiyh's yes to the draft, on every video
     (zaiyh 2026-12-27: "make the recording lock wait for my yes on the draft before the final"); newer videos
-    (checklog.strict) also need look_stills and the reviewer's PASS on the whole draft
+    (checklog.strict) also need look_stills
 Only zaiyh can waive any of this: he types "waive <key>: why" in chat (scripts/hooks/waivers.py).
 Exit 0 with a deny JSON blocks the call; anything else lets it through."""
 import json, os, re, sys, time
@@ -71,7 +71,7 @@ def decide(cmd, root, log=True):
         g = {}
     ok = lambda k: (isinstance(g.get(k), str) and g[k].strip() != "") or waivers.active(root, k, video)
     short = n is not None and n <= 450
-    need = ["plan_yes"] + ([] if short else ["v1_yes", "storyboard_sent", "reviewer_run"])
+    need = ["plan_yes"] + ([] if short else ["v1_yes", "storyboard_sent"])
     final = "--tiles" in cmd and not short
     if final:
         need.append("v2_yes")
@@ -81,15 +81,15 @@ def decide(cmd, root, log=True):
     if gone:
         return (f"Recording blocked for {video}: zaiyh's {', '.join(gone)} missing in projects/{video}/gates.json. "
                 "See workflow/MASTER.md for the stage order." + HOW.format(k=gone[0]))
-    # videos started after 2026-12-26: no flicker in the set before any clip, and a long run needs the reviewer's own PASS, not my word
-    more = (["zfight"] + ([] if short else ["review_stills"]) + (["review"] if final else [])) if strict(video) else []
+    # videos started after 2026-12-26: no flicker in the set before any clip
+    more = ["zfight"] if strict(video) else []
     bad = [b for b in missing(video, ["overlap_check", "tech_check", "shot_mix"] + more, root, shots=shots)
            if not waivers.active(root, b.split(" ")[0], video)]
     if bad:
         return (f"Recording blocked for {video}: checks not passed: {'; '.join(bad)}. Run them on this shot file first "
                 "(shot_mix.luau + shot_mix.py, --part for one scene): a shot closer than its paper size is re-staged, never "
                 "recorded." + HOW.format(k=bad[0].split(" ")[0]))
-    if short and isinstance(g.get("v1_yes"), str) and g["v1_yes"].strip() and not (ok("storyboard_sent") and ok("reviewer_run")):
+    if short and isinstance(g.get("v1_yes"), str) and g["v1_yes"].strip() and not ok("storyboard_sent"):
         lp = os.path.join(root, "projects", video, "rec_ledger.json")
         try:
             led = json.load(open(lp, encoding="utf-8-sig"))
@@ -97,8 +97,8 @@ def decide(cmd, root, log=True):
             led = {"frames": 0, "runs": []}
         if led["frames"] + n > ALLOWANCE and not waivers.active(root, "recording", video):
             return (f"Recording blocked for {video}: {led['frames']} of the {ALLOWANCE} test-clip frames allowed before the "
-                    f"storyboard and the reviewer are used, and this run is {n} more. After v1_yes the order is: stage each "
-                    "scene on stills, shot_mix, storyboard to zaiyh (storyboard_sent), reviewer (reviewer_run), THEN record. "
+                    f"storyboard are used, and this run is {n} more. After v1_yes the order is: stage each "
+                    "scene on stills, shot_mix, storyboard to zaiyh (storyboard_sent), THEN record. "
                     "Use --frames stills until then." + HOW.format(k="recording"))
         if log:
             led["frames"] += n; led["runs"].append({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "frames": n, "cmd": cmd[-160:]})
@@ -132,17 +132,15 @@ def _selfcheck():
     assert decide(c + " --frames 0,20,40", d) is None                                   # stills still run
     waivers.add(d, ["recording"], "v", "waive recording: test"); assert decide(c + " --to 100", d, log=False) is None
     os.remove(waivers.path(d))
-    G = {"plan_yes": "x", "v1_yes": "x", "storyboard_sent": "x", "reviewer_run": "x"}
+    G = {"plan_yes": "x", "v1_yes": "x", "storyboard_sent": "x"}
     json.dump(G, open(gp, "w")); assert "look_stills" in decide(c, d)                    # he approved every set and face, not one scene
     json.dump({**G, "look_stills": "x"}, open(gp, "w"))
-    assert "review_stills" in decide(c, d)                                              # my word is not the reviewer's
-    json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P, "zfight": P, "review_stills": P}, open(cp, "w"))
-    assert decide(c, d) is None                                                         # the draft, for the reviewer
+    json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P}, open(cp, "w")); assert "zfight" in decide(c, d)
+    json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P, "zfight": P}, open(cp, "w"))
+    assert decide(c, d) is None                                                         # the draft
     assert "v2_yes" in decide(c + " --tiles", d)                                        # the final waits for zaiyh's yes to the draft
     json.dump({**G, "look_stills": "x", "v2_yes": "x"}, open(gp, "w"))
-    r = decide(c + " --tiles", d); assert "review (never run)" in r and "v2_yes" not in r, r  # and for the reviewer
-    json.dump({"overlap_check": P, "tech_check": P, "shot_mix": P, "zfight": P, "review_stills": P, "review": P}, open(cp, "w"))
-    assert decide(c + " --tiles", d) is None                                            # both given: the final records
+    assert decide(c + " --tiles", d) is None                                            # given: the final records
     old = os.path.join(d, "projects", "memory-shop", "studio"); os.makedirs(old)        # a video from before keeps its V2 approval
     json.dump(G, open(os.path.join(old, "..", "gates.json"), "w"))
     assert "v2_yes" in decide(c.replace("projects/v/", "projects/memory-shop/") + " --tiles", d)

@@ -15,7 +15,6 @@ GATES = [
     ("plan_yes", "zaiyh approved the shot plan (table: who does what, camera, reference clip, what must not change)", "workflow/stages/03-preproduction.md"),
     ("v1_yes", "zaiyh said yes to the V1 first-scene clip", "workflow/stages/06-shots.md"),
     ("storyboard_sent", "storyboard + shot list sent to zaiyh", "workflow/stages/06-shots.md"),
-    ("reviewer_run", "reviewer agent ran on paper and stills", "workflow/stages/07-artistic-review.md"),
     ("v2_yes", "zaiyh said yes to the V2 draft cut (his words)", "workflow/stages/07-artistic-review.md"),
     ("v3_yes", "zaiyh approved the V3 final", "workflow/stages/10-final.md"),
 ]
@@ -23,12 +22,11 @@ GATES = [
 # four stops (zaiyh 2026-12-27): script, first clip, draft, final. The shot plan is not a stop. Videos in checklog.BEFORE_DIRECTIVE keep GATES.
 GATES3 = [
     ("script_yes", "STOP 1, SCRIPT: zaiyh said yes to the script and title. Nothing is made before it: no voice, sets, characters or shots", "workflow/stages/01-story.md"),
-    ("plan_yes", "NOT a stop, do not ask zaiyh: the reviewer passed the shot plan (write the review's file name)", "workflow/stages/03-preproduction.md"),
+    ("plan_yes", "NOT a stop, do not ask zaiyh: I checked the shot plan once myself (write the date and what I looked at)", "workflow/stages/03-preproduction.md"),
     GATES[1], GATES[2],
     ("look_stills", "file names of the stills of EVERY set and main character that go with the V1 clip", "workflow/stages/06-shots.md"),
     ("v1_yes", "STOP 2, FIRST CLIP: his yes to the V1 clip + a still of every set and main character", "workflow/stages/06-shots.md"),
     ("storyboard_sent", "NOT a stop: storyboard sent to zaiyh; keep working, he answers only if something is wrong", "workflow/stages/06-shots.md"),
-    ("reviewer_run", "the reviewer PASSED the stills of every shot (then record the draft)", "workflow/stages/07-artistic-review.md"),
     ("v2_yes", "STOP 3, DRAFT: his yes to the whole cut, sent with every small shot change listed", "workflow/stages/09-post.md"),
     ("v3_yes", "STOP 4, FINAL: zaiyh approved it", "workflow/stages/10-final.md"),
 ]
@@ -88,7 +86,7 @@ def brief(root):
                      "and post its exit list to zaiyh. Before sending anything: workflow/send.md. "
                      "Change nothing zaiyh already approved without asking him first.")
         lines.append("HOW TO WORK: the loop in workflow/MASTER.md: aim, retrieve the skill and 2-4 references, hardest first, look blind, fix the cause. zaiyh should never be the one who finds an "
-                     "obvious mistake. Look at real frames at full size and as movement; the reviewer judges before he does.")
+                     "obvious mistake. Look at real frames at full size and as movement; check it once yourself, two fix rounds at most, no reviewer agent unless he asks (2026-12-29).")
         pm = past_mistakes(root, nxt[1])
         if pm:
             lines.append("PAST MISTAKES FOR THIS STAGE (check each before sending):"); lines += pm

@@ -2,7 +2,8 @@
 1. projects/<video>/checks.json is written only by the check scripts (scripts/roblox/checklog.py). Claude's own
    Edit/Write to it is blocked, and so is a shell command that names it alongside anything that writes or deletes.
 2. Stage order: no shot or camera code (projects/<video>/studio/*shots*.lua) is written before zaiyh's yes to
-   the script (script_yes) and the reviewer's pass of the shot plan (plan_yes; not a stop for zaiyh, 2026-12-27).
+   the script (script_yes) and my own check of the shot plan (plan_yes; not a stop for zaiyh, 2026-12-27; no
+   reviewer agent since 2026-12-29, zaiyh: "waive rules: drop the reviewer").
 Exit 0 with a deny JSON blocks the call; anything else lets it through."""
 import json, os, re, sys
 
@@ -38,7 +39,7 @@ def decide(tool, inp, root):
         return (f"Shot/camera code for {m.group(1)} is locked until zaiyh approves the script (script_yes in "
                 f"projects/{m.group(1)}/gates.json). Finish workflow/stages/01-story.md and send him the script first.")
     if m and not gate(root, m.group(1), "plan_yes"):
-        return (f"Shot/camera code for {m.group(1)} is locked until the reviewer passes the shot plan (plan_yes in "
+        return (f"Shot/camera code for {m.group(1)} is locked until the shot plan is checked (plan_yes in "
                 f"projects/{m.group(1)}/gates.json). Finish workflow/stages/03-preproduction.md. Do not ask zaiyh: the plan is not a stop.")
     return None
 
@@ -53,7 +54,7 @@ def _selfcheck():
     assert "locked" in decide("Edit", {"file_path": "C:\\x\\projects\\v\\studio\\v2_shots.lua"}, d)
     assert decide("Edit", {"file_path": "C:/x/projects/v/studio/Sets.lua"}, d) is None
     shots, gp = {"file_path": "C:/x/projects/v/studio/Shots.lua"}, os.path.join(d, "projects", "v", "gates.json")
-    for g, word in (({"plan_yes": "ok"}, "approves the script"), ({"script_yes": "ok"}, "reviewer passes")):
+    for g, word in (({"plan_yes": "ok"}, "approves the script"), ({"script_yes": "ok"}, "plan is checked")):
         with open(gp, "w") as f: json.dump(g, f)
         assert word in decide("Edit", shots, d)
     with open(gp, "w") as f: json.dump({"script_yes": "ok", "plan_yes": "ok"}, f)

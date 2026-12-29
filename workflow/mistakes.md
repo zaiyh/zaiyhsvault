@@ -1,6 +1,6 @@
 # Mistakes that kept coming back
 
-Read your stage's rows before starting it. The reviewer checks every row that applies. Old cases: `archive/v1/lab/lessons.md`.
+Read your stage's rows before starting it. Check every row that applies yourself. Old cases: `archive/v1/lab/lessons.md`.
 New rejections: `rejections.md`, by the method in `learning.md`.
 
 | ID | Stage | Mistake (where) | What stops it now |
@@ -26,7 +26,7 @@ New rejections: `rejections.md`, by the method in `learning.md`.
 | M19 | 6 | Too little movement, or movement from zooms only (Well, Back Row) | body, a second thing and the world move, from frame 1 |
 | M20 | 6 | Stiff or sliding walk, A-pose | eight frames in a row beside the approved walk |
 | M21 | 6 | Lens in a wall, set edge on frame 1, blank frame | first, middle and last frame of every shot opened |
-| M22 | 7 | Own work judged kindly; same pose nudged for rounds | blind look; reviewer on the first sample; two tries, then change |
+| M22 | 7 | Own work judged kindly; same pose nudged for rounds | blind look by me; two tries, then change |
 | M23 | 8 | A check passed on the wrong thing (flicker scan on another set) | read what the result says it measured |
 | M24 | 8 | Approved shot changed and called unchanged (Memory Shop bike) | approved_check, never by eye |
 | M25 | 9 | Risers, clicks, glitches, quiet music (Royals, Streetlight) | effects stem measured; phone_mix_check; sound_match |

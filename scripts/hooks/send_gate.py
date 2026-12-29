@@ -7,9 +7,8 @@ live video) needs:
      one-scene shot_mix (--part) does not count: the whole video's mix is measured (2026-12-24: zero wides in 59 shots);
   2. the eyes half of the send check written down: gates.json "sent": {"<file name>": "<what I looked at>"}.
 Videos started after 2026-12-26 (checklog.strict; zaiyh's directive, lab/DIRECTIVE.md 10-11) also need:
-  3. zfight (no flickering faces in the set) and a "review" PASS of THIS clip by the independent reviewer
-     (scripts/review_record.py); the "beside Old Souls" copy needs no review of its own;
-  4. after v1_yes: approved_check (what he approved has not changed); after reviewer_run: sound_match and phone_mix;
+  3. zfight (no flickering faces in the set). No reviewer since 2026-12-29 (zaiyh: "waive rules: drop the reviewer");
+  4. after v1_yes: approved_check (what he approved has not changed); after storyboard_sent: sound_match and phone_mix;
   5. the eyes note for stills and sheets too (2026-12-26, Class Photo: a sheet went out unchecked).
   6. for his look approval (a file with V1 in its name, before v1_yes): look_stills = the stills of EVERY set and main
      character that go with it (zaiyh 2026-12-26: three approvals; the look is approved whole, not one scene of it).
@@ -18,7 +17,7 @@ Older videos' stills, and all documents, pass freely."""
 import glob, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, "..", "roblox"))
-from checklog import missing, video_for, strict, reviewed
+from checklog import missing, video_for, strict
 import waivers
 
 
@@ -46,7 +45,7 @@ def extra(root, v):
     except (OSError, ValueError):
         g = {}
     yes = lambda k: isinstance(g.get(k), str) and g[k].strip() != ""
-    return ["zfight", "review"] + (["approved_check"] if yes("v1_yes") else []) + (["sound_match", "phone_mix"] if yes("reviewer_run") else [])
+    return ["zfight"] + (["approved_check"] if yes("v1_yes") else []) + (["sound_match", "phone_mix"] if yes("storyboard_sent") else [])
 
 
 def look_part(root, v, f):
@@ -84,13 +83,10 @@ def decide(files, root):
             why.append(f"{os.path.basename(f)}: look at it at full size, then write what you saw in gates.json \"sent\"")
     for f in vids:
         v = video_for(f, root)
-        beside = "beside" in os.path.basename(f).lower()
-        need = NEED + [c for c in (extra(root, v) if v else []) if not (beside and c == "review")]
+        need = NEED + (extra(root, v) if v else [])
         bad = missing(v, need, root) if v else ["no video folder with a gates.json"]
         if v and not any(b.startswith("shot_mix") for b in bad) and part_only(root, v):
             bad.append("shot_mix (only a one-scene --part run: measure the whole video's mix)")
-        if "review" in need and not any(b.startswith("review ") for b in bad) and not reviewed(v, f, root):
-            bad.append("review (the reviewer passed a different file, not this one)")
         bad = [b for b in bad if not (v and waivers.active(root, b.split(" ")[0], v))]
         if v and look_part(root, v, f):
             why.append(f"{os.path.basename(f)}: the look approval needs a still of every set and main character with it "
@@ -128,16 +124,16 @@ def _selfcheck():
     assert "whole video" in decide(["renders/class-photo/a.mp4"], d)
     waivers.add(d, ["shot_mix"], "class-photo", "waive shot_mix: test"); assert decide(["renders/class-photo/a.mp4"], d) is None
     # a new video: each new check is needed, at its own stage
-    r = decide(["renders/v/a.mp4"], world("v", {"sent": sent}, NEED)); assert "zfight" in r and "review" in r and "approved_check" not in r, r
-    d = world("v", {"sent": sent}, NEED + ["zfight", "review"])
+    r = decide(["renders/v/a.mp4"], world("v", {"sent": sent}, NEED)); assert "zfight" in r and "review" not in r and "approved_check" not in r, r
+    d = world("v", {"sent": sent}, NEED + ["zfight"])
     assert decide(["renders/v/a.mp4"], d) is None and decide(["renders/v/a (phone).mp4"], d) is None and decide(["renders/v/a beside Old Souls.mp4"], d) is None
-    assert "different file" in decide(["renders/v/b.mp4"], d)
+    assert "eyes" in decide(["renders/v/c.mp4"], d)
     assert "full size" in decide(["renders/v/s.png"], d) and decide(["notes.pdf", "game-design/x/out/s.png"], d) is None
-    r = decide(["renders/v/a.mp4"], world("v", {"v1_yes": "x", "reviewer_run": "x", "sent": sent}, NEED + ["zfight", "review"]))
+    r = decide(["renders/v/a.mp4"], world("v", {"v1_yes": "x", "storyboard_sent": "x", "sent": sent}, NEED + ["zfight"]))
     assert "approved_check" in r and "sound_match" in r and "phone_mix" in r, r
     s1 = {"v V1.mp4": "read"}; g1 = {"sent": s1}; d = world("v", g1, NEED + ["zfight"], )
     assert "every set" in decide(["renders/v/v V1.mp4"], d) and "every set" not in decide(["renders/v/a.mp4"], d)
-    assert "every set" not in decide(["renders/v/v V1.mp4"], world("v", {**g1, "look_stills": "sets.jpg, cast.jpg"}, NEED + ["zfight"]))
+    assert decide(["renders/v/v V1.mp4"], world("v", {**g1, "look_stills": "sets.jpg, cast.jpg"}, NEED + ["zfight"])) is None
     assert "every set" not in str(decide(["renders/class-photo/v V1.mp4"], world("class-photo", g1, NEED)))
 
 
