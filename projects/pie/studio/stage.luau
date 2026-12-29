@@ -28,7 +28,11 @@ M.S = {
 	s17 = function() pie("pie_whole", 0, 0, TOP, 20) prop("pie_card_blank", W(.25, .25, TOP + .6) * A(0, rad(-45), 0), .62) glow(-.8, -.8, 5, .55, 6, C(255, 206, 160)) end,
 	s19 = function() local X, Y = -14, 16.9 local b = who("Boy", X, Y - 2.9, -.1, 0, "laugh") R.j(b, "RA", 120, 10) R.j(b, "LA", 50, 20) prop("biscuit", W(X, Y + 1.9, 1.35) * A(rad(26), 0, 0)) part("Crust", V(.32, .3, .8), W(X, Y + .25, 4.35) * A(rad(40), 0, 0), C(226, 164, 88)) end,
 	s20 = function() local b = who("Boy", 1.2, .55, -.02, 12, "sad") R.at(b, W(1.2, .45, .84 - .8 * .98 + .4) * A(0, rad(-12), 0) * CF(0, 2.4, 0)) for _, k in { "RL", "LL" } do R.j(b, k, 88, 3) end for _, k in { "RA", "LA" } do R.j(b, k, 48, -14) end end,
-	s29 = function() local d = who("Dad", 1.5, .4, 0, 270, "sad") R.j(d, "RA", 58, -6) end,
+	s29 = function() local d = who("Dad", .9, .4, 0, 270, "sad") R.j(d, "RA", 58, -6) R.j(d, "NK", 18, 0)
+		local K, N = C(17, 19, 25), Enum.Material.Neon local function b(x, y, z, sx, sy, sz, c, m) return part("Car", V(sx, sz, sy), W(x, y, z), c or K, m) end
+		b(.2, -17, 1.9, 7.4, 13, 2.3) b(.2, -18.5, 3.9, 6.2, 6.4, 1.9) b(.2, -10.4, 1.0, 7.6, .5, .6, C(40, 43, 52)) for _, x in { -2.9, 3.3 } do b(x, -13, .9, 1.0, 1.8, 1.8, C(10, 10, 13)) end
+		b(-2.3, -10.46, 2.15, 1.35, .14, .95, C(255, 238, 200), N) b(2.7, -10.46, 2.15, 1.35, .14, .95, C(96, 92, 84)) b(2.6, -10.37, 2.2, .06, .04, .9, C(20, 20, 24)) b(2.85, -10.37, 2.0, .5, .04, .06, C(20, 20, 24))
+		glow(-2.3, -8.6, 3.4, .7, 16, C(255, 230, 184)) end,
 	s34 = function() part("Chair", V(1.9, .2, 1.8), W(0, 3.5, 1.2), C(168, 118, 78), Enum.Material.Wood) local d = who("Dad", 0, 3.4, -.75, 150, "delight") for _, k in { "RL", "LL" } do R.j(d, k, 88, 4) end pie("pie_cut", .5, .3, TOP, 80) to(d, "RA", .9, 2.0, 3.6) watch(d, "Left Arm") prop("big_fork", W(.75, 1.7, 3.85) * A(0, rad(-160), 0) * A(rad(60), 0, 0), 1.1) end,
 	s35 = function() local b = who("Boy", 0, -3.1, .7, 0, "terror") box(0, -3.15, .7) to(b, "RA", .95, -1.5, 2.95) local d = who("Dad", -1.55, 4.0, 0, 180, "delight") pie("pie_cut", .15, -.7, TOP, 80) to(d, "LA", .1, 2.2, 3.35) watch(d, "Left Arm") prop("big_fork", W(.1, .5, 3.3) * A(rad(0), rad(6), 0), 1.35) glow(.4, -1.2, 3.5, .7, 4) end,
 }
