@@ -8,7 +8,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** the costume stood in the studio in front of the wall screen, so it looked like a live guest and not like a news picture.
 **Cause:** 4 bad judgement. The rule "a thing on a screen fills the screen" was kept for size, but the figure was placed on the wrong side of the glass.
 **Change:** a real TV set with a rim; the figure stands behind the rim, cut off by it, with the news banner over it.
-**Tested:** not yet.
+**Tested:** in draft 4, which zaiyh passed as a whole on 2026-12-29 ("Yes"). The shot was not named in that answer.
 
 ## 2026-12-29, My Dad Is The Monster, draft (the eye shot, s33)
 **zaiyh:** "That scene where it shows him on top of the I function. What is that? Doesn't make any sense."
@@ -16,14 +16,14 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** the reflection reads as two small people standing on an eyeball. The line is only "it had watched Captain Bolt".
 **Cause:** 4 bad judgement. A clever picture was kept although the note on the earlier stills already said "the small Bolt stands in the eye".
 **Change:** no reflection. The face watches and flinches, then the next shot shows what it sees.
-**Tested:** not yet.
+**Tested:** in draft 4, which zaiyh passed as a whole on 2026-12-29 ("Yes"). The shot was not named in that answer.
 
 ## 2026-12-29, My Dad Is The Monster, stills of s11-s42 (one camera direction, one set)
 **zaiyh:** "it looks like all of our frames are facing one way with no variation of camera work. Please do some research on it. And it also looks like we're in the same set the whole time. Not the whole time, but most of the video."
 **Wrong:** measured: 35 of 42 shots face within 30 degrees of one direction. 19 of the 28 cuts inside one place turn the lens less than 30 degrees. The square is 22.9 of 46 s; there are 4 places in all. Old Souls uses about 20 in a longer video, and changes side and height inside one room.
 **Cause:** 6 wrong check, 4 bad judgement. Every scene was staged facing the town hall, so the lens stayed on one side. shot_mix measures size only; nothing measures direction or places. The other sides of the town are built (shops, hill road) and were almost never filmed.
 **Change:** `cam_dir.luau` prints every lens heading; rule in stage 6. New lens sides and places for s11-s42 proposed to zaiyh. Nothing is recorded.
-**Tested:** measured on the restaged stills, before the last five fixes: 21 of 42 shots face one way (was 35), 6 cuts barely turn the lens (was 19), 6 places (was 4). The square is still about 21 of 46 s. zaiyh has not judged the draft yet.
+**Tested:** measured on the restaged stills, before the last five fixes: 21 of 42 shots face one way (was 35), 6 cuts barely turn the lens (was 19), 6 places (was 4). The square is still about 21 of 46 s. zaiyh passed draft 4 on 2026-12-29 ("Yes").
 
 ## 2026-12-29, My Dad Is The Monster, stills of s11-s42 (camera angles, mediocre work)
 **zaiyh:** "Fix it and make sure the camera angles are right before fixing stop and analyze remember your not a employee just pushing mediocre work your a creator pushing the best"
