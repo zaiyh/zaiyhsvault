@@ -25,3 +25,5 @@
 ## Timed reel (2026-12-29)
 - Frames: `studio/reel.py` (Blender, 3 a shot, 3 runs side by side), then `scripts/reel.py pie --sheet`. Voice only: the effects track is silence until sounds are chosen. `scripts/reel.py` now reads codes like s29b.
 - Found by the reel: the note's words in s18 must sit above the caption line; in s16 the fridge (7.9) needs the boy on something 3.5 high; in s30 the boy stays at the edge or he hides Dad.
+- Left for the real build, no more grey rounds: s16 raised arm covers part of his face; s35 Dad's back needs a shoulder and gripping arm; s33 gap sits at the side of the plate.
+- Ending: cut as the last word goes quiet, 0.12 s after its timestamp (47.85 s). zaiyh: "No I want the vid to end at the last cut", "Last word it keeps my retention higher".

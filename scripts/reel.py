@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 v = sys.argv[1]; FPS, W, H = 30, 720, 1280; name = v.replace("-", " ").capitalize()
 FF = __import__("imageio_ffmpeg").get_ffmpeg_exe(); RF = os.path.abspath("node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe")   # RF has libfdk_aac; ffmpeg's own aac adds short glitches
-J = json.load(open(f"projects/{v}/words.json", encoding="utf-8-sig")); WD = J["words"]; CUT = "--cut" in sys.argv; END = J["speech_end"] + (.15 if CUT else .8); TOTAL = END + (0 if CUT else .7)   # --cut: end on the last word
+J = json.load(open(f"projects/{v}/words.json", encoding="utf-8-sig")); WD = J["words"]; CUT = "--cut" in sys.argv; END = J["speech_end"] + (.12 if CUT else .8); TOTAL = END + (0 if CUT else .7)   # --cut: end as the last word goes quiet
 n = lambda s: re.sub(r"[^a-z0-9']", "", s.lower().replace("’", "'")); starts, ids, i = [], [], 0
 for l in open(f"projects/{v}/shots.md", encoding="utf-8"):
     if not re.match(r"\| s\d+b? \|", l): continue
