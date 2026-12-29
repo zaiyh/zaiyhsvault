@@ -4,7 +4,7 @@ local GRASS, PATH = C(84, 118, 62), C(255, 252, 246)
 B("Ground", -220, 220, -1, 0, -160, 260, GRASS, MT.Grass) B("Road", -7, 7, -.9, .03, -14, 104, C(70, 70, 76), MT.Concrete)
 do local rnd = Random.new(6) for r = 0, 73 do local z = -13.95 + r * 1.35 local x = -7 - (r % 2) * 1.3 while x < 7 do local a, b = math.max(x, -7), math.min(x + 2.52, 7) if b - a > .3 then local k = rnd:NextInteger(-12, 8) B("Paver", a, b - .06, 0, .1, z, z + 1.21, C(247 + k, 243 + k, 234 + k), MT.Concrete) end x += 2.6 end end end   -- pale stones, dark joints B("KerbL", -7.6, -7, -.5, .35, -14, 90, C(170, 160, 146), MT.Concrete) B("KerbR", 7, 7.6, -.5, .35, -14, 90, C(170, 160, 146), MT.Concrete)
 local h, hs = put(S["3100582930"], 0, 0, -36, _G.HY or 0, .9) h.Name = "House"
-for i, q in { { 70, 74, 1.1 }, { -120, -70, 1.4 }, { -84, 40, 1.2 }, { 92, 20, 1.2 } } do put(S["15799943463"], q[1], -.2, q[2], i * 67, q[3]) end
+for i, q in { { 34, 112, .5 }, { -120, -70, 1.4 }, { -46, 104, .55 }, { 92, 20, .6 } } do put(S["15799943463"], q[1], -.2, q[2], i * 67, q[3]) end
 -- down the street behind the queue (zaiyh, 2026-12-29: "just an empty area... fill that in with something that fits, but not overcrowded"): two homes on the right, one across the end, a far line of trees
 local sizes = {} local WHITE, GLASS = C(214, 212, 205), C(30, 44, 74)
 -- Measured against Old Souls' day streets (41.8, 43.3, 53.3, 58.4, 60.2 s): clean painted fronts, white trim, dark blue glass, one plain colour each. x,z = middle of the front, yaw 0 = front faces the lens
@@ -37,7 +37,7 @@ town(-17.5, 22, 90, 16, 15.5, C(236, 200, 112), 2, { sh = C(64, 96, 84), dormer 
 town(17.5, 32, -90, 16, 16, C(204, 126, 106), 1, { sh = C(62, 74, 92), dormer = { 0 } }) town(17.5, 51, -90, 18, 17, C(232, 224, 206), 2, { sh = C(70, 104, 128) }) town(0, 86, 180, 26, 19, C(134, 170, 150), 2, { sh = C(236, 232, 222), door = C(166, 48, 44), dormer = { -.27, 0, .27 } })
 -- one string of flags across the street
 do local n, a, b = 15, V(-17.2, 14.6, 30), V(17.2, 14.6, 33) local COL = { C(206, 52, 48), C(240, 196, 70), C(60, 110, 176), C(80, 150, 96) } for i = 0, n do local u = i / n local q = a:Lerp(b, u) - V(0, 4 * 2.6 * u * (1 - u), 0) local f = B("Flag", -.55, .55, 0, 1.1, -.03, .03, COL[i % 4 + 1]) f.CFrame = CF(O + q - V(0, .6, 0)) * A(0, 0, math.pi / 4) f.Size = V(.8, .8, .05) if i < n then local u2 = (i + 1) / n local q2 = a:Lerp(b, u2) - V(0, 4 * 2.6 * u2 * (1 - u2), 0) local c = B("Line", 0, .06, 0, .06, 0, (q2 - q).Magnitude, C(40, 40, 44)) c.CFrame = CFrame.lookAt(O + (q + q2) / 2, O + q2) end end end
-for i, q in { { -52, 128, 1.5 }, { -26, 142, 1.3 }, { 34, 138, 1.5 }, { 62, 120, 1.4 }, { -72, 96, 1.5 } } do put(S["15799943463"], q[1], -.3, q[2], i * 71, q[3]) end
+for i, q in { { -17, 118, .62 }, { 24, 124, .7 }, { 48, 110, .8 } } do put(S["15799943463"], q[1], -.3, q[2], i * 71, q[3]) end
 for i, q in { { -11.4, 52 }, { -12, 66 }, { 11.6, 58 }, { -12, 92 } } do put(S["8174229353"], q[1], -.2, q[2], i * 64, .7) end
 for i, q in { { -10, -14 }, { 10.4, -14 }, { -11, 8 }, { 11.5, 16 }, { -11.6, 34 } } do put(S["8174229353"], q[1], -.2, q[2], i * 80, .62) end
 for z = -8, 44, 2.9 do for _, x in { -9.2, 9.2 } do if math.abs(z - 8) > 3 and math.abs(z - 17) > 2.6 then put(S["314111996"], x, 0, z, 90, 1) end end end
@@ -47,5 +47,5 @@ do local b = stand("Boy", .2, -10.6, 184, "worried") R.j(b, "RA", 60, 0) R.j(b, 
 for i, n in { "Finch", "T1", "T4", "Bell", "T2", "T3", "T5", "T1", "T4" } do local z, x = -9 + i * 4.3, (i % 2 == 0) and .9 or -.7 local r = stand(n, x, z, (i % 3 - 1) * 12, i % 2 == 0 and "worried" or "sad") local k = SS.Outfits[n]:GetScale() R.j(r, "RA", 78, -8) R.j(r, "LA", 78, -8) R.j(r, "NK", 4, (i % 3 - 1) * 16, 0) put(S["12209263235"], x, 2.75 * k, z - 1.75 * k, i * 40, .52) end
 for _, d in h:GetDescendants() do if d:IsA("BasePart") then d.CastShadow = false end end   -- it stands behind the lens and shaded the whole queue
 put(S["15799943463"], 28, -.2, -8, 40, .34)   -- off screen: its leaf shadow lies on the paving
-grade { clock = _G.CLK or 8.3, lat = _G.LAT or -17, sun = 2.3, sunc = C(26, 16, 0), amb = C(52, 55, 66), out = C(64, 69, 84), env = .1, tint = C(255, 253, 249), con = .15, sat = .06, exp = -.02, bloom = { .25, 22, 2 } }
+grade { clock = _G.CLK or 8.3, lat = _G.LAT or -17, sun = 2.45, sunc = C(26, 16, 0), amb = C(52, 55, 66), out = C(64, 69, 84), env = .1, tint = C(255, 253, 249), con = .15, sat = .06, exp = .04, bloom = { .25, 22, 2 } }
 return "lane house " .. tostring(hs) .. " homes " .. table.concat(sizes, " | ")

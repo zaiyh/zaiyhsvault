@@ -5,7 +5,7 @@ local R, F, W = require(SS.Rig:Clone()), require(SS.Faces:Clone()), require(SS.W
 local O, cur, up, Act, Pr, o = {}, nil, nil O.frames = { s1 = 38, s2 = 28, s3 = 31, s4 = 23, s5 = 30, s6 = 28, s7 = 52, s8 = 27, s9 = 23, s10 = 24, s11 = 56, s12 = 26 }
 local BROWN, TY, OY = C(150, 84, 52), 3.45, 3.3
 function O.build() cur, up = nil, nil return "opening" end
-local function begin(n) o = W.use(n) Act, Pr = R.stage() end
+local function begin(n, back) o = W.use(n) Act, Pr = R.stage() if n == "LANE" then local h = W.folder("LANE").House if not h:GetAttribute("Home") then h:SetAttribute("Home", h:GetPivot()) end h:PivotTo(h:GetAttribute("Home") + V(0, 0, -(back or 0))) end end   -- back: the house stands behind the lens and is one hollow model, so it steps out of the way
 local function who(n, face, id) local r = SS.Outfits[n]:Clone() r.Name = id or n r.Parent = Act F.set(r, face) return r end
 local function at(r, x, y, z, yaw, lean, roll) R.at(r, CF(o + V(x, y, z)) * A(0, rad(yaw), 0) * A(-rad(lean or 0), 0, rad(roll or 0))) end   -- y = root height; lean + = forward
 local function part(n, s, cf, col, mat) local p = Instance.new("Part") p.Name = n p.Size = s p.CFrame = cf p.Color = col p.Material = mat or MT.SmoothPlastic p.Anchored = true p.CanCollide = false p.TopSurface = 0 p.BottomSurface = 0 p.Parent = Pr return p end
@@ -15,7 +15,7 @@ local function pie(kind, x, y, z, turn, k) kit(kind, k):PivotTo(CF(o + V(x, y + 
 local function glow(b, r, col) local p = part("Glow", V(.1, .1, .1), AWAY, C(255, 255, 255)) p.Transparency = 1 p.CastShadow = false local l = Instance.new("PointLight") l.Brightness = b l.Range = r l.Color = col l.Shadows = false l.Parent = p return p, l end
 local function cam(p, l, fov, roll) R.cam(o + p, o + l, fov, roll) end
 local function push(p, l, k) return p:Lerp(l, k) end
-local function seat(b, lean) at(b, -.6, 2.24 + 1.26, -3.2, 176, lean) for _, q in { "RL", "LL" } do R.j(b, q, 88, 4) end end
+local function seat(b, lean) at(b, -.6, 2.24 + 1.33, -3.2, 176, lean) for _, q in { "RL", "LL" } do R.j(b, q, 88, 4) end end
 -- the slice: its tip in the mouth, its crust end out to one side in the hand. s = 1 his left hand, -1 his right
 local function slice(b, s) local whole, half = kit("pie_slice", .85), kit("pie_slice_bit", .85) return function(u, bitten) local m = (b.Head.CFrame * CF(0, -.2, -.5)).Position + V(-.04 * s, -.36, -.16) local d = CF(m + V(s * .34 * u, -.45 * u, .5 * u)) * A(0, rad(48 * s), 0) * A(rad(-6), 0, 0)
 		whole:PivotTo(bitten and AWAY or d) half:PivotTo(bitten and d or AWAY) R.reach(b, s > 0 and "LA" or "RA", (d * CF(0, .1, 1.0)).Position) return m end end
@@ -46,7 +46,7 @@ local function robbery(n, face) return function() begin("BANK") local r = who(n,
 S.s3, S.s5 = robbery("RobBoy", "happy"), robbery("RobFinch", "worried")
 -- how small he is: the whole room from the far corner
 function S.s4() begin("KITCHEN") local b = who("Boy", "full") pie("pie_cut", -1.25, TY, .55, 200, 1)
-	return function(t) local g = bump(.42, .52, .64, t) seat(b, 0) R.j(b, "RA", 24, 0) R.j(b, "LA", 24, 0) R.j(b, "NK", -2 + 8 * g, 6) F.set(b, t > .2 and t < .32 and "fullblink" or t > .52 and "calm" or "full") local p, l = V(-7.6, 7.9, 9.4), V(-.2, 3.9, -2.6) cam(push(p, l, .07 * t), l, 46, 3) end end
+	return function(t) local g = bump(.42, .52, .64, t) local ch = t < .44 and sin(t * 19) or 0 seat(b, 1.5 * ch + 4 * g) R.j(b, "RA", 24 + 5 * ch, 0) R.j(b, "LA", 24 - 5 * ch, 0) R.j(b, "NK", -2 + 9 * g + 3 * ch, 6 + 7 * sm(.05, .4, t), 4 * ch) F.set(b, t > .2 and t < .32 and "fullblink" or t > .52 and "calm" or "full") local p, l = V(-7.6, 7.9, 9.4), V(-.2, 3.9, -2.6) cam(push(p, l, .07 * t), l, 46, 3) end end
 -- his pie near the lens, the boy, and the man it belongs to
 function S.s6() begin("KITCHEN") local b, f = who("Boy", "full"), who("Finch", "worried") pie("pie_cut", -2.0, TY, .55, 150, .9)
 	return function(t) local g = bump(.12, .3, .62, t) seat(b, 0) b.HumanoidRootPart.CFrame += V(0, .07 * g, 0) R.j(b, "RA", 24 + 10 * g, 12 * g) R.j(b, "LA", 24 + 10 * g, 12 * g) R.j(b, "NK", 0, 16 - 34 * sm(.3, .6, t)) at(f, 2.2, 3.18, -4.6, 152, 4 + 3 * sm(.2, .7, t)) R.j(f, "RA", 52 + 2 * sin(t * 8), -26) R.j(f, "LA", 46 - 2 * sin(t * 8), -26) R.j(f, "NK", -4 - 8 * sm(.25, .6, t), -8) F.set(f, t > .55 and t < .64 and "blinkflat" or "worried")
@@ -71,11 +71,11 @@ function S.s10() begin("KITCHEN") local f = who("Finch", "worried") local th = t
 function S.s11() begin("KITCHEN") local b, f = who("Boy", "chew2"), who("Finch", "happy") local th = thread(.06) local g, gl = glow(.3, 3.2, C(255, 60, 46))
 	return function(t) local k, d = sm(.1, 1.2, t), sm(1.0, 1.6, t) seat(b, 6 * d) R.j(b, "NK", 2 - 13 * d, 34 - 6 * d, -3 * d) R.j(b, "RA", 24 - 6 * d, 0) R.j(b, "LA", 24 - 6 * d, 0) F.set(b, t < .3 and "chew2" or t < .55 and "blank" or t < 1.05 and "worried" or "sad")
 		local e = temple(b, -1) th({ e, e + V(-.6, .7, .7), e + V(-1.6, .2, 1.2), e + V(-2.6, .9, .6) }, t, 0, 1 - k) g.CFrame = CF(e + V(-.3, .1, .3)) gl.Brightness = .9 * k
-		local w = t / .42 * pi local s = cos(w) at(f, -5.0 - 4.4 * t, 3.18 + .5 * math.abs(sin(w)), -3.3 - .75 * t, 94, 2) R.j(f, "RL", 42 * s, 0) R.j(f, "LL", -42 * s, 0) R.j(f, "RA", -40 * s, 0) R.j(f, "LA", 40 * s, 0) local p, l = V(3.0, 5.2, -.7), V(-1.0, 4.45, -2.75) cam(push(p, l, .08 * t), l, 55, -4) end end
+		local w = t / .42 * pi local s = cos(w) at(f, -5.0 - 4.4 * t, 3.18 + .5 * math.abs(sin(w)), -2.95 - .1 * t, 94, 2) R.j(f, "RL", 42 * s, 0) R.j(f, "LL", -42 * s, 0) R.j(f, "RA", -40 * s, 0) R.j(f, "LA", 40 * s, 0) local p, l = V(3.0, 5.2, -.7), V(-1.0, 4.45, -2.75) cam(push(p, l, .08 * t), l, 55, -4) end end
 -- a whole street of them, from above the door; everyone moves up one
-function S.s12() begin("LANE") local T, Q = {}, { "Finch", "T1", "T4", "Bell", "T2", "T3", "T5", "T1", "T4", "T2" } for i, n in Q do local r = who(n, i % 2 == 0 and "worried" or "sad", "Q" .. i) local p = kit("pie_whole", .72) local q = kit("pie_tin", .72) T[i] = { r, p, q, r:GetScale() } end local b = who("Boy", "happy")
+function S.s12() begin("LANE", 24) local T, Q = {}, { "Finch", "T1", "T4", "Bell", "T2", "T3", "T5", "T1", "T4", "T2" } for i, n in Q do local r = who(n, i % 2 == 0 and "worried" or "sad", "Q" .. i) local p = kit("pie_whole", .72) local q = kit("pie_tin", .72) T[i] = { r, p, q, r:GetScale() } end local b = who("Boy", "happy")
 	return function(t) for i, x in T do local r, k = x[1], x[4] local t0 = .05 + i * .035 local u = sm(t0, t0 + .5, t) local s = u > 0 and u < 1 and sin(u * 2 * pi) or 0 local z, X = -7.6 + i * 4.2 - 1.3 * u, i % 2 == 0 and .9 or -.7 at(r, X, 3 * k, z, (i % 3 - 1) * 10, 0) R.j(r, "RL", 24 * s, 0) R.j(r, "LL", -24 * s, 0) R.j(r, "RA", 78, -8) R.j(r, "LA", 78, -8) R.j(r, "NK", 2, (i % 3 - 1) * 14) local cf = CF(o + V(X, 3.32 * k, z - 1.75 * k)) x[2]:PivotTo(cf * A(0, i, 0) * CF(0, .04, 0)) x[3]:PivotTo(cf) end
-		at(b, .1, 2.52, -9.9, 180, 0) local g = sm(.1, .5, t) R.j(b, "RA", 16 + 54 * g, 0) R.j(b, "LA", 16 + 54 * g, 0) local p, l = V(4.9, 8.4, -19.4), V(-1.2, 3.3, 1.2) cam(push(p, l, .05 * t), l, 56, 4) end end
+		at(b, .1, 2.52, -9.9, 180, 0) local g = sm(.1, .5, t) R.j(b, "RA", 16 + 54 * g, 0) R.j(b, "LA", 16 + 54 * g, 0) local p, l = V(6.4, 11.8, -25.2), V(-1.2, 4.9, 4) cam(push(p, l, .05 * t), l, 56, 4) end end
 
 function O.pose(n, t) if cur ~= n then up = S[n]() cur = n end up(t) return n end
 return O

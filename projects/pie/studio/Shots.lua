@@ -1,7 +1,7 @@
 -- The timeline the vault's checks and recorder read. Written by sync.py; the line below changes whenever a scene file does.
--- FILES 64994b3db8be
+-- FILES 8a5df1cdb4dd
 local SS, M, BUILT = game.ServerStorage, { view = {} }, nil
-local LIST = { { "s1", "Opening", "KITCHEN", 38 }, { "s2", "Opening", "KITCHEN", 28 }, { "s3", "Opening", "BANK", 31 }, { "s4", "Opening", "KITCHEN", 23 }, { "s5", "Opening", "BANK", 30 }, { "s6", "Opening", "KITCHEN", 28 }, { "s7", "Opening", "OVEN", 52 }, { "s8", "Opening", "OVEN", 27 }, { "s9", "Opening", "KITCHEN", 23 }, { "s10", "Opening", "KITCHEN", 24 }, { "s11", "Opening", "KITCHEN", 56 }, { "s12", "Opening", "KITCHEN", 26 } }
+local LIST = { { "s1", "Opening", "SET_KITCHEN", 38 }, { "s2", "Opening", "SET_KITCHEN", 28 }, { "s3", "Opening", "SET_BANK", 31 }, { "s4", "Opening", "SET_KITCHEN", 23 }, { "s5", "Opening", "SET_BANK", 30 }, { "s6", "Opening", "SET_KITCHEN", 28 }, { "s7", "Opening", "SET_OVEN", 52 }, { "s8", "Opening", "SET_OVEN", 27 }, { "s9", "Opening", "SET_KITCHEN", 23 }, { "s10", "Opening", "SET_KITCHEN", 24 }, { "s11", "Opening", "SET_KITCHEN", 56 }, { "s12", "Opening", "SET_LANE", 26 } }
 for _, n in { "Actors", "ShotProps" } do local o = workspace:FindFirstChild(n) or Instance.new("Folder") o.Name = n o.Parent = workspace end M.ACTORS, M.PROPS = workspace.Actors, workspace.ShotProps
 local N = 0 for _, q in LIST do q[5] = N N += q[4] end
 function M.count() return N end
