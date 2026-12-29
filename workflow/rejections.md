@@ -2,6 +2,20 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, My Dad Is The Monster, takes seven and eight
+**zaiyh:** "this is taking you way too long to get this done. 8 takes should not be happening after the new workflow at all." Then: "do not sacrifice quality to get it done faster, though."
+**Wrong:** the whole 13 s clip was recorded again for faults that stills or one short test would show. Take six was thrown away because the city was rebuilt right after it.
+**Cause:** 3 ignored. The loop in MASTER.md tests the hardest piece first; camera speed was never measured before a full recording.
+**Change:** a fix is tried on stills or its own frames first, and only the changed shots are recorded again, with every check still run.
+**Tested:** in use from take nine (s4, s6, s8 only). Not proven yet.
+
+## 2026-12-28, My Dad Is The Monster, the night shot (s29, preview pictures)
+**zaiyh:** "For nighttime, the windows need to be lit up. Making sure the monster look at the TV, like light the windows up in the city."
+**Wrong:** city windows dark at night; the monster's head turned 16 degrees off the screen and cut off by the frame.
+**Cause:** the night was built for the old small square and not redone with the new city.
+**Change:** the NIGHT light setting lights the real windows and every other setting turns them off; head aimed at the screen; the camera now holds the whole head and the TV.
+**Tested:** stills of s29 and of s32 by day. Sent as pictures; not judged by zaiyh yet.
+
 ## 2026-12-28, My Dad Is The Monster, the city recheck (preview pictures)
 **zaiyh:** "Some of those city streets look way too close to each other."
 **Wrong:** gaps of 3 to 8 studs between rows, some parked cars inside buildings, dark road and pavement in one grey.
