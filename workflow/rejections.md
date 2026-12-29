@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, My Dad Is The Monster, take eleven (too many takes)
+**zaiyh:** "11 takes is not good"
+**Wrong:** full recordings were used to find faults. Take ten still had hands short of the head, a man cut off by the frame, a stiff pose and two shots that went still.
+**Cause:** 3 ignored. The same words came after take eight. The outside review ran after each recording, never on the stills and the motion test before it.
+**Change:** stage 6 now says it: the reviewer judges first, middle and last still of every changed shot before any recording; after that only the shots it fails are recorded again. For this clip: no further full recording.
+**Tested:** not yet. Take eleven was already recording when this was said.
+
 ## 2026-12-28, My Dad Is The Monster, take eight (clock, crowd, whole map)
 **zaiyh:** "making that clock a better model. The clock model's kind of trash." / "in the crowd of people throwing money at Captain Bolt, you have two of the same exact people in front of each other." / "look at mostly every speck of this map [...] look at our references, because it's obvious if you actually analyze our references, our past videos that passed, and then what you have now to see what you can fix."
 **Wrong:** the clock was plain bars on a white disc; 8 people were each used twice for a crowd of 16; the town was evenly lit with pale flat paving, near-white houses, a bare green dome for a hill and bunting across heads.
