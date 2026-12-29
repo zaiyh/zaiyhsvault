@@ -1,9 +1,9 @@
 # Never Eat A Pie With No Name: state
 
-**Now (2026-12-29):** script, plan and voice done (48.0 s). The first look was rejected; the kitchen was rebuilt from store models and catalog clothes and zaiyh said yes to it. The other sets and cast are being rebuilt the same way.
+**Now (2026-12-29):** script, plan and voice done (48.0 s). The first look was rejected; the kitchen was rebuilt from store models and catalog clothes and zaiyh said yes to it. All sets and the cast are rebuilt the same way (`studio/build_world.py`, one set in the world at a time) and s1-s12 are acted on them. The street behind the queue was added at zaiyh's request, matched to Old Souls' day streets, still sent, waiting for an answer.
 Approved kitchen: `studio/kitchen_ref.luau`, clothes `studio/outfits.luau` + `outfits_boy_finch.txt`, store models `studio/audition.py`. Cameras: `library/camera/AngleFinder.lua` through `studio/find_angle.py`, then look at the winners. Compare with `studio/ref_frame.py` and `ref_score.py`.
 Rejected, do not use for the look: `kitchen.luau`, `places.luau`, `cast.luau`, `props.py` (Blender).
-Next: oven room, bank, garden and lane, pond, road; Dad, Miss Bell, the queue, Biscuit; new cameras for all shots with real wides; then the opening recorded, STOP 2.
+Next: s1-s12 seen in motion, contact test, `sync.py`, look_check, tech_check, overlap_check, shot_mix (the PASS entries of 15:41 are for the old sets), record with REC_POLISH=0, video_check, STOP 2.
 **Approved (quoted, dated):** story and title: zaiyh 2026-12-29: "Yep. Go ahead. In the beginning, we animate this. I want to see him biting the pie and showing a quick flashback of robbing a bank." | look: zaiyh 2026-12-29, on "Pie kitchen corner angles.jpg" (corner angle, other side, new hair): "Yes, continue. It looks great." This is the look of the kitchen, the boy and Mr. Finch, NOT the first clip (v1_yes stays open) | finished:
 **Locked by those:** every word of `script.txt` (168 words), the title, and the opening: he bites the pie, then a quick flashback of him robbing a bank.
 **Limit from zaiyh:** under a minute.

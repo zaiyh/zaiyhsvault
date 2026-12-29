@@ -3,9 +3,9 @@
 import hashlib, os, runpy, sys; from pathlib import Path
 V = Path(__file__).resolve().parents[3]; D = V / "projects/pie/studio"; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]
 import studio_mcp; from push import find
-MODS = dict(Mood="mood.luau", Faces="Faces.luau", Rig="Rig.luau", Look="stage.luau", Opening="opening.luau")
+MODS = dict(Faces="Faces.luau", Rig="Rig.luau", World="World.luau", Opening="opening.luau")
 rd = lambda f: (D / f).read_text(encoding="utf8"); s = find("pie"); os.environ["STUDIO_ID"] = os.environ["REC_STUDIO"] = s.sid; s.timeout = 600
-stamp = hashlib.sha1("".join(rd(f) for f in [*MODS.values(), "kitchen.luau", "places.luau", "cast.luau"]).encode()).hexdigest()[:12]
+stamp = hashlib.sha1("".join(rd(f) for f in [*MODS.values(), "setkit.luau", "kitchen_ref.luau", "bank_ref.luau", "oven_ref.luau", "lane_ref.luau", "outfits_cast.txt"]).encode()).hexdigest()[:12]
 want = rd("shots_head.lua.txt") % stamp; F = D / "Shots.lua"
 if not F.exists() or F.read_text(encoding="utf8") != want: F.write_text(want, encoding="utf8")       # its new time makes every older check stale
 put = lambda n, t: s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{t}]=====] m.Parent=S return 1')

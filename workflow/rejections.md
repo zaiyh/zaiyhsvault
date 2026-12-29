@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, Never Eat A Pie, the queue at the door (s12, stills while building)
+**zaiyh:** "if you look behind you, it's just an empty area with nothing behind them. I'd like you to fill that in with something that fits, but not overcrowded.", then "Those house need more detail" and "And that frame has no shadows in it at all"
+**Wrong:** nothing was built past the queue. The first street had plain box houses. The first detailed version was lit from behind the lens with strong flat light, so no shadow could be seen.
+**Cause:** 4 bad judgement. The set was built for the door, not for what the lens sees behind the people. Light was judged by brightness, not by whether a shadow shows.
+**Change:** a street of six houses with boards, quoins, shutters, window boxes, porches, tiles and dormers; low side sun; a tree off screen that throws leaf shade on the paving; the house behind the lens casts no shadow. Compared by numbers with Old Souls' day streets (`projects/pie/studio/ref_street.py`).
+**Tested:** still sent 2026-12-29, no answer yet.
+
 ## 2026-12-29, Never Eat A Pie, the pie slice (store model 883564043, seen while being tried out, never in a shot)
 **zaiyh:** "Man that cherry pie looks horrible", then "No the slice you've got" and "The e once you made in blender in the other scene is fine"
 **Wrong:** the store slice is a small plain wedge, a few flat shapes with no filling to see. It is what he bites in the first second.

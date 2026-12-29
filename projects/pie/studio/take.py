@@ -2,7 +2,7 @@
 import sys, time, subprocess; from pathlib import Path
 V = Path(__file__).resolve().parents[3]; D = V / "projects/pie/studio"; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]; from push import find
 name, *q = sys.argv[1:]; s = find("pie"); s.timeout = 300; O = V / "out/pie/look"
-MODS = dict(Mood="mood.luau", Faces="Faces.luau", Rig="Rig.luau", Look="stage.luau", Opening="opening.luau")
+MODS = dict(Faces="Faces.luau", Rig="Rig.luau", World="World.luau", Opening="opening.luau")
 def put(n, t): s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{t}]=====] m.Parent=S return 1')
 if __name__ == "__main__":
     for n, f in MODS.items(): put(n, (D / f).read_text(encoding="utf8"))
