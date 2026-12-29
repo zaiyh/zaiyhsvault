@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, My Dad Is The Monster, stills of s11-s42 (one camera direction, one set)
+**zaiyh:** "it looks like all of our frames are facing one way with no variation of camera work. Please do some research on it. And it also looks like we're in the same set the whole time. Not the whole time, but most of the video."
+**Wrong:** being measured: lens direction and place of all 42 shots against the references.
+**Cause:** being worked out.
+**Change:** none yet. Nothing is recorded.
+**Tested:** not yet.
+
 ## 2026-12-29, My Dad Is The Monster, stills of s11-s42 (camera angles, mediocre work)
 **zaiyh:** "Fix it and make sure the camera angles are right before fixing stop and analyze remember your not a employee just pushing mediocre work your a creator pushing the best"
 **Wrong:** the reviewer gave the stills 55 (12 major faults) and small fixes had only moved it from 50. The broken clock looked whole, the cast looked like a box, Ray waved at the lens and not at the giant.
