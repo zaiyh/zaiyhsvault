@@ -5,7 +5,7 @@
 **Locked by those:** every word of `script.txt` (168 words), the title, and the opening: he bites the pie, then a quick flashback of him robbing a bank.
 **Limit from zaiyh:** under a minute.
 **Passed hard samples:** none
-**Open faults:** song not chosen and seven sounds missing (`sounds.md`; the rest are licensed and listed); wides 19% of the time (target about 25)
+**Open faults:** song is Fallen Down (comforting) but its file is not on this PC; seven sounds missing (`sounds.md`; the rest are licensed and listed); wides 19% of the time (target about 25)
 **Look:** `look.md`
 **Notes from zaiyh that apply to every scene:** leave some holes for the comments, but only ones that do not hurt the story (2026-12-29).
 **Unchecked:** the final wording has had no cold read of its own (two earlier versions did: 8.5 and 8 out of 10).
