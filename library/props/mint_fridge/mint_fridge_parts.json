@@ -1,0 +1,174 @@
+{
+ "meshes": {
+  "body__pfmint": [
+   "SmoothPlastic",
+   [
+    150,
+    206,
+    190
+   ],
+   "body"
+  ],
+  "body__pfmint2": [
+   "SmoothPlastic",
+   [
+    116,
+    172,
+    158
+   ],
+   "body"
+  ],
+  "body__pfwhite": [
+   "SmoothPlastic",
+   [
+    244,
+    242,
+    232
+   ],
+   "body"
+  ],
+  "body__pfglow": [
+   "Neon",
+   [
+    255,
+    240,
+    206
+   ],
+   "body"
+  ],
+  "body__pfchrome": [
+   "Metal",
+   [
+    206,
+    210,
+    216
+   ],
+   "body"
+  ],
+  "body__pbowl2": [
+   "SmoothPlastic",
+   [
+    246,
+    244,
+    236
+   ],
+   "body"
+  ],
+  "body__pcard": [
+   "SmoothPlastic",
+   [
+    252,
+    246,
+    228
+   ],
+   "body"
+  ],
+  "body__pfdark": [
+   "SmoothPlastic",
+   [
+    44,
+    48,
+    54
+   ],
+   "body"
+  ],
+  "door__pfmint": [
+   "SmoothPlastic",
+   [
+    150,
+    206,
+    190
+   ],
+   "door"
+  ],
+  "door__pfwhite": [
+   "SmoothPlastic",
+   [
+    244,
+    242,
+    232
+   ],
+   "door"
+  ],
+  "door__pfchrome": [
+   "Metal",
+   [
+    206,
+    210,
+    216
+   ],
+   "door"
+  ],
+  "freezer__pfmint": [
+   "SmoothPlastic",
+   [
+    150,
+    206,
+    190
+   ],
+   "freezer"
+  ],
+  "freezer__pfwhite": [
+   "SmoothPlastic",
+   [
+    244,
+    242,
+    232
+   ],
+   "freezer"
+  ],
+  "freezer__pfchrome": [
+   "Metal",
+   [
+    206,
+    210,
+    216
+   ],
+   "freezer"
+  ],
+  "door__pcard": [
+   "SmoothPlastic",
+   [
+    252,
+    246,
+    228
+   ],
+   "door"
+  ],
+  "door__pbowl": [
+   "SmoothPlastic",
+   [
+    70,
+    122,
+    196
+   ],
+   "door"
+  ]
+ },
+ "pivots": {
+  "door": {
+   "at": [
+    -1.68,
+    -1.12,
+    3.2
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "freezer": {
+   "at": [
+    -1.68,
+    -1.12,
+    6.75
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  }
+ }
+}

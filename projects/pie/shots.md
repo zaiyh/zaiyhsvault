@@ -14,7 +14,7 @@
 | planted | what you think then | paid |
 |---|---|---|
 | the gold watch, the only gold thing in a grey shot (s21) | Dad comforting him | s29b, then s30 and s32 |
-| Dad looks away at a car with a cracked headlight (s21) | he is sad too | s23-s29b |
+| The car with a cracked headlight in the garden (s20); Dad looks away from it (s21) | he is sad too | s23-s29b |
 | red collar (s19) | a cute dog | s27, s28 |
 | the thread snaps and Mr. Finch skips out happy (s10, s11) | how the job works | s30: Dad does the same skip |
 

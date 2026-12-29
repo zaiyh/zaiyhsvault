@@ -1,0 +1,102 @@
+{
+ "meshes": {
+  "body__pvsteel2": [
+   "Metal",
+   [
+    98,
+    106,
+    120
+   ],
+   "body"
+  ],
+  "body__pvdark": [
+   "Metal",
+   [
+    52,
+    56,
+    66
+   ],
+   "body"
+  ],
+  "body__pvsteel": [
+   "Metal",
+   [
+    146,
+    154,
+    166
+   ],
+   "body"
+  ],
+  "door__pvsteel": [
+   "Metal",
+   [
+    146,
+    154,
+    166
+   ],
+   "door"
+  ],
+  "door__pvsteel2": [
+   "Metal",
+   [
+    98,
+    106,
+    120
+   ],
+   "door"
+  ],
+  "door__pvdark": [
+   "Metal",
+   [
+    52,
+    56,
+    66
+   ],
+   "door"
+  ],
+  "wheel__pvsteel": [
+   "Metal",
+   [
+    146,
+    154,
+    166
+   ],
+   "wheel"
+  ],
+  "wheel__pfchrome": [
+   "Metal",
+   [
+    206,
+    210,
+    216
+   ],
+   "wheel"
+  ]
+ },
+ "pivots": {
+  "door": {
+   "at": [
+    -4.7,
+    -0.7,
+    5.0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "wheel": {
+   "at": [
+    0,
+    -1.55,
+    5.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  }
+ }
+}

@@ -17,5 +17,7 @@
 ## Props (2026-12-29, Blender only, none in Studio yet)
 - `scripts/blender/props/pie_kit.py`: pie_whole, pie_cut, pie_slice, pie_slice_bit, pie_tin. One pie, really cut; all share one origin, the gap faces -Y. pie_whole at a small scale is Miss Bell's.
 - `scripts/blender/props/biscuit_kit.py`: biscuit and duck (`--parts`, with pivots for legs, head, ears, jaw, tail, wings), biscuit_collar, big_fork.
+- `scripts/blender/props/piehouse_kit.py`: mint_fridge and vault_door (`--parts`, doors and wheel turn), money_sack, gold_watch (fits an R6 arm end), dog_bowl, pie_card_blank, pie_card_finch.
+- `projects/pie/studio/grey.py`: grey stills of the risky shots, with the tested camera and body places.
 - Build into `out/pie/props/<x>` and copy, so `library/props/_sheet.png` is not overwritten while other chats use it.
 - The car can be `library/props/oms_car` (already made for One More Second), in another colour with one cracked headlight.
