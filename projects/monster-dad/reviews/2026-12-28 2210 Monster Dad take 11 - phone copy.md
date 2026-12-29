@@ -1,0 +1,43 @@
+Reviewed: out/monster-dad/v11send/Monster Dad take 11 - phone copy.mp4
+
+VERDICT: FAIL
+SCORE: 55
+PARTS: line 72, focus 72, light 83, movement 66, contact 55, faces 72, place 82, flow 76
+TOTAL: 72/100
+BLIND: s1: an angry boy behind a purple plush monster hauls its head up by the horns until a man's face shows; eye goes to the orange button eye and teeth
+s2: a startled boy holds the head aloft and seems to stand on top of a sleepy man in the suit; eye goes to the monster head, the man's eyes are under the word
+s3: the man looks worried then queasy while the boy stays open-mouthed behind him; I would not know he is asking for secrecy
+s4: the suit monster stomps across a bright square and tips over a fruit stall
+s5: the monster flings its arms out while a second, real monster rises behind the trees; a strong image
+s6: a yellow hero punches the monster and it flies
+s7: a crowd cheers and throws money at the hero
+s8: close on the grinning masked hero showing off
+s9: the unmasked hero holds a big sandwich in a garage; the sandwich looks stuck in his chest
+s10: the man in the suit and the hero behind a counter with stacks of money, the head behind them; they look surprised, then worried
+FAULTS:
+- [Major] 57-144 s2 s3 The caption lands on Dad's brow and eyes: "dad / was / inside" in s2 and "Mum / he / said" in s3 hide one or both eyes on the reveal and on the guilty look (M16) [seen full 77, 121; sheet] -> reframe so his face sits wholly above or below the caption band, or move the caption for these two shots; fixable within s2 and s3, other shots untouched
+- [Major] 46-51 s1 The boy's legs, torso and the underside of the lifted head go see-through; the board lettering reads through them on the pay-off of the pull [seen full 49; cause UNSURE, probably the steam puff] -> remove or thin the puff and keep it at the neck, then compare 49 with 56; s1 only
+- [Major] 57-144 s2 s3 The boy's legs end at Dad's head with no bench or floor in sight, so he reads as standing on Dad's head, a three-high totem of head, boy, man [seen full 77, 121] -> stage him to one side of Dad or show what he stands on; s2 and s3 together, the camera and pose are shared
+- [Major] 69-144 s2 s3 The boy holds one open-mouth pose with arms up for about 2.5 s across a cut; Dad never looks up at him, and in s3 no glance to the house door or lean into the lens reads as a secret. The line is carried by the caption alone (M19) [sheet run02, run03] -> give the boy one change (lower the head, look down) and Dad a clear eyes-to-door-and-back with a lean in; s2 and s3 only
+- [Major] 165-170 s4 The monster's raised leg passes into the stall front, so the kick is a clip rather than a contact [seen full 167] -> move the stall or end the kick at its face so the foot strikes and the stall starts to move on that frame; s4 only
+- [Major] 163-178 s4 The fruit hangs in the air as one rigid rack of identical glossy balls, then drifts apart like beads; it does not read as fruit spilling and looks like a physics fault [seen full 167, 170] -> scatter from the first frame of the hit with separate arcs, spin and ground bounces; matte fruit colour; s4 only
+- [Major] 306-337 s9 The sandwich's inner half runs into the chest emblem, its bread turning pale and merging with the white bolt; the prop the shot is about looks melted into him (M16) [seen full 322; crops 306, 310] -> move hand and sandwich forward or to the side so there is clear air between it and the chest; s9 only
+- [Major] 347-368 s10 Dad's forearm goes down through the money stack with a sawtooth cut edge [seen full 365] -> stop the arm on top of the pile or move the pile; s10 only
+- [Major] 338-392 s10 The sharing is not shown: no note is dealt or changes hands, every pile sits on Dad's side, Ray's hands do nothing, so "in it together for money" does not read; the plan's two piles are half shown (M16) [sheet run10, seen full 365] -> one pile in front of each man and one visible deal across to Ray; s10 only
+- [Minor] 0-44 s1 The horn the boy grips on the left sits off the head with a gap, so frame 0 can read as him holding a loose horn [seen full 0; crop 27] -> seat the horn root on the head and bring the hand to it; s1 only
+- [Minor] 145-178 s4 A hard black cross-shaped shadow sits on the houses and hill behind the monster and draws the eye like a grave marker or a hole [seen full 167, 170] -> find the caster and move it or stop its shadow; check s5-s7, which share the set
+- [Minor] 188-209 s5 The bystander at right has the head hidden behind the monster's arm and claws and reads as a headless body [seen full 188, 194] -> move that person out of frame or far enough to clear the arm; s5 only
+- [Minor] 197-209 s5 The roar is a held arms-out pose; no head rearing back, so the last half second is carried by the camera and the far head [sheet run05] -> one rear-back and snap forward with a body shake; s5 only
+- [Minor] 210-236 s6 Bolt's cape edge shows as a flat grey plank slanting behind his back leg [seen full 228] -> soften or re-angle the cape for this pose; s6 only, costume unchanged
+- [Minor] 222-226 s6 Little wind-up and no landing step before the hit; the monster is standing on 224 and airborne on 225, and Bolt's face stays behind his arm through the punch [sheet of every frame 222-233] -> a longer, readable draw-back with the fist behind him before the burst; s6 only
+- [Minor] 247-256 s7 Bolt starts small, back-turned and under the caption, hard to find in the crowd for the first third of a second [sheet run07] -> start him already half turned and clear of the caption; s7 only
+- [Minor] 260-285 s7 Flat identical notes and coin discs lie across several faces [seen full 266] -> fewer notes near faces, more above and in front of the ground; s7 only
+- [Minor] 286-305 s8 Jagged yellow rims round the mask eye holes and a grey banded patch on the bridge at phone size; the look is approved, so this is surface cleanliness only [seen full 296] -> smooth the rim texture only if it can be done without changing the mask
+- [Minor] 306-337 s9 No mask pushed up on his head and no bite or chewing is visible, so "caught eating, caught unmasked" is weaker than planned [sheet run09, seen full 322] -> add the mask up on the forehead and a bite out of the bread; s9 only
+- [Minor] 374-392 s10 Both faces go to an open-mouth shock and then to worry with nothing on screen causing it [sheet run10] -> keep one caught-out look, triggered by both turning to the lens; s10 only
+- [Optional] 57-96 s2 Dad's cheek and chin burn toward cream under the lamp [seen full 77] -> lower the face fill a little; s2 only
+- [Optional] 97-144 s3 Faint vertical banding in Dad's stubble at close range [seen full 121] -> soften the stubble texture
+BESIDE THE REFERENCE: The town shots (s4-s7) are as bright and clear as daytime Old Souls, with more depth and a richer place, and s5 and s7 are the strongest images in the clip. The garage shots have more contrast than its lamplit rooms, but its rooms keep faces clear of the captions and keep props sitting cleanly on things. Against the approved Memory Shop, the gap is in s2-s3, s9 and s10: faces covered, a held pose, and props passing through bodies, not the look of the models. Shared cause of most Majors: close contact and caption position were not checked from the final lens, so these are staging faults inside single shots, and none needs the approved monster, cast or costume changed.
+CHECKED: All 393 frames extracted from the phone copy. Every third frame of all ten shots as contact sheets; first, middle and last frame of each shot; every frame for 222-233, and 10-14, 25-29, 42-50; full size 0, 49, 77, 121, 167, 170, 188, 194, 228, 266, 296, 322, 365; 120 px greyscale of 12 frames. Eye set on sampled frames of out/memory-shop/Memory Shop FINAL.mp4, Old Souls at 43-60, 102-103 and 107-124 s, and reference index entries (text). The blind reading was made before the plan rows were opened. No existing file changed, nothing recorded, earlier reviews not read.
+UNVERIFIED: Sound, including voice, effects and whether the captions are in time. Real-time playback: movement is judged from consecutive-frame runs, so smoothness, foot sliding and flicker at speed are not confirmed. scripts/roblox/review_sheet.py pages were not generated (my own sheets were used). The skill's named approved clips (Memory Shop V1 sharp, Streetlight V1) were not used; the approved Memory Shop final stood in. The reference videos behind the matching index entries were not opened, only their text. No script or check numbers were supplied or run. The cause of the see-through look at 46-51 is not confirmed.
+

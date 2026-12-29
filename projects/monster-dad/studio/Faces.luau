@@ -22,7 +22,7 @@ local function wavy(g) local p = {} for i = 0, 16 do p[i + 1] = { c + (i / 16 - 
 F.SETS = {
 	calm = { OPEN, curve(.2, .03) }, happy = { OPEN, curve(.25, .085) }, blink = { shut, curve(.25, .085) }, blinkflat = { low, curve(.18, .015) }, laugh = { hat, open(1) }, grin = { OPEN, open(1) }, hero = { OPEN, function(g) open(1.05)(g) fr(g, c, c - .012 * U, .25 * U, .045 * U, RGB(255, 252, 240), 0, .012 * U, 3) end }, shock = { brow(BIG, .16, 0), oh(.17, .2) },
 	guilty = { brow(OPEN, .118, .035), wavy }, guiltyside = { brow(oval(.125, .17, -.05), .118, .035), wavy }, whisper = { brow(OPEN, .118, .035), oh(.14, .11) }, whisper2 = { brow(OPEN, .118, .035), oh(.18, .07) },
-	worried = { brow(OPEN, .118, .035), curve(.2, -.05) }, sad = { brow(oval(.125, .14), .13, .04), curve(.24, -.08) }, angry = { brow(oval(.125, .14), .1, -.045), curve(.22, -.05) }, strain = { hat, wavy },
+	worried = { brow(OPEN, .118, .035), curve(.2, -.05) }, sad = { brow(oval(.125, .14), .13, .04), curve(.24, -.08) }, angry = { brow(oval(.125, .14), .1, -.045), curve(.22, -.05) }, strain = { hat, wavy }, heave = { brow(oval(.125, .14), .1, -.045), function(g) fr(g, c, c + .03 * U, .3 * U, .13 * U, D, 0, .045 * U) fr(g, c, c + .03 * U, .24 * U, .075 * U, RGB(255, 252, 240), 0, .02 * U, 2) for i = -1, 1 do fr(g, c + i * .06 * U, c + .03 * U, .014 * U, .075 * U, D, 0, nil, 3) end end },
 	smug = { half, curve(.25, .07) }, chew = { OPEN, oh(.15, .08) }, daze = { low, curve(.18, -.03) }, tiny = { brow(TINY, .15, .02), oh(.2, .2) },
 }
 function F.add(rig, o) o = o or {} for _, q in rig:GetChildren() do if q.Name == "FacePlate" then q:Destroy() end end
