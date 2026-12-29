@@ -2,6 +2,14 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, My Dad Is The Monster, draft (the news shot, s30)
+**zaiyh:** "and scene where the monsters in the news. I guess it was actually in TV, not on the outside of it."
+**Read as:** s30: the monster must be inside the TV picture, not standing in front of the screen.
+**Wrong:** the costume stood in the studio in front of the wall screen, so it looked like a live guest and not like a news picture.
+**Cause:** 4 bad judgement. The rule "a thing on a screen fills the screen" was kept for size, but the figure was placed on the wrong side of the glass.
+**Change:** a real TV set with a rim; the figure stands behind the rim, cut off by it, with the news banner over it.
+**Tested:** not yet.
+
 ## 2026-12-29, My Dad Is The Monster, draft (the eye shot, s33)
 **zaiyh:** "That scene where it shows him on top of the I function. What is that? Doesn't make any sense."
 **Read as:** s33, the giant eye with a tiny Bolt and a tiny costume in the pupil ("I" = eye, from dictation).

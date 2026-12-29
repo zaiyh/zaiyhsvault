@@ -25,6 +25,7 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
    - *A plaster cast* needs a modelled foot, toes and wrap, filmed from beside the leg so it runs hip to foot. From the front or the toes it is a white box.
    - *Broken* means a second, crushed model swapped in on the hit. A whole prop squeezed or tilted still looks whole.
    - *Waving, running to or looking at something* has that thing in the picture, and the eyes on it: go behind the shoulder and look up at it.
+   - *A thing on TV* is inside the picture: behind the rim, cut off by it, under the banner. In front of the screen it looks like a real visitor (zaiyh, 2026-12-29).
    - *A thing on a screen* fills the screen, and the screen fills the frame. A paw in front of it only hid it.
    - *Running away* shows what he runs from, behind him, in a place the viewer already knows.
    **Lens direction and places are planned and measured, not only size** (zaiyh, 2026-12-29: "all of our frames are facing one way" and "in the same set"). Write the heading and the
