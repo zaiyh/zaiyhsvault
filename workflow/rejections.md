@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, Never Eat A Pie, camera in the opening (s1-s12)
+**zaiyh:** "The robbing the bank scene needs camera movement", "For both scenes", then "study how the camera slowly moves around the scenes instead of being still"
+**Wrong:** the camera only ever pushed straight in, sideways travel 0-2.6% of the frame in all twelve shots, so it felt parked.
+**Cause:** 4 bad judgement, and 6 wrong check. One push helper served every shot, and no check told a zoom from a camera that travels.
+**Change:** ten Gneef Shorts measured shot by shot (`lab/reports/gneef-camera.md`); the camera skill's rule for moves rewritten; `scripts/roblox/cam_motion.py` measures it; both robberies get a lens that runs ahead of the robber and swings round them, the other ten shots a slow creep with an arc.
+**Tested:** recorded and measured: 0 still shots, 56% slide sideways, 12.7% of the frame a second (Gneef 14.7). Clip sent 2026-12-29, no answer yet.
+
 ## 2026-12-29, Never Eat A Pie, the queue at the door (s12, stills while building)
 **zaiyh:** "if you look behind you, it's just an empty area with nothing behind them. I'd like you to fill that in with something that fits, but not overcrowded.", then "Those house need more detail" and "And that frame has no shadows in it at all"
 **Wrong:** nothing was built past the queue. The first street had plain box houses. The first detailed version was lit from behind the lens with strong flat light, so no shadow could be seen.

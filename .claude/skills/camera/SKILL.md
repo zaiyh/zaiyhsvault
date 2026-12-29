@@ -41,7 +41,9 @@ people go in depth or overlap, not shoulder to shoulder.
 
 **Order inside a scene:** place, person, thing, reaction, consequence. Same place within a sentence. Cut on a word start or on an action.
 **Opening:** frame 0 on the odd thing, rolled 10-20 degrees, level by frame 6. One sentence, one place.
-**Moves:** push 10-20% is the default for feeling. Pull reveals. A fast 25% with roll belongs to a hit. A held lens needs a moving person.
+**Moves:** the camera is never parked and rarely only zooms (zaiyh, 2026-12-29; `lab/reports/gneef-camera.md`, 994 shots). Creep in 8-17% AND arc 8-24 degrees round the person, or glide sideways on a wide,
+climb on a tall thing, go with a runner. Even speed from first to last frame, another direction than the shot before. Plain creep only for signs, clocks and notes. Pull reveals. A fast 25% with roll belongs to a hit.
+The arc ends on the face: look at first, middle and last still. Check: `cam_motion.py`, nothing under 2% a second, about half the shots sliding more than 3%.
 Turn slowly enough to follow. Blend directions as yaw and pitch.
 
 ## Examples

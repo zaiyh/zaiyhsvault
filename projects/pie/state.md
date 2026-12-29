@@ -10,6 +10,6 @@ Next: s1-s12 seen in motion, contact test, `sync.py`, look_check, tech_check, ov
 **Passed hard samples:** none
 **Open faults:** song is Fallen Down (comforting) but its file is not on this PC; all sounds are in and licensed (`sounds.md`), none heard; wides 19% of the time (target about 25)
 **Look:** `look.md`
-**Notes from zaiyh that apply to every scene:** leave some holes for the comments, but only ones that do not hurt the story (2026-12-29).
+**Notes from zaiyh that apply to every scene:** the camera moves slowly all the time, never parked, never only a zoom (2026-12-29, `lab/reports/gneef-camera.md`); leave some holes for the comments, but only ones that do not hurt the story (2026-12-29).
 **Unchecked:** the final wording has had no cold read of its own (two earlier versions did: 8.5 and 8 out of 10).
 **Hours used / budget:** 0 / about 4
