@@ -35,7 +35,8 @@ Both sides built for the whole street. Ordinary people outnumber the cast.
 
 **Cities (zaiyh, 2026-12-28):** a lived-in city, never a set that ends in grass. Build every direction a planned wide can see, with simple far buildings to a skyline, before dressing the
 middle. One hero building has its own material; all others share one pale family and one dark accent, so people are the strongest colour. Put the shot beside Old Souls by day to check
-crowding. Trees: `library/nature/real_*` (grown by `scripts/roblox/grow_trees.py`), never balls on a trunk. Keep new trees off any sightline the story needs.
+crowding. Trees: `library/nature/real_*` (grown by `scripts/roblox/grow_trees.py`), never balls on a trunk. Keep new trees off any sightline the story needs. Streets are at least 16 studs between fronts (three people tall), pavement paler than road; check from above
+before dressing, and walk every street at eye level for blank walls and cars inside buildings.
 
 **Where models come from, in order:** `library/`, our own Blender build, Studio's mesh tool for background things, catalog. Meshy costs credits:
 ask zaiyh first. Strip scripts from any store model. Everything reusable goes to `library/` with a picture and size.

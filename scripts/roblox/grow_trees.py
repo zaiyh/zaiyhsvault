@@ -75,5 +75,5 @@ def save(name, R):
     (d / f"{name}_rbx.json").write_text(json.dumps({m: MATS[m.split("_")[0]] for m in R})); a = np.concatenate([x[0] for x in R.values()]); print(name, tr, "tris, size", np.round(a.max(0) - a.min(0), 1), flush=True)
 
 if __name__ == "__main__":
-    save("real_street_a", broad(3, 13, 0, 1, 4900, .4, .34, sets=2)); save("real_street_b", broad(8, 15, 0, .9, 4900, .43, .38, sets=2)); save("real_oak", broad(5, 22, 0, 1.15, 4800, 1.0, .75, clear=.24)); save("real_oak_far", broad(5, 22, 0, 1.15, 1100, 2.0, .75, True, clear=.24))
+    save("real_street_a", broad(3, 13, 0, 1, 4900, .33, .34, sets=3)); save("real_street_b", broad(8, 15, 0, .9, 4900, .35, .38, sets=3)); save("real_oak", broad(5, 22, 0, 1.15, 4800, 1.0, .75, clear=.24)); save("real_oak_far", broad(5, 22, 0, 1.15, 1100, 2.0, .75, True, clear=.24))
     save("real_pine", pine(2, 24, 120, 120, 1.0)); save("real_pine_far", pine(2, 24, 60, 45, 2.0, True)); save("real_bush", bush(4, 2.3, 2.4, 2600, .5))

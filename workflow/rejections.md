@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-28, My Dad Is The Monster, the city recheck (preview pictures)
+**zaiyh:** "Some of those city streets look way too close to each other."
+**Wrong:** gaps of 3 to 8 studs between rows, some parked cars inside buildings, dark road and pavement in one grey.
+**Cause:** 3 ignored. mistakes.md M08 already says "tight streets"; the spacing was never measured from above before dressing.
+**Change:** blocks of four houses, back to back, with streets 16 studs wide on every side, pale pavements, road lines; the avenue and hill road widened; windows on every wall a street can see.
+**Tested:** looked at from above and at eye level down three streets. Sent as pictures; not judged by zaiyh yet.
+
 ## 2026-12-28, My Dad Is The Monster, the new city while it was being built (pictures)
 **zaiyh:** "Those trees aren't going to cut it. We want the trees to almost look realistic." / "I want it to look like a lived-in city, not a set to where it just cuts off the grass around it" / "when we get wide zooms out of the monster, you're just going to see grass, a plain grass field that makes no sense." / "don't forget to check old source set to make sure you're not overcrowding anything."
 **Wrong:** trees were balls on a stick; the city stopped at the square with a field on the monster's side; then the rebuilt fronts each had their own colour, brick, corner stones and shutters.
