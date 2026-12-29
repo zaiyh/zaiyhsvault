@@ -11,17 +11,17 @@
 | baking it in | s7, s8 | dim brown kitchen | oven glow | red smoke |
 | the hidden pie | s15-s18, s22 | deep blue night kitchen | cold fridge light | red filling |
 | Biscuit | s19-s21 | gold spring afternoon | green garden | red collar |
-| Dad's memory | s23-s29 | black road, blue rain | white headlights | red collar |
+| Dad's memory | s23-s29b | black road, blue rain | white headlights | red collar |
 | the morning | s30-s35 | the kitchen again, too bright | mint | red slice |
 
 **Accent rule:** red belongs to guilt: pie filling, memory smoke, memory light and Biscuit's collar. Nothing else is red.
-**Memory rule:** in a memory the boy is in the guilty person's place. Mr. Finch and Miss Bell are then shown as themselves. In Dad's memory we look out
-through his eyes and never see who it is, until the watch.
+**Memory rule:** a red thread joins the baker's head, the pie and the boy. For the bank the boy stands in the robber's place, then we see Mr. Finch do it. In Dad's
+memory we look out through his eyes, then see him only as a black shape in his own headlights, until the watch.
 
 ## Signature images
 1. Frame 0: a small boy with a slice of glowing red pie nearly as big as his face, mouth wide open.
 2. The turn: a grown man's hand with a watch, lifting a little red collar off a wet road.
-3. The ending: Dad's happy face, his fork over the last red slice, the boy's hand still on the plate.
+3. The ending: the boy's terrified face behind Dad's big fork, over the pie with one wedge gone.
 
 ## Sets (all new)
 | set | who uses it | evidence they left | light | landmark |
@@ -43,10 +43,18 @@ through his eyes and never see who it is, until the watch.
 | Biscuit | small scruffy dog | biscuit brown | red collar with a round tag |
 
 ## Hard list
+R6 has flat arm ends, no fingers and no knees. Every row is one action and one result.
 | kind | shots | staging that shows it |
 |---|---|---|
-| biting from the hand | s1, s9, s22 | slice held at the crust end from below, 3/4 view, bitten model swapped in while the slice covers his mouth |
-| the same picture twice | s3, s5 | one locked camera and pose, only the person changes |
-| reaching up high | s16 | on a chair, from below, the pie's edge already sliding over |
-| picking up the collar | s29 | hand comes in from the top edge, collar hooks over the fingers, lens at road height |
-| hitting something | s25, s26 | never shown: a small shape at the edge of the light, then the jolt and black |
+| biting | s1, s9, s22 | a long slice bridges arm end and mouth in 3/4 view; bitten slice and full-cheek face are swaps |
+| the same picture twice | s3, s5 | one locked lens and pose, only the person changes; the boy keeps his fringe, white eyes and napkin |
+| smoke thread | s7-s11 | one Beam joined head to pie to head; it snaps once |
+| the kick | s14 | side-on across the pond, boot and duck both in the air against pale water |
+| reaching up | s16 | on a chair, both arms flat against the tin, it slides onto them |
+| dog and crust | s19 | the jump is one arc; the crust is a swap from air to mouth |
+| driving | s23, s26 | arms rest on the wheel rim; the lens and wheel move, not the hands |
+| the shape in the road | s25 | black shape, one pass, no detail; the hit is a jolt, never shown |
+| lifting the collar | s29, s29b | wide black figure bends; cut; collar already draped on the arm end; sleeve is a separate part |
+| fork and plate | s35 | fork fixed to the arm end, the boy's whole arm moves the plate |
+
+The car (cracked headlight) stands in GARDEN and ROAD. The fridge door is ajar in s15 and s16.
