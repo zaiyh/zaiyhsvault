@@ -1,8 +1,8 @@
-"""Contact sheet of reel frames, first and last frame per shot: reel_sheet.py [shots...] -> out/pie/reel_check.png"""
-import glob, re, sys
+"""Check sheet of reel frames, all three per shot at true shape: reel_sheet.py <shots...> -> out/pie/reel_check.png"""
+import sys
 from PIL import Image, ImageDraw
-k = sys.argv[1:] or sorted({re.search(r"(s\d+b?)_", f)[1] for f in glob.glob("out/pie/reel/*.png")}, key=lambda x: (int(re.sub(r"\D", "", x)), x)); C, w, h = 9, 220, 196; S = Image.new("RGB", (C * w, -(-len(k) // C) * (h + 2)), "white")
+k = sys.argv[1:]; C, w, h = 5, 124, 220; S = Image.new("RGB", (C * (3 * w + 8), -(-len(k) // C) * (h + 4)), "white")
 for i, n in enumerate(k):
-    for j, q in enumerate((0, 2)): S.paste(Image.open(f"out/pie/reel/{n}_{q}.png").convert("RGB").resize((109, h)), (i % C * w + j * 109, i // C * (h + 2)))
-    ImageDraw.Draw(S).text((i % C * w + 3, i // C * (h + 2) + 2), n, fill="white", stroke_width=2, stroke_fill="black")
+    for q in range(3): S.paste(Image.open(f"out/pie/reel/{n}_{q}.png").convert("RGB").resize((w - 2, h)), (i % C * (3 * w + 8) + q * w, i // C * (h + 4)))
+    ImageDraw.Draw(S).text((i % C * (3 * w + 8) + 3, i // C * (h + 4) + 2), n, fill="white", stroke_width=2, stroke_fill="black")
 S.save("out/pie/reel_check.png")

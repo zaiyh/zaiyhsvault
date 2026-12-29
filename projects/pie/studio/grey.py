@@ -74,7 +74,7 @@ def s21():
     prop("gold_watch", E[1][1] @ T(0, 0, -1.12) @ R("Z", 180)); shoot("s21", tuple(f * 9 + z * 5.1), tuple(r * -.68 + z * 3.9), 65)
 def s35():
     kitchen(); table(); boy((0, -3.0, .7), 0, arms=(None, (-.35, .9, -.5)), mood=-1); person((-1.05, 3.9, 0), 180, GREEN, 1.0, hair=(84, 58, 40), arms=((.1, .85, -.5), None)); prop("pie_cut", T(.15, -.7, TOP + .05) @ R("Z", 145)); prop("pie_tin", T(.15, -.7, TOP + .05))
-    a, b = Vector((.35, 2.35, 3.2)), Vector((-.1, -.35, 3.3)); q = (a - b).to_track_quat("Y", "Z").to_matrix().to_4x4(); prop("big_fork", Matrix.Translation(b) @ q @ Matrix.Scale(1.35, 4) @ T(0, 1.08, 0)); shoot("s35", (1.0, 8.7, 6.0), (-.12, -2.0, 3.75), 37)
+    a, b = Vector((.35, 2.35, 3.2)), Vector((-.1, -.35, 3.3)); q = (a - b).to_track_quat("Y", "Z").to_matrix().to_4x4(); prop("big_fork", Matrix.Translation(b) @ q @ Matrix.Scale(1.35, 4) @ T(0, 1.08, 0)); shoot("s35", (1.0, 8.7, 6.4), (-.12, -2.0, 2.75), 37)
 def thread(P, w=.07):
     P = [Vector(q) for q in P]
     for a, b in zip(P, P[1:]): d = b - a; box(Matrix.Translation((a + b) / 2) @ d.to_track_quat("X", "Z").to_matrix().to_4x4(), (d.length + .04, w, w), (220, 20, 30), 1)

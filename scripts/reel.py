@@ -1,5 +1,5 @@
 """Stage 3 timed reel: the plain-block frames in out/<video>/reel/ put under the real voice, each shot on its own word.
-usage: python scripts/reel.py <video> [--sheet]     frames first: projects/<video>/studio/reel.py (Blender)
+usage: python scripts/reel.py <video> [--sheet] [--cut]     frames first: projects/<video>/studio/reel.py (Blender)
 Sound: the voice and the effects, NO music (no licence yet). Writes renders/<video>/<Name> timed reel.mp4; --sheet also writes one picture per shot, read back
 from the finished file, as projects/<video>/reel.jpg. Not the look and not a cut: it is there to judge order and pace."""
 import glob, json, math, os, re, subprocess, sys, wave
@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 v = sys.argv[1]; FPS, W, H = 30, 720, 1280; name = v.replace("-", " ").capitalize()
 FF = __import__("imageio_ffmpeg").get_ffmpeg_exe(); RF = os.path.abspath("node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe")   # RF has libfdk_aac; ffmpeg's own aac adds short glitches
-J = json.load(open(f"projects/{v}/words.json", encoding="utf-8-sig")); WD = J["words"]; END = J["speech_end"] + .8; TOTAL = END + .7
+J = json.load(open(f"projects/{v}/words.json", encoding="utf-8-sig")); WD = J["words"]; CUT = "--cut" in sys.argv; END = J["speech_end"] + (.15 if CUT else .8); TOTAL = END + (0 if CUT else .7)   # --cut: end on the last word
 n = lambda s: re.sub(r"[^a-z0-9']", "", s.lower().replace("’", "'")); starts, ids, i = [], [], 0
 for l in open(f"projects/{v}/shots.md", encoding="utf-8"):
     if not re.match(r"\| s\d+b? \|", l): continue
