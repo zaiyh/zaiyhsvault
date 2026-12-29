@@ -31,10 +31,11 @@ def prop(n, M, tint=None):
         o = bpy.data.objects.new(n, me); sc.collection.objects.link(o); o.matrix_world = M; TMP.append(o)
         if tint: o.material_slots[0].link = "OBJECT"; o.material_slots[0].material = mat(tint)
 SKIN = (234, 190, 150)
-def person(at, yaw, top, s=1.0, hair=(110, 74, 48), arms=(None, None), look=0, mood=0, legs=(60, 70, 100), nod=0, sit=False):
+def person(at, yaw, top, s=1.0, hair=(110, 74, 48), arms=(None, None), look=0, mood=0, legs=(60, 70, 100), nod=0, sit=False, legrot=(0, 0), bend=0):
     """arms = (left, right) directions in the person's own frame (x right, y forward, z up); returns the two arm ends in the world"""
     B = T(*at) @ R("Z", -yaw) @ Matrix.Scale(s, 4); ends = []
-    for x in (-.5, .5): box(B @ (T(x, .5, 1.5) if sit else T(x, 0, 1)), (.98, 2, 1) if sit else (.98, 1, 2), legs)
+    for x, g in zip((-.5, .5), legrot): box(B @ (T(x, .5, 1.5) if sit else T(x, 0, 2) @ R("X", g) @ T(0, 0, -1)), (.98, 2, 1) if sit else (.98, 1, 2), legs)
+    B = B @ T(0, 0, 2) @ R("X", -bend) @ T(0, 0, -2)
     box(B @ T(0, 0, 3), (2, 1, 2), top)
     for x, d in zip((-1.5, 1.5), arms):
         d = Vector(d or (0, 0, -1)).normalized(); Q = d.to_track_quat("-Z", "Y").to_matrix().to_4x4(); A = B @ T(x, 0, 3.5) @ Q; box(A @ T(0, 0, -.2), (1, 1, 1.4), top); box(A @ T(0, 0, -1.2), (.98, .98, .6), SKIN); ends.append((A @ T(0, 0, -1.5), A))
@@ -50,7 +51,7 @@ BLUE, GREEN, GREY = (150, 190, 226), (92, 128, 96), (120, 122, 130)
 def kitchen():
     BG.inputs[0].default_value = (.62, .55, .42, 1); BG.inputs[1].default_value = .75; Y = (240, 214, 140); box(T(0, 0, -.1), (22, 18, .2), (206, 178, 130)); box(T(0, 9, 6), (22, .4, 12), Y); box(T(0, -9, 6), (22, .4, 12), Y); box(T(-11, 0, 6), (.4, 18, 12), Y)
     box(T(11, 5.6, 6), (.4, 6.8, 12), Y); box(T(11, -5.6, 6), (.4, 6.8, 12), Y); box(T(11, 0, 10), (.4, 4.6, 4), Y); box(T(46, 0, 8), (.2, 90, 30), (255, 250, 226), 1.2); box(T(28, 0, -.1), (34, 60, .2), (214, 206, 170))       # street door at 90
-    box(T(-10.7, 0, 6.2), (.2, 5, 4.4), (230, 246, 255), 1.2); box(T(3.5, 7.6, 4.2), (3.4, 2.6, 8.4), (150, 206, 190)); box(T(-3, 7.8, 1.7), (8, 2, 3.4), (150, 206, 190))
+    box(T(-10.7, 0, 6.2), (.2, 5, 4.4), (230, 246, 255), 1.2); prop("mint_fridge", T(3.5, 7.4, 0)); box(T(-3, 7.8, 1.7), (8, 2, 3.4), (150, 206, 190))
 def table(): box(T(0, 0, 2.3), (3.4, 5, .25), (168, 116, 74)); [box(T(x, y, 1.1), (.3, .3, 2.2), (120, 80, 52)) for x in (-1.4, 1.4) for y in (-2.2, 2.2)]
 napkin = lambda at, yaw, s: box(T(*at) @ R("Z", -yaw) @ Matrix.Scale(s, 4) @ T(0, .56, 3.55), (1.3, .08, .8), (250, 250, 246))
 def boy(at, yaw, **k): napkin(at, yaw, .8); return person(at, yaw, BLUE, .8, **k)

@@ -10,14 +10,14 @@ FF = __import__("imageio_ffmpeg").get_ffmpeg_exe(); RF = os.path.abspath("node_m
 J = json.load(open(f"projects/{v}/words.json", encoding="utf-8-sig")); WD = J["words"]; END = J["speech_end"] + .8; TOTAL = END + .7
 n = lambda s: re.sub(r"[^a-z0-9']", "", s.lower().replace("’", "'")); starts, ids, i = [], [], 0
 for l in open(f"projects/{v}/shots.md", encoding="utf-8"):
-    if not re.match(r"\| s\d+ \|", l): continue
-    want, got = n(l.split("|")[2].replace("-", "")), ""; starts.append(WD[i]["t"]); ids.append(int(re.match(r"\| s(\d+)", l)[1]))
+    if not re.match(r"\| s\d+b? \|", l): continue
+    want, got = n(l.split("|")[2].replace("-", "")), ""; starts.append(WD[i]["t"]); ids.append(re.match(r"\| s(\d+b?)", l)[1])
     while got != want:
         got += n(WD[i]["w"].replace("-", "")); i += 1; assert want.startswith(got), (len(starts), want, got)
 assert i == len(WD), f"{i} of {len(WD)} words used"
 starts[0] = 0.0; cut = [round(t * FPS) for t in starts] + [round(END * FPS)]; ntot = round(TOTAL * FPS)
 src = {}
-for f in glob.glob(f"out/{v}/reel/s*_*.png"): m = re.search(r"s(\d+)_(\d+)\.png$", f); src.setdefault(int(m[1]), []).append((int(m[2]), f))
+for f in glob.glob(f"out/{v}/reel/s*_*.png"): m = re.search(r"s(\d+b?)_(\d+)\.png$", f); src.setdefault(m[1], []).append((int(m[2]), f))
 missing = [k for k in ids if k not in src]; assert not missing, f"no frames for {missing}"
 font = ImageFont.truetype("public/fonts/Poppins-Bold.ttf", round(24 / .548 * H / 960)); small = ImageFont.truetype("public/fonts/Poppins-Bold.ttf", 24); base = round(667 / 960 * H)
 def frame(k, f, w):
@@ -48,7 +48,7 @@ p.stdin.close(); assert p.wait() == 0
 ln = [(cut[q + 1] - cut[q]) / FPS for q in range(len(starts))]
 print(f"{out}: {ntot / FPS:.2f} s, {len(starts)} shots, {min(ln):.2f}-{max(ln):.2f} s, median {sorted(ln)[len(ln) // 2]:.2f}; sound libfdk_aac, voice + effects peak {pk:.2f}; {os.path.getsize(out) / 1e6:.1f} MB")
 if "--sheet" in sys.argv:
-    C, w, h, tx = 6, 236, 420, 74; words = [l.split("|")[2].strip() for l in open(f"projects/{v}/shots.md", encoding="utf-8") if re.match(r"\| s\d+ \|", l)]
+    C, w, h, tx = 6, 236, 420, 74; words = [l.split("|")[2].strip() for l in open(f"projects/{v}/shots.md", encoding="utf-8") if re.match(r"\| s\d+b? \|", l)]
     sh = Image.new("RGB", (C * w + 24, 80 + math.ceil(len(starts) / C) * (h + tx)), (245, 242, 236)); d = ImageDraw.Draw(sh); f1, f2 = (ImageFont.truetype("public/fonts/Poppins-Bold.ttf", z) for z in (34, 17))
     d.text((16, 16), f"{name}: every shot in order, rough blocks, not the look", font=f1, fill=(27, 26, 24))
     pick = "+".join(f"eq(n\\,{cut[q] + int((cut[q + 1] - cut[q]) * .7)})" for q in range(len(starts)))

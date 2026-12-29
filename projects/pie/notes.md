@@ -21,3 +21,7 @@
 - `projects/pie/studio/grey.py`: grey stills of the risky shots, with the tested camera and body places.
 - Build into `out/pie/props/<x>` and copy, so `library/props/_sheet.png` is not overwritten while other chats use it.
 - The car can be `library/props/oms_car` (already made for One More Second), in another colour with one cracked headlight.
+
+## Timed reel (2026-12-29)
+- Frames: `studio/reel.py` (Blender, 3 a shot, 3 runs side by side), then `scripts/reel.py pie --sheet`. Voice only: the effects track is silence until sounds are chosen. `scripts/reel.py` now reads codes like s29b.
+- Found by the reel: the note's words in s18 must sit above the caption line; in s16 the fridge (7.9) needs the boy on something 3.5 high; in s30 the boy stays at the edge or he hides Dad.
