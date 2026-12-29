@@ -22,7 +22,17 @@ function M.mesh(n)
 	local p = AS:CreateMeshPartAsync(Content.fromObject(em), { CollisionFidelity = Enum.CollisionFidelity.Box })
 	p.Name = n.Name p.Color = Color3.new(1, 1, 1) p.Material = Enum.Material.SmoothPlastic p.CanCollide = false p.Massless = true p:SetAttribute("Mid", mid) p.CFrame = CFrame.new(mid) return p
 end
+-- Built once per Studio session, then copied: an EditableMesh is never freed, and building the 62-mesh monster for every scene took Studio to 17 GB (2026-12-29).
+-- The originals wait in ServerStorage.MeshCache. New data pushed under the same name is a new instance, so its copy is rebuilt.
+local function master(data)
+	local SS = game.ServerStorage local C = SS:FindFirstChild("MeshCache") or Instance.new("Folder") C.Name = "MeshCache" C.Parent = SS
+	local m = C:FindFirstChild(data.Name) if m and m:FindFirstChild("Of") and m.Of.Value == data then return m end if m then m:Destroy() end
+	m = Instance.new("Folder") m.Name = data.Name
+	for _, o in data:GetChildren() do local f = Instance.new("Folder") f.Name = o.Name f.Parent = m for i, n in o:GetChildren() do local p = M.mesh(n) p.Name = o.Name .. "_" .. n.Name p.Anchored = true p:SetAttribute("I", i) p.Parent = f end end
+	local of = Instance.new("ObjectValue") of.Name = "Of" of.Value = data of.Parent = m m.Parent = C return m
+end
 function M.build(data, parent)
-	local R = {} for _, o in data:GetChildren() do R[o.Name] = {} for _, n in o:GetChildren() do local p = M.mesh(n) p.Name = o.Name .. "_" .. n.Name p.Anchored = true p.Parent = parent table.insert(R[o.Name], p) end end return R
+	local R = {} for _, f in master(data):GetChildren() do if f:IsA("Folder") then local l = f:GetChildren() table.sort(l, function(a, b) return a:GetAttribute("I") < b:GetAttribute("I") end)
+		R[f.Name] = {} for _, q in l do local p = q:Clone() p:SetAttribute("I", nil) p.Parent = parent table.insert(R[f.Name], p) end end end return R
 end
 return M

@@ -55,11 +55,23 @@ p.Parent = m; m:SetAttribute("EditableMesh", true); box:Destroy()
 return p.Name .. " " .. tostring(p.Size)
 """
 
+def pieces(items):
+    """{"_split": true} in the prop's json: one MeshPart per loose piece instead of one per colour, so a check that measures boxes sees cushions and legs, not one block round the whole sofa"""
+    for name, v, nrm, f in items:
+        _, u = np.unique(np.round(v, 4), axis=0, return_inverse=True); u = u.ravel(); par = list(range(int(u.max()) + 1))
+        def top(x):
+            while par[x] != x: par[x] = par[par[x]]; x = par[x]
+            return x
+        for a, b, c in u[f]: a = top(a); par[top(b)] = a; par[top(c)] = a
+        root = np.array([top(x) for x in range(len(par))])[u]
+        for r in np.unique(root):
+            keep = root == r; new = np.cumsum(keep) - 1; yield name, v[keep], nrm[keep], new[f[keep[f[:, 0]]]]
+
 if __name__ == "__main__":
     glb, js, model, folder = sys.argv[1:5]; meta = json.load(open(js)); meshes = meta.get("meshes", meta)
     s = Studio(studio_id=os.environ["REC_STUDIO"], timeout=60)
     try:
-        for i, (name, v, nrm, f) in enumerate(read(glb)):
+        for i, (name, v, nrm, f) in enumerate(pieces(read(glb)) if meta.get("_split") else read(glb)):
             assert len(v) < 65536, name; lo, hi = v.min(0), v.max(0); k = float((hi - lo).max()) / 65535; mid = (lo + hi) / 2
             rec = np.zeros(len(v), dtype=[("p", "<u2", 3), ("n", "i1", 3)]); rec["p"] = np.round((v - lo) / k); rec["n"] = np.round(nrm * 127)
             b64 = base64.b64encode(rec.tobytes() + f.astype("<u2").tobytes()).decode()

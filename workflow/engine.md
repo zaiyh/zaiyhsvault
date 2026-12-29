@@ -408,3 +408,13 @@ PointLight in front left square edges on skin.
 - Slate on a painted skin, with the part colour just off white, reads as hide; SmoothPlastic reads as wet plastic.
 - An R6 model's pivot is not at its root part: move `HumanoidRootPart.CFrame`, not `PivotTo`, to stand it on the ground.
 - Set `Camera.Focus` with `Camera.CFrame` in Edit mode. Without it Studio re-aims at the old focus a moment later. Roll is still stripped when the type falls back to Fixed: check it in the capture, not by reading it back in the same call.
+
+## Found 2026-12-29 (My Dad Is The Monster, whole timeline)
+- A prop joined by colour is measured as ONE box: a sofa's box is solid from arm to arm, so everyone sitting on it "fails" overlap_check. Put `"_split": true` in the
+  prop's `_rbx.json` and push it again with `push_glb.py`: one MeshPart per loose piece. Same picture, true boxes.
+- Children (.78 scale) posed at adult height float. `R.ground(rig, hop, set)` in `projects/monster-dad/studio/Rig.luau` drops the lower foot onto the set for any body size.
+- Run `support_check.py` (same folder) before recording: what is under each person, in every frame. People meant to be off the ground are listed by name with the reason.
+  It also measures the underside of the legs, because a seat holds the thighs and not the feet.
+- Fix seats and hand-holds on stills before the first full check run. A full run is about 10 minutes, one shot is seconds.
+- **Studio grew to 17 GB and checks failed with "Unable to add new triangle" or empty results.** Cause: an EditableMesh is never freed, and the 62-mesh monster was rebuilt for
+  every scene. `library/mesh/PaintedMesh.luau` now builds a model once per session and copies it. An empty check log means Studio broke, not that the scene is bad: look at its memory first.

@@ -23,4 +23,7 @@ function R.reach(r, k, p) local s = k == "LA" and -1 or 1 local u = r:GetScale()
 	local function try(f, o) local rot = A(rad(f), 0, 0) * A(0, 0, s * rad(o)) local e = root * ((Vector3.new(s, .5, 0) + rot * Vector3.new(s * .5, -1.5, 0)) * u) local d = (e - p).Magnitude if d < best then best, bf, bo, be = d, f, o, e end end
 	for f = -20, 180, 10 do for o = -70, 70, 10 do try(f, o) end end for _, st in { 4, 1.5, .5 } do local f0, o0 = bf, bo for i = -3, 3 do for j = -3, 3 do try(f0 + i * st, o0 + j * st) end end end
 	R.j(r, k, bf, bo) return best, p - be end
+-- ground(rig, hop, set): after posing, the lowest corner of the lower foot goes to hop studs above what is under it in that set. floor = true only lifts a sunk foot, never lowers
+function R.ground(r, hop, set, floor) local P = RaycastParams.new() P.FilterType = Enum.RaycastFilterType.Include P.FilterDescendantsInstances = { set } local gap = 1e9 for _, n in { "Left Leg", "Right Leg" } do local l = r[n] local s = l.Size / 2 for _, x in { -1, 1 } do for _, z in { -1, 1 } do local w = (l.CFrame * CFrame.new(s.X * x * .9, -s.Y, s.Z * z * .9)).Position local h = workspace:Raycast(w + Vector3.new(0, 2, 0), Vector3.new(0, -12, 0), P) if h then gap = math.min(gap, w.Y - h.Position.Y) end end end end
+	if gap < 1e8 and not (floor and gap >= hop) then r.HumanoidRootPart.CFrame += Vector3.new(0, hop - gap, 0) end end
 return R
