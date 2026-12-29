@@ -44,6 +44,8 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
    - *A shadow that must read as a shape* (horned head on the ground): flat plates held level across the sunlight. The body's own shadow is a blob.
    - *After the recording* look at the corners of one full-size frame per shot, and at burnt white per shot. Small stills hid an editor marker, and s20 went to 28% white while its
      stills looked usable.
+   - *Lifting a set's light* changes every shot that uses it, and each shot's own lamps were tuned for the old light. Measure burnt white on every one of them: s24 went to 12%.
+   - *A watcher and what it watches in one frame:* lens high behind its head, looking down past the horns, so the watched thing sits just above them. From the side the back hides it.
 6. Storyboard of the whole video to zaiyh, to look at if he wants. Not a stop: keep working; fix any note before the long recording.
 
 **Exit:** every shot passed on stills, hard kinds passed in motion, storyboard sent.

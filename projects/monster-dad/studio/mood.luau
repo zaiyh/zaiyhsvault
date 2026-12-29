@@ -1,11 +1,11 @@
 -- Light and grade for each set (one global setting per shot). mood.set("GARAGE")
 local L, M = game.Lighting, {} local C = Color3.fromRGB
-M.SETS = { MORNING = { clock = 9.2, lat = -32, bright = 2.3, exp = .08, amb = C(80, 78, 82), out = C(116, 114, 120), env = .12, bloom = { .3, 22, 2.1 }, tint = C(255, 244, 222), con = .1, sat = .1 },
+M.SETS = { MORNING = { clock = 9.2, lat = -32, bright = 2.3, exp = .16, amb = C(80, 78, 82), out = C(116, 114, 120), env = .12, bloom = { .3, 22, 2.1 }, tint = C(255, 244, 222), con = .1, sat = .1 },
 	NIGHT = { clock = 0, bright = .5, exp = .55, amb = C(52, 60, 92), out = C(62, 72, 110), env = .1, bloom = { .5, 24, 1.5 }, tint = C(214, 226, 255), con = .14, sat = .06 },
 	LIVING = { clock = 13, lat = -20, bright = 1.1, exp = -.1, amb = C(84, 76, 70), out = C(120, 118, 112), env = .1, bloom = { .35, 22, 1.9 }, tint = C(255, 248, 236), con = .12, sat = .08 },
 	GARAGE = { clock = 0, bright = 0, exp = .42, amb = C(82, 76, 66), bloom = { .4, 22, 1.8 }, tint = C(255, 243, 222), con = .12, sat = .08 },
-	SHADE = { clock = 10.6, lat = -32, bright = 1.9, exp = .05, amb = C(58, 66, 92), out = C(84, 96, 128), env = .12, bloom = { .2, 20, 2.4 }, tint = C(236, 243, 255), con = .18, sat = .1, haze = .45 },      -- the same square under the giant's cloud
-	GOLD = { clock = 16.3, lat = -32, bright = 2.5, exp = .06, amb = C(72, 60, 70), out = C(104, 90, 104), env = .12, bloom = { .3, 24, 2.1 }, tint = C(255, 238, 210), con = .13, sat = .12, haze = .4 },
+	SHADE = { clock = 10.6, lat = -32, bright = 1.9, exp = .24, amb = C(66, 74, 98), out = C(92, 104, 134), env = .12, bloom = { .2, 20, 2.4 }, tint = C(236, 243, 255), con = .18, sat = .1, haze = .45 },      -- the same square under the giant's cloud
+	GOLD = { clock = 16.3, lat = -32, bright = 2.5, exp = .22, amb = C(72, 60, 70), out = C(104, 90, 104), env = .12, bloom = { .3, 24, 2.1 }, tint = C(255, 238, 210), con = .13, sat = .12, haze = .4 },
 	SQUARE = { clock = 10.6, lat = -32, bright = 2.9, exp = 0, amb = C(48, 52, 64), out = C(70, 78, 98), env = .1, bloom = { .2, 20, 2.4 }, tint = C(255, 253, 249), con = .16, sat = .1, haze = .45 } }
 function M.set(n) local s = M.SETS[n] M.windows(n == "NIGHT") M.clock(0) L.GlobalShadows = true L.LightingStyle = Enum.LightingStyle.Realistic L.PrioritizeLightingQuality = true L.ShadowSoftness = .15 L.ClockTime = s.clock L.GeographicLatitude = s.lat or 0 L.Brightness = s.bright L.ExposureCompensation = s.exp L.Ambient = s.amb L.OutdoorAmbient = s.out or s.amb L.EnvironmentDiffuseScale = s.env or 0 L.EnvironmentSpecularScale = s.env or 0
 	for _, k in { "BloomEffect", "ColorCorrectionEffect" } do if not L:FindFirstChildOfClass(k) then Instance.new(k, L) end end local b, c = L:FindFirstChildOfClass("BloomEffect"), L:FindFirstChildOfClass("ColorCorrectionEffect")

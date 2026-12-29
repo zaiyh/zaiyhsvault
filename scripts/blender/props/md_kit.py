@@ -59,11 +59,11 @@ def clock_broken(k):
 def leg_cast(k):      # drawn round an R6 leg: z +1 hip, -1 sole, toes to -Y. The tube, a heel and foot in one soft shape, wrap ridges, five toes
     us, vs = [i / 48 for i in range(49)], [i / 40 for i in range(41)]
     def tube(u, v):
-        a = u * math.tau; z = .98 - 1.75 * v; r = .80 - .10 * v + .055 * (1 if v < .06 else 0) + .022 * math.sin((v * 9 + u) * math.tau); return r * math.cos(a), r * math.sin(a), z
+        a = u * math.tau; z = .98 - 1.75 * v; r = .80 - .10 * v + .055 * (1 if v < .06 else 0) + .035 * math.sin(min(v * 1.5, 1) * math.pi); return r * math.cos(a), r * math.sin(a), z
     k.surface(us, vs, tube, "mdcast", down=True); k.pieces[-1].data.shade_smooth()
     loop(k, [(.80 * math.cos(a), .80 * math.sin(a), .98) for a in [i / 40 * math.tau for i in range(40)]], .085, "mdcast", T(0, 0, 0), seg=10); k.cyl(.74, .06, "mdwrap", T(0, 0, .97), segs=40, bevel=0)
     cushion(k, (1.42, 2.25, .98), "mdcast", T(0, -.42, -.80), n=14, power=3.2, wrinkle=.02); k.ball(.78, "mdcast", T(0, -.02, -.52), sub=4)
-    for i in range(5): t = i / 4 - .5; loop(k, [((.785 - .062 * i / 4) * math.cos(a), (.785 - .062 * i / 4) * math.sin(a), .62 - i * .27 + .10 * math.sin(a + i)) for a in [j / 40 * math.tau for j in range(40)]], .028, "mdwrap", T(0, 0, 0))
+    for i in range(2): loop(k, [((.812 - .05 * i) * math.cos(a), (.812 - .05 * i) * math.sin(a), .42 - i * .62 + .24 * math.sin(a + 2.6 * i)) for a in [j / 40 * math.tau for j in range(40)]], .012, "mdwrap", T(0, 0, 0))
     for y in (-.75, -1.05): loop(k, [(.685 * math.copysign(abs(math.cos(a)) ** .62, math.cos(a)), y + .05 * math.sin(a * 2), -.80 + .475 * math.copysign(abs(math.sin(a)) ** .62, math.sin(a))) for a in [j / 40 * math.tau for j in range(40)]], .028, "mdwrap", T(0, 0, 0))
     for i, (x, r) in enumerate(((-.46, .25), (-.13, .19), (.12, .175), (.34, .16), (.53, .145))): k.ball(r, "mdskin", T(x, -1.56 + .035 * i, -.70 - .02 * i), sub=3, squash=(1, 1.35, 1.05))
 
