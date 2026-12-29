@@ -7,7 +7,7 @@
  "storyboard_sent": "2026-12-29: 'New camera angles 1.jpg' and '2.jpg' (96 stills, s11-s42, restaged) sent to zaiyh with the weak spots named",
  "reviewer_run": "",
  "v2_yes": "zaiyh 2026-12-29: \"Yes\", answering \"Is draft 4 a yes, or what should I fix next?\" (take 19, sent marked NOT PASSED: told before the yes that video_check fails on 32 jumps, look_check fails on brightness, sharpness and detail, the square is close to half the video, s29 is dark, s32 people small, and nobody has heard the sound)",
- "v3_yes": "",
+ "v3_yes": "zaiyh 2026-12-29: \"Yes\", answering \"Is this your final yes, with thumbnail A?\" (sent marked NOT PASSED: video_check and look_check fail, sound not heard by me; nothing uploaded, uploading is a separate yes)",
  "sent": {
   "Monster heads.jpg": "2026-12-28, progress picture: both heads looked at from the front and 3/4 in Blender light, 450 px each. Not Studio, not the final look, not reviewed. Known: the real one is sweet, its scary face is not made yet; bodies not made.",
   "Scary monster sculpt 1.jpg": "2026-12-28, progress picture after the rejection: front and close three-quarter looked at at 900x1000 each, Blender light. Head and shoulders only. Faults seen: ears ragged, shoulders too round, chest skin softer than the face, mouth inside is plain black. Not reviewed, not in Studio, soft face for the ending not made.",

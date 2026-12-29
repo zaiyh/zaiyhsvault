@@ -1,5 +1,7 @@
 # My Dad Is The Monster: state
 
+**FINISHED 2026-12-29.** zaiyh gave the final yes ("Yes", in `v3_yes`), with thumbnail A and the title My Dad Is The Monster 👹. Files: `renders/monster-dad/`. Not uploaded: that needs its own yes. Everything below is history.
+
 **NOW (2026-12-29): the first clip is passed.** zaiyh: "Yes, it passes, move on to the rest". Take 12 (s1-s10, frames 0-392, `out/monster-dad/v12`), the look and the cast are LOCKED; compare everything else with it.
 - s11-s42 are staged: `studio/home.luau` (house, plus s11 in the garage), `studio/giant.luau` (the square), `studio/hilltop.luau` (hill, news screen, road). All 42 shots are in `shots_head.lua.txt`: 1381 frames.
 - The giant's hands reach real points with `Beast:palm`, `:curl`, `:headAt`. The clock folds with `Mood.clock`.
