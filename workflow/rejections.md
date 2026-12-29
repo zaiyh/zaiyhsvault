@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, Never Eat A Pie With No Name, opening and all six sets (stopped before the first clip)
+**zaiyh:** "This looks horrible. It doesn't look anything like the past videos I've made. The models are super undetailed. ... the whole point of having Roblox Studio is to make it look like Roblox. This just looks like a bunch of untextured, undetailed mess ... the textures, everything doesn't look right. ... you made everything in Blender, and that's not how I wanted it."
+**Wrong:** counted in Studio: 3,968 of 4,398 set parts (90%) are SmoothPlastic, plain colour with no surface. Walls, floors, vault, lawn and curtains are flat. The own props are Blender shapes in flat colours. Old Souls and our past videos show wood grain, brick, stone and cloth in nearly every frame.
+**Cause:** 3 ignored or contradicted: "catalog first, named objects are real detailed models" (decisions) lost to scene-match step 4 ("models in Blender by script, no painted textures"). 6 wrong check: every script passed, none looks at surfaces. 8 out of order: no finished frame was put beside the reference before 12 shots were acted.
+**Change:** none yet. zaiyh asked for the comparison first and has not said go on.
+**Tested:** not yet.
+
 ## 2026-12-29, My Dad Is The Monster, draft (the news shot, s30)
 **zaiyh:** "and scene where the monsters in the news. I guess it was actually in TV, not on the outside of it."
 **Read as:** s30: the monster must be inside the TV picture, not standing in front of the screen.
