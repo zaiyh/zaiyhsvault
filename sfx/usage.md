@@ -153,3 +153,10 @@ level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!
 | `family_sing` | 5.4 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. a small family singing Happy Birthday, slow and unaccompanied; the words can be made out, keep it low. candles: the morning |
 | `baby_giggle` | 1.1 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. one baby giggling. candles: the baby in the baker's street |
 | `party_blower` | 0.7 s | single event | made with ElevenLabs 2026-12-26, picked by measurement, not yet heard by zaiyh. one paper party blower, a short toot that droops. candles: the party |
+| `duck_quack` | 0.41 s | single event | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. two quacks. pie: the kicked duck |
+| `gulp` | 0.44 s | single event | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. a swallow. pie: the boy after the bite |
+| `wipers` | 4.23 s | loop | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. wipers from outside the car, steady |
+| `tire_skid` | 1.4 s | single event | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. tyre squeal, loudest at the start. pie: the swerve |
+| `chair_scrape` | 1.0 s | single event | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. wooden chair pushed over a hard floor |
+| `whistle_man` | 2.37 s | single event | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. a man's short cheerful whistle. pie: Dad on the stairs |
+| `kibble_rattle` | 1.8 s | single event | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. dog food poured into a bowl |

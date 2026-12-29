@@ -1550,5 +1550,82 @@
   "kind": "oneshot",
   "seconds": 0.3,
   "what": "a coat zip pulled in one go. class-photo: the red jumper"
+ },
+ "duck_quack": {
+  "title": "Duck Quacking Twice",
+  "creator": "Owen_Garcia",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/Owen_Garcia/sounds/719109",
+  "source": "freesound",
+  "query": "duck quack",
+  "kind": "oneshot",
+  "seconds": 0.41,
+  "check": "chosen by title and source over the script's pick; not heard"
+ },
+ "gulp": {
+  "title": "Gulp (1)",
+  "creator": "OwlStorm",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/OwlStorm/sounds/151234",
+  "source": "freesound",
+  "query": "gulp swallow",
+  "kind": "oneshot",
+  "seconds": 0.44,
+  "check": "chosen by title and source over the script's pick; not heard"
+ },
+ "wipers": {
+  "title": "Windshield Wiper Outside 1.mp3",
+  "creator": "RutgerMuller",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/RutgerMuller/sounds/50769",
+  "source": "freesound",
+  "query": "windshield wipers",
+  "kind": "loop",
+  "seconds": 4.23,
+  "check": "loudness spread 2.4 dB"
+ },
+ "tire_skid": {
+  "title": "Chrysler LHS tire squeal 02 (04-25-2009).wav",
+  "creator": "audible-edge",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/audible-edge/sounds/71737",
+  "source": "freesound",
+  "query": "tire skid",
+  "kind": "oneshot",
+  "seconds": 1.4,
+  "check": "chosen by title and source over the script's pick; not heard"
+ },
+ "chair_scrape": {
+  "title": "chair wood old push slide across concrete floor scrape.flac",
+  "creator": "kyles",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/kyles/sounds/455673",
+  "source": "freesound",
+  "query": "chair scrape floor",
+  "kind": "oneshot",
+  "seconds": 1.0,
+  "check": "event stands 40 dB above the quiet parts, at 0.15 s"
+ },
+ "whistle_man": {
+  "title": "Whistling_mixdown.mp3",
+  "creator": "12064988",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/12064988/sounds/449469",
+  "source": "freesound",
+  "query": "man whistling",
+  "kind": "oneshot",
+  "seconds": 2.37,
+  "check": "chosen by title and source over the script's pick; not heard"
+ },
+ "kibble_rattle": {
+  "title": "Dog food being served.wav",
+  "creator": "santiagogra",
+  "licence": "CC0 1.0 (public domain)",
+  "page": "https://freesound.org/people/santiagogra/sounds/533047",
+  "source": "freesound",
+  "query": "dog food bowl",
+  "kind": "oneshot",
+  "seconds": 1.8,
+  "check": "event stands 52 dB above the quiet parts, at 0.01 s"
  }
 }

@@ -17,12 +17,19 @@ Picked by name and licence, not by ear: nobody has heard them against the pictur
 | s19 | dog_bark | Biscuit | CC0 1.0 (public domain) | https://freesound.org/people/giddster/sounds/484297 |
 | s23 | engine_idle | driving | CC0 1.0 (public domain) | https://freesound.org/people/TRP/sounds/616598 |
 | s24-s29b | rain_light | rain bed | CC0 1.0 (public domain) | https://freesound.org/people/Sassaby/sounds/400178 |
-| s25 | car_pass | swerve | CC0 1.0 (public domain) | https://freesound.org/people/danlucaz/sounds/517738 |
+| spare | car_pass | swerve, if the skid is too harsh | CC0 1.0 (public domain) | https://freesound.org/people/danlucaz/sounds/517738 |
 | s26 | book_thud | thump, soft | CC0 1.0 (public domain) | https://freesound.org/people/buzbe20/sounds/389757 |
 | s28 | button_ping | tag rings | CC0 1.0 (public domain) | https://freesound.org/people/HoseNoseSounds/sounds/510732 |
 | s29b | clock_tick | watch | the user's own sound pack | clip 10 of pack_1103 |
+| s14 | duck_quack | quack after the kick | CC0 1.0 (public domain) | https://freesound.org/people/Owen_Garcia/sounds/719109 |
+| s4 | gulp | gulp | CC0 1.0 (public domain) | https://freesound.org/people/OwlStorm/sounds/151234 |
+| s24 | wipers | one sweep | CC0 1.0 (public domain) | https://freesound.org/people/RutgerMuller/sounds/50769 |
+| s25-s26 | tire_skid | skid into the thump; replaces car_pass | CC0 1.0 (public domain) | https://freesound.org/people/audible-edge/sounds/71737 |
+| s30-s31 | whistle_man | 2.6 s, played twice; stops before s32 | CC0 1.0 (public domain) | https://freesound.org/people/12064988/sounds/449469 |
+| s32 | kibble_rattle | bowl | CC0 1.0 (public domain) | https://freesound.org/people/santiagogra/sounds/533047 |
+| s34 | chair_scrape | sits, quiet | CC0 1.0 (public domain) | https://freesound.org/people/kyles/sounds/455673 |
 
-**Missing, none in the library:** duck quack (s14), gulp (s4), wipers (s24), tyre skid (s25), a man whistling (s30-s31), kibble rattle (s32), chair scrape (s34). To fetch from Freesound, CC0 only, once zaiyh says yes to the download.
+The whistle was picked from a clip tagged as a sound effect. A longer one titled "Whistling_Tunes" was dropped: it may be a real song.
 
 **Song:** Fallen Down, the "but more comforting" cover (as on Name Bell, Shield Summon, The Well, Sky Drill). zaiyh 2026-12-29: "He was falling down for this video. I meant U's falling down." (dictated; read as "use Fallen Down").
 - Rights: no written licence. The tune is from Undertale (Toby Fox) and this is someone else's cover. zaiyh on Name Bell, 2026-12-12: no licence check needed, "my videos are on YouTube just fine". A claim is possible.
