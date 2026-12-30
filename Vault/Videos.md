@@ -10,6 +10,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
+| Never Eat A Pie With No Name (`pie`) | done | – | 46 s, approved 2026-12-29; first video with a jointed Blender fur dog and `glitch_scan.py`; song rights not confirmed |
 | My Dad Is The Monster 👹 (`monster-dad`) | **final approved 2026-12-29** ("Yes"; 42 shots, 46.0 s, one song, thumbnail A). Posted by zaiyh 2026-12-29 ("I posted it"). Known when approved: video_check fails on 32 jumps, look_check on brightness (0.81x), sharpness and detail; the square is close to half the video | – | [[projects/monster-dad/notes\|notes]], [[projects/monster-dad/shots\|shots]] |
 | Never Win The Town Raffle 🎟️ (`raffle`) | in progress 2026-12-25 (~35 s): script and voice done, 33-shot plan approved 2026-12-26 (`plan_yes`); props, faces, clothes, town, shot scripts and sound mix made and tested without Studio; nothing built in Studio yet | – | [[projects/raffle/notes\|notes]], [[projects/raffle/shots\|shots]] |
 | Never Count Your Birthday Candles 🎂 (`candles`) | **final approved 2026-12-28** ("Yes, candles are finished."; 35 shots, 41.9 s, one song, review 80). Not uploaded | renders/candles/Candles - FINAL phone copy.mp4 | [[projects/candles/notes\|notes]], [[projects/candles/shots\|shots]] |
