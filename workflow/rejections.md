@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, My Dad Has Three Words Left, first clip, street (s1-s8)
+**zaiyh:** "Biggest thing, the houses in the first 10 seconds are the same size as the characters. That makes no sense. But the backgrounds look great. Just fix that." Then: "And not just the front door, it's the entire houses. Please, if you need help on shit like that, you can just check the references of Old Souls and their other videos."
+**Wrong:** two-storey houses four Dads tall, doors up to his chest, roofs at head height.
+**Cause:** 8 a sample was skipped. The store houses were shrunk to .46 so that more of them fitted in the frame. The grey layout with a person for scale (stage 4 step 2) was never made, and no reference building was measured. I had looked at every still and called the size fine.
+**Change:** stage 4 step 2 now gives sizes to measure against a person. The street's houses stand at .95 of their own size (door 6.3 studs, roof 43, Dad 5), and the lens of s1 went up to eye level so the far roof rises over his head.
+**Tested:** Dad beside each house in one picture, then the shots beside Hexed 0:12 and 0:15 (timbered village). The old houses fail the new sizes.
+
 ## 2026-12-29, Never Eat A Pie, the colour grade of s13-s35 (while the draft was being checked)
 **zaiyh:** "Please don't ruin the picture by chasing a wild goose anaylyze and figure out what's causing it too look too dark and how to solve it instead of just popping random numbers in"
 **Wrong:** too much pure black in the new shots. I answered a failing number by trying other numbers (.218, .10, .06) and never asked where the black came from.
