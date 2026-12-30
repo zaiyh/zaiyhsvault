@@ -32,14 +32,17 @@ Skill: `story-craft`. Mistakes: M03, M04.
 3. Compare the premise and ending with our past videos. A repeat gets a new angle.
    **Leave holes people will argue about** (zaiyh, 2026-12-29: "leave some sort of holes in the plot to get comments"): two to four open questions that do not hurt
    the story. Close any hole that makes the twist, the rule or the ending confusing. List both kinds for him with the script.
+   **Search YouTube before drafting** (zaiyh, 2026-12-30: "I will do a in depth search for the next videos"): the working title, the rule in several
+   wordings, and the twist. Read the transcripts of the closest matches, not only their titles. A shared rule is fine if the twist and ending are ours.
+   The same rule AND twist: change the story now. Search the final titles again before sending. If YouTube can't be searched, tell zaiyh; never skip it silently.
 4. Draft. Then map the first 30 s second by second: what is at stake now, and why would a stranger stay?
 5. **Cold read.** A fresh agent gets only the spoken words, nothing else, and answers: what happened, who is telling it, what the rule does to
    people, what the last line means, which lines it had to guess. Never do this read yourself: you know the answer. A wrong answer, "I don't
    know", or a guess about the twist, the rule or the ending means rewrite and use a new reader.
 6. Rewrite once, harder. Score the story gates honestly; anything under 10 is fixed before zaiyh sees it.
 
-**Exit:** the four opening lines filled in and true of the final script, script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, and the story in three plain sentences
+**Exit:** the four opening lines filled in and true of the final script, script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, the closest YouTube matches (link, views, what is different in ours), and the story in three plain sentences
 (what is going on, the twist, what the ending means).
 
-**STOP 1, SCRIPT.** Send zaiyh the script, titles and the three plain sentences, and wait. Make nothing before his yes: no voice, sets, characters or
+**STOP 1, SCRIPT.** Send zaiyh the script, titles, the closest YouTube matches and the three plain sentences, and wait. Make nothing before his yes: no voice, sets, characters or
 shots. Fix his notes, then quote the yes into `script_yes`.
