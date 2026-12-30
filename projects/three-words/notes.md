@@ -13,3 +13,10 @@
 - A table 3.4 high hides Alfie (he is 4 tall): table 2.86, chairs .85.
 - Lenses that work (from `find_angle.py`, then looked at): low corner past the chair `4.69,3.56,2.18>-1.04,4.29,-3.36@62r-5.8`; cake in front `1.72,5.58,4.62>-0.17,3.86,-2.96@63r6.9`.
 - Dad's burnt yellow face came from the number's own light, not the lamp: `light = .1` when the wrist is beside a face. Kitchen passed my own look (kit8); zaiyh has not seen it.
+
+## 2026-12-29 Lake
+- `studio/lake_ref.luau`. Dusk, not flat white day as the look page said: the kitchen window shows dusk seconds before, so a white noon would not match. Warm cabin far behind, cold blue ice in front.
+- Store ids: frosted pine 11590212184, snowbank with trees 13921533984, jetty 11138299907, boat 90949107656776, cabin 98246423465513 (scale .1).
+- `KEEP=1 frame.py ...` photographs without rebuilding. 670 crack parts made a build pass two minutes; branch chance .3, one level, builds in seconds.
+- Dad lying: arm at 214, so the inside of the wrist faces a low lens. Faces: "terror" is comic, "roar" is angry; "scared" and "shock" fit.
+- To fix: a bigger shout for Dad, better ice slabs.

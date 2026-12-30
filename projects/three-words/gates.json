@@ -1,13 +1,14 @@
 {
- "script_yes": "zaiyh 2026-12-29: \"Yeah, go ahead with the script and the title.\" (answering: do you say yes to this script, with the title My Dad Has Three Words Left; 174 words = about 0:51)",
- "plan_yes": "own check 2026-12-29, not seen by zaiyh: all 41 rows and the four lines on paper, plan_count (median 1.16 s, longest 2.25 s, W29 F27 M27 I12 C5). No timed reel yet.",
- "voice_yes": "zaiyh 2026-12-29: \"I like it.\" (answering: does the voice sound right, especially the birthday shout and Dad's last line; sent as Three Words voice and song.m4a). voice_check PASS 2026-12-29 (speech ends 51.30 s, 206 wpm, median pause 0.30 s, 0 clipped); listen.py: every script word found; zaiyh handed voice over 2026-12-14.",
- "look_stills": "",
- "v1_yes": "",
- "storyboard_sent": "",
- "v2_yes": "",
- "v3_yes": "",
- "sent": {
-  "Three Words voice and song.m4a": "2026-12-29, sound only, 51.3 s: final voice with knights_background.wav (Fallen Down cover) 2 dB under. Not heard by ear: words checked by transcription, tail and level by numbers. No effects yet, no picture."
- }
+  "script_yes": "zaiyh 2026-12-29: \"Yeah, go ahead with the script and the title.\" (answering: do you say yes to this script, with the title My Dad Has Three Words Left; 174 words = about 0:51)",
+  "plan_yes": "own check 2026-12-29, not seen by zaiyh: all 41 rows and the four lines on paper, plan_count (median 1.16 s, longest 2.25 s, W29 F27 M27 I12 C5). No timed reel yet.",
+  "voice_yes": "zaiyh 2026-12-29: \"I like it.\" (answering: does the voice sound right, especially the birthday shout and Dad's last line; sent as Three Words voice and song.m4a). voice_check PASS 2026-12-29 (speech ends 51.30 s, 206 wpm, median pause 0.30 s, 0 clipped); listen.py: every script word found; zaiyh handed voice over 2026-12-14.",
+  "look_stills": "",
+  "v1_yes": "",
+  "storyboard_sent": "",
+  "v2_yes": "",
+  "v3_yes": "",
+  "sent": {
+    "Three Words voice and song.m4a": "2026-12-29, sound only, 51.3 s: final voice with knights_background.wav (Fallen Down cover) 2 dB under. Not heard by ear: words checked by transcription, tail and level by numbers. No effects yet, no picture.",
+    "Three Words first real stills.jpg": "2026-12-29: six stills, kitchen and lake, real cast. Seen: faces, the 3 and both rooms read clearly. Weak: Dad's shout at the end is too small, the broken ice slabs are plain, Dad's hand covers part of Mum. Stills only, nothing moves yet; no motion checks run."
+  }
 }

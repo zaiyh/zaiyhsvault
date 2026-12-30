@@ -4,7 +4,8 @@ from push import find
 from PIL import Image
 SET=sys.argv[2]; a=sys.argv[3:]; s=find('three-words'); s.timeout=120; rd=lambda f:open(next(p for p in ('projects/three-words/studio/'+f,'projects/pie/studio/'+f) if os.path.exists(p)),encoding='utf8').read()
 for n,f in dict(Faces='Faces.luau',Rig='Rig.luau').items(): s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{rd(f)}]=====] m.Parent=S return 1')
-print(s.luau(rd('setkit.luau')+rd('wrist.luau')+rd(SET.lower()+'_ref.luau'))[:600]); I=[]; X=dict(KITCHEN=0,HOSPITAL=400,STREET=800,SCHOOL=1600,LAKE=2400)[SET]
+if not os.environ.get('KEEP'): print(s.luau(rd('setkit.luau')+rd('wrist.luau')+rd(SET.lower()+'_ref.luau'))[:600])
+I=[]; X=dict(KITCHEN=0,HOSPITAL=400,STREET=800,SCHOOL=1600,LAKE=2400)[SET]
 for i,c in enumerate(a):
     m=re.match(r'(.+)>(.+)@([\d.]+)(?:r(-?[\d.]+))?',c)
     s.luau(f'require(game.ServerStorage.Rig:Clone()).cam(Vector3.new({m[1]})+Vector3.new({X},0,4000),Vector3.new({m[2]})+Vector3.new({X},0,4000),{m[3]},{m[4] or 0}) return 1'); time.sleep(3 if i==0 else 1)

@@ -11,7 +11,7 @@
 | the birthday | warm candle orange | deep brown shadow | gold 3, birthday candles |
 | onto the lake | pale ice blue, huge and empty | black pines | Alfie's red scarf |
 | the hospital (acted out, under Mum's lines) | one hue: soft green-blue night | one reading lamp | Dad's number pouring down in gold |
-| the crack | near-white ice, black water | black pines | gold 3, 2, 1, 0 |
+| the crack | dusk-blue ice, black water | black pines | gold 3, 2, 1, 0 |
 
 **Accent rule:** gold light belongs to words left. Numbers glow gold; candles and the reading lamp are the only other gold, because both are Dad's love. At 0 the gold goes out.
 **Number rule:** a glowing number floats just off the inside of the left wrist, readable at phone size. It ticks down only when that person speaks on screen.
@@ -28,7 +28,7 @@
 | KITCHEN | the family | lunchbox, stack of carrot notes, birthday cake, height marks on the door frame | low lamp, window blue behind | back door with the lake in its glass | cold to warm |
 | SCHOOL | pupils | lunch tables, coats on hooks, one carrot; the gate outside in snow | cool even daylight | the note; outside, Dad's raised hand | warm and small to pale and loud |
 | HOSPITAL | Dad, a year of nights | towers of finished books, a chair with a dented cushion | one lamp | the bed | white and huge to dark and tiny |
-| LAKE | nobody | one old rowing boat frozen in, a jetty | flat white sky, low sun behind pines | the jetty | small and warm to huge and cold |
+| LAKE | nobody | one old rowing boat frozen in, a jetty | dusk like the kitchen window, one warm cabin far behind | the jetty | small and warm to huge and cold |
 
 ## Cast by silhouette
 | who | shape | colour | odd feature |
