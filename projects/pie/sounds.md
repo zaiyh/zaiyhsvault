@@ -33,6 +33,6 @@ Picked by name and licence, not by ear: nobody has heard them against the pictur
 
 The whistle was picked from a clip tagged as a sound effect. A longer one titled "Whistling_Tunes" was dropped: it may be a real song.
 
-**Song:** Fallen Down, the "but more comforting" cover (as on Name Bell, Shield Summon, The Well, Sky Drill). zaiyh 2026-12-29: "He was falling down for this video. I meant U's falling down." (dictated; read as "use Fallen Down").
+**Song:** Fallen Down, the "but more comforting" cover (as on Name Bell, Shield Summon, The Well, Sky Drill). zaiyh 2026-12-29: "He was falling down for this video. I meant U's falling down." (dictated; read as "use Fallen Down"). **File (2026-12-29, zaiyh: "fallen down is in zaiyhs vault"):** `short Roblox story soundboard/knights_background.wav`, 1:12 of the same cover, from 1.0 s. It dips at 42 s and swells after it, so it is evened out from 40 s into `audio/pie/song.wav` (stays off GitHub). Mix: `--bed-db 4 --bed-tilt 6 --duck-db 3`: 10 dB under the voice on a phone. Rights not confirmed: known YouTube claim risk.
 - Rights: no written licence. The tune is from Undertale (Toby Fox) and this is someone else's cover. zaiyh on Name Bell, 2026-12-12: no licence check needed, "my videos are on YouTube just fine". A claim is possible.
 - File: `undertale-fallen_down_but_more_comforting.wav`. Not on this PC (Downloads, the vault and D: searched 2026-12-29).

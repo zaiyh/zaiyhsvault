@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, Never Eat A Pie, the colour grade of s13-s35 (while the draft was being checked)
+**zaiyh:** "Please don't ruin the picture by chasing a wild goose anaylyze and figure out what's causing it too look too dark and how to solve it instead of just popping random numbers in"
+**Wrong:** too much pure black in the new shots. I answered a failing number by trying other numbers (.218, .10, .06) and never asked where the black came from.
+**Cause:** 4 bad judgement. The grade cuts everything under a set darkness. It was made for the bright kitchen of the first clip and then used on every shot. Studio's own frames had 0-1% black in the morning kitchen, the grade made it 16-19%: Dad's green jumper and the green panels turned black. Night shots were darkened twice.
+**Change:** `projects/pie/studio/grade_clip.py`: night keeps Studio's own light, day shadows fade out instead of being cut, the approved shots stay untouched. For every video: when a look check fails, first put the raw frame, the graded frame and a map of the failing pixels side by side, name the cause, then change one thing.
+**Tested:** side by side with the approved kitchen frames: jumper and panels are green again, same warmth. No answer from zaiyh yet.
+
 ## 2026-12-29, My Dad Has Three Words Left, wrist number test (stand-in figures, seen while being made)
 **zaiyh:** "Yeah, no, I don't know what you're making, but it doesn't look good at all. Are you using Zay's Vault? Because it seems like you just kind of skipped over everything. Did you check the Graphify? Did you check anything before you did this?" Then: "Please check how the pie video is being made currently. Then you'll understand."
 **Wrong:** bare block people, flat colours, no hair, printed clothes or real faces, an empty street and a blue desk of ice. The same flat look zaiyh rejected on Pie the same afternoon.

@@ -1,11 +1,20 @@
-"""Pie: the finish on recorded frames. A black point on brightness only (hue kept), mids lifted back. Measured against Old Souls with look_check (2026-12-29).
-  .venv\\Scripts\\python.exe projects/pie/studio/grade_clip.py <raw frames> <out frames> [--soft a-b,a-b]
-Night shots get a softer black point: at .218 their faces went black (storyboard, 2026-12-29). Default frames: s15-s18, s20-s21, s23-s29b. The approved s1-s12 keep theirs."""
+"""Pie: the finish on recorded frames. .venv\\Scripts\\python.exe projects/pie/studio/grade_clip.py <raw frames> <out frames> [--soft a-b,a-b]
+Three rules, by what the shot is (zaiyh, 2026-12-29: "analyze and figure out what's causing it"):
+  s1-s12, approved: brightness cut at .218, mids lifted. Never change.
+  day (s13, s14, s19, s30-s35): the same curve in the lights and mids, but the shadows fade out instead of being cut. The cut turned Dad's green jumper and the green panels black.
+  night (s15-s18, s20-s29b): Studio's own light, no cut at all. These are lit dark already; a second darkening wiped out hair, doorway and floor.
+--soft names the night frames when the numbers are not the video's own (the storyboard)."""
 import glob, os, sys; from concurrent.futures import ThreadPoolExecutor; import cv2, numpy as np
-BP, G = .218, .81; NIGHT = .10; R = sys.argv[sys.argv.index("--soft") + 1] if "--soft" in sys.argv else "468-639,693-761,795-1115"; SOFT = [tuple(map(int, x.split("-"))) for x in R.split(",")]
+BP, G, W = .218, .81, .07; own = "--soft" not in sys.argv
+NIGHT = [tuple(map(int, x.split("-"))) for x in ("468-639,693-1115" if own else sys.argv[sys.argv.index("--soft") + 1]).split(",")]
+def toe(x): return W * np.log1p(np.exp((x - BP) / W))
 def one(f):
-    a = cv2.imread(f).astype(np.float32) / 255; l = a.max(2, keepdims=True); i = int(os.path.basename(f)[:4]); bp = NIGHT if any(a0 <= i <= b0 for a0, b0 in SOFT) else BP; n = np.clip((l - bp) / (1 - bp), 0, 1) ** G
-    cv2.imwrite(os.path.join(sys.argv[2], os.path.basename(f)), (np.clip(a * n / np.maximum(l, 1e-3), 0, 1) * 255 + .5).astype(np.uint8), [1, 97])
+    i = int(os.path.basename(f)[:4]); a = cv2.imread(f).astype(np.float32) / 255
+    if not any(p <= i <= q for p, q in NIGHT):
+        l = a.max(2, keepdims=True); n = np.clip((l - BP) / (1 - BP), 0, 1) if own and i < 386 else np.clip((toe(l) - toe(0.)) / (toe(1.) - toe(0.)), 0, 1)
+        a = np.clip(a * n ** G / np.maximum(l, 1e-3), 0, 1)
+    if own and 838 <= i <= 1115: a = cv2.GaussianBlur(a, (0, 0), .7)   # s24-s29b: wet tarmac glitters, ten times sharper than the other shots
+    cv2.imwrite(os.path.join(sys.argv[2], os.path.basename(f)), (a * 255 + .5).astype(np.uint8), [1, 97])
 os.makedirs(sys.argv[2], exist_ok=True); F = sorted(glob.glob(os.path.join(sys.argv[1], "[0-9]*.jpg")))
 with ThreadPoolExecutor(4) as x: list(x.map(one, F))
 print("graded", len(F))
