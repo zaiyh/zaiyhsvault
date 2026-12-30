@@ -20,3 +20,11 @@
 - `KEEP=1 frame.py ...` photographs without rebuilding. 670 crack parts made a build pass two minutes; branch chance .3, one level, builds in seconds.
 - Dad lying: arm at 214, so the inside of the wrist faces a low lens. Faces: "terror" is comic, "roar" is angry; "scared" and "shock" fit.
 - To fix: a bigger shout for Dad, better ice slabs.
+
+## 2026-12-29 Street and hospital
+- `studio/street_ref.luau`: store ids house 1486589794, house with turret 8915687805, shop 304883308, lamp 11324928349, clock 841866949, stall 314331436, pram 17406034041, snowman 11901972106. Sloping faces of a store house are found by their angle and turned to snow.
+- The built-in dusk sky renders green here. Painted gradient walls (SurfaceGui, LightInfluence 0) give the blue-to-mauve dusk; do the same behind the lake.
+- Neon orange turns lemon at this exposure. Windows want about 186,84,26, a lampshade 170,100,52.
+- `studio/hospital_ref.luau`: bed 5138086032, monitor 5542454341, books 7719165640, armchair 15949595371. The quilt is an EditableMesh built in the set file, vertices relative to a fixed point; the part's CFrame is that point, not the middle of the box.
+- Material Fabric reads as rough metal on hand-made parts. SmoothPlastic instead.
+- Seven outfits added for townspeople (outfits.txt). Photos take 2-9 s each when Pie's Studio is also working: three angles a run.
