@@ -16,6 +16,10 @@ description: Designs and builds environments, towns, rooms and hero props in Rob
 5. Our dressing is already close to the reference. More props is rarely the fix. Fewer bright ones often is.
 
 ## Method
+0. **Theme and reasons, on paper, before any model** (zaiyh, 2026-12-30: "do some real thinking on why for everything you place"). One line: what is this place, and what
+   one big shape says so? That shape stands behind the person. Then a table: object | who put it there and why | what it does in the shot. No reason, no object. Things sit
+   where their user needs them (lamps along the platform edge, benches facing the track); the middle stays free. Repeat one thing in a row rather than scatter five. One
+   object may come back later changed (his suitcase, then his suitcase with nobody). One colour is kept for the danger. Example: `library/actions/acting-test/PLACES.md`.
 1. List the shots in this set and mark each lens and acting spot on a plan.
 2. Pick 2-4 index entries of the same kind of place. Write layout facts against a character's height: street width, gaps, what is in front of a
    building, how much ground shows, what closes the far end.

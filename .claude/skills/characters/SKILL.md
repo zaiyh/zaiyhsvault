@@ -23,6 +23,9 @@ description: Casts, dresses and checks Roblox R6 characters for story videos - s
 5. **Emotion set** per named person: neutral, happy, sad, worried, shocked, angry, plus the plan's special ones. zaiyh wants detailed anime
    faces: keep them, with **thicker mouths and brows**.
    - Sad: lids droop, wet lower lid, inner brows up. Shocked: small irises in wide whites. Angry: brows low and close. Fear: wide eyes, tight mouth.
+   - **Strong faces: `library/faces/Strong.luau`**, measured on 18 Old Souls close-ups (2026-12-30). Scream: mouth a third of the head wide and taller than wide, thick black line. Terror:
+     tall blank white eyes, no pupils, no dark rings, with a wide turned-down mouth showing teeth; a small round mouth is surprise, not fear. Marks sit close together and low enough to
+     clear the hair (`up = -.03`). Swap the two drawings every 3 frames so the mouth trembles. Try them on the hair first: `library/faces/tryfaces.py`.
    - Tears are 3-4 blue beads per eye that appear after a still moment.
 6. **Blind face test:** crop the face from a recorded frame at its real size. Name the emotion without the plan. Wrong or unsure: redraw eyes and brows.
 7. Talking: swap whole face images, never a patch over the mouth. Only quoted speech moves mouths, at about 2 changes a second for a laugh, faster
