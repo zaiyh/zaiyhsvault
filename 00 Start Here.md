@@ -37,7 +37,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - Spare script ideas: [[workflow/story-ideas-2026-12-26|ideas]].
 - **My Dad Is The Monster** (`projects/monster-dad`): finished and posted 2026-12-29. [[projects/monster-dad/state|State]].
 - Waiting for zaiyh: the right to use the songs in Streetlight and One More Second.
-- **Channel growth study (2026-12-30), findings, not rules:** [[lab/reports/fast-channels-study-2026-12-30|what fast-growing story channels do]].
+- **Channel growth study (2026-12-30), findings, not rules:** [[lab/reports/fast-channels-study-2026-12-30|what fast-growing story channels do]]. All the notes behind it: [[lab/research/README|Shorts research]].
 - **Games:** Monster Lab, [[game-design/steal-tycoon/HANDOFF|its handoff]]. Beast train is paused, [[game-design/beast-game/HANDOFF|its handoff]].
 - Finished videos: [[Vault/Videos|Videos]].
 

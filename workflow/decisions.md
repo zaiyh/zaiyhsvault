@@ -15,6 +15,10 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
   the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
 
 **2026-12-30**
+- **Substance, not slop.** "I'm trying to make a channel that actually has substance and looks like more authentic content". The model is Gneef's kind of channel, "just more refined and better, because their videos mean
+  something [...] It's more of a longevity type of channel". Fast mass-posted template channels are never the model, whatever their views. Example channels are judged by story, camera and art in motion.
+- **About ten sad stories first.** "we might just do 10 videos of sad stories. And if I don't have a breakout by the 10th video, then we go to funny stories". The 6-week plan is on hold. zaiyh brings each idea.
+- **Search each idea in depth on YouTube before its script.** "I will do a in depth search for the next videos".
 - **Progress is low quality, the final is high quality.** "I like seeing the progress at low quality, then the final is recorded at high to save usage and time". Clips and drafts sent for progress may be
   under 1080p; the final stays 1080x1920. Overrides the older "never 720p" for everything but the final.
 - **No fixed retention target: as high as possible.** "I don't necessarily want to aim for 80% exactly. I want to aim for as high as we can go possibly". Applies to stayed to watch and % viewed.
