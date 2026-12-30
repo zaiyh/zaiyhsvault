@@ -66,3 +66,7 @@
 ## Hospital bed and one bad frame (2026-12-30)
 - The store bed's mesh is turned 41 degrees inside itself and its mattress sat .6 under the bedding. `hospital_ref.luau` now stands it straight and raises the mattress. Check a store model's real yaw and top with rays from above before laying anything on it.
 - `glitch_scan.py <graded> cuts.txt` found frame 1523 (s41) without its warm lights for one frame; video_check and the frozen test both missed it. Run it on every full recording.
+
+## Thumbnails (2026-12-30)
+- Film frames are too dark and small for a thumbnail. Pose one: big face, tears, the 3, front key about 1.0 (1.7 burns the skin), cool rim behind.
+- The Studio edit camera drops any roll, even with Focus set again. Shoot upright tiles with roll 0 and stitch them (`studio_rec.tile_plan`); with roll the seams break.
