@@ -14,6 +14,9 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
   needs to affect the main or whatever I'm currently using in the vault to animate with. This needs to be in there and the new norm." From a 4 s practice clip:
   the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
 
+**2026-12-30**
+- **No fixed retention target: as high as possible.** "I don't necessarily want to aim for 80% exactly. I want to aim for as high as we can go possibly". Applies to stayed to watch and % viewed.
+
 **2026-12-29**
 - **The reviewer agent is out of the workflow.** "I've realized the reviewer is the reason why my videos take long usually it makes my quality worse find a workaround it". Replaced by my own
   look, two fix rounds at most, one on grey blocks (`stages/07-artistic-review.md`). The technical scripts and the four stops stay. Overrides every older line that says the reviewer stays.
