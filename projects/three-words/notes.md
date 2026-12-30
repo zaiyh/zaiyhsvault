@@ -6,3 +6,10 @@
 - The acting measured on the raw read: whispers about 105 Hz and -30 dB, birthday shout 283 Hz, "Alfie, lie flat!" 327 Hz and -13 dB, the peak of the file.
 - The "t" of "flat" ends at 51.30, after a short closure. align.py put the end at 51.02, which would have chopped it. Whisper can hear that "t" as an extra word; it is not one.
 - Voice files and mixes stay out of git.
+
+## 2026-12-29 Kitchen and cast, made Pie's way
+- Cast: `studio/outfits.txt` (Dad green jacket and beard, Mum yellow snowflake jumper and low bun, Alfie grey hoodie and red scarf), dressed by `studio/tryon.py`. Hair that hid the eyes was thrown out.
+- Kitchen: `studio/kitchen_ref.luau` on `studio/setkit.luau`, number on a real arm in `studio/wrist.luau`, shot with `studio/frame.py`. Store ids: table 335623488, chair 4141528973, lamp 101485580238499, cake 5002633399, stove 18565933034, shelf 130330677724044, clock 13044963069. Cupboards built by hand (teal store set 139151912395047 arrives empty).
+- A table 3.4 high hides Alfie (he is 4 tall): table 2.86, chairs .85.
+- Lenses that work (from `find_angle.py`, then looked at): low corner past the chair `4.69,3.56,2.18>-1.04,4.29,-3.36@62r-5.8`; cake in front `1.72,5.58,4.62>-0.17,3.86,-2.96@63r6.9`.
+- Still off: Dad's hand and face a little too yellow under the lamp, back door shows no lake yet, clock hangs edge-on. zaiyh has not seen any of it.
