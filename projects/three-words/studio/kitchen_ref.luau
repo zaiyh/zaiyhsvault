@@ -22,15 +22,15 @@ local CH = S["4141528973"] put(CH, 0, 0, -4.6, _G.CY or 90, .85) put(CH, 3.3, 0,
 local ck = put(S["5002633399"], .55, TY + .16, 1.2, 0, .46) ck.Name = "CAKE" for _, q in ck:GetDescendants() do if q:IsA("BasePart") then if q.Material == MT.Neon then q.Color = C(255, 190, 90) elseif q.Material == MT.Sand or q.Material == MT.Concrete or q.Material == MT.Pebble then q.Material = MT.SmoothPlastic local h, s, v = q.Color:ToHSV() if s < .2 then q.Color = C(246, 232, 208) end end end end local pl = B("Plate", -.4, 1.4, TY + .03, TY + .16, .25, 2.05, C(240, 232, 214)) pl.Shape = Enum.PartType.Cylinder pl.Size = V(.13, 1.75, 1.75) pl.CFrame = CF(O + V(.55, TY + .095, 1.2)) * A(0, 0, rad(90))
 for i, q in { { 1.25, -1.2, C(76, 116, 108) }, { -1.25, -2.1, C(222, 206, 176) }, { -1.3, 1.2, C(76, 116, 108) } } do local c = B("Mug", 0, .46, 0, .46, 0, .46, q[3]) c.Shape = Enum.PartType.Cylinder c.Size = V(.62, .46, .46) c.CFrame = CF(O + V(q[1], TY + .31, q[2])) * A(0, 0, rad(90)) end
 -- candles: the cake carries its own
-light("PointLight", "Candles", .55, TY + 2, 1.3, .8, 9, C(255, 168, 76), false)
+light("PointLight", "Candles", .55, TY + 2, 1.3, .35, 8, C(255, 184, 116), false)
 -- the lamp
 local LX, LY, LZ = -.1, 7.3, -1.5 local lamp = put(S["101485580238499"], LX, LY, LZ, 0, 1.25) B("Cord", LX - .04, LX + .04, LY + 2.3, 11, LZ - .04, LZ + .04, C(24, 20, 20)) local bulb = B("Bulb", LX - .25, LX + .25, LY - .18, LY + .32, LZ - .25, LZ + .25, C(255, 214, 140), MT.Neon) bulb.Shape = Enum.PartType.Ball bulb.CastShadow = false
-light("PointLight", "BulbL", LX, LY - .15, LZ, .72, 28, C(255, 214, 160), true) light("SpotLight", "Pool", LX, LY, LZ, .75, 18, C(255, 214, 146), true, 112, V(LX, 0, LZ)) light("SpotLight", "Fill", 1.5, 6, 9, .5, 22, C(255, 206, 160), false, 90, V(0, 4, -2)) light("PointLight", "Bounce", 0, 10, 2, .3, 34, C(255, 200, 130), false) light("SpotLight", "WallWash", 1, 8, 3, 1.0, 26, C(255, 186, 104), false, 100, V(-1, 7, -8))
+light("PointLight", "BulbL", LX, LY - .15, LZ, .7, 28, C(255, 214, 160), true) light("SpotLight", "Pool", LX, LY, LZ, .75, 18, C(255, 214, 146), true, 112, V(LX, 0, LZ)) light("SpotLight", "Fill", 1.5, 6, 9, .36, 22, C(255, 222, 200), false, 90, V(0, 4, -2)) light("PointLight", "Bounce", 0, 10, 2, .3, 34, C(255, 200, 130), false) light("SpotLight", "WallWash", 1, 8, 3, 1.0, 26, C(255, 186, 104), false, 100, V(-1, 7, -8))
 do local m = put(S["5236001348"], 5.6, 0, -8.25, 0, 1.09) m.Name = "BACKDOOR" local u = m:FindFirstChildWhichIsA("UnionOperation", true) local z, c = u.Size, u.CFrame local ax = (z.X < z.Y and z.X < z.Z) and c.RightVector or (z.Y < z.Z and c.UpVector or c.LookVector)
 	m.WorldPivot = CF(u.Position) m:PivotTo(CF(O + V(5.6, u.Position.Y - O.Y, -8.25)) * A(0, -math.atan2(ax.X, ax.Z), 0)) end light("SpotLight", "DuskIn", -.5, 7.5, -8.4, .35, 14, C(140, 170, 255), false, 80, V(-.5, 4, -3))
 -- people
 local d = who("Dad", 0, 1.74 + 1.62, -4.15, 180, "worried") for _, q in { "RL", "LL" } do R.j(d, q, 86, 4) end R.j(d, "RA", 46, 4) R.j(d, "LA", 142, 2) R.j(d, "NK", -6, 24, 6) wrist(d, "LA", "3", { cloth = C(48, 68, 46), light = .1 })
 local a = stand("Alfie", -2.5, -1.7, 180 + 118, "sad") R.j(a, "RA", 74, 6) R.j(a, "LA", 14, 10) R.j(a, "NK", 8, 26, 0)
-local m = stand("Mum", 2.95, -5.1, 180 + 24, "worried") R.j(m, "RA", 60, -22) R.j(m, "LA", 64, -20) R.j(m, "NK", -8, 6, -6)
+local m = stand("Mum", -2.75, -5.0, 180 - 22, "worried") R.j(m, "RA", 60, -22) R.j(m, "LA", 64, -20) R.j(m, "NK", -8, 6, -6)
 grade({ amb = C(62, 48, 42), tint = C(255, 238, 212), con = .14, sat = .04, exp = .14, bloom = { .4, 22, 1.7 } })
 return "kitchen built, dad head " .. tostring(d.Head.Position - O) .. " alfie " .. tostring(a.Head.Position - O)

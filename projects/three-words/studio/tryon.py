@@ -1,7 +1,7 @@
 import sys,time,io; sys.path[:0]=['library/mesh','scripts/roblox']
 from push import find
 from PIL import Image
-s=find('three-words'); s.timeout=120; name=sys.argv[1]; O=open(sys.argv[2],encoding='utf8').read(); rd=lambda f:open('projects/pie/studio/'+f,encoding='utf8').read(); R=[]
+s=find('three-words'); s.timeout=120; name=sys.argv[1]; O=open(sys.argv[2],encoding='utf8').read(); rd=lambda f:open(next(p for p in ('projects/three-words/studio/'+f,'projects/pie/studio/'+f) if __import__('os').path.exists(p)),encoding='utf8').read(); R=[]
 for n,f in dict(Mood='mood.luau',Faces='Faces.luau').items(): s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{rd(f)}]=====] m.Parent=S return 1')
 for t in [int(x) for x in sys.argv[3].split(',')]:
     print(s.luau(f'_G.TURN={t} _G.OUTFITS={O}\n'+rd('outfits.luau'))[:1500] if not R else s.luau(f'_G.TURN={t} _G.OUTFITS={O}\n'+rd('outfits.luau'))[:0])
