@@ -30,6 +30,7 @@ description: Acts and animates Roblox R6 characters for story videos - thought b
 One score per person, how to at the top of the file. Never slide a body with `lerp` while the legs fade: that is the "they just stop" fault. Never leave anyone square
 to the lens with both arms hanging: a turned, uneven stance. Cut before a walk ends when the stop tells nothing, as Old Souls does. Not covered yet: carrying, hugging,
 sitting, stairs, curved paths.
+**Running: `library/actions/Run.lua`** (2026-12-29, "This is nice"): 0.4 s a cycle, 16 studs a second, back leg kicked up nearly level, arms one frame late, body leaning in. It replaces the `run` kind in Moves.
 **Calm rooms:** slow it with `speed`. Older videos used Roblox's own R6 walk (animation 180426354; `walk()` in `projects/class-photo/studio/V2Shots.lua`), scaled to the room's pace. Turn the body to face what the hand touches: an arm out sideways looks like flying
 (zaiyh, 2026-12-27). No bobbing or swaying to raise a movement number.
 **Big walk and run:** `Moves.lua` kinds `walk`, `jog`, `run`. `gait.lua` is the older one, for videos already using it. Straight limbs, big swings, a bounce per step, pitch forward. Match ground speed

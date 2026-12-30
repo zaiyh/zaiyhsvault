@@ -15,7 +15,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Cause:** 4 bad judgement: one function made both robberies, on purpose. The run was hand-made sine swings: 3.6 studs a second under strides that would cover about 8, so the feet slid (M20 again). 6 wrong check: overlap_check does not look at a prop against a face, and nothing compares a shot with the earlier ones.
 **While fixing:** a first new pie (fat strips, loose cherry balls, sugar cubes) was seen in progress: "Yeah no. That's not how pie should look be for real". He then sent two pictures, one slice and one whole pie. I had modelled from memory instead of from a picture.
 **Change:** pie, slice, bitten slice and white fluted dish rebuilt from his two pictures with painted colour (`scripts/blender/props/pie_kit2.py`, `projects/pie/studio/push_vc.py`); the slice stops at the lips and is tilted so the woven top shows; the run is timed on Gneef's (`R.run`, `lab/reports/gneef-camera.md`); s5 is a dark vault where a torch catches Mr. Finch on tiptoe, with its own camera, light and sound. Rules: food and other known things are modelled from a picture, looked up first; no two shots share set, action, camera and sound.
-**Tested:** stills looked at 2026-12-29; new clip not answered yet.
+**Tested:** stills looked at 2026-12-29; answered 2026-12-29 on the fixed clip: "This is nice", then "Keep goin".
 
 ## 2026-12-29, Never Eat A Pie, camera in the opening (s1-s12)
 **zaiyh:** "The robbing the bank scene needs camera movement", "For both scenes", then "study how the camera slowly moves around the scenes instead of being still"

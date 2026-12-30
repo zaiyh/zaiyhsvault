@@ -1,5 +1,7 @@
 # R6 action library (R6Actions)
 
+**Running: `Run.lua`** (2026-12-29, zaiyh: "This is nice"), timed on Gneef's run. Walk, stop, turn, stand, talk: `Moves.lua`.
+
 Built in the prep chat (2026-12-13) so nobody stands idle (The Well v1: 80 of 123 shots static, people in A-pose).
 File: `library/actions/R6Actions.lua` (ModuleScript source). Every action is a pure function of time:
 `Act.play(rig, name, t, o)` poses the rig for second `t` of the action, so any frame renders alone. Then the driver

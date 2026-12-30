@@ -1,15 +1,15 @@
 """Pushes the pie video's scene modules and Shots.lua into its own Studio, then runs a vault check through that same connection.
   .venv\\Scripts\\python.exe projects/pie/studio/sync.py [<script.py> <args> ...]      (the connection waits until Studio answers)"""
 import hashlib, os, runpy, sys; from pathlib import Path
-V = Path(__file__).resolve().parents[3]; D = V / "projects/pie/studio"; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]
+V = Path(__file__).resolve().parents[3]; D = V / "projects/pie/studio"; sys.path[:0] = [str(D), str(V / "library/mesh"), str(V / "scripts/roblox")]
 import studio_mcp; from push import find
-MODS = dict(Faces="Faces.luau", Rig="Rig.luau", World="World.luau", Opening="opening.luau")
+from scenes import MODS, src
 rd = lambda f: (D / f).read_text(encoding="utf8"); s = find("pie"); os.environ["STUDIO_ID"] = os.environ["REC_STUDIO"] = s.sid; s.timeout = 600
-stamp = hashlib.sha1("".join(rd(f) for f in [*MODS.values(), "setkit.luau", "kitchen_ref.luau", "bank_ref.luau", "oven_ref.luau", "lane_ref.luau", "outfits_cast.txt"]).encode()).hexdigest()[:12]
+stamp = hashlib.sha1("".join(rd(f) for f in [*MODS.values(), "setkit.luau", "kitchen_ref.luau", "bank_ref.luau", "oven_ref.luau", "lane_ref.luau", "pond_ref.luau", "garden_ref.luau", "road_ref.luau", "home_ref.luau", "outfits_cast.txt"]).encode()).hexdigest()[:12]
 want = rd("shots_head.lua.txt") % stamp; F = D / "Shots.lua"
 if not F.exists() or F.read_text(encoding="utf8") != want: F.write_text(want, encoding="utf8")       # its new time makes every older check stale
 put = lambda n, t: s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{t}]=====] m.Parent=S return 1')
-for n, f in MODS.items(): put(n, rd(f))
+for n in MODS: put(n, src(n))
 put("Shots", want); print("synced", stamp, flush=True)
 if len(sys.argv) > 1:
     shut = s.close; s.close = lambda: None; studio_mcp.Studio = lambda *a, **k: s; sys.argv = sys.argv[1:]
