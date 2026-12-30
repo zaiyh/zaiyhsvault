@@ -14,7 +14,7 @@ for i, q in { { 3, 6, C(104, 92, 104) }, { 6, 9, C(78, 80, 102) }, { 9, 13, C(58
 local function cup(x0, x1, y0, y1, z) B("Carcass", x0, x1, y0, y1, -8, z, GRN, MT.Wood) local a, b, c, d, f = x0 + .08, x1 - .08, y0 + .08, y1 - .08, GRN:Lerp(C(255, 255, 255), .1) B("Stile", a, a + .24, c, d, z, z + .1, f, MT.Wood) B("Stile", b - .24, b, c, d, z, z + .1, f, MT.Wood) B("RailD", a + .24, b - .24, c, c + .24, z, z + .1, f, MT.Wood) B("RailD", a + .24, b - .24, d - .24, d, z, z + .1, f, MT.Wood)
 	local k = B("Knob", b - .2, b - .04, (y0 + y1) / 2, (y0 + y1) / 2 + .16, z + .1, z + .26, C(196, 150, 74), MT.Metal) k.Shape = Enum.PartType.Ball end
 for _, x in { -9.9, -8.2, -3.9, -2.2, -.5 } do cup(x, x + 1.7, .35, 3.15, -5.9) end B("Kick", -9.9, 1.2, 0, .35, -8, -6.1, C(40, 28, 24)) B("Top", -10, -6.5, 3.15, 3.45, -8, -5.7, OAK, MT.Wood) B("Top", -3.95, 1.35, 3.15, 3.45, -8, -5.7, OAK, MT.Wood)
-B("Tiles", -10, -3.1, 3.45, 5.3, -8, -7.92, C(222, 206, 176), MT.Brick) put(S["18565933034"], -5.2, 0, -6.9, 180, 1.12) put(S["130330677724044"], -5.4, 5.7, -7.1, 19.1, .95) put(S["13044963069"], 5.6, 9.15, -7.8, 0, .6, true)
+B("Tiles", -10, -3.1, 3.45, 5.3, -8, -7.92, C(222, 206, 176), MT.Brick) put(S["18565933034"], -5.2, 0, -6.9, 180, 1.12) put(S["130330677724044"], -5.4, 5.7, -7.1, 19.1, .95) do local m = S["13044963069"] local bc, bs = m:GetBoundingBox() local ax = bs.X < bs.Z and bc.RightVector or bc.LookVector put(m, 2.4, 9.5, -7.8, -math.deg(math.atan2(ax.X, ax.Z)), .55, true) end
 for i, x in { -3.4, .2, .75 } do local j = B("Jar", x, x + .46, 3.45, 4.15, -7.3, -6.84, ({ C(206, 176, 130), C(168, 110, 70), C(222, 206, 176) })[i]) B("Lid", x - .02, x + .48, 4.15, 4.27, -7.32, -6.82, WAL, MT.Wood) end
 -- table, chairs, runner
 local TY = 2.86 put(S["335623488"], 0, 0, -.4, 0, .68) B("Runner", -.75, .75, TY, TY + .03, -3.28, 2.48, C(176, 154, 118))
@@ -25,11 +25,12 @@ for i, q in { { 1.25, -1.2, C(76, 116, 108) }, { -1.25, -2.1, C(222, 206, 176) }
 light("PointLight", "Candles", .55, TY + 2, 1.3, .8, 9, C(255, 168, 76), false)
 -- the lamp
 local LX, LY, LZ = -.1, 7.3, -1.5 local lamp = put(S["101485580238499"], LX, LY, LZ, 0, 1.25) B("Cord", LX - .04, LX + .04, LY + 2.3, 11, LZ - .04, LZ + .04, C(24, 20, 20)) local bulb = B("Bulb", LX - .25, LX + .25, LY - .18, LY + .32, LZ - .25, LZ + .25, C(255, 214, 140), MT.Neon) bulb.Shape = Enum.PartType.Ball bulb.CastShadow = false
-light("PointLight", "BulbL", LX, LY - .15, LZ, .95, 28, C(255, 206, 140), true) light("SpotLight", "Pool", LX, LY, LZ, .95, 18, C(255, 214, 146), true, 112, V(LX, 0, LZ)) light("SpotLight", "Fill", 1.5, 6, 9, .5, 22, C(255, 206, 160), false, 90, V(0, 4, -2)) light("PointLight", "Bounce", 0, 10, 2, .3, 34, C(255, 200, 130), false) light("SpotLight", "WallWash", 1, 8, 3, .9, 26, C(255, 186, 104), false, 100, V(-1, 7, -8))
-light("SpotLight", "DuskIn", -.5, 7.5, -8.4, .35, 14, C(140, 170, 255), false, 80, V(-.5, 4, -3))
+light("PointLight", "BulbL", LX, LY - .15, LZ, .72, 28, C(255, 214, 160), true) light("SpotLight", "Pool", LX, LY, LZ, .75, 18, C(255, 214, 146), true, 112, V(LX, 0, LZ)) light("SpotLight", "Fill", 1.5, 6, 9, .5, 22, C(255, 206, 160), false, 90, V(0, 4, -2)) light("PointLight", "Bounce", 0, 10, 2, .3, 34, C(255, 200, 130), false) light("SpotLight", "WallWash", 1, 8, 3, 1.0, 26, C(255, 186, 104), false, 100, V(-1, 7, -8))
+do local m = put(S["5236001348"], 5.6, 0, -8.25, 0, 1.09) m.Name = "BACKDOOR" local u = m:FindFirstChildWhichIsA("UnionOperation", true) local z, c = u.Size, u.CFrame local ax = (z.X < z.Y and z.X < z.Z) and c.RightVector or (z.Y < z.Z and c.UpVector or c.LookVector)
+	m.WorldPivot = CF(u.Position) m:PivotTo(CF(O + V(5.6, u.Position.Y - O.Y, -8.25)) * A(0, -math.atan2(ax.X, ax.Z), 0)) end light("SpotLight", "DuskIn", -.5, 7.5, -8.4, .35, 14, C(140, 170, 255), false, 80, V(-.5, 4, -3))
 -- people
-local d = who("Dad", 0, 1.74 + 1.62, -4.15, 180, "worried") for _, q in { "RL", "LL" } do R.j(d, q, 86, 4) end R.j(d, "RA", 46, 4) R.j(d, "LA", 142, 2) R.j(d, "NK", -6, 24, 6) wrist(d, "LA", "3", { cloth = C(48, 68, 46) })
+local d = who("Dad", 0, 1.74 + 1.62, -4.15, 180, "worried") for _, q in { "RL", "LL" } do R.j(d, q, 86, 4) end R.j(d, "RA", 46, 4) R.j(d, "LA", 142, 2) R.j(d, "NK", -6, 24, 6) wrist(d, "LA", "3", { cloth = C(48, 68, 46), light = .1 })
 local a = stand("Alfie", -2.5, -1.7, 180 + 118, "sad") R.j(a, "RA", 74, 6) R.j(a, "LA", 14, 10) R.j(a, "NK", 8, 26, 0)
 local m = stand("Mum", 2.95, -5.1, 180 + 24, "worried") R.j(m, "RA", 60, -22) R.j(m, "LA", 64, -20) R.j(m, "NK", -8, 6, -6)
-grade({ amb = C(62, 48, 42), tint = C(255, 236, 200), con = .14, sat = .04, exp = .14, bloom = { .4, 22, 1.7 } })
+grade({ amb = C(62, 48, 42), tint = C(255, 238, 212), con = .14, sat = .04, exp = .14, bloom = { .4, 22, 1.7 } })
 return "kitchen built, dad head " .. tostring(d.Head.Position - O) .. " alfie " .. tostring(a.Head.Position - O)
