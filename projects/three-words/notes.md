@@ -52,3 +52,12 @@
 - A child under a quilt: the quilt is cloned into the shot's props, like the pram in s5.
 - `shot_mix` first measured 12 of 30 shots closer than planned. Wides need the lens far back AND a wide lens (60-77): the rooms only read as rooms after that.
 - The jetty ran diagonally out of frame until it was turned to point at the lens; a fir grew out of the cabin roof (measured by raycast, then removed).
+
+## Painted ice and the last fixes (2026-12-29, zaiyh: "make that ice a bit more detailed")
+- `ice_tex.py` paints it, `ice_push.py` lays it on the stored lake (24 studs = 1024 px near, a soft copy far). Only while Studio is open: run `ice_push.py` again after `build_world.py LAKE` or a restart.
+- Flat snow ovals look fake on painted ice: removed, the snow is in the picture. Their random calls stay, so the cracks keep their places.
+- Fir leaves at Transparency .1 stop drawing at about 130 studs (bare poles in s27): far trees get 0 and a brighter colour.
+- s23's doorway opened on a flat pink wall: a dusk gradient on a SurfaceGui, snow ground and four of the lake's firs.
+- `zfight_fix.py` says `RESULT: ?` when the set is not in the Workspace. Stacked corner bricks swap places at a fixed .04: give each its own offset.
+- The recorder repeats a frame now and then (6 in 511): compare neighbours at once and retake 6-frame pieces.
+- Grade by place: school .16/.81, birthday and hospital .17/.80, lake .125/.855, so the blacks match and Dad's coat still reads.
