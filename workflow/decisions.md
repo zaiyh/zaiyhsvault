@@ -15,6 +15,8 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
   the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
 
 **2026-12-30**
+- **Progress is low quality, the final is high quality.** "I like seeing the progress at low quality, then the final is recorded at high to save usage and time". Clips and drafts sent for progress may be
+  under 1080p; the final stays 1080x1920. Overrides the older "never 720p" for everything but the final.
 - **No fixed retention target: as high as possible.** "I don't necessarily want to aim for 80% exactly. I want to aim for as high as we can go possibly". Applies to stayed to watch and % viewed.
 
 **2026-12-29**
@@ -126,7 +128,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - Camera close to Old Souls' numbers. S5:65. More movement from people and world. S5:93
 
 **Delivery**
-- 1080x1920, 30 fps, full screen; never 720p. OSN:12; L:930, 664
+- Final: 1080x1920, 30 fps, full screen. Progress clips and drafts may be lower quality (zaiyh 2026-12-30). OSN:12; L:930, 664
 - One white caption word, hard switch. OSN:40
 - The final comes with title options, thumbnails, full quality, and a 30 MB phone copy named as compressed. S8:39-40
 - Thumbnails have no text: crop out signs too; one face with a clear feeling and the key object. zaiyh 2026-12-28

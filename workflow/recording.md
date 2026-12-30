@@ -102,6 +102,6 @@ To undo: NVIDIA Control Panel → Change resolution → 1920 x 1080. Desktop tex
   report 0 faults. Never splice re-records after shot times change: re-record the whole video.
 - **Remotion encode:** `--image-format=png --crf=15 --color-space=bt709`.
   - The file must be tagged bt709 tv, not yuvj420p bt470bg.
-  - Send the full 1080p through Google Drive. Never 720p, and never a 1.5 Mb/s phone copy.
+  - Final: send the full 1080p through Google Drive, never only a 1.5 Mb/s phone copy. Progress clips and drafts may be low quality (`decisions.md`, 2026-12-30).
 - **Bursts and flashes** ramp in over 2-3 frames (never full on in one frame).
 - **Mouth swaps** (laugh, talk) stay at about 2 Hz or slower.

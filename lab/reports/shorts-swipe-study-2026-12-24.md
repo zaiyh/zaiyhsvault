@@ -15,7 +15,10 @@ The channel's exact numbers are in his private Claude doc, not here, because thi
 - Length barely tracks with views on our channel.
 - Limits: small sample, 8 curves, lines matched by timestamp. Curves show when people left, not why.
 
-## Proposals (waiting for zaiyh)
+## Proposals (closed 2026-12-30)
+Nothing here is waiting. 1, 2 and 3 are covered by the opening rules in `workflow/stages/01-story.md`; 4 by "ends on the last word" (`workflow/decisions.md`, 2026-12-29);
+5 by `workflow/stages/11-learning.md`. 6 was not adopted: zaiyh is making about ten sad stories first.
+
 1. Script stage: fill five jobs for 0-30 s. 0-3 the event; 3-8 the rule, only if it can hurt someone; 8-14 the threat
    lands on the narrator or a loved one; 14-22 it gets worse or a clue doesn't fit; 22-30 the narrator acts at a cost.
    World detail goes behind an action, not in its own sentence.
