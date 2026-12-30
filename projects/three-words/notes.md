@@ -61,3 +61,4 @@
 - `zfight_fix.py` says `RESULT: ?` when the set is not in the Workspace. Stacked corner bricks swap places at a fixed .04: give each its own offset.
 - The recorder repeats a frame now and then (6 in 511): compare neighbours at once and retake 6-frame pieces.
 - Grade by place: school .16/.81, birthday and hospital .17/.80, lake .125/.855, so the blacks match and Dad's coat still reads.
+- **Before a draft is sent** the hook also wants `approved_check` and `sound_match`. A phone copy keeps the render's sound (`-c:a copy`): ffmpeg's own aac added glitches. Mix with `--tail` = the frames after the last word / 30, or the sound stops before the picture. `snap_captions.py` after `make_captions.py`: captions started one frame before 18 cuts.
