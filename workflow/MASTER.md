@@ -6,6 +6,10 @@ zaiyh's newest words, which always win. Quality is judged by looking at pictures
 **The norm since 2026-12-28 (zaiyh): every set, first clip, hard shot and lighting setup is made with the `scene-match` skill:** camera solved from the
 reference, built and lit beside it, compared side by side. It is how steps 2-5 below are done. Techniques only, never his sets or characters.
 
+**Props tell the story (zaiyh, 2026-12-30), from the script on:** one **story prop** that matters to the person is written into the script, and the narrator says it. It shows up early,
+changes in the middle and pays off at the end. Every other object has a reason to be there, and each wide has one prop that does something. Take a prop out: if the story stays
+the same, it goes. Script: `story-craft`. Shots: stage 3. Placing: `set-building` step 0. A story with no fitting object may skip the story prop: say why with the script.
+
 ## The loop, every time
 1. **Aim.** Say in one line what the viewer must see, understand and feel.
 2. **Retrieve.** Load the skill for the job and open 2-4 matching entries in `library/references/index.md`. Look at the frames, not only the words.

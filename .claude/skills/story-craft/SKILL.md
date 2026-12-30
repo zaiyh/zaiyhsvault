@@ -15,6 +15,7 @@ description: Writes and fixes scripts, titles and hooks for zaiyh's Roblox story
 2. One rule, at most three named characters, one secret, one twist said in one plain sentence.
 3. A question is always open. A new turn every 5-8 s, never 12 s without one.
 4. Fair play: 2-3 clues are on screen before the reveal. Everything planted is paid off. Nothing else is planted.
+   **The story prop** is the best clue: one object the person cares about, early, changed, then paid off. It carries what the narrator then does not have to say.
 5. The last line answers the first. The ending gets about 15% of the words; any pause goes before the last line, never after it.
 6. It sounds like a person telling a friend, never like a machine being clever.
 
@@ -24,6 +25,9 @@ description: Writes and fixes scripts, titles and hooks for zaiyh's Roblox story
 2. Real gaps go to zaiyh once, in one message, with a suggested answer each. After that, decide.
 3. Spine on one line each: question, rule, who pays, belief A, what breaks it, truth, last image.
 4. Write the clue table: clue | where planted | what the viewer thinks then | where paid.
+   **Story prop:** fill in its three lines (stage 1). Choose something a person can hold, drag, break, lose or leave behind, clear as a shape on a phone. It is often the rule's own
+   object (a ticket, a pie, a key). Then give the turning lines something that acts: a lamp goes out, a sign falls, a door opens. Those are drawn, not all spoken. Test: take it
+   out. If the story stays the same, choose another one.
 5. Draft at minutes x 205 words. About 205 words is 1:00, 410 is 2:00, 600 is the ceiling.
 6. **First 30 seconds, line by line.** Mark each line threat, cost, action or explanation. Two explanations in a row: rewrite one as an
    event. This is where our viewers leave.
@@ -31,7 +35,7 @@ description: Writes and fixes scripts, titles and hooks for zaiyh's Roblox story
 8. **Cold read** by a fresh agent (stage 1, step 5), never by yourself. Then read only the first and last lines.
 9. Second pass: cut every line that does not move, plant or pay.
 10. `script_check.py` for reused names and phrases. Its word and sentence ranges come from old samples: ignore them.
-11. Score out of 10: hook, question, simple, turns matter, clues, stakes, twist, ending, nothing to cut, human voice. Fix the lowest first.
+11. Score out of 10: hook, question, simple, turns matter, clues, stakes, twist, ending, story prop (or a good reason for none), nothing to cut, human voice. Fix the lowest first.
 
 ## Writing
 Short everyday words. Median sentence 5-7 words, one or two long ones. Real speech in quotes. Concrete details over adjectives.
@@ -44,6 +48,8 @@ Family or one loved person is the anchor. Dark comedy beats dark all the way. A 
 | Works | R01: a runner, then the size of the maze, then the threat, in 3 s | person, problem and danger before any explaining |
 | Works | R04: an orb over each crib | the rule is shown, so no line explains it |
 | Works | R06, R08: the ending returns to the first image, changed | the viewer feels the distance travelled |
+| Works in a practice clip, ours | the suitcase: he drags it, later it sits beside Dad without him | the ending is told by an object |
+| Failed, ours | the same clip with a duck, barrels and a cake | they moved but meant nothing: "you just place random props" |
 | Failed | Name Bell, The Well: "rushed, hard to follow" | several mechanisms, too many beats for the time |
 | Failed | Class Photo: "that story kind of makes no sense" | the twist was two words, "Red jumper."; the rule never said what happens; the ending hung on half a chair |
 | Failed | Streetlight's ending | the last line did not answer the first |

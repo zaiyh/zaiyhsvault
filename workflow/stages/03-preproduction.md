@@ -18,6 +18,8 @@ Skills: `camera`, `animation`, `physical-contact`. Mistakes: M06, M07, M26.
 1. `shots.md`, one row per shot: code | words | seconds | **must be seen** | who and what they do (notice, act, react) | size and lens side |
    what moves besides them | light and colour beat | sound | reference entry | hard? | already approved.
 2. "Must be seen" is one thing: a face, a hand on an object, a sign, a place. Two things usually means two shots.
+   **Props act:** each wide has one prop doing something that tells the line, written in "what moves besides them". Mark the rows where the story prop is first seen, changes and
+   pays off. A wide may go without when the person's own action is the point.
 3. Read the rows without the script. The story should still be clear.
 4. Check the paper once myself, the four lines first: each named shot must really show it. Fix, then stop.
    **Then `scripts/plan_count.py <shots.md> <words.json>` must say PASS** before any set is built: first wide by shot 3, wides and full bodies 20% each or more, close-ups 15% or less.
