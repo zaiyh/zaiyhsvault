@@ -40,3 +40,8 @@
 - A jump inside a shot (Alfie's three ages) is a cut: give each age its own line in `cuts.txt`, or video_check calls it a pop.
 - An arc round people who stand close to a wall hardly shows (1.5% a second for 24 degrees). A climb of lens and target together does (10%).
 - The baby in the pram fails the recorder's feet test (2.7 studs up) on every frame of s5: it sits in the pram, so this is expected.
+
+## 2026-12-29 Houses at real size (zaiyh rejected the small ones)
+- Store houses stand at .95-1.0 of their own size: door 6.3, roof 43-45, against Dad's 5. The end house is at z -51 so it fills the frame over the crowd in s3; at -67 it looked no bigger than before, although it was. Judge size on the picture, not only in studs.
+- The recorder once froze a whole shot (s8: "nothing moves"). Compare neighbouring frames after every recording; `out/three-words/big2.sh` did it.
+- The school (`school_ref.luau`) still stands at .5 of its own size behind the gate: measure it against Dad before s-shots there are recorded.
