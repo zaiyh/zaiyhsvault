@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-30, My Dad Has Three Words Left, draft (whole video)
+**zaiyh:** "It looks and sounds great. There's just one thing. In the hospital bed scene, the blankets aren't the same as the bed. Can you fix that? And that's it."
+**Wrong:** the quilt, sheet and pillow do not line up with the bed: they hang off one side and leave the mattress bare at the foot (s29, s30, s33).
+**Cause:** the store bed is turned 41 degrees inside its own mesh, so `put(..., yaw 0)` left it crooked while quilt, sheet, pillow and child were laid straight; and the mattress top was .6 studs under the bedding. I saw the tilted bed on every still and read it as a styled angle; no check compares a prop with the thing it lies on.
+**Change:** `hospital_ref.luau` stands the bed straight, raises the mattress to the sheet and fits sheet and quilt to its width. Rule: before dressing a store model, read the yaw and top of its main part with a few rays from above, not the yaw given to `put`.
+**Tested:** 2026-12-30, seven stills of s29-s34: quilt covers the mattress edge to edge.
+
 ## 2026-12-29, Never Eat A Pie, draft 2 (whole video)
 **zaiyh:** "Make a new model for Biscuit, a highly detailed dog model instead of using the Roblox one. Use Blender. At the end where it says, ooh, pie, can I have a bite? Just get rid of the can I have a bite and just end it off at ooh, pie. Fix all of the frames that are super glitchy. There's a few of them, not many. And yeah, you're pretty good to go." Then: "Also work on the dog animation."
 **Wrong:** Biscuit is a plain store dog; the ending runs on past its strongest word; a few frames glitch.
