@@ -2,13 +2,18 @@
   "script_yes": "zaiyh 2026-12-29: \"Yeah, go ahead with the script and the title.\" (answering: do you say yes to this script, with the title My Dad Has Three Words Left; 174 words = about 0:51)",
   "plan_yes": "own check 2026-12-29, not seen by zaiyh: all 41 rows and the four lines on paper, plan_count (median 1.16 s, longest 2.25 s, W29 F27 M27 I12 C5). No timed reel yet.",
   "voice_yes": "zaiyh 2026-12-29: \"I like it.\" (answering: does the voice sound right, especially the birthday shout and Dad's last line; sent as Three Words voice and song.m4a). voice_check PASS 2026-12-29 (speech ends 51.30 s, 206 wpm, median pause 0.30 s, 0 clipped); listen.py: every script word found; zaiyh handed voice over 2026-12-14.",
-  "look_stills": "",
+  "look_stills": "Three Words sets.jpg (street, kitchen, hospital, canteen, gate, lake), Three Words cast.jpg (Dad, Mum, Alfie, six townspeople)",
   "v1_yes": "",
   "storyboard_sent": "",
   "v2_yes": "",
   "v3_yes": "",
   "sent": {
     "Three Words voice and song.m4a": "2026-12-29, sound only, 51.3 s: final voice with knights_background.wav (Fallen Down cover) 2 dB under. Not heard by ear: words checked by transcription, tail and level by numbers. No effects yet, no picture.",
-    "Three Words first real stills.jpg": "2026-12-29: six stills, kitchen and lake, real cast. Seen: faces, the 3 and both rooms read clearly. Weak: Dad's shout at the end is too small, the broken ice slabs are plain, Dad's hand covers part of Mum. Stills only, nothing moves yet; no motion checks run."
+    "Three Words first real stills.jpg": "2026-12-29: six stills, kitchen and lake, real cast. Seen: faces, the 3 and both rooms read clearly. Weak: Dad's shout at the end is too small, the broken ice slabs are plain, Dad's hand covers part of Mum. Stills only, nothing moves yet; no motion checks run.",
+    "Three Words first clip.mp4": "2026-12-29, s1-s11, 12.6 s, 1080x1920, captions, voice, song and effects. Looked at as 27 pictures of this file plus first, middle and last frame of every shot, not as playing video. Fresh passes: overlap, tech, shot_mix (part), flicker scan, video_check, look_check, phone_mix. cam_motion: 0 still shots, 10.4% a second. Seen: faces, the 3 and the counting numbers read; weak: Dad's coat and hair nearly black in the street, street numbers tiny from above, s5's long number is hard to read. Sound not heard by ear.",
+    "Three Words first clip beside Old Souls.mp4": "2026-12-29, the same clip left, the opening 12.6 s of Old Souls right, our sound only. Looked at as five pairs of pictures.",
+    "Three Words sets.jpg": "2026-12-29, six stills, looked at whole. Street and kitchen are frames of the final recording. Hospital, canteen, gate, lake are look stills with no finish and no motion yet. Seen: hospital lamp and glow very yellow; canteen dim; ice slabs plain.",
+    "Three Words cast.jpg": "2026-12-29, nine people in a row in plain light, looked at whole: hair complete from the front, everyone told apart.",
+    "Three Words first clip phone.mp4": "2026-12-29, a compressed copy of Three Words first clip.mp4 for the phone. Six pictures of this copy looked at: same as the full one."
   }
 }
