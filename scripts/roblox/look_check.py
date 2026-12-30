@@ -6,6 +6,7 @@ Prints one line per measure and PASS/FAIL; exit code 1 on any FAIL. Look at imag
 import argparse, glob, os, sys
 import checklog  # the check ticks its own box in projects/<video>/checks.json
 import numpy as np, cv2
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from look_metrics import prep, metrics, ref_frames
 
@@ -21,7 +22,7 @@ def main():
     ref = ref_frames(a.day) or sorted(glob.glob("out/ref/deep/os_2fps/*.jpg")); fs = sorted(glob.glob(os.path.join(a.dir, a.glob)))
     assert ref, "no Old Souls reference frames in out/ref/q/"
     assert fs, f"no frames in {a.dir}: check the folder is the CURRENT sheet (a stale folder fooled us on The Well)"
-    R = [metrics(prep(p)) for p in ref]; F = [metrics(prep(p)) for p in fs]
+    X = ThreadPoolExecutor(6); M = lambda p: metrics(prep(p)); R = list(X.map(M, ref)); F = list(X.map(M, fs))
     med = lambda L, k: float(np.median([m[k] for m in L]))
     ok = True
     print(f"{len(fs)} frames vs {len(ref)} Old Souls frames{' (daytime only)' if a.day else ''}")
@@ -32,7 +33,7 @@ def main():
         print(f"{k:11s} {r:5.2f}x Old Souls   {'PASS' if good else 'FAIL'}")
     d = med(F, "black%") - med(R, "black%"); good = abs(d) <= 3; ok &= good
     print(f"black%      {med(F, 'black%'):5.1f} vs {med(R, 'black%'):.1f} ({d:+.1f} pts)   {'PASS' if good else 'FAIL'}")
-    h = [(hot(p), os.path.basename(p)) for p in fs]; hm = float(np.median([x for x, _ in h])); worst = [f"{n} {x:.1f}%" for x, n in h if x > 8]
+    h = list(zip(X.map(hot, fs), [os.path.basename(p) for p in fs])); hm = float(np.median([x for x, _ in h])); worst = [f"{n} {x:.1f}%" for x, n in h if x > 8]
     good = hm <= 1 and not worst; ok &= good
     print(f"blown white median {hm:.2f}% (Old Souls 0.1-0.5%)  over 8%: {worst or 'none'}   {'PASS' if good else 'FAIL'}")
     print("RESULT:", "PASS" if ok else "FAIL")

@@ -13,7 +13,7 @@ def one(f):
     if not any(p <= i <= q for p, q in NIGHT):
         l = a.max(2, keepdims=True); n = np.clip((l - BP) / (1 - BP), 0, 1) if own and i < 386 else np.clip((toe(l) - toe(0.)) / (toe(1.) - toe(0.)), 0, 1)
         a = np.clip(a * n ** G / np.maximum(l, 1e-3), 0, 1)
-    if own and 838 <= i <= 1115: a = cv2.GaussianBlur(a, (0, 0), .7)   # s24-s29b: wet tarmac glitters, ten times sharper than the other shots
+    else: a = np.clip(a + .2 * (a - cv2.GaussianBlur(a, (0, 0), 1.2)), 0, 1)   # the day curve makes those shots 1.14x crisper; this gives night the same 1.14x (measured). The old blur on s24-s29b was for a glittering road that is gone
     cv2.imwrite(os.path.join(sys.argv[2], os.path.basename(f)), (a * 255 + .5).astype(np.uint8), [1, 97])
 os.makedirs(sys.argv[2], exist_ok=True); F = sorted(glob.glob(os.path.join(sys.argv[1], "[0-9]*.jpg")))
 with ThreadPoolExecutor(4) as x: list(x.map(one, F))

@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-29, Never Eat A Pie, draft 2 (whole video)
+**zaiyh:** "Make a new model for Biscuit, a highly detailed dog model instead of using the Roblox one. Use Blender. At the end where it says, ooh, pie, can I have a bite? Just get rid of the can I have a bite and just end it off at ooh, pie. Fix all of the frames that are super glitchy. There's a few of them, not many. And yeah, you're pretty good to go." Then: "Also work on the dog animation."
+**Wrong:** Biscuit is a plain store dog; the ending runs on past its strongest word; a few frames glitch.
+**Cause:** four separate ones, none seen by video_check (it said 0 pops): (1) raindrops passed right in front of the lens and filled it as dark bars for one frame; (2) the house's door frame was exactly level with the cut edge of the wall, so the two fought on nearly every frame of the stairs shot; (3) the collar jumped into Dad's hand in one frame, and the boy's fringe hung over the lens; (4) rough road and grass textures crawl under a slow lens. The store dog had no joints, so he could only rock.
+**Change:** new puppy modelled from real photos with fur, a bending back, knees, tail and tag (`scripts/blender/props/biscuit_fur.py`), paws aimed at the ground so they grip (`dog` in `projects/pie/studio/middle.luau`); no drop may fill over a fifth of the frame; door frames stand .06 proud; smooth road with modelled stones and seams; ends on "Ooh, pie." `scripts/roblox/glitch_scan.py` lists one-frame flashes: run it on every full recording and open each frame it names.
+**Tested:** 2026-12-29 on all 1386 frames: glitch_scan names only planned flashes and real movement, the door frame is steady over eight frames in a row, every check PASS. The smooth road then failed look_check on sharpness (.78): the old anti-glitter blur was still on; removed, and night shots given the same 1.14x crispness the day curve gives (.87, PASS). Not yet seen by zaiyh.
+
 ## 2026-12-29, My Dad Has Three Words Left, first clip, street (s1-s8)
 **zaiyh:** "Biggest thing, the houses in the first 10 seconds are the same size as the characters. That makes no sense. But the backgrounds look great. Just fix that." Then: "And not just the front door, it's the entire houses. Please, if you need help on shit like that, you can just check the references of Old Souls and their other videos."
 **Wrong:** two-storey houses four Dads tall, doors up to his chest, roofs at head height.

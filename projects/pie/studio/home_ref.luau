@@ -7,7 +7,7 @@ local CREAM, TEAL, WOOD, FLOOR, WHITE = C(236, 206, 158), C(46, 92, 84), C(112, 
 -- the wall with its holes
 for i, q in { { 1.2, 8 }, { -4, -2.2 }, { -24, -9 } } do B("LW" .. i, q[1], q[2], 0, 11.6, 14, 14.6, CREAM) B("LWp" .. i, q[1], q[2], .6, 4.4, 13.9, 14, TEAL, MT.WoodPlanks) B("LWr" .. i, q[1], q[2], 4.4, 4.75, 13.7, 14, WOOD, MT.Wood) B("LWs" .. i, q[1], q[2], 0, .6, 13.75, 14, WOOD, MT.Wood) end
 B("LWh1", -2.2, 1.2, 8, 11.6, 14, 14.6, CREAM) B("LWh2", -9, -4, 9.6, 11.6, 14, 14.6, CREAM) B("LWc", -24, 7.6, 11.1, 11.59, 13.6, 14, WHITE)
-for _, q in { { -2.2, 1.2, 8 }, { -9, -4, 9.6 } } do B("JL", q[1] - .4, q[1], 0, q[3] + .4, 13.6, 14.7, WOOD, MT.Wood) B("JR", q[2], q[2] + .4, 0, q[3] + .4, 13.6, 14.7, WOOD, MT.Wood) B("JT", q[1], q[2], q[3], q[3] + .4, 13.6, 14.7, WOOD, MT.Wood) end
+for _, q in { { -2.2, 1.2, 8 }, { -9, -4, 9.6 } } do B("JL", q[1] - .4, q[1] + .06, 0, q[3] + .4, 13.6, 14.7, WOOD, MT.Wood) B("JR", q[2] - .06, q[2] + .4, 0, q[3] + .4, 13.6, 14.7, WOOD, MT.Wood) B("JT", q[1] + .06, q[2] - .06, q[3] - .06, q[3] + .39, 13.62, 14.68, WOOD, MT.Wood) end
 -- hall
 B("HallF", -3, 2, -.5, 0, 14.6, 22, FLOOR, MT.WoodPlanks) B("HallL", -3.4, -3, 0, 9, 14.6, 22, CREAM) B("HallR", 2, 2.4, 0, 9, 14.6, 22, CREAM) B("HallB", -3, 2, 0, 9, 22, 22.4, CREAM) B("HallC", -3.4, 2.4, 9, 9.4, 14.6, 22.4, CREAM) B("HallD", -1.7, .7, 0, 7, 21.8, 22, C(150, 92, 58), MT.Wood)
 -- stairs, straight up away from the kitchen, a window on the landing behind whoever comes down

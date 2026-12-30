@@ -2,13 +2,13 @@
 
 ## The four lines
 1. **New look by 5 seconds:** yellow kitchen (s1), then the red bank (s3, at 2.2 s).
-2. **It leaves a mark:** the hidden pie is whole in s17, has one wedge gone in s22, and is the same pie with the same single gap in s33 and s35. The boy has dark rings under his eyes from s31 on.
-3. **Person and threat in one shot, then a big reaction:** Dad's black shape over the collar (s29), Dad passing behind the boy as his face changes (s31), and the last picture: the boy's terrified face behind Dad's fork (s35).
+2. **It leaves a mark:** the hidden pie is whole in s17, has one wedge gone in s22, and is the same pie with the same single gap in s33 and s34. The boy has dark rings under his eyes from s31 on.
+3. **Person and threat in one shot, then a big reaction:** Dad's black shape over the collar (s29), Dad passing behind the boy as his face changes (s31), and the last picture: Dad, delighted, fork up over the same pie (s34; zaiyh ended it at "Ooh, pie", 2026-12-29).
 4. **The past is acted out:** the bank (s3, s5), the duck (s14), Biscuit (s19-s21), the road (s23-s29b).
 
 **zaiyh's opening, word for word:** "I want to see him biting the pie and showing a quick flashback of robbing a bank." s1-s3.
 **The hit is never shown.** A shape, a jolt, black, a collar. No dog is seen hurt.
-**No mouth moves on narration.** Dad's mouth moves on his own lines (s32, s34, s35).
+**No mouth moves on narration.** Dad's mouth moves on his own lines (s32, s34).
 
 ## Clues
 | planted | what you think then | paid |
@@ -59,6 +59,5 @@ Sizes: W wide, F full, M waist, I insert, C close. Lens = [place heading], then 
 | s30 | This morning, Dad came down whistling. | 2.52 | W | [KITCHEN 180] 3.4, past the boy's small shoulder | Dad, boy | Dad skipping down the stairs into the sun | the same skip Mr. Finch left with (s11); the watch flashes on the post | dust in the sunbeam | far too bright yellow | whistle | R22 |  |
 | s31 | He hadn't whistled since spring. | 1.77 | C | [KITCHEN 215] 4.7, front, him at the left third, whole head in frame, slow push | Boy | the boy's face going from tired to frightened | dark rings under his eyes; eyes lift, brows go up as Dad passes behind | Dad crossing behind on the clear right side, darker | bright behind, his face in shade | whistle | R19 |  |
 | s32 | "Any sign of Biscuit?" he said. | 2.09 | M | [KITCHEN 270] 3.4, 3/4 | Dad | Dad's hopeful face over a full dog bowl | bowl of food held low beside the dog door; he turns to us and smiles; mouth moves on "Any sign of Biscuit?" only; watch on, below his chin | dog door swinging | bright | kibble rattle | R27 |  |
-| s33 | Then he saw the plate. | 0.78 | I | [KITCHEN 0] 5.4, looking down over the pie | pie, Dad behind | the same pie with its one wedge gone, Dad's eyes landing on it | Dad stands over the table, bowl still in his arms; his eyes drop to the gap | gap at the side of the plate, same world angle in s33, s34 and s35 | bright, red gap | whistle stops | R28 |  |
+| s33 | Then he saw the plate. | 0.78 | I | [KITCHEN 0] 5.4, looking down over the pie | pie, Dad behind | the same pie with its one wedge gone, Dad's eyes landing on it | Dad stands over the table, bowl still in his arms; his eyes drop to the gap | gap at the side of the plate, same world angle in s33 and s34 | bright, red gap | whistle stops | R28 |  |
 | s34 | "Ooh, pie," | 1.83 | M | [KITCHEN 310] 3.6, 3/4 | Dad | Dad delighted | already seated, lifts his fork and leans in; the plate does not turn; mouth moves on his words | fork glint | bright | chair | R27 |  |
-| s35 | said Dad. "Can I have a bite?" | 1.84 | M | [KITCHEN 186] 6.4, over Dad's shoulder, the edge of his head and his sleeve dark at the right, long lens, slow push; fork and gap above the caption line | Boy, Dad | the boy's terrified face, dark rings under his eyes, his arm end on the rim, clear above the big fork on Dad's arm end (up from the bottom) and the pie with one wedge gone | "said Dad": his whole arm drags the plate an inch; "Can I have": the fork follows; "bite": it stops; cut | red smoke already rising | bright, red on his chin | silence | R28, R09 | HARD |
