@@ -13,3 +13,5 @@ Rejected, do not use for the look: `kitchen.luau`, `places.luau`, `cast.luau`, `
 **Notes from zaiyh that apply to every scene:** the camera moves slowly all the time, never parked, never only a zoom (2026-12-29, `lab/reports/gneef-camera.md`); leave some holes for the comments, but only ones that do not hurt the story (2026-12-29).
 **Unchecked:** the final wording has had no cold read of its own (two earlier versions did: 8.5 and 8 out of 10).
 **Hours used / budget:** 0 / about 4
+
+**2026-12-29, draft 2 at STOP 3:** `renders/pie/Pie draft 2 (phone copy).mp4`, all checks PASS, waiting for zaiyh. s26 fixed: the car model lies on its side axis, so turn it in the world (`CF * yaw * H.Rotation`), never after its own rotation; brake lights sit on its back, not inside it.
