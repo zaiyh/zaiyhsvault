@@ -10,6 +10,7 @@ box = s.luau('local r={} for _,n in {"stool","raffle_mug"} do local m=game.Serve
 q = [float(x) for x in box.split()]; print("stool x y z mid, mug x y z mid:", q)
 acts = (H / "acts.luau").read_text(encoding="utf8"); t = src("Middle"); i = t.rindex("\nfunction O.build(")
 size = f"O.stool = {{ r = {q[2] / 2:.3f}, h = {q[3] + q[1] / 2:.3f}, my = {q[5] / 2 - q[7]:.3f} }}\n"      # taken from the models, so nothing floats
+SWAP = (H / "tryhair.py").read_text(encoding="utf8").split("SWAP = '''")[1].split("'''")[0]; print("hair:", s.luau(SWAP + 'local S=game.ServerStorage local m=S:FindFirstChild("ActBoy") if m then m:Destroy() end m=S.Outfits.Boy:Clone() m.Name="ActBoy" m.Parent=S local _,n=swap(m,98588731108499) return n'))
 for n in ("Faces", "Rig", "World"): put(n, src(n))
 put("ActMoves", (V / "library/actions/Moves.lua").read_text(encoding="utf8")); put("ActShots", t[:i] + "\n" + size + acts + t[i:])
 want = (H / "Shots.tpl").read_text(encoding="utf8") % hashlib.sha1((acts + t).encode()).hexdigest()[:12]; F = OUT / "Shots.lua"; OUT.mkdir(parents=True, exist_ok=True)

@@ -26,6 +26,7 @@ description: Designs and builds environments, towns, rooms and hero props in Rob
 7. Beyond the frame: the next room, the street going on, land, water, a skyline.
 8. Dress in three passes: what the place needs to work; three pieces of evidence of its owner; one secret for close shots (R41: an insult scrubbed out).
 9. Quiet the rest: anything bright or saturated away from the target is toned down or moved.
+   Behind a head: one plain wall, or one shape repeated evenly, plus one calm band (hedge, lit wall). No window, flower or fence touching the face. Ground light and plain. (Trying this since 2026-12-30: zaiyh said his backgrounds are cleaner with less texture. Example `square()` in `library/actions/acting-test/acts.luau`.)
 10. Life: smoke, a lit window with a figure, an animal, a half-finished job. Three per wide view.
 11. Hero prop: silhouette part (handle, spout, rim), second material, stepped or bevelled ends, one readable detail. Close still at shot distance.
 12. Raycast floor, ceiling and each wall. Seat every prop on the hit. Run `zfight_fix.py` on **this set's** folder.

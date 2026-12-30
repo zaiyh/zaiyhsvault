@@ -25,3 +25,19 @@ The body goes into each hit on the glass and the glass cracks. The stool falls b
 
 ## Not right yet in ours
 The recorder's check flagged feet off the ground by up to 0.42 studs in 9 walk frames, 5 run frames and 2 of Dad's jog in the pain shot, and Dad is above the chair for the first 2 flagged frames of sitting down.
+
+## Second round, same day
+zaiyh: his wides and backgrounds are what make the clips better. All six restaged.
+
+| Moment | Movement, his / ours | Brightness, his / ours | Near black %, his / ours |
+|---|---|---|---|
+| Walk | 19.0 / 9.2 | 123 / 149 | 13 / 5 |
+| Run | 15.0 / 8.7 | 145 / 170 | 4 / 2 |
+| Bang on glass | 4.2 / 4.8 | 74 / 100 | 7 / 5 |
+| Shaking | 8.1 / 6.9 | 73 / 88 | 27 / 17 |
+| Pain | 7.9 / 11.4 | 106 / 89 | 18 / 8 |
+| Breaks down | 14.6 / 10.7 | 115 / 90 | 0 / 8 |
+
+Changed: new hair (98588731108499) that leaves both eyes clear, on the practice boy only; lens further back; a pale square with one hedge and one repeated building; a plain wall for the run; a lit wall or window behind people indoors; a longer stride; a sweat drop; the lens follows Dad as he sits.
+Still short of his: less movement in walk, run and breakdown; nothing big near the lens (his mug, his telescope); pain hands still point a little down; the boy covers part of Dad in the walk.
+Feet: qa_check flagged 34 walk and 5 run samples, up to 0.54 studs. It measures the middle of the sole (`legGap` in `QA.lua`), which lifts when a stiff leg swings. acts.luau measures the lowest shoe corner at 0 in the walk and up to 0.1 in the run, and full-size crops show the shoe edge on the ground, so these are not floating feet. qa_check was not changed.

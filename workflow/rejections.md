@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-30, acting test beside Old Souls (practice clip, six moments)
+**zaiyh:** "he just does his wides better. And that's a big part of why his clips are better ... his backgrounds are a lot cleaner, and some of them are even lower texture than mine, but the way they come together and the way everything's placed is just makes it a lot better."
+**Wrong:** ours were framed tighter (person 49-75% of the height, his 36-52%), stood on dark ground (128-140, his 195-212 outdoors), had busy things right behind the head (windows, flowers, fence), and 54-71% of the area behind them indoors was near black (his 2-28%).
+**Cause:** 1 knowledge missing. We compared sets by detail and never measured what is behind the person. More detail was treated as better.
+**Change:** `set-building` step 9: what may stand behind a head (one plain or evenly repeated backdrop, one calm band, light ground). Lens moved back in these shots.
+**Tested:** all six restaged and recorded again. Near black in the whole picture is now 2-17% (his 0-27%). Sent 2026-12-30, waiting for his word.
+
 ## 2026-12-30, Never Eat A Pie, the finished video (approved; feedback for the next one)
 **zaiyh:** "the wides came too late, didn't have enough to show off the world. Full body shots weren't enough. Close-ups were too much ... The camera pullbacks were not enough." "I got to have great close-ups and great wides". Liked: pace, voice speed, story. Animation: "decent ... not as good as his".
 **Wrong:** first wide at 12 s, 14% full bodies, about 29% close-ups by eye, no pull-back planned.
