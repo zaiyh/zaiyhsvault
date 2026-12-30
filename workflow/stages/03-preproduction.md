@@ -22,6 +22,7 @@ Skills: `camera`, `animation`, `physical-contact`. Mistakes: M06, M07, M26.
 4. Check the paper once myself, the four lines first: each named shot must really show it. Fix, then stop.
    **Then `scripts/plan_count.py <shots.md> <words.json>` must say PASS** before any set is built: first wide by shot 3, wides and full bodies 20% each or more, close-ups 15% or less.
    A wide shows the place with depth (something near, the person doing something, a far end worth looking at). A car or a door alone does not show the world. Pull back on reveals.
+   The story may need a rule broken: write `BREAK <key>: <reason with the shot codes>` in `shots.md` (two at most) and tell zaiyh with the storyboard. Never bend a good story to fit a number.
 5. **Do not stop for zaiyh here.** Write in `plan_yes`: "own check, not seen by zaiyh", the date and what was looked at. Never write it as if he had seen the plan.
 6. Voice: locked voice and settings, delivery tags, ~205 wpm, slower reveal. `voice_check.py`, then `listen.py` after any edit.
 7. **Timed reel:** plan drawings or grey boxes under the real voice. Watch the order of images. Fix pace here, while it costs nothing.

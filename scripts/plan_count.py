@@ -20,6 +20,21 @@ def world(z):
     return bad
 
 
+KEYS = {"first wide": "first-wide", "wides": "wides", "full bodies": "full", "close-ups": "close", "three close": "close-row", "shots in a row without": "gap"}
+
+
+def judge(z, md):
+    """Rules can be broken when the story needs it (zaiyh 2026-12-30: "sometimes they can be broken if needed"). In shots.md, one line per broken rule:
+    BREAK <key>: <what the story gains, naming the shots>      keys: first-wide wides full close close-row gap
+    At most two a video, a real reason each (8 words or more, with a shot code). Every one is shown to zaiyh with the storyboard. Returns the faults that still stop."""
+    why = {k: r.strip() for k, r in re.findall(r"^BREAK ([\w-]+):(.*)$", md, re.M)}; left, used = [], []
+    for f in world(z):
+        key = next(v for k, v in KEYS.items() if k in f); r = why.get(key, "")
+        if len(r.split()) >= 8 and re.search(r"\bs\d+", r) and len(used) < 2: used.append(key); print(f"  BROKEN ON PURPOSE, tell zaiyh with the storyboard: {f}. Why: {r}")
+        else: left.append(f); print(f"  WORLD: {f}   (fix it, or BREAK {key}: <reason>)")
+    return left
+
+
 if __name__ == "__main__":
     plan, wj = sys.argv[1:3]; write = "--write" in sys.argv
     J = json.load(open(wj, encoding="utf-8")); W = J["words"]
@@ -53,4 +68,4 @@ if __name__ == "__main__":
     print("over 3 s:", over3 or "none"); print("no-face inserts over 1 s:", long_i or "none"); print("same setup 3 in a row:", rep or "none")
     pulls = [lines[i].split("|")[1].strip() for i in rows if re.search(r"\bpull", lines[i], re.I)]; place = [re.sub(r"^\[|[\s\]].*", "", x[1]) for x in sets]; top = max(set(place), key=place.count)
     print(f"pull-backs {len(pulls)} of {n} (aim for 1 in 10 or more, on reveals); busiest place {top}: {place.count(top)} of {n} shots (aim for a third or less, unless the story lives there)")
-    faults = world(sizes); [print("  WORLD: " + f) for f in faults]; print("RESULT", "FAIL" if faults else "PASS"); sys.exit(1 if faults else 0)
+    faults = judge(sizes, "\n".join(lines)); print("RESULT", "FAIL" if faults else "PASS"); sys.exit(1 if faults else 0)
