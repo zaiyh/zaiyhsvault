@@ -116,6 +116,8 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 **Camera and plan**
 - A plan table he approves, with cookbook recipes. S5:21
 - Real wides; paper size is binding. S5:83
+- Great close-ups AND great wides (zaiyh 2026-12-30, after Pie: "limited to close-ups, which close-ups can only get you so far"). Close to Old Souls' balance, never his exact numbers, and
+  it may lean either way for the story. `plan_count.py` and `shot_mix.py` hold the bands. Keep from Pie: the pace, the voice speed, our own animation style; animation still has to pass his.
 - Close-ups on the speaker in dialogue; never cut between the same two angles. L:914, 1411
 - Not a slideshow; no shot under 0.6 s except his sound-word hits. S5:34; N(back-row):46
 - Camera close to Old Souls' numbers. S5:65. More movement from people and world. S5:93

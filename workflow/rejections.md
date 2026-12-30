@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-30, Never Eat A Pie, the finished video (approved; feedback for the next one)
+**zaiyh:** "the wides came too late, didn't have enough to show off the world. Full body shots weren't enough. Close-ups were too much ... The camera pullbacks were not enough." "I got to have great close-ups and great wides". Liked: pace, voice speed, story. Animation: "decent ... not as good as his".
+**Wrong:** first wide at 12 s, 14% full bodies, about 29% close-ups by eye, no pull-back planned.
+**Cause:** 6 wrong check, twice. `plan_count.py` printed the plan's mix (C 20, F 14) and never failed it; `shot_mix.py` called a face a close-up only when a body would be 1.9 frames tall, so it read 3% close-ups and passed. Neither asked when the first wide comes. My Dad Is The Monster had the same fault (first wide at shot 17).
+**Change:** both scripts share one test, `world()` in `scripts/plan_count.py`, and FAIL; a close-up now starts at 1.0. Stage 3 needs the PASS before sets are built.
+**Tested:** 2026-12-30 on the paper plans: Pie FAIL (4 faults), Monster FAIL (3), Three Words PASS. The camera test on Pie's 12 measured shots now reads four close-ups where it read one. Not yet used on a new video.
+
 ## 2026-12-30, My Dad Has Three Words Left, draft (whole video)
 **zaiyh:** "It looks and sounds great. There's just one thing. In the hospital bed scene, the blankets aren't the same as the bed. Can you fix that? And that's it."
 **Wrong:** the quilt, sheet and pillow do not line up with the bed: they hang off one side and leave the mattress bare at the foot (s29, s30, s33).
