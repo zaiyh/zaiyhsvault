@@ -62,3 +62,7 @@
 - The recorder repeats a frame now and then (6 in 511): compare neighbours at once and retake 6-frame pieces.
 - Grade by place: school .16/.81, birthday and hospital .17/.80, lake .125/.855, so the blacks match and Dad's coat still reads.
 - **Before a draft is sent** the hook also wants `approved_check` and `sound_match`. A phone copy keeps the render's sound (`-c:a copy`): ffmpeg's own aac added glitches. Mix with `--tail` = the frames after the last word / 30, or the sound stops before the picture. `snap_captions.py` after `make_captions.py`: captions started one frame before 18 cuts.
+
+## Hospital bed and one bad frame (2026-12-30)
+- The store bed's mesh is turned 41 degrees inside itself and its mattress sat .6 under the bedding. `hospital_ref.luau` now stands it straight and raises the mattress. Check a store model's real yaw and top with rays from above before laying anything on it.
+- `glitch_scan.py <graded> cuts.txt` found frame 1523 (s41) without its warm lights for one frame; video_check and the frozen test both missed it. Run it on every full recording.
