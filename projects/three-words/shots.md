@@ -16,7 +16,7 @@ W wide, F full, M waist, I insert, C close. Every lens creeps and arcs, a new di
 | shot | words | s | size | set | must be seen | who does what (notice, act, react) | also moving | light and colour | sound | hard? |
 |---|---|---|---|---|---|---|---|---|---|---|
 | s1 | My dad has | 0.97 | I | STREET | a huge glowing gold 3 on a raised wrist | frame 0 rolled 12 degrees, level by frame 6; Dad's arm up beside his face, his closed mouth soft behind | snow, breath | dark blue, gold on his beard | soft wind | HARD number |
-| s2 | three words left. | 1.15 | M | STREET | Dad's sad eyes and shut mouth | he pulls his sleeve half down over it, looks away | snow, people passing behind | blue, gold under his chin | cloth | |
+| s2 | three words left. | 1.15 | M | STREET | Dad's sad eyes and shut mouth | starts to answer someone, catches himself, claps a hand over his own mouth | snow, people passing behind | blue, gold under his chin | cloth | |
 | s3 | After that, he can never | 1.24 | W | STREET | one silent man in a street full of chattering people | everyone chats with gold numbers flickering; Dad stands still in the middle | 8 people walking and talking, snow | dusk blue, gold dots | crowd murmur | crowd |
 | s4 | speak again. | 0.83 | F | STREET | an old man with a grey dead 0 trying to speak, nothing coming out | opens his mouth to a shopkeeper, gives up, points at the bread | breath from the shopkeeper only | shop window warm | murmur drops out | |
 | s5 | Everyone's born with a number | 1.15 | M | STREET | a newborn in a pram with a wrist number far too long for its arm | baby waves the arm, mother leans in | pram toy, snow | gold lights the blanket | tiny gurgle | |

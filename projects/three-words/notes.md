@@ -28,3 +28,15 @@
 - `studio/hospital_ref.luau`: bed 5138086032, monitor 5542454341, books 7719165640, armchair 15949595371. The quilt is an EditableMesh built in the set file, vertices relative to a fixed point; the part's CFrame is that point, not the middle of the box.
 - Material Fabric reads as rough metal on hand-made parts. SmoothPlastic instead.
 - Seven outfits added for townspeople (outfits.txt). Photos take 2-9 s each when Pie's Studio is also working: three angles a run.
+
+## 2026-12-29 School, and making the first clip
+- `studio/school_ref.luau`: canteen at x 0, gate at x 120. Lenses: canteen `-3.1,4.9,2.6>.35,3.35,-2.1@52r-4`, note `-.8,4,.2>.62,3.3,-1.2@54r5`, gate `118.2,2.6,6.4>120.6,4.6,-9@60r-3`.
+- `take.py <name> s3:0.6 ...` photographs acted moments, 4-8 a run. `sync.py <script>` pushes the modules and runs a vault check in this Studio. `frame_checks.sh <frames>` runs look, video and camera checks together.
+- After a set is rebuilt, run `unflicker.py SET`: store houses carried 395 flickering pairs.
+- `frame.py` puts the stored sets in ServerStorage.Hidden; World.luau now looks there too and puts leftover REF_ sets away.
+- First photo of a new set can be black (still loading): run again with `KEEP=1`.
+- Grade: black point .195, power .78; frames 0-100 softer (.13, .84) because Dad's coat went solid black. It takes about 0.25 s a frame on the loaded PC.
+- A hand prop is judged from the shot's own lens: the milk bottle tipped at the camera read as a white peg. Tip it across the picture, with a coloured label, below the chin.
+- A jump inside a shot (Alfie's three ages) is a cut: give each age its own line in `cuts.txt`, or video_check calls it a pop.
+- An arc round people who stand close to a wall hardly shows (1.5% a second for 24 degrees). A climb of lens and target together does (10%).
+- The baby in the pram fails the recorder's feet test (2.7 studs up) on every frame of s5: it sits in the pram, so this is expected.

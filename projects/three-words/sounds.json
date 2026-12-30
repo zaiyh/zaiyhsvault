@@ -1,0 +1,70 @@
+[
+{
+"type": "wind_soft",
+"t": 0,
+"gain": -4,
+"dur": 8.46
+},
+{
+"type": "town_crowd",
+"t": 2.13,
+"gain": -3,
+"len": 1.24,
+"fade": 0.12
+},
+{
+"type": "baby_giggle",
+"t": 4.35,
+"gain": 0,
+"len": 0.8,
+"fade": 0.2
+},
+{
+"type": "town_crowd",
+"t": 5.33,
+"gain": -4,
+"from": 2.0,
+"len": 1.9,
+"fade": 0.3
+},
+{
+"type": "click",
+"t": 7.85,
+"gain": 10
+},
+{
+"type": "pan_sizzle",
+"t": 8.47,
+"gain": -8,
+"len": 1.1,
+"fade": 0.2
+},
+{
+"type": "clock_soft",
+"t": 9.57,
+"gain": 0,
+"len": 1.16,
+"fade": 0.1
+},
+{
+"type": "marker_write",
+"t": 10.76,
+"gain": -2,
+"len": 0.4,
+"fade": 0.1
+},
+{
+"type": "marker_write",
+"t": 11.36,
+"gain": -2,
+"len": 0.4,
+"fade": 0.1
+},
+{
+"type": "marker_write",
+"t": 11.96,
+"gain": -2,
+"len": 0.4,
+"fade": 0.1
+}
+]
