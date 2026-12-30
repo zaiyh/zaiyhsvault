@@ -18,6 +18,6 @@ wait there and watch for the train. The clock hangs over the door, because every
 | 3 Bang | the waiting room door, engine lamp outside | the CLOSED sign on that door: he is hitting what it hangs on. Swings on hit one and two, drops on three. The lamp outside grows |
 | 4 Shake | waiting room wall: clock in the middle, lamps in a row | the lamps go out one by one toward him: the train is taking the light. He holds the ticket |
 | 5 Pain | the open carriage door | the ticket burns on his chest, and the door flares at the same moment: the train is pulling him |
-| 6 Break | empty track, red tail lamp going away | the suitcase from shot 1 stands by the bench with no owner. The tail lamp shrinks and is gone as Dad's face goes into his hands |
+| 6 Break | the lit station window over a bench | the suitcase from shot 1 has the seat beside him and tips over as he breaks. The leaving train is shown by its light: window light slides over him and the wall, then the red tail lamp, then nothing |
 
 **Left out on purpose:** duck, barrels, birthday cake, floor lamp, party hat, bus stop. Each did something, none belonged.
