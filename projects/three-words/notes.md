@@ -45,3 +45,10 @@
 - Store houses stand at .95-1.0 of their own size: door 6.3, roof 43-45, against Dad's 5. The end house is at z -51 so it fills the frame over the crowd in s3; at -67 it looked no bigger than before, although it was. Judge size on the picture, not only in studs.
 - The recorder once froze a whole shot (s8: "nothing moves"). Compare neighbouring frames after every recording; `out/three-words/big2.sh` did it.
 - The school (`school_ref.luau`) still stands at .5 of its own size behind the gate: measure it against Dad before s-shots there are recorded.
+
+## Shots 12-41 staged (2026-12-29)
+- **Seats and beds:** the overlap check reads a mesh's collision shape. Set chairs, tables and beds to `PreciseConvexDecomposition` first (a UnionOperation too), or every seated body is a false hit. Then the real faults show: Mum stood inside the counter, Dad's knees in the bed frame, chairs with their backs to the table, thighs sunk in the bench.
+- An R6 thigh is as thick as the gap between bench and table. Seated people get slimmer legs (`slim`, `seat`): never seen, no poke through the table top.
+- A child under a quilt: the quilt is cloned into the shot's props, like the pram in s5.
+- `shot_mix` first measured 12 of 30 shots closer than planned. Wides need the lens far back AND a wide lens (60-77): the rooms only read as rooms after that.
+- The jetty ran diagonally out of frame until it was turned to point at the lens; a fir grew out of the cabin roof (measured by raycast, then removed).

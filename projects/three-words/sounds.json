@@ -66,5 +66,155 @@
 "gain": -2,
 "len": 0.4,
 "fade": 0.1
+},
+{
+"type": "classroom_chatter",
+"t": 12.57,
+"gain": -12,
+"len": 2.4,
+"fade": 0.2
+},
+{
+"type": "wind_soft",
+"t": 15.03,
+"gain": -6,
+"dur": 1.68
+},
+{
+"type": "town_crowd",
+"t": 15.03,
+"gain": -5,
+"from": 5.0,
+"len": 1.68,
+"fade": 0.1
+},
+{
+"type": "chair_scrape",
+"t": 17.75,
+"gain": -1,
+"len": 0.5,
+"fade": 0.1
+},
+{
+"type": "thud_pile",
+"t": 18.09,
+"gain": -9
+},
+{
+"type": "clock_soft",
+"t": 21.07,
+"gain": -1,
+"len": 2.1,
+"fade": 0.15
+},
+{
+"type": "candles_blow",
+"t": 23.45,
+"gain": -9,
+"len": 0.9,
+"fade": 0.3
+},
+{
+"type": "door_creak",
+"t": 24.5,
+"gain": -5,
+"len": 0.45,
+"fade": 0.12
+},
+{
+"type": "wind_soft",
+"t": 24.9,
+"gain": -1,
+"dur": 7.8
+},
+{
+"type": "footsteps_stairs",
+"t": 26.87,
+"gain": -4,
+"len": 0.95,
+"fade": 0.06
+},
+{
+"type": "room_tone",
+"t": 32.7,
+"gain": -8,
+"dur": 9.07
+},
+{
+"type": "page_turn",
+"t": 33.75,
+"gain": -2
+},
+{
+"type": "page_turn",
+"t": 34.65,
+"gain": -3
+},
+{
+"type": "page_turn",
+"t": 38.35,
+"gain": -3
+},
+{
+"type": "page_turn",
+"t": 39.15,
+"gain": -4
+},
+{
+"type": "wind_soft",
+"t": 41.77,
+"gain": -1,
+"dur": 9.86
+},
+{
+"type": "crystal_crack",
+"t": 43.24,
+"gain": 3,
+"len": 0.7,
+"fade": 0.3
+},
+{
+"type": "crystal_crack",
+"t": 44.4,
+"gain": -3,
+"len": 0.9,
+"fade": 0.3
+},
+{
+"type": "water_splash",
+"t": 44.7,
+"gain": -5,
+"len": 1.0,
+"fade": 0.4
+},
+{
+"type": "step_1",
+"t": 46.75,
+"gain": 0
+},
+{
+"type": "step_3",
+"t": 46.95,
+"gain": 0
+},
+{
+"type": "thud_pile",
+"t": 47.47,
+"gain": -2
+},
+{
+"type": "click",
+"t": 50.24,
+"gain": 6
+},
+{
+"type": "click",
+"t": 50.64,
+"gain": 6
+},
+{
+"type": "click",
+"t": 51.08,
+"gain": 9
 }
 ]

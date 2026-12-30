@@ -30,7 +30,10 @@ local full = cheeks(0, function(g) arc(g, c, c + .02 * U, .12 * U, .025 * U, .03
 local MASK = RGB(26, 22, 28) local function mask(k) return function(g, s) fr(g, c - s * .1 * U, c + .005 * U, .52 * U, .31 * U, MASK, 0, .09 * U) fr(g, c, c, .2 * U, .235 * U, WHITE, 0, .1 * U, 2) fr(g, c, c + .005 * U, k * U, k * 1.25 * U, D, 0, k * U / 2, 3) end end
 -- three words: a full cry-out (Dad's last words, Mum's scream), brows up in fear, teeth, a deep mouth; cry = the same at half size for the frames between
 local function cryout(w, h) return function(g) fr(g, c, c + .07 * U, w * U, h * U, D, 0, w * U * .46) fr(g, c, c + (.07 + h * .2) * U, w * .7 * U, h * .42 * U, RED, 0, w * .3 * U, 2) fr(g, c, c + (.07 - h * .36) * U, w * .56 * U, h * .13 * U, WHITE, 0, .02 * U, 3) end end
+-- tears: four fat blue beads running down from the outer half of each eye
+local function wet(eye) return function(g, s) eye(g, s) for i, q in { { -.035, .12, .055 }, { -.055, .18, .066 }, { -.06, .245, .058 }, { -.052, .31, .046 } } do fr(g, c + s * q[1] * U, c + q[2] * U, q[3] * U, q[3] * 1.2 * U, RGB(96, 176, 240), 0, q[3] * U / 2, 4) fr(g, c + (s * q[1] - .008) * U, c + (q[2] - .01) * U, q[3] * .34 * U, q[3] * .4 * U, WHITE, 0, q[3] * U / 5, 5) end end end
 F.SETS = {
+	weepyell = { wet(brow(BIG, .16, .045)), cryout(.32, .3) }, weepcry = { wet(brow(OPEN, .15, .045)), cryout(.24, .2) }, weep = { wet(brow(oval(.125, .14), .13, .04)), curve(.24, -.08) }, weeptalk = { wet(brow(OPEN, .13, .04)), oh(.18, .13) },
 	yell = { brow(BIG, .16, .045), cryout(.32, .3) }, cry = { brow(OPEN, .15, .045), cryout(.24, .2) },
 	robber = { mask(.08), oh(.15, .13) }, robber2 = { mask(.08), wavy }, chew1 = { OPEN, function(g) full(g) end }, chew2 = { OPEN, cheeks(.022, function(g) arc(g, c, c + .045 * U, .1 * U, .012 * U, .036 * U) end) }, fullblink = { low, full }, relief = { OPEN, curve(.26, .1) }, sag = { brow(half, .13, .035), curve(.2, -.05) },
 	bite = { OPEN, yell(.27, .27) }, full = { OPEN, full }, fullwide = { wide(.085), full }, wide = { wide(.085), oh(.1, .1) }, terror = { brow(ring(wide(.07), .175), .2, .03), wavy }, scared = { brow(ring(OPEN), .13, .04), curve(.2, -.06) }, tired = { ring(half), curve(.16, -.02) },
@@ -55,5 +58,7 @@ function F.stubble(rig) local rnd, r = Random.new(11), .6 local step, H = 12, .4
 		local top = 70 + 95 * math.clamp((math.abs(a) - 18) / 26, 0, 1) - 150 * math.clamp((math.abs(a) - 52) / 30, 0, 1)       -- over the lip, dips on the cheek, climbs to the hair
 		local s = fr(g, 50, (top + 346) / 2, 100, 346 - top, D) s.BackgroundTransparency = .88 local q = Instance.new("UIGradient") q.Rotation = 90 q.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.25, 0), NumberSequenceKeypoint.new(1, 0) }) q.Parent = s
 		for _ = 1, 26 do local k = rnd:NextNumber(3.5, 6) local d = fr(g, rnd:NextNumber(2, 98), rnd:NextNumber(top + 6, 342), k, k * 1.3, D, rnd:NextNumber(-30, 30), 3, 2) d.BackgroundTransparency = rnd:NextNumber(.45, .7) end end end
-function F.set(rig, n) assert(F.SETS[n], "no face called " .. tostring(n)) for _, p in rig:GetChildren() do if p.Name == "FacePlate" then for _, g in p:GetChildren() do if g:IsA("SurfaceGui") then g.Enabled = g.Name == n end end end end rig:SetAttribute("Face", n) end
+function F.set(rig, n) assert(F.SETS[n], "no face called " .. tostring(n)) for _, p in rig:GetChildren() do if p.Name == "FacePlate" then
+		if not p:FindFirstChild(n) then local g = p:FindFirstChildOfClass("SurfaceGui"):Clone() g:ClearAllChildren() g.Name = n g.Enabled = false g.Parent = p local x = rig.Head.CFrame:PointToObjectSpace(p.Position).X if math.abs(x) < .04 then F.SETS[n][2](g) else F.SETS[n][1](g, x > 0 and 1 or -1) end end   -- a face added after the outfits were saved
+		 for _, g in p:GetChildren() do if g:IsA("SurfaceGui") then g.Enabled = g.Name == n end end end end rig:SetAttribute("Face", n) end
 return F

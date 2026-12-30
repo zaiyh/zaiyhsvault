@@ -16,7 +16,20 @@ dump("captions.json", caps); dump("blender_final.json", {"frames": "blender/thre
 S = [("wind_soft", 0, -4, {"dur": 8.46}, "s1-s8: the snowy street"), ("town_crowd", 2.13, -3, {"len": 1.24, "fade": .12}, "s3: chatter, cut dead when the old lady cannot speak"),
      ("baby_giggle", 4.35, 0, {"len": .8, "fade": .2}, "s5: the baby"), ("town_crowd", 5.33, -4, {"from": 2.0, "len": 1.9, "fade": .3}, "s6-s7: the street and the seller's crowd"), ("click", 7.85, 10, {}, "s8: the last digit drops"),
      ("pan_sizzle", 8.47, -8, {"len": 1.1, "fade": .2}, "s9: the pot"), ("clock_soft", 9.57, 0, {"len": 1.16, "fade": .1}, "s10: the silent table"),
-     ("marker_write", 10.76, -2, {"len": .4, "fade": .1}, "s11: pencil mark one"), ("marker_write", 11.36, -2, {"len": .4, "fade": .1}, "s11: pencil mark two"), ("marker_write", 11.96, -2, {"len": .4, "fade": .1}, "s11: pencil mark three")]
+     ("marker_write", 10.76, -2, {"len": .4, "fade": .1}, "s11: pencil mark one"), ("marker_write", 11.36, -2, {"len": .4, "fade": .1}, "s11: pencil mark two"), ("marker_write", 11.96, -2, {"len": .4, "fade": .1}, "s11: pencil mark three"),
+     # s12-s15: the note and the school gate
+     ("classroom_chatter", 12.57, -12, {"len": 2.4, "fade": .2}, "s12-s13: the school canteen, far off"), ("wind_soft", 15.03, -6, {"dur": 1.68}, "s14-s15: the school gate"), ("town_crowd", 15.03, -5, {"from": 5.0, "len": 1.68, "fade": .1}, "s14-s15: the other parents calling"),
+     # s16-s23: the birthday. The room is quiet, so the chair is the loudest thing in it
+     ("chair_scrape", 17.75, -1, {"len": .5, "fade": .1}, "s17: he stands up"), ("thud_pile", 18.09, -9, {}, "s17: the chair goes over"), ("clock_soft", 21.07, -1, {"len": 2.1, "fade": .15}, "s20-s22: nobody speaks"),
+     ("candles_blow", 23.45, -9, {"len": .9, "fade": .3}, "s22: the candles die"), ("door_creak", 24.5, -5, {"len": .45, "fade": .12}, "s23: the back door"),
+     # s24-s28: the lake
+     ("wind_soft", 24.9, -1, {"dur": 7.8}, "s23-s28: the open lake"), ("footsteps_stairs", 26.87, -4, {"len": .95, "fade": .06}, "s25: two people running down the planks"),
+     # s29-s34: a year beside a bed
+     ("room_tone", 32.7, -8, {"dur": 9.07}, "s29-s34: the hospital room"), ("page_turn", 33.75, -2, {}, "s30: a page"), ("page_turn", 34.65, -3, {}, "s30: a page"), ("page_turn", 38.35, -3, {}, "s33: a page"), ("page_turn", 39.15, -4, {}, "s33: a page"),
+     # s35-s41: the ice
+     ("wind_soft", 41.77, -1, {"dur": 9.86}, "s35-s41: the open lake"), ("crystal_crack", 43.24, 3, {"len": .7, "fade": .3}, "s36: Crack."), ("crystal_crack", 44.4, -3, {"len": .9, "fade": .3}, "s37: the ice splits"), ("water_splash", 44.7, -5, {"len": 1.0, "fade": .4}, "s37: water comes through"),
+     ("step_1", 46.75, 0, {}, "s39: one step"), ("step_3", 46.95, 0, {}, "s39: two steps"), ("thud_pile", 47.47, -2, {}, "s39: he lands flat"),
+     ("click", 50.24, 6, {}, "s41: 3 to 2"), ("click", 50.64, 6, {}, "s41: 2 to 1"), ("click", 51.08, 9, {}, "s41: 1 to 0")]
 S = [x for x in S if x[1] * FPS < N]; dump("sounds.json", [{"type": a, "t": t, "gain": g, **k} for a, t, g, k, _ in S])
 C = json.load(open(os.path.join(HERE, "../../sfx/credits.json"), encoding="utf-8-sig")); C = C if isinstance(C, dict) else {c.get("name", c.get("file", "")).replace(".wav", ""): c for c in C}
 def lic(n): c = C.get(n) or C.get(n + ".wav") or {}; c = c if isinstance(c, dict) else {"license": str(c)}; return c.get("license") or c.get("licence") or "NOT RECORDED", c.get("url") or c.get("source") or c.get("page") or "-"

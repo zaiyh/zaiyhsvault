@@ -3,7 +3,7 @@
   "plan_yes": "own check 2026-12-29, not seen by zaiyh: all 41 rows and the four lines on paper, plan_count (median 1.16 s, longest 2.25 s, W29 F27 M27 I12 C5). No timed reel yet.",
   "voice_yes": "zaiyh 2026-12-29: \"I like it.\" (answering: does the voice sound right, especially the birthday shout and Dad's last line; sent as Three Words voice and song.m4a). voice_check PASS 2026-12-29 (speech ends 51.30 s, 206 wpm, median pause 0.30 s, 0 clipped); listen.py: every script word found; zaiyh handed voice over 2026-12-14.",
   "look_stills": "Three Words sets.jpg (street, kitchen, hospital, canteen, gate, lake), Three Words cast.jpg (Dad, Mum, Alfie, six townspeople)",
-  "v1_yes": "",
+  "v1_yes": "zaiyh 2026-12-29: \"Yeah, go ahead with the other 30 shots\" (answering: is this a yes to the first clip, the places and the cast; sent as Three Words first clip 2 phone.mp4, after the houses were made real size)",
   "storyboard_sent": "",
   "v2_yes": "",
   "v3_yes": "",
@@ -14,6 +14,8 @@
     "Three Words first clip beside Old Souls.mp4": "2026-12-29, the same clip left, the opening 12.6 s of Old Souls right, our sound only. Looked at as five pairs of pictures.",
     "Three Words sets.jpg": "2026-12-29, six stills, looked at whole. Street and kitchen are frames of the final recording. Hospital, canteen, gate, lake are look stills with no finish and no motion yet. Seen: hospital lamp and glow very yellow; canteen dim; ice slabs plain.",
     "Three Words cast.jpg": "2026-12-29, nine people in a row in plain light, looked at whole: hair complete from the front, everyone told apart.",
-    "Three Words first clip phone.mp4": "2026-12-29, a compressed copy of Three Words first clip.mp4 for the phone. Six pictures of this copy looked at: same as the full one."
+    "Three Words first clip phone.mp4": "2026-12-29, a compressed copy of Three Words first clip.mp4 for the phone. Six pictures of this copy looked at: same as the full one.",
+    "Three Words first clip 2 phone.mp4": "2026-12-29, second version after zaiyh: houses at real size, s1-s8 recorded again, s9-s11 unchanged. Compressed copy. Looked at as 18 pictures of this file and 24 frames of the street, not as playing video. Fresh passes: overlap, tech, shot_mix (part), zfight, video_check, look_check, phone_mix. Seen: roofs above the frame or far over the people in every street shot; weak: less sky than before, street numbers tiny from above, Dad's coat dark. Sound not heard by ear.",
+    "Three Words houses before and after.jpg": "2026-12-29, Hexed's village shop, our street before, our street now, our first shot now. Looked at whole."
   }
 }
