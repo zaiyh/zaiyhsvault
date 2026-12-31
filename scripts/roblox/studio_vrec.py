@@ -61,8 +61,16 @@ local function pose(i)                         -- unrolled: the viewport is port
   return sh
 end
 local guide = game:GetService("RunService").PreRender:Connect(function() pcall(function() for _, x in game.CoreGui.DraggerUI:GetDescendants() do pcall(function() x.Visible = false end) end end) end)   -- the Select tool makes its guide again after every camera jump
-local shot = pose(%d); task.wait(%f); f.CFrame = cam.CFrame * CFrame.new(0, 0, -1); task.wait(0.5)
-f.CFrame = CFrame.new(0, -5000, 0); task.wait(); local c0 = os.clock()
+-- the card must reach the film pure white: colour effects off while it is up (an amber tint made it 218, under the 235
+-- the finder needs), and it hangs right behind the near plane, so no wall close to the lens can stand before it
+local function card(up)
+  for _, x in game.Lighting:GetChildren() do if x:IsA("ColorCorrectionEffect") then
+    if up then x:SetAttribute("CardOff", x.Enabled); x.Enabled = false
+    elseif x:GetAttribute("CardOff") ~= nil then x.Enabled = x:GetAttribute("CardOff"); x:SetAttribute("CardOff", nil) end end end
+  f.CFrame = up and cam.CFrame * CFrame.new(0, 0, cam.NearPlaneZ - 0.12) or CFrame.new(0, -5000, 0)
+end
+local shot = pose(%d); task.wait(%f); card(true); task.wait(0.5)
+card(false); task.wait(); local c0 = os.clock()
 local ts = {}
 for _, i in {%s} do
   local sh = pose(i)
@@ -72,8 +80,8 @@ for _, i in {%s} do
   local s = os.clock(); ts[#ts + 1] = s - c0
   while os.clock() - s < %f do task.wait() end
 end
-f.CFrame = cam.CFrame * CFrame.new(0, 0, -1); task.wait(); local c1 = os.clock() - c0; task.wait(0.5)
-f.CFrame = CFrame.new(0, -5000, 0)
+card(true); task.wait(); local c1 = os.clock() - c0; task.wait(0.5)
+card(false)
 guide:Disconnect()
 return HS:JSONEncode({ ts = ts, c1 = c1, qa = qa })"""
 
