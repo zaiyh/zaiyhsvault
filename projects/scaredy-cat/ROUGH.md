@@ -39,3 +39,10 @@
 26. **An arc round a fixed aim is on the limit** (s68 read 3.7 %, then 2 % on the same camera). Let the aim travel half a stud the same way: 19.6 %.
 27. **The word "pull" on a card is read as a pull-back**, also in "slide L with each pull" (s75): it got a small real one.
 28. **A light behind the cape washes it pink:** .35 at 13 studs, not 1.6 (s70).
+29. **Where:** s85-s106 in `rough4.luau`; s90, s91, s92, s94 in `night.luau`.
+30. **The cape from the front is a thin red edge or nothing.** `flag(cp, t, rig, direction, length, height)` (`rough4.luau`, `night.luau`) streams it sideways with its width upright. Send it away from the other person.
+31. **A mitten is several parts with their own welds.** Throw it as one piece: new weld = arm:Inverse() * group * middle:Inverse() * old weld. Moving each part to one point crushes it into a lump (s103).
+32. **Two people hugging from behind hides both faces.** Side-on, his head turned about 50 to the lens, shows her face, his eyes and her mitten (s93).
+33. **The white ball in the gap (s90):** 7.6 wide at the train's front, behind the two heads, so it rims both faces.
+34. **s102's tag says WREN + ME:** the brother has no name in the script. Not decided by zaiyh.
+35. **Checks start through `sync.py scripts/roblox/record.py ...`**, never `record.py` alone: alone it looks for another Studio and says "not connected", and no check runs.
