@@ -5,7 +5,7 @@ V = Path(__file__).resolve().parents[3]; D = V / "projects/three-knocks/studio";
 import studio_mcp; from push import find
 from scenes import MODS, src, rd, film
 s = find("three-knocks"); os.environ["STUDIO_ID"] = os.environ["REC_STUDIO"] = s.sid; os.environ["REC_POLISH"] = "0"; s.timeout = 600
-stamp = hashlib.sha1("".join(rd(f) for f in [*MODS.values(), "acting.luau", "cast.luau", "setkit.luau", "home_ref.luau", "porch_ref.luau", "rooms_ref.luau", "class_ref.luau", "park_ref.luau", "shop_ref.luau", "photo_ref.luau", "other_ref.luau"]).encode()).hexdigest()[:12]
+stamp = hashlib.sha1("".join(rd(f) for f in [*MODS.values(), "acting.luau", "cast.luau", "setkit.luau", "housekit.luau", "home_ref.luau", "porch_ref.luau", "rooms_ref.luau", "class_ref.luau", "park_ref.luau", "shop_ref.luau", "photo_ref.luau", "other_ref.luau"]).encode()).hexdigest()[:12]
 want = rd("shots_head.lua.txt").replace("@FILM@", film()) % stamp; F = D / "Shots.lua"
 if not F.exists() or F.read_text(encoding="utf8") != want: F.write_text(want, encoding="utf8")       # its new time makes every older check stale
 put = lambda n, t: s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{t}]=====] m.Parent=S return 1')

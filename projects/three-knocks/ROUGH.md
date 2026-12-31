@@ -60,6 +60,19 @@ Pictures of the cast: `renders/three-knocks/Cast *.jpg` (on this computer only).
 `who("June", ..)` = real: wild hair, green boots, then `mud(j)` (8 = a little, 16-18 = the storm) and/or `crown(1.02)` + `wear(j, k)`. `who("Copy", ..)` = brushed flat, white shoes, spotless, never a crown. Faces `perfect` and `toowide` are for copies. Yellow is only the crown.
 Twins (s1, s5): two `who("Mum", face, nil, "OtherName")`, each needs its own name.
 
+## HOME and PORCH, finished (2026-12-31)
+The house, its rooms and the street are one file, `studio/housekit.luau`; the front door is in `setkit.luau` (ROOMS and OTHER use it too); `home_ref.luau` and `porch_ref.luau` only say which pieces, which way round and which light. Every place and every part name a shot takes hold of is the old one.
+| Piece | What it is |
+|---|---|
+| the door | slabs round a real slot, frame boards with standing grain, raised panels, brass plate with a lip, knob, hinges, a round bolt, a chain of real links (4 parts each) |
+| our house outside | lapped boards on stones, white trims, shutters, gable with a round window, tiled roof, a small roof over the door, lantern left of it |
+| the street | `town(x, z, front, width, height, colour, lit window, {brick, chim, door, far})`: 13 houses on both sides, so s30 drives the panes of the set itself. Behind them the night, four bands a little lighter than the roofs |
+| inside | board floor, dark panelling to 3.1 under a plain wall, beams, posts, plank table with turned legs, slatted chairs, cone lamp, clock, shelf with jars, ribbed bin, real coat and boots, the empty hook (hers) |
+| trash bag | `studio/bag.luau` makes it as one mesh in Studio (folds, tied neck). `bagp(k)` hangs it by the neck |
+
+Free store models, put back by `build_world.py`: can 5398624477, street lamp 11324928349, wall lantern 14176164328, lamp shade 10298928014, shelf 130330677724044, clock 13044963069, bush 8174229353, bare tree 2953179150 (s20), catalog coat 94716746126775.
+**After every rebuild of a set run the flicker fix on it, while it is the set in the window** (take a still of it first): `ZF_ROOT=SET_HOME .venv/Scripts/python.exe scripts/roblox/zfight_fix.py projects/three-knocks`. It moves about 10 parts by .04. A set that is not in the window gives "no such set", which looks like a fault and is none.
+
 ## The sets
 | Set | Where things stand |
 |---|---|
@@ -116,3 +129,12 @@ A shot can stand anywhere in a set: `o += V(x, 0, z)` right after `begin` moves 
 - Someone hanging behind another person (s15): move them sideways out of the first one's shadow, 1 stud, not the lens. Things flying on that side go over their head, never behind them: they cut through the legs.
 - Steam: `wisps` with less light and bent ends (s11). As it comes, over a lamp-lit plate, it looks like light beams.
 - Legs in a low close-up (s51): nearly flat, flatter goes into the step (`legs(j, 104)`), then they are under the picture. `huddle` alone puts the knees in front of the chin.
+- `away(f, "Pane")` takes every part with those letters in its name, `Panel` too. Look at the names before naming a new part. A part borrowed twice in one shot used to be lost for good; `borrow` now remembers its first place.
+- Haze (`grade`, `haze`) at night fades everything past 150 studs to pure black, the sky too. Both sets have it at 0.
+- Neon in a dark colour comes out much darker and bluer than its numbers: test it on a still.
+- A store model can be turned inside its own file (the clock, 25 degrees): half of it was in the wall. Look at its `LookVector` first.
+- A mesh made in Studio takes 20,000 triangles at most, and it is empty after the place is opened again: `build_world.py` makes the bag new.
+- Fabric on small parts close to the lens is black noise (the mat in s50). Plain parts with thin darker rows read as woven.
+- "No lens in a wall" means nothing within .3 of the lens. A finished set has trims where the rough one had air: `clear(f, V(lens), radius, "Panel", ..)` takes away only the named pieces that touch the lens (s21, s22, s65). `away` with a common name parks matching pieces side by side 900 studs down, where the flicker scan can see faces that the wall hid.
+- **s40, s41 and s42 cannot be recorded as they are** (ROOMS, found 2026-12-31). The recorder lines up its film by a white card 1 stud before the lens and wants it brighter than 235. `amber()` tints it to 218, and in s41 the bedroom wall stands in front of it (.31 from the lens). The check then says "stands still" about shots that move, or stops with "the check pictures were not made". It hits every batch of 30 frames that starts or ends there. Fix: take the tint off while the card is up, and hold the card closer to the lens, in `scripts/roblox/studio_vrec.py`, which every video uses. Until then check round them: s43 to s46 from frame 1671.
+- `--from --to` looks at a few frames of each shot, so a fault on one frame (s22 at 850) shows in one range and not in another.

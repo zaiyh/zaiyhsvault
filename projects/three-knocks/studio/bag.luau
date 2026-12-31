@@ -1,0 +1,20 @@
+-- The trash bag, a story prop (s28 s29 s56-s60): one skin, folds pulled together into a tied neck, an open ruffle above the tie, a heavy bottom. Made in Studio by build_world.py, kept as ServerStorage.Store.TRASHBAG (2.2 high, tie at y .84, middle of the body at 0).
+local V, sin, cos, pi, exp = Vector3.new, math.sin, math.cos, math.pi, math.exp local AS, S = game:GetService("AssetService"), game.ServerStorage.Store local q = Random.new(7)
+local PRO = { { -1, .02 }, { -1.0, .3 }, { -.985, .55 }, { -.92, .74 }, { -.78, .87 }, { -.58, .94 }, { -.34, .94 }, { -.1, .88 }, { .12, .78 }, { .32, .64 }, { .48, .5 }, { .61, .36 }, { .71, .24 }, { .785, .155 }, { .84, .115 }, { .885, .13 }, { .95, .2 }, { 1.03, .29 }, { 1.11, .36 }, { 1.17, .4 }, { 1.14, .36 }, { 1.05, .24 }, { .95, .1 }, { .93, .01 } }
+local function pro(u) local x = u * (#PRO - 1) + 1 local i = math.clamp(math.floor(x), 1, #PRO - 1) local t = x - i local a, b, c, d = PRO[math.max(1, i - 1)], PRO[i], PRO[i + 1], PRO[math.min(#PRO, i + 2)] local function h(k) return .5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ^ 3) end return h(1), math.max(.004, h(2)) end
+local FOLD = {} do local a = 0 while a < 2 * pi - .22 do table.insert(FOLD, { a, q:NextNumber(.055, .12), q:NextNumber(.5, 1), q:NextNumber(-.5, .5), q:NextNumber(-.75, .25) }) a += q:NextNumber(.24, .5) end end   -- angle, width, depth, how much it wanders, how far down it runs
+local NA, NV = 108, 90
+local function pt(i, j) local th, u = i / NA * 2 * pi, j / NV local y, r = pro(u) local up = u > .625 local d = 0
+	for _, f in FOLD do local a = f[1] + f[4] * (.8 - y) * .5 local e = (th - a + pi) % (2 * pi) - pi local s = up and 1 or math.clamp((y - f[5]) / (.7 - f[5]), 0, 1) local w = f[2] * (1.5 - .5 * s) d -= f[3] * s ^ .8 * exp(-(e / w) ^ 2) * (up and .3 or .24) d += f[3] * s * .5 * exp(-((e - w * 2) / (w * 1.3)) ^ 2) * .13 end
+	local X, Z = sin(th), cos(th) local body = math.clamp((.7 - y) / .7, 0, 1) * (up and 0 or 1) d += body * (.26 * math.noise(X * 1.5 + 3, y * 1.6, Z * 1.5) + .06 * math.noise(X * 3.2, y * 3.1 + 5, Z * 3.2))
+	-- slack folds that hang round the lower half
+	local k = sin(y * 13 + 2.2 * sin(th * 2 + 1) + 3 * math.noise(X * 1.3, 2, Z * 1.3)) d += body * .02 * (1 - math.abs(k)) ^ 2 * 2
+	r *= 1 + d if up and u > .7 then local g = math.clamp((u - .7) / .1, 0, 1) r *= 1 + .3 * g * sin(th * 5 + 1) y += .06 * g * sin(th * 7 + 2) end if y < -.97 and not up then y = -.985 end
+	return V(X * r, y, Z * r * .94) end
+local em = AS:CreateEditableMesh() local G, vi, ni = {}, {}, {} for j = 0, NV do G[j] = {} for i = 0, NA - 1 do G[j][i] = pt(i, j) end end
+for j = 0, NV do vi[j], ni[j] = {}, {} for i = 0, NA - 1 do local a = G[j][(i + 1) % NA] - G[j][(i - 1) % NA] local b = G[math.min(NV, j + 1)][i] - G[math.max(0, j - 1)][i] local n = a:Cross(b) n = n.Magnitude > 1e-9 and -n.Unit or V(0, j < 5 and -1 or 1, 0) if j < NV * .8 and n:Dot(V(G[j][i].X, 0, G[j][i].Z)) < 0 and j > 6 then n = -n end if j <= 2 then n = V(0, -1, 0) end vi[j][i] = em:AddVertex(G[j][i]) ni[j][i] = em:AddNormal(n) end end
+local function tri(a, b, c) local f = em:AddTriangle(vi[a[1]][a[2]], vi[b[1]][b[2]], vi[c[1]][c[2]]) em:SetFaceNormals(f, { ni[a[1]][a[2]], ni[b[1]][b[2]], ni[c[1]][c[2]] }) end
+for j = 0, NV - 1 do for i = 0, NA - 1 do local k = (i + 1) % NA tri({ j, i }, { j, k }, { j + 1, k }) tri({ j, i }, { j + 1, k }, { j + 1, i }) end end
+local p = AS:CreateMeshPartAsync(Content.fromObject(em), { CollisionFidelity = Enum.CollisionFidelity.Box }) p.Name = "Bag" p.Anchored = true p.CanCollide = false p.DoubleSided = true p.Color = Color3.fromRGB(38, 38, 46) p.Material = Enum.Material.SmoothPlastic
+local lo, hi = V(1e9, 1e9, 1e9), V(-1e9, -1e9, -1e9) for j = 0, NV do for i = 0, NA - 1 do lo = lo:Min(G[j][i]) hi = hi:Max(G[j][i]) end end p.CFrame = CFrame.new((lo + hi) / 2)
+local o = S:FindFirstChild("TRASHBAG") if o then o:Destroy() end local m = Instance.new("Model") m.Name = "TRASHBAG" p.Parent = m m:SetAttribute("Mid", (lo + hi) / 2) m.Parent = S return tostring(p.Size) .. " folds " .. #FOLD
