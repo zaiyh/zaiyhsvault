@@ -75,5 +75,5 @@ if __name__ == "__main__":
     print(f"mix % W {mix['W']} / F {mix['F']} / M {mix['M']} / I {mix['I']} / C {mix['C']}  (target ~25/30/20/15/10)")
     print("over 3 s:", over3 or "none"); print("no-face inserts over 1 s:", long_i or "none"); print("same setup 3 in a row:", rep or "none")
     pulls = [lines[i].split("|")[1].strip() for i in rows if re.search(r"\bpull", lines[i], re.I)]; place = [re.sub(r"^\[|[\s\]].*", "", x[1]) for x in sets]; top = max(set(place), key=place.count)
-    print(f"pull-backs {len(pulls)} of {n} (aim for 1 in 10 or more, on reveals); busiest place {top}: {place.count(top)} of {n} shots (aim for a third or less, unless the story lives there)")
+    print(f"pull-backs {len(pulls)} of {n} (aim for 1 in 10 or more, on reveals); busiest place {top}: {place.count(top)} of {n} shots (aim for a third or less: move every shot whose line does not need that set, stage 3 step 2)")
     faults = judge(sizes, "\n".join(lines)) + cards_ok("\n".join(lines)); print("RESULT", "FAIL" if faults else "PASS"); sys.exit(1 if faults else 0)

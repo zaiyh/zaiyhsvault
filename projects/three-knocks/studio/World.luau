@@ -1,6 +1,6 @@
--- The four sets, built once by build_world.py, kept in ServerStorage.Worlds and swapped in whole with their own light. W.use("HOME") -> origin. One set in the world at a time.
+-- The eight sets, built once by build_world.py, kept in ServerStorage.Worlds and swapped in whole with their own light. W.use("HOME") -> origin. One set in the world at a time.
 local SS, L, W = game.ServerStorage, game.Lighting, {}
-W.AT = { HOME = Vector3.new(0, 0, 0), PORCH = Vector3.new(1200, 0, 0), ROOMS = Vector3.new(2400, 0, 0), CLASS = Vector3.new(3600, 0, 0) }
+W.AT = { HOME = Vector3.new(0, 0, 0), PORCH = Vector3.new(1200, 0, 0), ROOMS = Vector3.new(2400, 0, 0), CLASS = Vector3.new(3600, 0, 0), PARK = Vector3.new(4800, 0, 0), SHOP = Vector3.new(6000, 0, 0), PHOTO = Vector3.new(7200, 0, 0), OTHER = Vector3.new(8400, 0, 0) }
 local H = { "Density", "Offset", "Haze", "Glare", "Color", "Decay" }
 local P = { "ClockTime", "GeographicLatitude", "Brightness", "Ambient", "OutdoorAmbient", "EnvironmentDiffuseScale", "EnvironmentSpecularScale", "ExposureCompensation", "ShadowSoftness", "ColorShift_Top" }
 local Q = { BloomEffect = { "Intensity", "Size", "Threshold" }, ColorCorrectionEffect = { "TintColor", "Contrast", "Saturation", "Brightness" } }
