@@ -12,9 +12,14 @@ Videos started after 2026-12-26 (checklog.strict; zaiyh's directive, lab/DIRECTI
   5. the eyes note for stills and sheets too (2026-12-26, Class Photo: a sheet went out unchecked).
   6. for his look approval (a file with V1 in its name, before v1_yes): look_stills = the stills of EVERY set and main
      character that go with it (zaiyh 2026-12-26: three approvals; the look is approved whole, not one scene of it).
+  7. camera_move (record.py: no still shots, the planned zooms are there), on videos with the rough cut stop.
+Two kinds of video are not the live video's footage (zaiyh 2026-12-31, "waive rules: set up the new workflow"; test clips he had
+asked for were blocked). They need the eyes note only:
+  - a TEST: a file under lab/ or library/, or in an out/ folder whose name has "test" in it;
+  - the ROUGH CUT (STOP 2): exactly the file scripts/roughcut.py made, known by its fingerprint, not by its name.
 Only zaiyh can waive a check or the eyes note: he types "waive <key>: why" in chat (scripts/hooks/waivers.py).
 Older videos' stills, and all documents, pass freely."""
-import glob, json, os, re, sys
+import glob, hashlib, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, "..", "roblox"))
 from checklog import missing, video_for, strict
@@ -22,14 +27,26 @@ import waivers
 
 
 def part_only(root, v):
-    """True when the recorded shot_mix PASS is a one-scene (--part) run and the video is past its V1"""
+    """the checks whose recorded PASS covers one scene only, once the video is past its first clip"""
     try:
         g = json.load(open(os.path.join(root, "projects", v, "gates.json"), encoding="utf-8-sig"))
         c = json.load(open(os.path.join(root, "projects", v, "checks.json"), encoding="utf-8-sig"))
     except (OSError, ValueError):
-        return False
+        return []
     past_v1 = isinstance(g.get("v1_yes"), str) and g["v1_yes"].strip() != ""
-    return past_v1 and str((c.get("shot_mix") or {}).get("summary", "")).endswith(", part")
+    return [k for k in ("shot_mix", "camera_move", "overlap_check") if past_v1 and str((c.get(k) or {}).get("summary", "")).endswith(", part")]
+
+
+def is_test(f):
+    return bool(re.search(r"(^|[\\/])(lab|library)[\\/]|(^|[\\/])out[\\/][^\\/]*test[^\\/]*[\\/]", f, re.I))
+
+
+def is_rough(root, v, f):
+    try:
+        e = json.load(open(os.path.join(root, "projects", v, "checks.json"), encoding="utf-8-sig"))["roughcut"]
+        return e["result"] == "PASS" and e["summary"] == hashlib.sha256(open(f if os.path.isabs(f) else os.path.join(root, f), "rb").read()).hexdigest()
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
 
 VIDEO = (".mp4", ".mov", ".webm")
 STILL = (".jpg", ".jpeg", ".png", ".webp")
@@ -45,7 +62,8 @@ def extra(root, v):
     except (OSError, ValueError):
         g = {}
     yes = lambda k: isinstance(g.get(k), str) and g[k].strip() != ""
-    return ["zfight"] + (["approved_check"] if yes("v1_yes") else []) + (["sound_match", "phone_mix"] if yes("storyboard_sent") else [])
+    draft = yes("storyboard_sent") or (yes("v1_yes") and yes("roughcut_yes"))
+    return ["zfight"] + (["camera_move"] if "roughcut_yes" in g else []) + (["approved_check"] if yes("v1_yes") else []) + (["sound_match", "phone_mix"] if draft else [])
 
 
 def look_part(root, v, f):
@@ -83,10 +101,13 @@ def decide(files, root):
             why.append(f"{os.path.basename(f)}: look at it at full size, then write what you saw in gates.json \"sent\"")
     for f in vids:
         v = video_for(f, root)
+        if is_test(f) or (v and is_rough(root, v, f)):
+            if os.path.basename(f) not in noted and not (v and waivers.active(root, "eyes", v)):
+                why.append(f"{os.path.basename(f)}: watch it, then write what you saw in gates.json \"sent\"")
+            continue
         need = NEED + (extra(root, v) if v else [])
         bad = missing(v, need, root) if v else ["no video folder with a gates.json"]
-        if v and not any(b.startswith("shot_mix") for b in bad) and part_only(root, v):
-            bad.append("shot_mix (only a one-scene --part run: measure the whole video's mix)")
+        bad += [f"{k} (only one scene was checked: run record.py on the whole video)" for k in (part_only(root, v) if v else []) if not any(b.startswith(k) for b in bad)]
         bad = [b for b in bad if not (v and waivers.active(root, b.split(" ")[0], v))]
         if v and look_part(root, v, f):
             why.append(f"{os.path.basename(f)}: the look approval needs a still of every set and main character with it "
@@ -121,7 +142,7 @@ def _selfcheck():
     assert "eyes" in decide(["renders/class-photo/a.mp4"], world("class-photo", {}, NEED))
     d = world("class-photo", {"v1_yes": "x", "sent": sent}, NEED); assert decide(["C:/x/renders/class-photo/a.mp4"], d) is None
     d = world("class-photo", {"v1_yes": "x", "sent": sent}, NEED, shot_mix={"summary": "W0 F1 M1 C1 I0, 0 closer, part"})
-    assert "whole video" in decide(["renders/class-photo/a.mp4"], d)
+    assert "only one scene" in decide(["renders/class-photo/a.mp4"], d)
     waivers.add(d, ["shot_mix"], "class-photo", "waive shot_mix: test"); assert decide(["renders/class-photo/a.mp4"], d) is None
     # a new video: each new check is needed, at its own stage
     r = decide(["renders/v/a.mp4"], world("v", {"sent": sent}, NEED)); assert "zfight" in r and "review" not in r and "approved_check" not in r, r
@@ -131,6 +152,11 @@ def _selfcheck():
     assert "full size" in decide(["renders/v/s.png"], d) and decide(["notes.pdf", "game-design/x/out/s.png"], d) is None
     r = decide(["renders/v/a.mp4"], world("v", {"v1_yes": "x", "storyboard_sent": "x", "sent": sent}, NEED + ["zfight"]))
     assert "approved_check" in r and "sound_match" in r and "phone_mix" in r, r
+    # tests and the rough cut need the eyes note only; a file that is only called a rough cut is not one
+    d = world("v", {"roughcut_yes": "", "sent": sent}, ["roughcut"], roughcut={"summary": hashlib.sha256(b"rough").hexdigest()}); p = os.path.join(d, "projects", "v")
+    open(os.path.join(p, "a.mp4"), "wb").write(b"rough"); open(os.path.join(p, "b.mp4"), "wb").write(b"real footage")
+    assert decide(["projects/v/a.mp4"], d) is None and "camera_move" in decide(["projects/v/b.mp4"], d)
+    assert decide(["out/cam-test/a.mp4", "lab/x/b.mp4"], d) is None and "watch it" in decide(["out/cam-test/new.mp4"], d) and "never run" in decide(["renders/latest/b.mp4"], d)
     s1 = {"v V1.mp4": "read"}; g1 = {"sent": s1}; d = world("v", g1, NEED + ["zfight"], )
     assert "every set" in decide(["renders/v/v V1.mp4"], d) and "every set" not in decide(["renders/v/a.mp4"], d)
     assert decide(["renders/v/v V1.mp4"], world("v", {**g1, "look_stills": "sets.jpg, cast.jpg"}, NEED + ["zfight"])) is None

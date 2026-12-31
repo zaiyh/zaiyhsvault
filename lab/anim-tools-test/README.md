@@ -2,7 +2,7 @@
 
 The brother ties the cape on his frozen sister: 3 seconds, same set, light, cape, faces, camera and beat times. Only his body differs: our code, Moon Animator 2
 through moon-animator-mcp 0.1.4, and animation-mcp 0.4.0. A fourth take is the Moon body with a camera keyed in Moon.
-**Verdict: waiting for zaiyh, who picks blind.** Not a scene of the video.
+**Verdict: zaiyh asked me to pick (2026-12-30): Moon, on trial for big acting moments; cameras stay in code.** Not a scene of the video.
 
 ## Measured (hands holding the knot, frames 31-52; feet over the whole take)
 | | Hand to knot | Near foot slides | Feet on the floor |

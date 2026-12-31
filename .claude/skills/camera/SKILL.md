@@ -7,13 +7,31 @@ description: Plans and places cameras for vertical Roblox story videos - what ea
 
 **Job:** each picture shows its line in half a second, and the next one gives the eye a reason to stay.
 
+## What it must look like (the one place for camera rules; every number here is checked by a script)
+| | Rule | Checked by |
+|---|---|---|
+| **Wides** | first wide is shot 1, 2 or 3; at least 20% of the shots; person 20-35% of the height, a place with depth behind; never 9 shots in a row without one | `plan_count.py`, `record.py` |
+| **Full bodies** | at least 20%; person 45-65% | same |
+| **Close-ups** | at most 15%, never three in a row; for peak lines only | same |
+| **Size on the card is binding** | a shot may come out wider, never closer | `record.py` |
+| **Every shot moves** | none under 3% of the frame a second; middle of the clip at least 8, aim 12-15 (Gneef 14.7; "still shots" in My Dad Is The Monster 5.1) | `record.py` |
+| **Zooms in** (push) | at least 25% of the shots: 8-17% closer, 25% on a hit, 15-45% on a sign or clock | `cards.py`, `record.py` |
+| **Pull-backs** (pull) | at least 10%: 15-35% wider. On a reveal, a joke's result, someone left alone, the end of a scene | same |
+| **Sideways** (slide, arc, follow) | at least half the shots; an arc is 8-24 degrees round the person and ends on the face | same |
+| **Rise or drop** | along anything tall, or down to a small thing | same |
+| **Variety** | another direction than the shot before; never the same move three times running; lens turned 30 degrees or more on a cut inside one place | `cards.py`, `cam_dir.luau` |
+
+Pushes combine: "push 12% + arc R". Even speed from the first frame to the last: no soft start, no stop before the cut.
+**Which move:** talking = push + small arc. Sign, clock, note = plain push. Place or crowd = slide with something near passing the lens. Tall = rise or drop. Walking or running = follow. A turn in the story = pull, or a swing from the face to the thing.
+zaiyh: "I got to have great close-ups and great wides"; "The camera pullbacks were not enough"; "a lot of the times you forget to do the wides [...] or you do no zooms".
+A wide, full or close-up number may be broken when the story needs it: `BREAK <key>: <reason>` in `shots.md`, two at most, told to zaiyh with the rough cut.
+
 ## Principles
 1. **Must-see first.** Each shot has one thing that must be seen. The camera exists to show that.
 2. Staging and camera are one decision. A blocked view is a staging fault more often than a camera fault.
 3. The first clear angle is not the best one. Compare several.
 4. Three layers: something dark and near, the person, a bright end.
-5. The camera moves for a reason: come closer to a feeling, reveal, follow, or fall with someone. Otherwise let the people move.
-6. A cut changes size, side or place clearly. Two similar pictures in a row are a mistake.
+5. A cut changes size, side or place clearly. Two similar pictures in a row are a mistake.
 
 ## Method
 1. From the plan row take: must-see, action, who looks where, size, light side.
@@ -41,10 +59,7 @@ people go in depth or overlap, not shoulder to shoulder.
 
 **Order inside a scene:** place, person, thing, reaction, consequence. Same place within a sentence. Cut on a word start or on an action.
 **Opening:** frame 0 on the odd thing, rolled 10-20 degrees, level by frame 6. One sentence, one place.
-**Moves:** the camera is never parked and rarely only zooms (zaiyh, 2026-12-29; `lab/reports/gneef-camera.md`, 994 shots). Creep in 8-17% AND arc 8-24 degrees round the person, or glide sideways on a wide,
-climb on a tall thing, go with a runner. Even speed from first to last frame, another direction than the shot before. Plain creep only for signs, clocks and notes. Pull reveals. A fast 25% with roll belongs to a hit.
-The arc ends on the face: look at first, middle and last still. Check: `cam_motion.py`, nothing under 2% a second, about half the shots sliding more than 3%.
-Turn slowly enough to follow. Blend directions as yaw and pitch.
+Turn slowly enough to follow. Blend directions as yaw and pitch. How Gneef moves, shot by shot: `lab/reports/gneef-camera.md`.
 
 ## Examples
 | | Entry | Why |
@@ -70,4 +85,4 @@ binding; make the face read with light.
 ## Done when
 Every shot passes the blind look on its first, middle and last frame; three candidates were seen for each hard shot; no neighbour repeats; every
 set has a real wide.
-**Tools:** `ShotFinder.lua`, `scripts/roblox/shot_mix.py`, `overlap_check.py`, `cut_scan.py`.
+**Tools:** `ShotFinder.lua`, `scripts/plan_count.py` (paper), `scripts/roblox/record.py --check-only` (the real cameras), `cut_scan.py`.

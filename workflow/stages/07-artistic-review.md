@@ -3,7 +3,7 @@
 Skill: `artistic-review` (method, rubric, examples). Mistakes: M22.
 
 **No reviewer agent (zaiyh, 2026-12-29).** "the reviewer is the reason why my videos take long usually it makes my quality worse". It runs only when he asks for it.
-zaiyh judges at the four stops; between them I check my own work once and move on.
+zaiyh judges at the five stops, and only zaiyh says a look is good; between them I check my own work once and move on.
 
 1. Blind look at each picture: write what a stranger sees, then read the row.
 2. Fix only what hides the story or looks broken: wrong person, hidden thing, hand not touching, caption over the point.

@@ -4,6 +4,15 @@ Carried over from the full history on 2026-12-26. These stand until zaiyh change
 Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = old-souls-numbers, RM = recurring-mistakes, all under
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
+**2026-12-31**
+- **The new workflow** ("waive rules: set up the new workflow"): five stops (the rough cut is new), shot cards, one short rules page, a fresh chat per stage and scene from one complete brief, one record command. `MASTER.md`. Why the old one
+  failed: "you're just kind of skipping stuff"; "it seems like we keep forgetting". Overrides every older line that says four stops or storyboard.
+- **New chats get everything:** "will you be sending references and stuff to them too? So they have everything?" Yes: `scripts/brief.py` copies it all in and refuses a blank.
+- **Camera instructions and rejected models each have one page:** "there should be instructions on how to do the camera work and what it needs to look like. There should be instructions of models that I rejected"; "you forget to do the wides [...] or you do
+  no zooms". The `camera` skill's first table; `rejected-models.md`.
+- **Add things the efficient way:** "Don't just add it randomly and then get messed up on it." One place per rule, a script that checks it where one can.
+- **No still shots:** "We had a lot of still shots in My Dad is the Monster. I say you should settle it". Cameras stay in code (tested against Moon Animator, same picture). Big acting moments: Moon Animator, my pick, on trial.
+
 **Newest (2026-12-28)**
 - **2026-12-29, the score is in doubt, nothing replaced yet.** "our grading system is flawed because this is the best thing we've ever made. [...] We might have to devise a new grading system".
   Said of the Monster Dad first clip, which zaiyh then passed although two picture checks failed. A replacement was proposed; zaiyh has not answered it. Until then, checks and

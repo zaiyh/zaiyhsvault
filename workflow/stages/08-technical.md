@@ -4,9 +4,10 @@ Mistakes: M12, M18, M21, M23, M24. A pass here says nothing about whether the pi
 
 | When | Script | Finds |
 |---|---|---|
-| each scene staged | `overlap_check.py`, `tech_check.luau`, `shot_mix.py` | lens or bodies in things, broken rigs, wrong sizes |
-| before a long recording | `cut_scan.py`, `zfight_fix.py` on this set, 3 test frames | late cuts, flicker, blank window |
-| after recording | `video_check.py`, `flicker_check.py` | freezes, pops, dead shots |
+| each scene staged | `scripts/roblox/record.py ... --check-only` | wrong sizes, still or missing camera moves, lens or bodies in things, broken rigs, flicker |
+| flicker found | `zfight_fix.py` shows the pairs; fix the builder | |
+| before a long recording | `cut_scan.py`, 3 test frames | late cuts, blank window |
+| recording | `record.py` (runs the checks again, records, then `video_check`, `flicker_check` and `cam_motion` on the frames) | freezes, pops, dead shots |
 | after anything changes | `approved_check.py` | approved shots that moved |
 | after sound | `phone_mix_check.py`, `sound_match.py` | quiet music, encoder glitches |
 

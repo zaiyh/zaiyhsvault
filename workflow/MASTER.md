@@ -1,63 +1,53 @@
-# V2: the studio's one workflow
+# The studio's one workflow (2026-12-31)
 
-zaiyh directs. Claude does the work and finds its own mistakes. If another file disagrees with this folder, this folder wins, except
-zaiyh's newest words, which always win. Quality is judged by looking at pictures and movement. Scripts only support that.
+zaiyh directs. Claude does the work and finds its own mistakes. The short rules are `RULES.md`. If another file disagrees with this folder, this folder wins, except zaiyh's newest words, which always win.
+Each rule lives in ONE place; other files link to it. A new rule replaces an old line, it is not added beside it.
 
-**The norm since 2026-12-28 (zaiyh): every set, first clip, hard shot and lighting setup is made with the `scene-match` skill:** camera solved from the
-reference, built and lit beside it, compared side by side. It is how steps 2-5 below are done. Techniques only, never his sets or characters.
-
-**Props tell the story (zaiyh, 2026-12-30), from the script on:** one **story prop** that matters to the person is written into the script, and the narrator says it. It shows up early,
-changes in the middle and pays off at the end. Every other object has a reason to be there, and each wide has one prop that does something. Take a prop out: if the story stays
-the same, it goes. Script: `story-craft`. Shots: stage 3. Placing: `set-building` step 0. A story with no fitting object may skip the story prop: say why with the script.
-
-## The loop, every time
-1. **Aim.** Say in one line what the viewer must see, understand and feel.
-2. **Retrieve.** Load the skill for the job and open 2-4 matching entries in `library/references/index.md`. Look at the frames, not only the words.
-3. **Hardest first.** Make ONE finished sample of the riskiest kind of thing. Nothing else of that kind is built until it passes.
-4. **Look blind.** Open the full-size frame. Write what a stranger sees BEFORE rereading the plan row. Then compare. A mismatch is a fault.
-   Cover the caption when you do it: a picture that needs its caption, or says the opposite of it, fails.
-5. **Fix the cause.** Two failed fixes with one approach means change the approach: other staging, other angle, other prop, other action.
-6. **Then scale.** Build the rest from the passed sample.
-
-## Stages
-| # | Stage | Ends with | File |
+## The steps
+| Step | What happens | zaiyh sees it | Stage files |
 |---|---|---|---|
-| 0 | Session start | right video, right rules, right next step | `stages/00-session.md` |
-| 1 | Story and retention | **STOP 1: SCRIPT**, zaiyh's yes before anything is made | `stages/01-story.md` |
-| 2 | Visual development | the look on paper: colour strip, sets, hard shots | `stages/02-visual-development.md` |
-| 3 | Shot plan, voice, timed reel | plan passes my own check (no stop for zaiyh), voice and reel | `stages/03-preproduction.md` |
-| 4 | Environments | every set passes its look sample | `stages/04-environment.md` |
-| 5 | Characters | cast passes close stills and a walk | `stages/05-characters.md` |
-| 6 | Camera and animation | hard samples, **STOP 2: FIRST CLIP**, then the rest | `stages/06-shots.md` |
-| 7 | Artistic review | my own look at every shot, once | `stages/07-artistic-review.md` |
-| 8 | Technical validation | the scripts find nothing broken | `stages/08-technical.md` |
-| 9 | Recording, edit, sound | **STOP 3: DRAFT** | `stages/09-post.md` |
-| 10 | Final review | **STOP 4: FINAL** | `stages/10-final.md` |
-| 11 | Learning | causes fixed, results logged | `stages/11-learning.md` |
+| 1 Script | story, title, the story prop | **STOP 1** | `00`, `01` |
+| 2 Shot cards | one card per shot (below), voice, timing | no | `02`, `03` |
+| 3 Rough cut | the whole video as simple stills under the voice, before anything is finished | **STOP 2** | `03` |
+| 4 First clip | sets and cast finished, hard shots passed, the opening moving, plus a still of every set and main character | **STOP 3** | `04`, `05`, `06` |
+| 5 Draft | the whole video moving, low quality | **STOP 4** | `06`, `08`, `09` |
+| 6 Final | 1080x1920 | **STOP 5** | `10`, then `11` |
 
-Read only the current stage file. 7 and 8 also run on each sample in 4, 5 and 6; they are not only a step at the end.
+Only zaiyh gives the yes. Copy the exact words into `gates.json`. Silence, a general "looks good" about something else, a score or a script result is never a yes. Nothing approved changes without asking, bug fixes included.
+Questions go in one message, each with a suggested answer. What zaiyh has decided: `decisions.md`.
 
-## Skills (load the one the job needs)
-**scene-match (the norm for stages 4-6)**, story-craft, art-direction, set-building, materials, lighting, characters, animation, physical-contact, camera, vfx, edit-and-sound,
-artistic-review.
+## Shot cards
+One row per shot in `projects/<video>/shots.md`. All of it is filled in before the rough cut; the scripts refuse a blank.
+`| shot | words | s | size | set | must be seen | who does what | also moving | light and colour | sound | hard? | camera | props | reference |`
+- **camera** starts with the move: push, pull, slide, arc, rise, drop or follow, with how much. The recorder measures that it really happens.
+- **props:** only these may be in the shot. **reference:** an R-number from `library/references/index.md`, or `own: <why none fits>`.
 
-## Approvals
-Four stops, and only zaiyh gives the yes: **script, first clip, draft, final**. The shot plan is not a stop. Quote the exact words into `gates.json`. Silence, a general "looks good" about
-something else, a score or a script result is never an approval. Nothing approved changes without asking, bug fixes included.
-Between stops, keep working. Ask only for a change to the story, money, a change to something approved, or a big overrun.
-Put all questions in one message with a suggested answer each. What zaiyh has decided: `decisions.md`.
+## Chats: how nothing gets forgotten
+A long chat gets summarised and loses rules. So the work is done in short, fresh chats and everything they need is in files.
+- **The main chat** talks with zaiyh, keeps the state, sends clips and takes the yeses. It writes no scenes itself.
+- **A fresh chat** for each stage, and for each scene while filming. `scripts/brief.py <video> <job> <shots> --goal --done` writes its brief: zaiyh's words, the rules, its cards with the shots before and after,
+  the reference pictures, the camera page, the rejected models, places and look, the commands. It refuses when something is blank. Only that brief is given; nothing is added from memory.
+- Start it with `start_session` (fresh, `use_worktree: false`: Studio reads this folder), using the prompt `brief.py` prints. **One at a time when it needs Studio.** Two may never write the same files.
+- When it reports back, the main chat opens its pictures and reruns `record.py --check-only` before zaiyh sees anything. Then it updates `state.md`.
+- zaiyh's words go into `projects/<video>/zaiyh.md` the moment they are said, exactly.
+
+## The loop inside every job
+1. **Aim:** in one line, what the viewer must see, understand and feel.
+2. **Open the reference pictures**, load the skill. `scene-match` is the norm for sets, first clips, hard shots and light. Techniques only, never his story, sets or characters.
+3. **Hardest first:** one finished sample of the riskiest kind. Nothing else of that kind until it passes.
+4. **Look blind:** write what a stranger sees before rereading the card. A mismatch is a fault. A picture that needs its caption fails.
+5. **Fix the cause.** Two failed fixes with one approach: change the approach. Then scale from the passed sample.
+
+**Props tell the story:** one story prop, said by the narrator, seen early, changed in the middle, paid off at the end (`story-craft`); every other object has a reason (`set-building` step 0).
+
+## Who animates what
+Big acting moments (a hug, a handover, a rescue): Moon Animator through its MCP, on trial since 2026-12-31 (`lab/anim-tools-test/README.md`). Walks, runs, talking: `library/actions/Moves.lua`. All cameras: code; tested against Moon, no difference in the picture.
 
 ## Truth
-- Technical pass and artistic pass are two separate results. Neither stands in for the other.
-- Say what was seen full size, what was seen only on a sheet, what came from a number, and what was not checked.
-- Before anything reaches zaiyh: `send.md`.
-- Never write a check result or a waiver by hand. Never work around a hook. Never send a known fault without naming it first.
-- A part of this system counts as proven only after finished shots prove it. `proof.md` lists what is and is not.
+- A technical pass and a good picture are two separate results. Scripts find broken things; zaiyh judges the look.
+- Say what was seen full size, what only on a sheet, what came from a number, and what was not checked. Before anything reaches zaiyh: `send.md`.
+- Never write a check result or a waiver by hand. Never work around a hook. `proof.md` lists what is and is not proven.
 
-## Time
-Budget: about 4 h of work for a 1-minute video, 5.5 h for 2 minutes. Give a clock-time ETA before anything long. At half the budget with
-no passed hard sample, stop and simplify the shots. Work on something else while a recording runs.
-
-## State
-`projects/<video>/state.md` is one page: where we are, what is approved (quoted), what is proven, open faults, next step. Rewrite it at the
-end of each stage and before a chat ends. Detail and history go in `notes.md`.
+## Time and state
+About 4 h of work for a 1-minute video, 5.5 h for 2 minutes. A clock-time ETA before anything long. Half the budget gone with no passed hard sample: simplify the shots.
+`projects/<video>/state.md` is one page: where we are, what is approved (quoted), open faults, next step. Rewrite it at the end of each step. History goes in `notes.md`.

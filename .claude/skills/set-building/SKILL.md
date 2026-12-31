@@ -43,6 +43,7 @@ middle. One hero building has its own material; all others share one pale family
 crowding. Trees: `library/nature/real_*` (grown by `scripts/roblox/grow_trees.py`), never balls on a trunk. Keep new trees off any sightline the story needs. Streets are at least 16 studs between fronts (three people tall), pavement paler than road; check from above
 before dressing, and walk every street at eye level for blank walls and cars inside buildings.
 
+**Rejected models and looks:** read `workflow/rejected-models.md` first.
 **Where models come from, in order:** `library/`, our own Blender build, Studio's mesh tool for background things, catalog. Meshy costs credits:
 ask zaiyh first. Strip scripts from any store model. Everything reusable goes to `library/` with a picture and size.
 

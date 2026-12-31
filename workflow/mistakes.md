@@ -22,8 +22,8 @@ New rejections: `rejections.md`, by the method in `learning.md`.
 | M15 | 5 | Sizes wrong, squashed seats, wrong clothes | measured beside a person, seen from the shot's own lens |
 | M16 | 6 | Picture does not show the line: hidden face, blocked prop, hand short of it (34, then 20 of 58 shots, Memory Shop) | one hard sample of each kind first; blind look; hand distance measured |
 | M17 | 6 | Everything staged before one hard shot passed (Memory Shop, 63 shots) | step 3 of the loop |
-| M18 | 6 | No wides, closer than planned (One More Second, 0 wides) | shot_mix on staged cameras, before recording |
-| M19 | 6 | Too little movement, or movement from zooms only (Well, Back Row) | body, a second thing and the world move, from frame 1; the lens creeps AND arcs or slides (`cam_motion.py`) |
+| M18 | 6 | No wides, closer than planned (One More Second, 0 wides; Scaredy-Cat opening) | `record.py --check-only` the moment a scene is staged |
+| M19 | 6 | Too little movement, or movement from zooms only (Well, Back Row) | body, a second thing and the world move, from frame 1; the lens does the move on its card (`record.py`) |
 | M20 | 6 | Stiff or sliding walk, A-pose | eight frames in a row beside the approved walk |
 | M21 | 6 | Lens in a wall, set edge on frame 1, blank frame | first, middle and last frame of every shot opened |
 | M22 | 7 | Own work judged kindly; same pose nudged for rounds | blind look by me; two tries, then change |

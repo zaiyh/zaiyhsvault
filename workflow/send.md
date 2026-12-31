@@ -5,7 +5,7 @@
 3. The technical scripts for this stage are fresh passes (`stages/08-technical.md`). The send hook also needs `look_check`; it can block a send, it never
    proves a picture is good.
 4. What was looked at, written in the video's `gates.json` under `"sent": {"<file name>": "what I saw"}`. Only what was really seen.
-5. A blocked file stays unsent. No path or link instead.
+5. A blocked file stays unsent. No path or link instead. Test clips (`lab/`, `out/<name>-test/`) and the rough cut need only point 4.
 
 **The message:** first line: does it belong beside the reference, yes or no, and the biggest weakness left. Then what to look at, what the yes would lock,
 and what is unchecked (always: nobody has heard the sound). A compressed file is named as compressed. One question at most, in its own last line.

@@ -20,7 +20,9 @@ Move a row up only with the video, shot and zaiyh's words or the reviewer's repo
 | New lighting method | one interior and one night set pass |
 | Blind look, timed reel, colour strip | the next video needs fewer review rounds than the last two |
 | Own check with a two-round limit, no reviewer (2026-12-29) | the next two videos: hours spent, and how many faults zaiyh finds that I had not named |
-| V2 as a whole | the next finished video. Until then nobody says it looks better |
+| The 2026-12-31 workflow (cards, rough cut, fresh chats with briefs, `record.py`) | the next finished video. The scripts pass their own tests; nobody has seen a better video from them yet |
+| `record.py` camera check: sees a missing or still move, its direction and speed. NOT the exact zoom %: the same camera read 12% and 20% | a better ruler |
+| Moon Animator for big acting moments | the handover in Scaredy-Cat (s76) passes zaiyh |
 
 | Retired | Why |
 |---|---|

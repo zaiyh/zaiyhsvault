@@ -8,15 +8,15 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
 1. **Hard samples.** Stage one shot of each hard kind from the plan. For each: solve the reference's camera (`scene-match`), action first, then the camera that shows it. Open the first,
    middle and last frame full size, and eight frames in a row. Blind look. Failed twice: change the staging.
    **Nothing else is staged until these pass.**
-2. **First scene**, 10-15 s including the opening. Record once, raw, then grade. Watch the clip through myself.
+2. **First scene**, 10-15 s including the opening. As soon as it is staged: `record.py ... --check-only` (real sizes, real camera moves, people, rigs, flicker), before any still is judged. Then record once with `record.py`, raw, then grade. Watch the clip through myself.
    **Before it is recorded,** I look at the first, middle and last still of every shot once (no reviewer agent, zaiyh 2026-12-29), and fast or handled actions as eight frames in a row. Fix there. A
    recording is never used to find faults. Afterwards only the shots that fail are recorded again (zaiyh, 2026-12-28: "11 takes is not good").
    **A shot zaiyh likes is locked.** A new version replaces it only if it is better side by side; otherwise the liked one stays (zaiyh, 2026-12-28: "we keep fixing stuff and making it
    worse"). Measure what holds each person up on every frame (`projects/monster-dad/studio/support_check.py`): "he's floating on nothing".
-3. **STOP 2, FIRST CLIP.** One message: the clip beside a reference of a similar beat, a still of every set and main character, what the yes
+3. **STOP 3, FIRST CLIP.** One message: the clip beside a reference of a similar beat, a still of every set and main character, what the yes
    locks, what is unchecked. Fill `look_stills` before sending. Quote the yes into `v1_yes`.
 4. The notes on it apply to every later scene. Write them in `state.md`.
-5. Stage the rest scene by scene. Each scene: blind look at every shot, `shot_mix`, `overlap_check`, hand distances. Two fix rounds at most.
+5. Stage the rest scene by scene, each scene in its own fresh chat from `scripts/brief.py`. Each scene: `record.py --check-only`, blind look at every shot, hand distances. Two fix rounds at most.
    One scene passes before the next is staged. Skipped on My Dad Is The Monster (2026-12-29): 32 shots were staged first, and the reviewer then found
    3 critical and 13 major faults at once.
    **What made unclear pictures clear there** (seen on stills, not yet proven in a finished video):
@@ -28,9 +28,7 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
    - *A thing on TV* is inside the picture: behind the rim, cut off by it, under the banner. In front of the screen it looks like a real visitor (zaiyh, 2026-12-29).
    - *A thing on a screen* fills the screen, and the screen fills the frame. A paw in front of it only hid it.
    - *Running away* shows what he runs from, behind him, in a place the viewer already knows.
-   **Lens direction and places are planned and measured, not only size** (zaiyh, 2026-12-29: "all of our frames are facing one way" and "in the same set"). Write the heading and the
-   place in every plan row. Two shots in a row in one place turn the lens 30 degrees or more, unless it is a deliberate push. Look at every built side of a set before staging in it.
-   Measure with `projects/monster-dad/studio/cam_dir.luau`.
+   Look at every built side of a set before staging in it (zaiyh, 2026-12-29: "all of our frames are facing one way" and "in the same set"). Lens rules: the `camera` skill.
    **Before fixing a list of faults, sort it by cause** (prop, lens side, eye line, light) and fix the cause (zaiyh, 2026-12-29: "make sure the camera angles are right before
    fixing stop and analyze").
    - *A giant's pat* is one fingertip coming straight down on the head. A whole hand or forearm reads as a bar across the picture.
@@ -46,6 +44,5 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
      stills looked usable.
    - *Lifting a set's light* changes every shot that uses it, and each shot's own lamps were tuned for the old light. Measure burnt white on every one of them: s24 went to 12%.
    - *A watcher and what it watches in one frame:* lens high behind its head, looking down past the horns, so the watched thing sits just above them. From the side the back hides it.
-6. Storyboard of the whole video to zaiyh, to look at if he wants. Not a stop: keep working; fix any note before the long recording.
 
-**Exit:** every shot passed on stills, hard kinds passed in motion, storyboard sent.
+**Exit:** every shot passed on stills, hard kinds passed in motion, `record.py --check-only` passes on the whole video.

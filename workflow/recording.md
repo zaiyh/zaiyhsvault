@@ -1,5 +1,7 @@
 # Recorder, sharpness and the subject light: measured settings
 
+How to record: `scripts/roblox/record.py`, nothing else (`RULES.md` 10).
+
 From the Star Gap fix, 2026-12-14. How to light a scene is the `lighting` skill; this file is only settings and DSR steps.
 
 Approved by zaiyh on the DSR test sheets:

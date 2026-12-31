@@ -1,4 +1,4 @@
-# Stage 3: shot plan, voice, timed reel
+# Stage 3: shot cards, voice, rough cut
 
 ## Do this FIRST: copy these four lines to the top of `shots.md` and fill them in
 
@@ -15,20 +15,21 @@ Write the ideas first and add the shot codes once the rows exist. A blank line, 
 
 Skills: `camera`, `animation`, `physical-contact`. Mistakes: M06, M07, M26.
 
-1. `shots.md`, one row per shot: code | words | seconds | **must be seen** | who and what they do (notice, act, react) | size and lens side |
-   what moves besides them | light and colour beat | sound | reference entry | hard? | already approved.
+1. `shots.md`, one card per shot, every column of `MASTER.md` "Shot cards" filled in. Sizes and camera moves: the table at the top of the `camera` skill.
+   Open the reference picture of each card while writing it. No fitting entry: `own: <why>`.
 2. "Must be seen" is one thing: a face, a hand on an object, a sign, a place. Two things usually means two shots.
    **Props act:** each wide has one prop doing something that tells the line, written in "what moves besides them". Mark the rows where the story prop is first seen, changes and
    pays off. A wide may go without when the person's own action is the point.
 3. Read the rows without the script. The story should still be clear.
 4. Check the paper once myself, the four lines first: each named shot must really show it. Fix, then stop.
-   **Then `scripts/plan_count.py <shots.md> <words.json>` must say PASS** before any set is built: first wide by shot 3, wides and full bodies 20% each or more, close-ups 15% or less.
-   A wide shows the place with depth (something near, the person doing something, a far end worth looking at). A car or a door alone does not show the world. Pull back on reveals.
-   The story may need a rule broken: write `BREAK <key>: <reason with the shot codes>` in `shots.md` (two at most) and tell zaiyh with the storyboard. Never bend a good story to fit a number.
+   **Then `scripts/plan_count.py <shots.md> <words.json>` must say PASS** before any set is built: wides, full bodies, close-ups, zooms in, pull-backs, sideways moves, no blank card.
+   A wide shows the place with depth (something near, the person doing something, a far end worth looking at). A car or a door alone does not show the world.
 5. **Do not stop for zaiyh here.** Write in `plan_yes`: "own check, not seen by zaiyh", the date and what was looked at. Never write it as if he had seen the plan.
 6. Voice: locked voice and settings, delivery tags, ~205 wpm, slower reveal. `voice_check.py`, then `listen.py` after any edit.
-7. **Timed reel:** plan drawings or grey boxes under the real voice. Watch the order of images. Fix pace here, while it costs nothing.
-   A change to the script goes to zaiyh first; shot changes are yours.
+7. **Rough cut: the whole video, one simple still per shot, under the real voice.** Fast on purpose: grey blocks, library sets and undressed figures are fine, but every camera stands where its card says,
+   and people are the size the card says. Name the stills `s1.jpg`, `s2.jpg` ... then `scripts/roughcut.py <video> <stills folder>`. Watch it once myself for order, sizes and pace, fix, one round.
+   **STOP 2, ROUGH CUT.** Send it: "nothing here is finished; look at the order, the camera and how close we are". Quote the yes into `roughcut_yes`, notes into `zaiyh.md` and the cards. No set is finished before that yes.
+   A change to the script goes to zaiyh first; shot changes are mine and are listed.
 8. Song and sounds: write source and licence for each. No licence, no use.
 
-**Exit:** the four lines filled in and true of the plan, plan and reel passed my own check, voice passed, licences written.
+**Exit:** the four lines filled in and true of the plan, every card full, `plan_count` PASS, voice passed, licences written, `roughcut_yes` quoted.

@@ -23,6 +23,14 @@ def world(z):
 KEYS = {"first wide": "first-wide", "wides": "wides", "full bodies": "full", "close-ups": "close", "three close": "close-row", "shots in a row without": "gap"}
 
 
+def cards_ok(md):
+    """a plan with cards (a camera column): every card filled in, and the zooms, pull-backs and slides are there. Older plans have no such column and pass."""
+    import cards as C
+    cs = C.cards(md)
+    if not cs or "camera" not in cs[0]: print("  CARDS: no camera, props and reference columns. A new video needs them (workflow/MASTER.md)"); return []
+    bad = C.blanks(cs) + C.camera_faults(cs); [print("  CARD:", b) for b in bad[:30]]; return bad
+
+
 def judge(z, md):
     """Rules can be broken when the story needs it (zaiyh 2026-12-30: "sometimes they can be broken if needed"). In shots.md, one line per broken rule:
     BREAK <key>: <what the story gains, naming the shots>      keys: first-wide wides full close close-row gap
@@ -68,4 +76,4 @@ if __name__ == "__main__":
     print("over 3 s:", over3 or "none"); print("no-face inserts over 1 s:", long_i or "none"); print("same setup 3 in a row:", rep or "none")
     pulls = [lines[i].split("|")[1].strip() for i in rows if re.search(r"\bpull", lines[i], re.I)]; place = [re.sub(r"^\[|[\s\]].*", "", x[1]) for x in sets]; top = max(set(place), key=place.count)
     print(f"pull-backs {len(pulls)} of {n} (aim for 1 in 10 or more, on reveals); busiest place {top}: {place.count(top)} of {n} shots (aim for a third or less, unless the story lives there)")
-    faults = judge(sizes, "\n".join(lines)); print("RESULT", "FAIL" if faults else "PASS"); sys.exit(1 if faults else 0)
+    faults = judge(sizes, "\n".join(lines)) + cards_ok("\n".join(lines)); print("RESULT", "FAIL" if faults else "PASS"); sys.exit(1 if faults else 0)

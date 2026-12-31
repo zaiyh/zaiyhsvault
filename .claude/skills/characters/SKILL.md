@@ -50,7 +50,7 @@ R6 drops layered clothing and many new hairs. Partial transparency on hair flick
 warm up before judging.
 
 ## When it goes wrong
-"Hair looks bad": change the hair, do not nudge it twice. "Face does not match": eyes, not mouth. "Boring": heavier marks and faster changes.
+Rejected faces, hair and clothes: `workflow/rejected-models.md`. "Hair looks bad": change the hair, do not nudge it twice. "Face does not match": eyes, not mouth. "Boring": heavier marks and faster changes.
 "Can't tell who": silhouette.
 
 ## Done when

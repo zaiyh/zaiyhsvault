@@ -8,7 +8,7 @@ description: The normal way to make a Roblox shot look and move like the referen
 **Job:** our frame beside the reference's frame of the same kind, same second, until the difference is small and named.
 **Why:** zaiyh, 2026-12-28, on the 4 s test: "this is the best thing you've done by far"; "the new norm".
 **Works with:** `camera`, `lighting`, `set-building`, `characters`, `animation`, `vfx`. They say what is good; this says how to get there and check it.
-**Code:** `library/scene-match/` (README there). It is plain code posing the rig. Moon Animator is not used or needed.
+**Code:** `library/scene-match/` (README there). It is plain code posing the rig. Big acting moments may come from Moon Animator instead (trial, `workflow/MASTER.md`).
 
 ## What to match, what never to copy
 Match: lens, angle, body size in frame, light, contrast, colour, timing, softness, face proportions, how an effect rises and dies.
@@ -55,7 +55,7 @@ still white and settles in 0.3 s.
 - Models made from code live only while Studio is open. After reopening the place they are empty: run `build`, or `play()` rebuilds them.
 - Never saves the place. zaiyh presses Ctrl+S.
 - Still off in the test: hospital too yellow and bright (his is greyer, in shadow), laugh shot less orange, glass edges plainer, visitor's hair ribbed.
-- Tested on one 4 s practice clip, not in a finished video. The four stops still apply; no reviewer agent unless zaiyh asks (2026-12-29).
+- Tested on one 4 s practice clip, not in a finished video. The five stops still apply; no reviewer agent unless zaiyh asks (2026-12-29).
 
 ## When it goes wrong
 "Washed out": ambient and key down before anything else. "Face looks off": it floats on one flat plate, or sits at the edge of the head from this lens; see 7.
