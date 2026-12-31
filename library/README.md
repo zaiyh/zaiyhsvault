@@ -61,3 +61,5 @@ In Studio the templates live in `ServerStorage.CaveKit` and the Sky Drill cave i
 
 **Scaredy-Cat sculpts** (2026-12-30, one skin each, vertex colours; script in `scripts/blender/props/`, load with `library/mesh/push.py <place> <name> <json>`, place with `sculpt()` in `projects/scaredy-cat/studio/setkit.luau`): `mitten` knitted, sizes by scale; `shark` leaping, a child rides it;
 `splash` a sheet of water with fingers; `lion` asleep on its paws; `zoo_rock` sandstone ledge; `cape_lap` a cape heaped over a sitting child's knees; `cape_tag` 6 x 8 close-up of a sewn tag, WREN in wax crayon; `curtain_blow` curtain blown 3 studs into the room. `lr_bed` child's bed, 4.8 x 4.6 x 8.4 studs, matches the `lr_` living room.
+
+- `library/props/bird`, `library/props/fish`: small sculpted joke animals (`scripts/blender/props/critters.py`), 1.3 tall and 2.8 long; made for Scaredy-Cat s7 and s8.

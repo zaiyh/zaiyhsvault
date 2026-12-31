@@ -1,0 +1,10 @@
+-- stage 5 checks, never in the film: t1 Wren walks, t2 the brother walks, t3 which way the dog faces, t4 one acting beat each (he grins and swishes the cape, she hides cold hands)
+local Mv = require(SS.Moves:Clone())
+local function stroll(n, face, k, dress) begin("STREET") local r = who(n, face) local s = r:GetScale() local q = Mv.new({ at = o + V(8.5, .34, 34), yaw = 0, seed = k, scale = s }, { { 0, "go", to = o + V(8.5, .34, 14), kind = "walk" } }) local d = dress(r) lamp("SpotLight", V(2, 6, 26), V(8.5, 3, 27), .8, 24, C(255, 246, 232), 80)
+	return function(t) Mv.pose(r, q, t) Mv.solve(r) d(t) local c = r.HumanoidRootPart.Position R.cam(V(c.X - 10.5, o.Y + 3.4, c.Z - 2.5), V(c.X, o.Y + 2.6, c.Z), 38, 0) end end
+function S.t1() return stroll("Wren", "calm", 1, function(r) Wr.mittens(r, 1) return function() end end) end
+function S.t2() return stroll("Brother", "grin", 2, function(r) local c = Wr.cape(r) return function(t) c(t, { lift = .3, flap = 8 }) end end) end
+function S.t3() begin("STREET") for i = 0, 3 do local d = store("100530811833168", 2.7, i * 90) d:PivotTo(CF(o + V(6 + i * 3.4, .4, 27))) end lamp("SpotLight", V(11, 7, 38), V(11, 2, 27), 1, 30, C(255, 246, 232), 90) return function() R.cam(o + V(11, 5, 43), o + V(11, 1.6, 27), 26, 0) end end
+function S.t4() begin("STREET") local w, b = who("Wren", "calm"), who("Brother", "smug") local c = Wr.cape(b) Wr.mittens(w, 1) lamp("SpotLight", V(8, 7, 37), V(9, 3, 27), .9, 26, C(255, 246, 232), 80)
+	return function(t) local g, h = sm(.2, .6, t), sm(.8, 1.2, t) at(b, 10.4, 27, 190 - 60 * g + 20 * h, 5 * bump(.2, .5, .9, t), 0, .34) R.j(b, "RA", 10 + 60 * g - 50 * h, 6 + 48 * g - 30 * h) R.j(b, "LA", 8 + 10 * g, 10) R.j(b, "NK", -4 * g, -10 * h) F.set(b, h > .5 and "laugh" or "smug") c(t, { lift = .2 + .7 * g * (1 - h), flap = 12 })
+		at(w, 7.4, 27, 200 - 24 * g, 3 * g, 0, .34) R.j(w, "RA", 8 - 30 * h, 6) R.j(w, "LA", 8 - 30 * h, 6) R.j(w, "NK", 4 + 8 * h, 14 * g - 22 * h) F.set(w, t < .5 and "calm" or t < 1 and "worried" or "sad") R.cam(o + V(8.4, 4.4, 39.5), o + V(8.9, 3.4, 27), 40, 0) end end
