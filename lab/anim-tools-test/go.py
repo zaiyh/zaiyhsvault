@@ -1,8 +1,8 @@
 """go.py push | pose <shot> <t> | sheet <out> shot:t ... | shots   (stage for the three-way animation test; clips are made by the vault recorder from Shots.lua here)"""
 import sys, time; from pathlib import Path
 V = Path(__file__).resolve().parents[2]; H = Path(__file__).resolve().parent; sys.path[:0] = [str(V / "projects/scaredy-cat/studio"), str(V / "library/mesh")]; from push import find
-FR = "a = 90, b = 90, c = 90, d = 90, z = 90"
-src = (V / "projects/scaredy-cat/studio/acting.luau").read_text(encoding="utf8").replace("--FRAMES--", FR) + "\nlocal S = {}\n" + (H / "cape.luau").read_text(encoding="utf8") + "\nfunction O.pose(n, t) if cur ~= n then up = S[n]() cur = n end up(t) return n end\nreturn O\n"
+FR = "a = 90, b = 90, c = 90, d = 90, z = 90, k1 = 90, k2 = 90, k3 = 90, m1 = 90, m2 = 90, m3 = 90"
+src = (V / "projects/scaredy-cat/studio/acting.luau").read_text(encoding="utf8").replace("--FRAMES--", FR) + "\nlocal S = {}\n" + (H / "cape.luau").read_text(encoding="utf8") + (H / "cam.luau").read_text(encoding="utf8") + "\nfunction O.pose(n, t) if cur ~= n then up = S[n]() cur = n end up(t) return n end\nreturn O\n"
 s = find("scaredy-cat"); s.timeout = 25
 def push(): s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("CapeTest") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="CapeTest" m.Source=[=====[{src}]=====] m.Parent=S _G.CT=require(m:Clone()) _G.CT.build() return 1')
 c = sys.argv[1]

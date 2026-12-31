@@ -20,3 +20,11 @@ The hand rows leave out the tugs, where the hands pull away on purpose. Numbers 
 - Moon's window is in the picture while recording: hide its ScreenGui in CoreGui first. Rebuilding the stage deletes the actors Moon points at: re-add them.
 - **animation-mcp:** `q` and `p` in its export are already in the joint's own axes; only scale `p` by the character's size. Plants feet and slides shoulders by itself.
 - An R6 arm at head height: slide the shoulder about .35 forward and .1 inward so the arm passes in front of the fringe.
+
+## Camera: Moon or code? (2026-12-31, zaiyh: "settle it")
+Three moves (arc, wide glide, close + jolt + pull back), same acting, code left and Moon right. Files: `cam.luau`, `moon_cam.py`, `CamShots.lua`, `cam_cut.py`.
+- **Same ceiling, measured:** the code camera keyed into Moon on all 270 frames came back within 0.000 studs, 0.04 degrees (rounding) and the same lens. Moon's own camera already plays in our recorder.
+- **With a few keys** (4, 2 and 5): arc off by 0.08 studs at most, glide by 0.38 degrees, story move by 1.9 studs. There Moon's preset easing made the pull back jerkier (sharpest change of speed 0.313 against 0.167).
+- **So:** cameras stay in code. Moon is for a shot zaiyh wants to drag by hand. The look comes from which move is chosen, not from the tool.
+- All six takes move (0 of 6 still), but the middle speed is 7.7% of the frame a second; Gneef's is 14.7. The next cameras must travel more.
+- Not tested: a person keying by hand in Moon.
