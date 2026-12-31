@@ -31,8 +31,33 @@ function S.s19() local f = begin("ROOMS") local h = who("Brother", "sad")   -- o
 **From card to lens:** `a` = the way the person faces + the card's side (right plus, left minus). Facing +z (from the table to us) base 0; facing the door base 180: "right 35" = 215; facing +x base 90. Lens position = c + distance x (sin a, cos a), distance = 5.4 / (2 tan(fov/2)) / v. The hall is narrow: a bigger `fov` (65 to 80) brings the lens inside the walls at the same size.
 Directions: x right, y up, z toward the lens in HOME, PORCH, ROOMS and CLASS. Yaw 180 looks at +z, 0 at -z, 90 at -x, 270 at +x.
 
+## The cast, dressed (2026-12-31)
+All of it is the table `CAST` in `studio/cast.luau`, one line per person: hair, shirt, trousers, shoes, skin, height. Same names in `ServerStorage.Outfits` and same heights as the rough figures. After a change: `build_world.py CAST` (4 s; it also puts the two free shoe models back into `ServerStorage.Store` when they are missing).
+| Who | Look | Keep |
+|---|---|---|
+| Brother | teal hoodie, dark jeans, brown shoes, short swept brown hair | no red; nobody else has this hair |
+| June / Copy | one child, one pair of striped pyjamas, one hair colour. June: wild hair, green rain boots, `mud`. Copy: brushed flat, white shoes, paler skin | the Copy never has mud, crown or yellow |
+| Mum | plum top, jeans, dark pinned-up hair | s1 and s5 show her twice |
+| Teacher | grey jacket, white collar, long dark skirt, grey bun; `thin = .84` makes her body narrower at the same height | |
+| Shopper / Keeper | green cardigan, brown bun / white shirt, brown apron. The shopkeeper of s26 is now `Keeper` | |
+| Boy, Small | rust jumper / pale blue nightclothes, dark curls | |
+| K1 to K5 | grey-blue and black hair / cable knit and long fair hair / green dungarees and two buns / purple and ginger / checked vest and long dark hair | never two the same in one crowd |
+
+| Tool in `studio/` | What it does |
+|---|---|
+| `cast_look.py lineup Brother June:180 Mum:90:shock` | people side by side: turn and face after the name, `:up` from above, `--head` close (16 at most), `--black` as black shapes, `--try file.luau` tries other clothes without touching the cast. 7-12 s |
+| `walk_look.py walk Brother June` | the approved walk on them, eight frames |
+| `catalog.py hats Hat "straw hat"` | searches the Roblox catalog inside Studio and shows the results; 3 searches at a time or the pictures get too small to read their numbers. `ids 1,2,3` shows given ones |
+| `audition.py` | puts free store models into `ServerStorage.Store` and shows them |
+
+Learned: a store hair can be coloured with `tint` (it multiplies, so start from a light one; dark hair cannot get lighter). Tinted hair and heads are Plaster: SmoothPlastic made white patches in the lamps. A shirt that is open in front shows bare skin: give that person `under = WH`. Tinting June's wild hair made its sides see-through, so the Copy was coloured to match her instead. The boot's shaft is made in Studio and kept in `Store.BootShaft`; `build_world.py CAST` makes it anew.
+The sneaker model has its laces at the back, so `shoes` turns it round; the soles have a painted tread because s23, s25 and s28 look right at them. Never cut the output of `build_world.py` short (`| head`): it stops half way and sets are missing.
+`Moves.lua` places arms for a full-width body: if the Teacher ever walks with it, look at her shoulders.
+Moved a hair for the new, bigger heads and shoes, nothing else in the staging: s7 (the lens drifts .2 further right, or her hair hides the arc from the check), s52 (the Copy's head started inside a plate), s64 (his kick touched her leg), crowns 18% wider and higher to sit on real hair.
+Pictures of the cast: `renders/three-knocks/Cast *.jpg` (on this computer only).
+
 ## The two Junes
-`who("June", ..)` = real: wild hair, boots, then `mud(j)` and/or `crown(.86)` + `wear(j, k)`. `who("Copy", ..)` = brushed flat, white shoes, spotless, never a crown. Faces `perfect` and `toowide` are for copies. Yellow is only the crown.
+`who("June", ..)` = real: wild hair, green boots, then `mud(j)` (8 = a little, 16-18 = the storm) and/or `crown(1.02)` + `wear(j, k)`. `who("Copy", ..)` = brushed flat, white shoes, spotless, never a crown. Faces `perfect` and `toowide` are for copies. Yellow is only the crown.
 Twins (s1, s5): two `who("Mum", face, nil, "OtherName")`, each needs its own name.
 
 ## The sets
@@ -56,7 +81,7 @@ A shot can stand anywhere in a set: `o += V(x, 0, z)` right after `begin` moves 
 - A shadow of a person on a door (s12): one hard spot far behind the lens (`ShadowSoftness` 0), the person between lamp and door with the arms down, other lamps low. Rain must not cast shadows. Arms up give one big blot.
 - Twenty boxes flying (s15): let each one fly to its own place in a ring round the person and ride along with the cart. Real falling puts a box over the lens or empties the picture in half a second.
 - A dark thing near the lens at the edge (the card's coat in s4) read as a black bar and cut a face: left out.
-- Our Studio grew from 2 to 6 GB in half an hour of pictures and checks, and this computer has 16. Before a long run: save, close only our own window (by its process id), open it again.
+- Our Studio grew from 2 to 6 GB in half an hour of pictures and checks, and this computer has 16. Before a long run: save, close only our own window (by its process id), open it again. Tried on 2026-12-31: `build_world.py` alone brings everything back after a restart, cast and shoes included. Checking a whole third of the film filled the memory (7.3 GB, 0.4 GB free); check 8 to 10 shots at a time and look at the free memory in between.
 - Do not put a time limit on the check: cut off, it says "the check pictures were not made".
 - `shot` measures sizes at the middle frame. A 30% pull that starts at .33 is still a W because the middle is under .30.
 - This Studio drops the camera's roll unless the camera is held every frame. `rough_stills.py` holds it. A first frame rolled 10-20 degrees (s1) must be looked at in the recorded clip, not only in the still.
