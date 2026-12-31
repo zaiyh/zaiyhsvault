@@ -23,3 +23,19 @@
 13. **Camera check:** a slide, arc, rise or drop only counts when the aim point travels with the lens (measured side or up of about 3 or more). Moving the lens round a fixed aim measures as turn.
 14. **SurfaceGui and thin plates:** a sign must stand on the lens side of its pole or the pole crosses the letters.
 15. **After a restart:** push `lr_bed, lr_window_small, lr_curtain` into TownKit, then build BEDROOM HERS PAST NIGHT GOLD SCHOOL STREET LANE.
+
+# Rough cut part 4 (s63-s84): the bridge at night
+
+16. **Where:** `rough3.luau`; s73, s74, s76, s78 are in `night.luau`. In one `rough_stills.py` run, group the shots by file: going back to an earlier scene file errors.
+17. **Every NIGHT shot calls `train()`**, also when no train is seen: it drives the parked train away. `tr(z, side, k)`: k is the light. Over about 1 the light burns skin white; .05-.1 when it shines straight at a face (s79).
+18. **Frozen Wren is one pose everywhere:** `frozen(x, z, yaw)` = mittens 1.3, pose, plant, then `Wr.frost(w, 1)` LAST (frost covers the pose it finds).
+19. **The bag:** in her teeth s73-s75, falls at .95 s in s75, lies on the deck at her feet from then on: `bagat(her x)`. It must still lie there in s85-s98.
+20. **The cape:** on him to s75, on her from s76. He has no cape after that.
+21. **An arm that ends short:** `grab(r, "RA", point)` slides the shoulder up to .34 stud (s75, s76, s77).
+22. **Two people in one M shot do not fit** 9:16 when they stand side by side: put the smaller one a stud nearer the lens and turned to it (s77).
+23. **A half-hidden blue light turns frost white:** keep moon lights on her under about 1.2 (s72 was burnt at 3).
+24. **Moon Animator's window** is a ScreenGui: `CoreGui.MoonAnimator2Gui.MoonAnimator.Enabled = false`, and true again after.
+25. **Behind the lens counts too:** the ZOO path bushes (z -23) swallow a lens at z -21: `away(begin("ZOO"), "real_bush")`. In LANE the bus stands round z -10: a runner coming at us must stop before about z 15 (s66).
+26. **An arc round a fixed aim is on the limit** (s68 read 3.7 %, then 2 % on the same camera). Let the aim travel half a stud the same way: 19.6 %.
+27. **The word "pull" on a card is read as a pull-back**, also in "slide L with each pull" (s75): it got a small real one.
+28. **A light behind the cape washes it pink:** .35 at 13 studs, not 1.6 (s70).
