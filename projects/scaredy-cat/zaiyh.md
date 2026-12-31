@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## Rough cut version 2 (2026-12-31, 16:12)
+- "I can't really tell from the shots and camera angles, but it still looks like Old Souls has better, but I think we should just go on with it."
+  (Go on to the first clip. The cameras are not approved: still behind Old Souls, and hard to judge from stills. So the first clip is where the cameras have to prove themselves, in motion, beside Old Souls.)
+
 ## The clipping before and after pictures (2026-12-31, answering "Which numbers don't you like?")
 - "It was good. Continue."
   (A yes to the 18 clipping pairs as stills. 92, 93 and 100 were named to zaiyh as weak and as being redone. Not a yes to the rough cut.)
