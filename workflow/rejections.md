@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-31, Three Knocks, first rough stills (s1-s18), seen before the rough cut: bare figures
+**zaiyh:** "Why are you making them look like that and not how I like them to look like? You should have references of how my videos look, how old souls look. We go over this every video." After it was explained: "if you're just doing a rough draft, then yes, that's fine. But I want, as long as the final draft isn't going to look like that. [...] you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything."
+**Wrong:** plain part-built figures with printed-looking faces, and nobody had told zaiyh that this was only the rough step.
+**Cause:** 3 and 7. Stage 03 allows undressed figures, stage 04 said "never photograph bare block people", and the main chat never said which one it was following.
+**Change:** `decisions.md` has the answer (bare is fine for the rough cut, dressed from the first clip on). Stage 04's line now starts after the rough cut. Stage 03: say it before the first still is made.
+**Tested:** not yet.
+
 ## 2026-12-31, Scaredy-Cat, rough cut: too many straight-on shots (likes the backgrounds and the direction)
 **zaiyh:** "The shots aren't all straight on shots, and the shots can be held from different angles [...] every shot should not be the same angle. It can be, but we kind of want to have some shots at different angles to show off more of our world and show that we have an actual person behind these". Full words: `projects/scaredy-cat/zaiyh.md`.
 **Wrong:** of the 57 shots whose camera is written as plain numbers, 41 are within 8 degrees of level, 3 look up more than 8, 1 is tilted. On the bridge nearly every shot looks straight down the track; the school shots all face the same gate.

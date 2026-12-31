@@ -3,16 +3,20 @@
 This page is everything. Do not go by memory of another chat. Read it to the end, open the pictures, then start.
 
 **Make:** One simple still for each of s55 to s71, posed and framed as its card says, in a new file projects/three-knocks/studio/rough4.luau; then the check over the whole film
-**Finished means:** out/three-knocks/rough_stills/s55.jpg to s71.jpg (540x960) exist and were each looked at; every person has the size on the card; the record check on s55 to s71 is run and reported, then once over the whole film; the place is saved; own files committed by path and pushed. Do not make the rough cut video: the main chat does
+**Finished means:** out/three-knocks/rough_stills/s55.jpg to s71.jpg (540x960) exist and were each looked at; every person has the size and every lens the place on the card; the record check on s55 to s71 is run and its result reported; ROUGH.md is up to date; own files committed by path and pushed; then the check is run once over the whole film. Do not make the rough cut video: the main chat does
 **Load these skills first:** camera. **Stage file:** `workflow/stages/03-preproduction.md`
 
-**Facts for this job:** (1) Read projects/three-knocks/ROUGH.md first: the place, the commands, the helpers and the traps are all there. (2) NEVER touch projects/scaredy-cat. Do not change, save or close the Studio windows pie and three-words. (3) Nothing is finished before zaiyh's yes: no time on detail, but the two Junes must be told apart at a glance: same brown hair; real = wild hair, boots, mud or yellow crown; copy = brushed, spotless, no crown, dry. Yellow is only the crown. (4) Do not change script.txt, words.json or the cards' words, nor another chat's scene file; download or install nothing. (5) Pull before you start. Commit only files in projects/three-knocks, by path; no audio, no stills. (6) R39, R47 and R48 are from our own older videos and have no picture on this computer: go by their text. (7) Start with s60, the hardest shot of the video: two Junes in one doorway, seen side on from the porch, the clean copy walking out with the trash, muddy June a head lower looking up at her. A stranger must see two of the same girl at once. Then s57 (the long look: both small, the black room round them, nothing moving), s67 (his two arm ends beside the crown, her face free) and s70 (the front door far down the dark hall, seen past him from his bed). (8) From s61 on the house is warm and full of light again. She keeps the mud; from s67 she wears the bent crown. (9) s71 is the last picture: only the slot and the perfect smile.
+**Facts for this job:** (1) Read projects/three-knocks/ROUGH.md first: the place, the commands, the helpers and the traps are all there. (2) NEVER touch projects/scaredy-cat. Do not change, save or close the Studio windows pie and three-words. (3) Bare figures are right for this step (zaiyh said so): no time on clothes or detail, but the two Junes must be told apart at a glance: same brown hair; real = wild hair, boots, mud or yellow crown; copy = brushed, spotless, no crown, dry. Yellow is only the crown. (4) Do not change script.txt, words.json or the cards' words; download or install nothing. (5) Pull before you start. Commit only files in projects/three-knocks, by path; no audio, no stills. (6) R39, R47 and R48 are from our own older videos and have no picture on this computer: go by their text. (7) Every card has a line 'lens and why': the height, side and tilt of the camera are BINDING like the size. If the set makes one impossible, take the nearest that keeps the reason, and say so in the report. Neighbours never share height and side. (8) Start with s60, the hardest shot of the video: two Junes in one doorway, seen side on from the porch, the clean copy walking out with the trash, muddy June a head lower looking up at her. A stranger must see two of the same girl at once. Then s57 (both small, the black room round them, nothing moving), s67 (his two arm ends beside the crown, her face free) and s70 (the front door far down the dark hall, past him from his bed). (9) From s61 on the house is warm and full of light again. She keeps the mud; from s67 she wears the bent crown. (10) s71 is the last picture: only the slot and the perfect smile.
 
 ## What zaiyh said, word for word
 # Three Knocks: what zaiyh said (exact words, newest first)
 
 Add every new sentence here the moment it is said.
 
+- 2026-12-31, to the plan (Moon Animator set up, camera angles on every card, two fixes, s19-s71 in one chat with bare characters, then stop at the rough cut): "Go ahead."
+- 2026-12-31, on bare figures in the rough cut: "Okay, so if you're just doing a rough draft, then yes, that's fine. But I want, as long as the final draft isn't going to look like that. Because if you're doing a rough draft, you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything."
+- 2026-12-31, after seeing the first rough stills: "Why are you making them look like that and not how I like them to look like? You should have references of how my videos look, how old souls look. We go over this every video."
+- 2026-12-31: "And yes, download Mode Animator and set it up."
 - 2026-12-31, starting this chat: "I approved the script. Another computer is making Scaredy-Cat, so never touch projects/scaredy-cat."; "Don't change a word of the script."; "Stop and show me the rough cut. That is my next approval."; "ask before you download or install anything"
 - 2026-12-31, on this computer's unsaved work: "Yes, you can save 65 commits and all the unserved stuff and download the newest reference files from the project."
 - 2026-12-31, right after the script yes: "And we can improve on it then next video" (this script is locked as it is; its weak spots are lessons for the next script)
@@ -63,6 +67,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 12% + slide R
 - **props:** crown
 - **reference:** R20
+- **lens and why:** above, from the side of the hidden hand, left 50, down 12: we see the crown she must not see
 ### s56: ""Take out the trash.""
 - before: s55 (M, push 12% + slide R): him swallowing, hiding the crown behind him
 - after: s57 (W, pull 20%, very slow, + arc R): the two of them face to face, nothing moving
@@ -78,6 +83,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide L, side on
 - **props:** trash bag, door
 - **reference:** R27
+- **lens and why:** SIDE ON PURPOSE, level: two sides, the bag between them
 ### s57: "It looked at me for a long time."
 - before: s56 (F, slide L, side on): him holding the trash bag out between them
 - after: s58 (M, push 14%): the smile snapping back
@@ -93,6 +99,7 @@ Add every new sentence here the moment it is said.
 - **camera:** pull 20%, very slow, + arc R
 - **props:** trash bag, lamp, door
 - **reference:** R32
+- **lens and why:** high under the beam, right 25, down 30: two tiny people in a black room
 ### s58: ""Okay," it said."
 - before: s57 (W, pull 20%, very slow, + arc R): the two of them face to face, nothing moving
 - after: s59 (F, follow her from behind him): her opening the door to the blue night
@@ -107,6 +114,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 14%
 - **props:** trash bag
 - **reference:** R20
+- **lens and why:** front, right 6, up 8: the smile snaps back at us
 ### s59: "It opened the door,"
 - before: s58 (M, push 14%): the smile snapping back
 - after: s60 (W, slide R, side on): two Junes passing in the doorway, one clean, one muddy
@@ -121,6 +129,7 @@ Add every new sentence here the moment it is said.
 - **camera:** follow her from behind him
 - **props:** door, trash bag
 - **reference:** R24
+- **lens and why:** low at his elbow, left 20, up 10: the blue night opens over both
 ### s60: "and walked out, right past my sister."
 - before: s59 (F, follow her from behind him): her opening the door to the blue night
 - after: s61 (F, push 20% through the door): him dragging his sister inside
@@ -136,6 +145,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide R, side on
 - **props:** door, trash bag, mat
 - **reference:** R27
+- **lens and why:** path height, right 70, up 5: two Junes cross in one frame
 ### s61: "I pulled her in,"
 - before: s60 (W, slide R, side on): two Junes passing in the doorway, one clean, one muddy
 - after: s62 (I, slide L along the bolt): the bolt slamming shut
@@ -151,6 +161,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 20% through the door
 - **props:** door, mat
 - **reference:** R47
+- **lens and why:** low on the step, left 15, up 10: we are pulled in with her
 ### s62: "and locked it."
 - before: s61 (F, push 20% through the door): him dragging his sister inside
 - after: s63 (F, rise from boots to glare): real June dripping mud on the clean floor
@@ -165,6 +176,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide L along the bolt
 - **props:** bolt, chain
 - **reference:** R39
+- **lens and why:** along the door, left 60, level: the bolt runs at the lens
 ### s63: "She was muddy, and freezing,"
 - before: s62 (I, slide L along the bolt): the bolt slamming shut
 - after: s64 (W, arc R 14, pull 15%): her boot in his shin, him hopping
@@ -179,6 +191,7 @@ Add every new sentence here the moment it is said.
 - **camera:** rise from boots to glare
 - **props:** puddle, door
 - **reference:** R16
+- **lens and why:** floor height, right 25, up 18: tiny and furious, made big
 ### s64: "and she kicked me."
 - before: s63 (F, rise from boots to glare): real June dripping mud on the clean floor
 - after: s65 (F, slide R round him): him kneeling down to her height
@@ -194,6 +207,7 @@ Add every new sentence here the moment it is said.
 - **camera:** arc R 14, pull 15%
 - **props:** door, lamp
 - **reference:** R27
+- **lens and why:** high in the hall, left 20, down 22: the kick and the hop both show
 ### s65: ""Why did you keep knocking twice?" I said."
 - before: s64 (W, arc R 14, pull 15%): her boot in his shin, him hopping
 - after: s66 (C, push 12% + arc L): her muddy face, lip trembling
@@ -208,6 +222,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide R round him
 - **props:** door
 - **reference:** R27
+- **lens and why:** her height, over her shoulder, right 35, level: he comes down to her
 ### s66: ""You always knock back," she said."
 - before: s65 (F, slide R round him): him kneeling down to her height
 - after: s67 (M, push 10% + rise): the bent crown going on her head
@@ -222,6 +237,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 12% + arc L
 - **props:** puddle
 - **reference:** R19
+- **lens and why:** his kneeling eyes, left 20, up 4: she says it to us
 ### s67: "I put the crown on her head."
 - before: s66 (C, push 12% + arc L): her muddy face, lip trembling
 - after: s68 (W, slide R through the shared wall): both rooms again, her knocking with the crown on
@@ -237,6 +253,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 10% + rise
 - **props:** crown
 - **reference:** R26
+- **lens and why:** under the crown, right 30, up 14: it comes down from the top of the picture
 ### s68: "That night, two knocks on my wall."
 - before: s67 (M, push 10% + rise): the bent crown going on her head
 - after: s69 (F, arc L 12): him in bed knocking back, eyes shut, smiling
@@ -251,6 +268,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide R through the shared wall
 - **props:** crown, two beds, wall
 - **reference:** R06
+- **lens and why:** SQUARE ON PURPOSE, the same view as s19: the old night, but now both are in it
 ### s69: "I knocked twice back."
 - before: s68 (W, slide R through the shared wall): both rooms again, her knocking with the crown on
 - after: s70 (W, push 15% past his shoulder): the front door far down a black hall, jumping three times
@@ -265,6 +283,7 @@ Add every new sentence here the moment it is said.
 - **camera:** arc L 12
 - **props:** bed, wall
 - **reference:** R08
+- **lens and why:** mattress height, left 35, up 6: the smile and the knocking hand
 ### s70: "Then three, on the front door."
 - before: s69 (F, arc L 12): him in bed knocking back, eyes shut, smiling
 - after: s71 (I, push 25%): the slot opening on a perfect smile
@@ -279,6 +298,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 15% past his shoulder
 - **props:** door, bed
 - **reference:** R23
+- **lens and why:** behind his shoulder at bed height, right 15, up 5: the door is tiny and far
 ### s71: ""Please," it said."
 - before: s70 (W, push 15% past his shoulder): the front door far down a black hall, jumping three times
 - after: none
@@ -294,6 +314,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 25%
 - **props:** mail slot, door
 - **reference:** R18
+- **lens and why:** STRAIGHT ON PURPOSE, level: it looks at us
 
 ## Reference pictures
 PICTURE, open it first (start, middle, end): `out/three-knocks/briefs/refs/R20.jpg`

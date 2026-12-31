@@ -5,6 +5,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
 **2026-12-31**
+- **Bare characters are fine in a rough cut, never in the final:** "if you're doing a rough draft, you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything." Hair, clothes and drawn faces from the first clip on.
 - **The new workflow** ("waive rules: set up the new workflow"): five stops (the rough cut is new), shot cards, one short rules page, a fresh chat per stage and scene from one complete brief, one record command. `MASTER.md`. Why the old one
   failed: "you're just kind of skipping stuff"; "it seems like we keep forgetting". Overrides every older line that says four stops or storyboard.
 - **New chats get everything:** "will you be sending references and stuff to them too? So they have everything?" Yes: `scripts/brief.py` copies it all in and refuses a blank.

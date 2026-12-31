@@ -26,7 +26,7 @@ Skills: `camera`, `animation`, `physical-contact`. Mistakes: M06, M07, M26.
    A wide shows the place with depth (something near, the person doing something, a far end worth looking at). A car or a door alone does not show the world.
 5. **Do not stop for zaiyh here.** Write in `plan_yes`: "own check, not seen by zaiyh", the date and what was looked at. Never write it as if he had seen the plan.
 6. Voice: locked voice and settings, delivery tags, ~205 wpm, slower reveal. `voice_check.py`, then `listen.py` after any edit.
-7. **Rough cut: the whole video, one simple still per shot, under the real voice.** Fast on purpose: grey blocks, library sets and undressed figures are fine, but every camera stands where its card says,
+7. **Rough cut: the whole video, one simple still per shot, under the real voice.** Fast on purpose: grey blocks, library sets and undressed figures are fine (tell zaiyh so before the first still, and that everyone is dressed from the first clip on), but every camera stands where its card says,
    and people are the size the card says. Name the stills `s1.jpg`, `s2.jpg` ... then `scripts/roughcut.py <video> <stills folder>`. Watch it once myself for order, sizes and pace, fix, one round.
    **STOP 2, ROUGH CUT.** Send it: "nothing here is finished; look at the order, the camera and how close we are". Quote the yes into `roughcut_yes`, notes into `zaiyh.md` and the cards. No set is finished before that yes.
    A change to the script goes to zaiyh first; shot changes are mine and are listed.

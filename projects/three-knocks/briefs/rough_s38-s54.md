@@ -3,16 +3,20 @@
 This page is everything. Do not go by memory of another chat. Read it to the end, open the pictures, then start.
 
 **Make:** One simple still for each of s38 to s54, posed and framed as its card says, in a new file projects/three-knocks/studio/rough3.luau
-**Finished means:** out/three-knocks/rough_stills/s38.jpg to s54.jpg (540x960) exist and were each looked at; every person has the size on the card; the record check on s38 to s54 is run and its result reported; the place is saved; ROUGH.md has what the next chat needs for s55 on; own files committed by path and pushed
+**Finished means:** out/three-knocks/rough_stills/s38.jpg to s54.jpg (540x960) exist and were each looked at; every person has the size and every lens the place on the card; the record check on s38 to s54 is run and its result reported; ROUGH.md is up to date; own files committed by path and pushed
 **Load these skills first:** camera. **Stage file:** `workflow/stages/03-preproduction.md`
 
-**Facts for this job:** (1) Read projects/three-knocks/ROUGH.md first: the place, the commands, the helpers and the traps are all there. (2) NEVER touch projects/scaredy-cat. Do not change, save or close the Studio windows pie and three-words. (3) Nothing is finished before zaiyh's yes: no time on detail, but the two Junes must be told apart at a glance: same brown hair; real = wild hair, boots, mud or yellow crown; copy = brushed, spotless, no crown, dry. Yellow is only the crown. (4) Do not change script.txt, words.json or the cards' words, nor another chat's scene file; download or install nothing. (5) Pull before you start. Commit only files in projects/three-knocks, by path; no audio, no stills. (6) R39, R47 and R48 are from our own older videos and have no picture on this computer: go by their text. (7) Start with the table test, s43 to s46: his fist on the table edge, the peas jump, then her hand on the same edge; four stills in a row must tell two knocks, then three. Then s49 to s51: her muddy face is seen for the first time in s49, not before. (8) The room gets darker from s43 to s54, but faces stay readable at phone size. (9) s39 to s42 are the amber memory: June wears the crown.
+**Facts for this job:** (1) Read projects/three-knocks/ROUGH.md first: the place, the commands, the helpers and the traps are all there. (2) NEVER touch projects/scaredy-cat. Do not change, save or close the Studio windows pie and three-words. (3) Bare figures are right for this step (zaiyh said so): no time on clothes or detail, but the two Junes must be told apart at a glance: same brown hair; real = wild hair, boots, mud or yellow crown; copy = brushed, spotless, no crown, dry. Yellow is only the crown. (4) Do not change script.txt, words.json or the cards' words; download or install nothing. (5) Pull before you start. Commit only files in projects/three-knocks, by path; no audio, no stills. (6) R39, R47 and R48 are from our own older videos and have no picture on this computer: go by their text. (7) Every card has a line 'lens and why': the height, side and tilt of the camera are BINDING like the size. If the set makes one impossible, take the nearest that keeps the reason, and say so in the report. Neighbours never share height and side. (8) Start with the table test, s43 to s46: his fist on the table edge, the peas jump, then her hand on the same edge; four stills in a row must tell two knocks, then three. Then s49 to s51: her muddy face is seen for the first time in s49, not before. (9) The room gets darker from s43 to s54, but faces stay readable at phone size. (10) s39 to s42 are the amber memory: June wears the crown.
 
 ## What zaiyh said, word for word
 # Three Knocks: what zaiyh said (exact words, newest first)
 
 Add every new sentence here the moment it is said.
 
+- 2026-12-31, to the plan (Moon Animator set up, camera angles on every card, two fixes, s19-s71 in one chat with bare characters, then stop at the rough cut): "Go ahead."
+- 2026-12-31, on bare figures in the rough cut: "Okay, so if you're just doing a rough draft, then yes, that's fine. But I want, as long as the final draft isn't going to look like that. Because if you're doing a rough draft, you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything."
+- 2026-12-31, after seeing the first rough stills: "Why are you making them look like that and not how I like them to look like? You should have references of how my videos look, how old souls look. We go over this every video."
+- 2026-12-31: "And yes, download Mode Animator and set it up."
 - 2026-12-31, starting this chat: "I approved the script. Another computer is making Scaredy-Cat, so never touch projects/scaredy-cat."; "Don't change a word of the script."; "Stop and show me the rough cut. That is my next approval."; "ask before you download or install anything"
 - 2026-12-31, on this computer's unsaved work: "Yes, you can save 65 commits and all the unserved stuff and download the newest reference files from the project."
 - 2026-12-31, right after the script yes: "And we can improve on it then next video" (this script is locked as it is; its weak spots are lessons for the next script)
@@ -63,6 +67,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide L across him
 - **props:** crown
 - **reference:** R48
+- **lens and why:** a little above, left 35, down 12: crown and door in one look
 ### s39: "That's how my sister knocked on my wall."
 - before: s38 (M, slide L across him): him looking from the crown to the door
 - after: s40 (M, push 12% + arc R): June with her ear pressed to the wall
@@ -77,6 +82,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide R to the shared wall
 - **props:** crown, two beds, wall
 - **reference:** R05
+- **lens and why:** foot of her bed, right 25, up 8: her knocking arm leads to the wall
 ### s40: "It meant, "Are you awake?""
 - before: s39 (W, slide R to the shared wall): crowned June knocking twice on the shared wall
 - after: s41 (F, slide L down the bed): him in bed knocking back, smiling in the dark
@@ -91,6 +97,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 12% + arc R
 - **props:** crown, wall
 - **reference:** R35
+- **lens and why:** along the wall, left 35, level: we listen at the wall with her
 ### s41: "And I'd knock twice back."
 - before: s40 (M, push 12% + arc R): June with her ear pressed to the wall
 - after: s42 (W, pull 30%): both asleep, each with a hand on the same wall
@@ -105,6 +112,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide L down the bed
 - **props:** bed, wall
 - **reference:** R08
+- **lens and why:** high at the headboard, right 20, down 35: he is alone in the dark, and smiling
 ### s42: "Nobody else knew."
 - before: s41 (F, slide L down the bed): him in bed knocking back, smiling in the dark
 - after: s43 (I, push 12% + slide R): his fist knocking on the table
@@ -119,6 +127,7 @@ Add every new sentence here the moment it is said.
 - **camera:** pull 30%
 - **props:** two beds, wall
 - **reference:** R08
+- **lens and why:** straight down from the ceiling, down 80: the wall is one line between two hands
 ### s43: "So I knocked on the table."
 - before: s42 (W, pull 30%): both asleep, each with a hand on the same wall
 - after: s44 (M, arc L 10): him watching her, not breathing
@@ -134,6 +143,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 12% + slide R
 - **props:** table, peas
 - **reference:** R30
+- **lens and why:** table top height, right 30, up 5: the peas jump at us
 ### s44: "Twice."
 - before: s43 (I, push 12% + slide R): his fist knocking on the table
 - after: s45 (C, push 15%): her smile growing
@@ -148,6 +158,7 @@ Add every new sentence here the moment it is said.
 - **camera:** arc L 10
 - **props:** table, peas
 - **reference:** R26
+- **lens and why:** from her chair, right 55, level: he looks at her, so he looks at us
 ### s45: "June smiled."
 - before: s44 (M, arc L 10): him watching her, not breathing
 - after: s46 (F, slide R along the table edge): her knocking three times across the table
@@ -162,6 +173,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 15%
 - **props:** table
 - **reference:** R20
+- **lens and why:** from his chair, left 55, level: the answer to s44
 ### s46: "And she knocked back three times."
 - before: s45 (C, push 15%): her smile growing
 - after: s47 (W, pull 25% + arc R): him backed against the wall, her small and neat at the table
@@ -177,6 +189,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide R along the table edge
 - **props:** table, peas, plates
 - **reference:** R07
+- **lens and why:** along the table edge, right 25, up 10: three jumps run toward the lens
 ### s47: "Even a monster can learn three."
 - before: s46 (F, slide R along the table edge): her knocking three times across the table
 - after: s48 (M, push 12% + rise): him hugging the wet crown, tears coming
@@ -191,6 +204,7 @@ Add every new sentence here the moment it is said.
 - **camera:** pull 25% + arc R
 - **props:** table, chair, lamp
 - **reference:** R37
+- **lens and why:** high in the corner behind him, left 35, down 26: he is cornered, she is small and calm
 ### s48: "Only my sister knew ours."
 - before: s47 (W, pull 25% + arc R): him backed against the wall, her small and neat at the table
 - after: s49 (W, rise from the puddles, pull 20%): a tiny muddy girl on the step in the rain
@@ -205,6 +219,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 12% + rise
 - **props:** crown
 - **reference:** R19
+- **lens and why:** low, right 30, up 10: tears and crown together
 ### s49: "The real June was outside."
 - before: s48 (M, push 12% + rise): him hugging the wet crown, tears coming
 - after: s50 (F, arc R 16): June wrapped in the doormat, shivering
@@ -219,6 +234,7 @@ Add every new sentence here the moment it is said.
 - **camera:** rise from the puddles, pull 20%
 - **props:** door, step, puddles
 - **reference:** R17
+- **lens and why:** puddle height in the street, left 25, up 5: the house shuts her out
 ### s50: "She'd been out there since the storm,"
 - before: s49 (W, rise from the puddles, pull 20%): a tiny muddy girl on the step in the rain
 - after: s51 (C, push 15%): her muddy face as the light goes off it
@@ -233,6 +249,7 @@ Add every new sentence here the moment it is said.
 - **camera:** arc R 16
 - **props:** mat, step
 - **reference:** R17
+- **lens and why:** her sitting eye height, right 40, level: we sit in the rain with her
 ### s51: "and I kept telling her to go away."
 - before: s50 (F, arc R 16): June wrapped in the doormat, shivering
 - after: s52 (W, slide L behind his shoulder): the copy standing up at the table, too slowly
@@ -247,6 +264,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 15%
 - **props:** door
 - **reference:** R19
+- **lens and why:** just under her chin, left 25, up 8: her face stays when she looks down
 ### s52: "The thing in her chair got up,"
 - before: s51 (C, push 15%): her muddy face as the light goes off it
 - after: s53 (C, push 10% + rise): the smile coming into the light
@@ -261,6 +279,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide L behind his shoulder
 - **props:** table, chair
 - **reference:** R37
+- **lens and why:** low behind his shoulder, left 20, up 14: she rises past the lamp
 ### s53: "still smiling."
 - before: s52 (W, slide L behind his shoulder): the copy standing up at the table, too slowly
 - after: s54 (M, arc L 14): her far too close to him
@@ -275,6 +294,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 10% + rise
 - **props:** lamp
 - **reference:** R20
+- **lens and why:** level, right 30: the light cuts her face in half
 ### s54: ""Can I help?" it said."
 - before: s53 (C, push 10% + rise): the smile coming into the light
 - after: s55 (M, push 12% + slide R): him swallowing, hiding the crown behind him
@@ -289,6 +309,7 @@ Add every new sentence here the moment it is said.
 - **camera:** arc L 14
 - **props:** crown
 - **reference:** R27
+- **lens and why:** low behind his shoulder, right 35, up 12: she leans over us too
 
 ## Reference pictures
 ### R48 The photo that is too old

@@ -1,6 +1,6 @@
 """One Moon Animator server kept open: from moon import Moon; m=Moon(); m("moon_status")"""
 import subprocess, json, os; from pathlib import Path
-D = Path(__file__).resolve().parent / "moon-animator-mcp"
+D = next((p for p in (Path(__file__).resolve().parents[2] / "out/tools/moon-animator-mcp", Path(__file__).resolve().parent / "moon-animator-mcp") if p.exists()), None) or exit("moon-animator-mcp is not on this computer")
 class Moon:
     def __init__(s):
         s.p = subprocess.Popen(["node", "bin/moon-animator-mcp.mjs"], cwd=D, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env={**os.environ, "MOON_MCP_NO_UPDATE_CHECK": "1"}, text=True, encoding="utf8"); s.i = 0
