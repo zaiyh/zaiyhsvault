@@ -6,11 +6,11 @@ function S.s12() local sea = borrow(begin("SEA"), function(p) return p.Name:sub(
 	at(w, 5.4, -31.5, 170, 0, 0, .3) R.j(w, "LA", 146, -22) R.j(w, "RA", 146, -22) local fwd = V(.848, 0, .53)
 	return function(t) local e = t - .55 local J = CF(o + V(-.6, 6.3 - 9 * e * e, 0) + fwd * 7 * e) * A(0, rad(-122), 0) * A(rad(24 - 40 * e), 0, rad(6 * sin(t * 6))) sh(J) for _, q in sea do q[1].CFrame = q[2] + V(.7 * t, 0, .5 * t) end
 		R.at(b, J * CF(0, 3.2, .3) * A(rad(-10 + 14 * e), 0, 0) * A(0, rad(-42), 0)) R.j(b, "RL", 30, 58) R.j(b, "LL", 30, 58) R.j(b, "RA", 168 + 14 * sin(t * 15), 16 + 10 * cos(t * 15)) R.j(b, "LA", 40, -4) R.j(b, "NK", -4, -26, 0) cp(t, { lift = 1.35, flap = 13, wind = V(-1, .75, -.1) })
-		local g = sm(-.12, .3, t) - .6 * sm(.5, 1.12, t) s1(CF(o + V(-4.6, -4.2 + 4.1 * g, 2.4))) s2(CF(o + V(-6.4, -3 + 2.8 * g, 3.6)) * A(0, 1.3, 0)) sp(t + .1) fine(t + .16) dolly("s12", t, V(-3, 3.2, 25), V(-2.6, 6.4, 0), V(3.4, 3.2, 25), V(2.4, 6.2, 0), 50, 0) end end
+		local g = sm(-.12, .3, t) - .6 * sm(.5, 1.12, t) s1(CF(o + V(-4.6, -4.2 + 4.1 * g, 2.4))) s2(CF(o + V(-6.4, -3 + 2.8 * g, 3.6)) * A(0, 1.3, 0)) sp(t + .1) fine(t + .16) dolly("s12", t, V(-3.4, 1.7, 23), V(-2.4, 6.6, 0), V(4.4, 1.5, 24), V(3.6, 6.0, 0), 54, 0) end end
 function S.s13() begin("ZOO") local ln, LP = model("lion") local b, w = who("Brother", "sleep"), who("Wren", "dread") Wr.mittens(w, 1) local cp = Wr.cape(b) local sz = {} lamp("SpotLight", V(3, 9, 14), V(0, 7, 0), .7, 24, C(255, 236, 206), 50) for i, q in LP do sz[i] = q[1].Size end
-	at(w, -5.4, -10.7, 190, 0, 0, .1) R.j(w, "LA", 50, -14) R.j(w, "RA", 50, -14)
+	at(w, -3.7, -10.7, 190, 0, 0, .1) R.j(w, "LA", 50, -14) R.j(w, "RA", 50, -14)
 	return function(t) local br = .5 - .5 * cos(t * 2 * pi / 1.72) local k = 1 + .045 * br local L = CF(o + V(.4, 1.62 * k, .4)) * A(0, rad(226), 0) for i, q in LP do q[1].Size = V(sz[i].X, sz[i].Y * k, sz[i].Z) local c = q[2] q[1].CFrame = L * (CF(c.X, c.Y * k, c.Z) * c.Rotation) end
 		-- on his front, hips on the lion's back, chest and cheek on the mane, face turned to the lens, near arm hanging; the cape lies over him like a blanket and down the lion's near side
-		R.at(b, Wr.onLion(o, k)) R.j(b, "RA", 30, 52) R.j(b, "LA", 158, 20) local kick = bump(.7, .85, 1.0, t) R.j(b, "RL", -14, 6) R.j(b, "LL", -14 - 12 * kick, 6) R.j(b, "NK", 0, -78, 0)
+		R.at(b, Wr.onLion(o, k) * CF(0, .2, -.35)) R.j(b, "RA", -25, 24) R.j(b, "LA", 158, 20) local kick = bump(.7, .85, 1.0, t) R.j(b, "RL", -14, 6) R.j(b, "LL", -14 - 12 * kick, 6) R.j(b, "NK", 20, -100, 0)
 		cp(t, { lay = Wr.lionCape(o, 1, k, .22 * kick) })
-		R.j(w, "NK", 0, 10 * sin(t * 26) * .3, 0) dolly("s13", t, V(3.4, 7.4, 21), V(0, 4.6, -1), V(-.6, 8.6, 25.4), V(-.5, 4.8, -1), 46, 0) end end
+		R.j(w, "NK", 0, 10 * sin(t * 26) * .3, 0) dolly("s13", t, V(1.6, 8.6, 18.4), V(1, 4.7, -1), V(-2.6, 10.6, 23), V(.4, 5, -1), 48, 0) end end
