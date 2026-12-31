@@ -1,6 +1,8 @@
 # Scaredy-Cat: state
 
-**Now (2026-12-30):** STOP 1. Version 23 is with zaiyh, no yes yet. Make nothing before it.
+**Now (2026-12-30):** STOP 1. zaiyh is choosing between version 23 (`script.txt`) and 24 (`script-24.txt`), no yes yet. Make nothing before it. The notes below describe 23. No more rewriting after every review: readers only point to where someone got lost or bored.
+**Compared in pairs, two viewers each, opposite orders:** 23 beat 15 (80, 72%). 24 beat 23 (72, 68%). Float beat 23 (80, 75%) and 24 (70, 64%). The viewers' notes mentioned Float, so those were not fully blind.
+**Different in 24:** Mr. Pell is back in the opening; the brother's own stunts froze her; the headbutts turn out to be hugs only on the bridge, when his own arms freeze. Weakest spot, named by three of four: "The shark froze her fingers. The lion froze her arms. The stamping was her clapping."
 **Titles offered:** Never Call Your Sister Scaredy-Cat 🥶 (recommended), In This Town, Every Family Gets One Cape 🥶
 **Brief from zaiyh:** two family members, no dad, the rule in the first line, Old Souls quality, the new animations, the story prop rule. Length raised to about 2:30 as a test.
 **Rule:** get too scared and you freeze, and only laughing thaws you out. One cape per family; nothing scares you in it, but it cannot thaw you.
