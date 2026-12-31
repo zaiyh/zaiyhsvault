@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## First clip version 3 (2026-12-31, 18:10)
+- "The cameras look all right. I feel like the movement could be a lot more detailed. I would like for you to, yet again, show like the fluidity movement of Old Souls and the rest of his stuff."
+  (Cameras on s1-s10 stay as they are. The movement is not good enough: study it in all his videos, show it, bring ours up. Not a yes to the first clip.)
+
 ## First clip (2026-12-31, about 17:55)
 - "Just send me the clip"
   (Said after being told look_check and video_check fail and block it. A yes to SENDING this clip, not a yes to how it looks.)

@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-31, Scaredy-Cat, first clip version 3 (s1-s10): movement not detailed or fluid enough
+**zaiyh:** "The cameras look all right. I feel like the movement could be a lot more detailed. I would like for you to, yet again, show like the fluidity movement of Old Souls and the rest of his stuff."
+**Wrong:** people snap to one pose and hold it, or repeat a wobble. Arms, legs, body and head start and stop on the same frame; hair, bag and clothes never trail; faces change on their own, not inside the move.
+**Cause:** 3 ignored. The animation skill says head before body, wind-up, settle and offset parts. In `studio/opening.luau` one smooth curve drives every joint of a move, and `sin()` fills the rest. Nothing checked it.
+**Change:** a movement plan per shot, then one shot remade first and shown beside the old one and the reference.
+**Tested:** not yet.
+
 ## 2026-12-31, Three Knocks, first rough stills (s1-s18), seen before the rough cut: bare figures
 **zaiyh:** "Why are you making them look like that and not how I like them to look like? You should have references of how my videos look, how old souls look. We go over this every video." After it was explained: "if you're just doing a rough draft, then yes, that's fine. But I want, as long as the final draft isn't going to look like that. [...] you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything."
 **Wrong:** plain part-built figures with printed-looking faces, and nobody had told zaiyh that this was only the rough step.
