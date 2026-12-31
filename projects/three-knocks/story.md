@@ -2,7 +2,7 @@
 
 Script: `script.txt`. **341 words = 1:40** at 205 a minute. That is 10 seconds over the 1:30 zaiyh asked for.
 Fastest cut if he wants it shorter: the teacher line (17 words, 5 seconds). It is the first laugh and shows what the rule does, so I kept it.
-No yes yet. Nothing else has been made.
+**zaiyh said yes on 2026-12-31: "I say let's go with it".** Nothing else has been made; `gates.json` is added by the main chat.
 
 ## The story in three plain sentences
 1. A boy gets sick of his bossy little sister June, throws her crown into a storm, and she runs after it; what knocks three times and comes back in is a perfect, polite copy.
