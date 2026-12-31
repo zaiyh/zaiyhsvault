@@ -8,8 +8,9 @@
 **Closest now:** `rY7B7K6YzGg` (1.1K: a collector keeps everyone's fear in jars, little sister saved), `E603gc7rRm0` (1.4K: fear is a cloud you can hand over, brother and sister). Same rule and twist together: not found.
 **Ending changed 2026-12-30:** it now stops on the returning line ("You don't have to come." "Yes. I do."). The split and the toast joke were a calm wrap-up, against zaiyh's 2026-12-29 rule.
 **Risk:** the older sister secretly paying is common in this niche, and in our comparison of one channel it was more common in the slower videos than the hits.
-**Length:** 326 words, about 1:35 at 205 words a minute.
-**Cold reads (2026-12-30):** three, by fresh agents, on earlier wordings. The last gave hook 7, clarity 7, feeling 8, ending 9; its two must-fix lines (the bag, why Wren went back) are fixed since, and that fix has not been read cold.
+**Length:** 337 words, about 1:39 at 205 words a minute.
+**Cold reads (2026-12-30):** four, by fresh agents, on earlier wordings. The last: hook 6, clarity 7, feeling 9, ending 9. Since then: a shorter first line, a line showing fear can be handed over, a better reason for the bag. That wording has not been read cold.
+**Holes left for comments:** why did they not split it half and half? Should Mum have told him sooner?
 **Look for the pictures:** burnt toaster during Mum's story (it ties the toaster to the fire).
 **Notes from zaiyh that apply to every scene:** none yet
 **Unchecked:** nothing made yet
