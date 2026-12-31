@@ -16,7 +16,7 @@ description: Writes and fixes scripts, titles and hooks for zaiyh's Roblox story
 3. A question is always open. A new turn every 5-8 s, never 12 s without one.
 4. Fair play: 2-3 clues are on screen before the reveal. Everything planted is paid off. Nothing else is planted.
    **The story prop** is the best clue: one object the person cares about, early, changed, then paid off. It carries what the narrator then does not have to say.
-5. The last line answers the first. The ending gets about 15% of the words; any pause goes before the last line, never after it.
+5. The last line answers the first and is the strongest moment (zaiyh, 2026-12-29). The ending gets about 15% of the words, all of it before that line: no calm scene, joke or wrap-up after it.
 6. It sounds like a person telling a friend, never like a machine being clever.
 
 ## Method
@@ -63,7 +63,7 @@ in sections cut at sentence ends. No section stretched below 0.95 speed. Listen 
 Nobody can promise views. Retention numbers from one video are a hint. A good script cannot save shots that do not show it.
 
 ## When it goes wrong
-"Hard to follow": remove a mechanism, not words. "Slow start": move the event to line 1. "Ending rushed": cut the middle, not the ending.
+"Hard to follow": remove a mechanism, not words. "Slow start": shorten the rule in line 1, then go straight to something happening. "Ending rushed": cut the middle, not the ending.
 "Robot": replace the clever line with what the person would actually say.
 
 ## Done when

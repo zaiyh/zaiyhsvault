@@ -17,6 +17,8 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 **2026-12-30**
 - **Next stories: two family members, no dad, about 1:30, the rule in the first line.** "Doesn't really have to be exactly a brother or sister, but it has to be 2 family members. No dad";
   "let's go back to putting [...] the rule in the first line"; "We'll make it 1:30". Opening on a moment was "not bad", so it is a change of habit, not a ban. The rule's cost stays in the same line.
+- **The script workflow was checked against the new strategy.** "we're doing a new strategy for scripts. Could my old workflow be flawed for the script writing". It was, in three places, now fixed: the shape of the hits
+  was only in the research note; two lines still asked for an event before the rule; one line left room for a calm ending. The old personal `script-rewrite` skill still says the opposite of today's rules: never follow it.
 - **Brother and sister stories next.** "I think the family one sounds pretty nice [...] everything we have been doing has been about dads. We haven't really stepped into [...] siblings territories". Why: `lab/research/New channels that blew up fast/pinky_view_jail.md`.
 - **Props help tell the story, starting in the script.** "make sure this in the scripts it makes use of props too in our stories to help more to bring our storytelling together". One story prop per script:
   early, changed, paid off. A reason for every other object, one acting prop per wide. In `MASTER.md`, stages 1 and 3, and `story-craft`. Tried on one practice clip, not yet in a finished video.
@@ -84,7 +86,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - He gives a rough idea; I write script and title. MP:8. What he names never changes. SKILL:15
 - Old Souls is the bar for everything: techniques, never copies. MP:34-36
 - A mystery with planted clues and a human motive; one rule, about 3 characters, one twist; ~15% for the ending. S1:11-13
-- Line 1 is the personal cost or shock, then the rule; frame 0 is the event, already moving. S1:14; L:939
+- (Changed 2026-12-30: the rule comes first, with its cost.) Line 1 is the personal cost or shock, then the rule; frame 0 is the event, already moving. S1:14; L:939
 - The hook never jumps ahead in time. S1:22
 - Ask whether the villain's motive is explained or left open. S1:23
 - No filler, stock lines or whimsical lists; sounds human. S1:19; N(name-bell):7-9

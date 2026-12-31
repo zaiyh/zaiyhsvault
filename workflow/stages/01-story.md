@@ -11,7 +11,8 @@ Most viewers who leave do it in the first 10 seconds, while the story is still s
 | 3 | **That person's own problem starts by 15 seconds, and it involves someone they love.** | "My little sister's shadow left too." | 25 seconds of how the town works. |
 | 4 | **One rule you can see and argue with. The same rule solves the ending.** | Only feet count as steps, so he walks on his hands. | A new power or a second rule saves them. |
 
-- **Start on the rule, with its cost in the same line** (zaiyh, 2026-12-30; before that we opened on a moment): "In this world, if you stop spinning, you die."
+- **Start on the rule, with its cost in the same line** (zaiyh, 2026-12-30; before that we opened on a moment): "In this world, if you stop spinning, you die." Keep it short
+  (about 15 words) and about the narrator if you can: calm world set-up openers lost viewers before (zaiyh, 2026-12-13).
 - A daily routine is fine if the routine IS the strange thing.
 - The examples show the shape. Never reuse them as our story.
 
@@ -21,6 +22,18 @@ Most viewers who leave do it in the first 10 seconds, while the story is still s
 2. Who, what is strange, what it costs:
 3. Their own problem, who they love, at which second:
 4. The rule, and how it solves the ending:
+
+**Then the shape** (from 2026-12-30, being tested, not proven: six hits against nine slower videos on one channel, `lab/research/New channels that blew up fast/pinky_view_jail.md`).
+Two family members, no dad for now. Fill in one line each:
+
+- **The rule ties the two together:**
+- **We meet the other one early, doing something (by about 15 s):**
+- **The hero gets them wrong and hurts them:**
+- **A clue shows the truth:**
+- **The race to put it right, using the same rule:**
+- **The phrase that comes back at the end with a new meaning:**
+
+An older relative secretly paying for the child was more common in the slower videos (6 of 9) than the hits (1 of 6). Using it needs a reason, told to zaiyh.
 
 **Then the story prop** (zaiyh, 2026-12-30: "make sure this in the scripts it makes use of props too in our stories"). One object, three lines:
 
