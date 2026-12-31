@@ -13,3 +13,8 @@ local function stand(n, x, z, yaw, face) return who(n, x, 3 * SS.Outfits[n]:GetS
 local function grade(G) local L = game.Lighting for _, x in L:GetChildren() do if x:IsA("PostEffect") then x.Enabled = false elseif x:IsA("Atmosphere") then x.Density = 0 x.Haze = 0 end end
 	L.GlobalShadows = true L.ClockTime = G.clock or 0 L.Brightness = G.sun or 0 L.GeographicLatitude = G.lat or 0 L.Ambient = G.amb L.OutdoorAmbient = G.out or G.amb L.EnvironmentDiffuseScale = G.env or 0 L.EnvironmentSpecularScale = .1 L.ExposureCompensation = G.exp or .1 L.ShadowSoftness = .2 if G.sunc then L.ColorShift_Top = G.sunc else L.ColorShift_Top = C(0, 0, 0) end
 	local function fx(c) local q = L:FindFirstChildOfClass(c) or Instance.new(c, L) q.Enabled = true return q end local bl, cc = fx("BloomEffect"), fx("ColorCorrectionEffect") bl.Intensity, bl.Size, bl.Threshold = unpack(G.bloom or { .4, 22, 1.7 }) cc.TintColor = G.tint cc.Contrast = G.con or .14 cc.Saturation = G.sat or .04 cc.Brightness = 0 end
+
+-- a sculpted model from library/props (pushed with library/mesh/push.py), scaled k, put at cf (from the set's origin)
+local function sculpt(set, cf, k, mat) k = k or 1 local L = {} for _, l in require(SS.PaintedMesh:Clone()).build(SS.MeshData[set], K) do for _, p in l do p.Anchored = true if mat then p.Material = mat end p.Size *= k p.CFrame = CF(O) * cf * CF(p:GetAttribute("Mid") * k) table.insert(L, p) end end return L end
+-- a store model made h studs tall
+local function fit(m, x, y, z, yaw, h) local t, s = put(m, 0, -200, 0, yaw) t:Destroy() return put(m, x, y, z, yaw, m:GetScale() * h / s.Y) end

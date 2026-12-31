@@ -46,14 +46,15 @@ No reason, no object. Things sit at the edges where their user needs them; the m
 | Bags in a heap by the gate | dropped to play | where he takes hers from |
 
 ## Home: hall, front room, bedroom
-**Theme:** two children who share everything except the truth. **Big shape:** two beds on the same wall, his and hers.
+**Theme:** a warm house where one person is always cold. **Big shape:** the round birthday table; in the bedrooms, the bed. Her room is across the hall from his (script: "I ran to her room").
 | Object | Who put it there, and why | What it does |
 |---|---|---|
-| Two beds, one lamp between | they share a room | the empty bed and open window |
+| His bed and lamp | he sleeps here | the cape and the tag are read by this one lamp |
+| Her bed under the window, across the hall | she sleeps here | empty bed, open window, curtain blowing |
 | His shelf: shark tooth, zoo ticket | trophies of what he did | the jokes of the first part come back as proof |
 | Her drawer of mittens, small to huge | she keeps needing bigger ones | the reveal of how much she hid |
 | Sofa facing the birthday table, paper hats | the family party | everybody else can laugh; she cannot |
 | The old bedroom, the same room years before, one tiny bed, a coat on the door | the coat's shadow is the claw | what he was afraid of when she gave him the cape |
 
 ## Sea and zoo rock
-Small joke sets, about 1.5 s each. The shark, the lion, the sand and the fence are the whole set: Wren stands where a parent would stand, and it is her we look back at later.
+Small joke sets, about 1.5 s each. The shark, the lion, the sand and the fence are the whole set, plus one row of striped huts on the beach (families keep their chairs there; it says seaside at a glance): Wren stands where a parent would stand, and it is her we look back at later.

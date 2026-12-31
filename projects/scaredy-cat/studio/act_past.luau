@@ -1,0 +1,3 @@
+-- s51: the cape arrives. She is six, up on his bed like a hero; he is four, the blanket to his nose; the coat on the door throws the claw
+local g = SS.Outfits.Wren:Clone() g:ScaleTo(.74) g.Parent = K g.HumanoidRootPart.CFrame = CF(O + V(-6.5, 2.2 + 3 * .74, -1.3)) * A(0, rad(-32), 0) F.set(g, "hero") R.j(g, "LA", -14, 40) R.j(g, "RA", -14, 40) R.j(g, "LL", 0, 10) R.j(g, "RL", 0, 10) R.j(g, "NK", 4, 0, 0) W.cape(g)(.4, { lift = .5, flap = 8, wind = V(-.5, .1, .8) })
+local b = SS.Outfits.Brother:Clone() b:ScaleTo(.58) b.Parent = K b.HumanoidRootPart.CFrame = CF(O + V(-5.0, 2.5 + .58, -4.7)) * A(0, rad(176), 0) * A(rad(6), 0, 0) F.set(b, "dread") R.j(b, "RL", 88, 5) R.j(b, "LL", 88, 5) R.j(b, "RA", 60, -14) R.j(b, "LA", 60, -14) R.j(b, "NK", 14, 0, 0)

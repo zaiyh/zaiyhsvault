@@ -92,3 +92,12 @@ def rail(k):      # coat rail: 4.6 wide board with four hooks; the pegs' tips ar
     k.box((4.6, .22, .75), "lrwood", T(0, 0, 0), bevel=.09); k.box((4.8, .5, .16), "lrwood2", T(0, -.1, .45), bevel=.06)
     for i in range(4): x = -1.65 + i * 1.1; k.cyl(.2, .1, "lrbrass", T(x, -.13, 0) @ R("X", 90), bevel=.03); loop(k, [(x, -.13, 0), (x, -.35, -.06), (x, -.58, -.04), (x, -.72, .08), (x, -.76, .24)], .06, "lrbrass", T(0, 0, 0), closed=False, seg=10); k.ball(.11, "lrbrass", T(x, -.76, .27))
 MAKE = {"lr_sofa": sofa, "lr_curtain": curtain, "lr_window": window(8, 5.4, 4, 2), "lr_window_small": window(4.6, 3.3, 2, 1), "lr_telly": telly, "lr_table": table, "lr_chair": chair, "lr_lamp": lamp, "lr_rail": rail}
+
+kit.ROBLOX["lrnavy"] = ("SmoothPlastic", (70, 104, 148)); kit.ROBLOX["lrsheet"] = ("SmoothPlastic", (240, 234, 222))
+for n in ("lrnavy", "lrsheet"): kit.MAT_DEFS[n] = kit._flat((.3, .3, .3), (.35, .35, .35), 4)
+def bed(k):       # a child's bed, 4.4 wide, 8 long, head at +Y; mattress top 2.05, blanket top 2.3 (Scaredy-Cat, 2026-12-30)
+    for s in (-1, 1): leg(k, s * 1.95, -3.75, .75); k.box((.22, 7.6, .62), "lrwood", T(s * 2.1, 0, 1.0), bevel=.08); k.lathe([(.2, 0), (.2, 4.0), (.27, 4.1), (.3, 4.32), (.2, 4.55), (.04, 4.62)], "lrwood", T(s * 2.1, 3.9, 0), segs=20); k.lathe([(.2, 0), (.2, 2.5), (.27, 2.6), (.3, 2.8), (.2, 3.0), (.04, 3.06)], "lrwood", T(s * 2.1, -3.9, 0), segs=20)
+    k.box((4.1, .2, 1.9), "lrwood", T(0, 3.92, 2.75), bevel=.09); k.box((4.3, .34, .28), "lrwood2", T(0, 3.92, 3.75), bevel=.1); k.box((4.1, .2, .95), "lrwood", T(0, -3.92, 1.7), bevel=.09); k.box((4.3, .34, .26), "lrwood2", T(0, -3.92, 2.25), bevel=.1)
+    cushion(k, (4.0, 7.5, .95), "lrsheet", T(0, 0, 1.55), power=9, piping="lrcream"); cushion(k, (2.7, 1.5, .7), "lrsheet", T(0, 2.9, 2.35) @ R("X", 8), power=3, sag=.1)
+    cushion(k, (4.45, 5.3, .7), "lrnavy", T(0, -1.0, 1.98), n=22, power=8, wrinkle=.11); cushion(k, (4.5, .75, .5), "lrcream", T(0, 1.6, 2.16), power=4, wrinkle=.06)
+MAKE["lr_bed"] = bed

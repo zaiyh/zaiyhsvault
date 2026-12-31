@@ -58,3 +58,6 @@ In Studio the templates live in `ServerStorage.CaveKit` and the Sky Drill cave i
 
 **Near-realistic trees:** `library/nature/real_street_a`, `real_street_b` (13-15 studs, near the lens), `real_oak`, `real_pine`, `real_bush`, and `_far` versions for distance. Made by `scripts/roblox/grow_trees.py`; how to load them is at its top.
 **City generator:** `projects/monster-dad/studio/city.luau`: `B()` detailed building, `far()` simple one, `tower()`, `car()`.
+
+**Scaredy-Cat sculpts** (2026-12-30, one skin each, vertex colours; script in `scripts/blender/props/`, load with `library/mesh/push.py <place> <name> <json>`, place with `sculpt()` in `projects/scaredy-cat/studio/setkit.luau`): `mitten` knitted, sizes by scale; `shark` leaping, a child rides it;
+`splash` a sheet of water with fingers; `lion` asleep on its paws; `zoo_rock` sandstone ledge; `cape_lap` a cape heaped over a sitting child's knees; `cape_tag` 6 x 8 close-up of a sewn tag, WREN in wax crayon; `curtain_blow` curtain blown 3 studs into the room. `lr_bed` child's bed, 4.8 x 4.6 x 8.4 studs, matches the `lr_` living room.

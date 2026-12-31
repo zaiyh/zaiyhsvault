@@ -63,7 +63,7 @@ W wide, F full, M waist, I insert, C close. Every lens creeps and arcs, a new di
 | s45 | There was a name on it, in crayon. | 2.02 | I | BEDROOM | a cloth tag with crayon under his thumb | thumb covers it, scissors stop | thumb | amber | none | hand |
 | s46 | It wasn't mine. | 1.23 | M | BEDROOM | him frowning, leaning in | tilts it to the lamp | moth | amber half face | none | |
 | s47 | It said "Wren." | 1.43 | I | BEDROOM | WREN in wobbly crayon | thumb slides off | lamp flicker | amber, red | one soft note | |
-| s48 | And I remembered. | 1.03 | C | BEDROOM | his eyes filling | looks up slowly to the other bed | lamp light | amber | room tone out | |
+| s48 | And I remembered. | 1.03 | C | BEDROOM | his eyes filling | looks up slowly to the wall between his room and hers | lamp light | amber | room tone out | |
 | s49 | I was four. It was dark, | 1.8 | W | PAST | a tiny boy in a huge dark room | knees up, only his eyes over the blanket | curtain shadow like a claw | one amber hue | creak | |
 | s50 | and my toes had frozen solid. | 1.83 | F | PAST | his blue frosted feet sticking out | tries to wiggle them; nothing | frost creeping | amber, blue toes | crackle | |
 | s51 | A girl in a red cape climbed onto my bed. | 2.68 | F | PAST | small Wren in the red cape climbing up like a hero | hauls herself up, stands, cape falls round her | mattress dips | red glows | springs | |
