@@ -51,7 +51,7 @@ local function crescent(w, h1, h2) return function(g) for i = -22, 22 do local u
 	arc(g, c, c, w * U, h1 * U, .03 * U) arc(g, c, c, w * U, h2 * U, .036 * U) for i = -3, 3 do local u = i / 3.6 fr(g, c + u * w / 2 * U, c + (h1 + h2) / 2 * (1 - u * u) * U, .01 * U, (h2 - h1) * (1 - u * u) * U, D, 0, nil, 3) end end end
 F.SETS.perfect = { OPEN, curve(.32, .1) } F.SETS.toowide = { BIG, crescent(.56, .03, .2) } F.SETS.widening = { OPEN, crescent(.4, .03, .13) }
 F.SETS.aside = { oval(.125, .17, .06), curve(.16, -.02) } F.SETS.frozen = { oval(.11, .15, .06), wavy } F.SETS.flat = { OPEN, curve(.2, 0) }
-do local keep = {} for n in ("calm happy worried sad shock laugh grin talk angry yell blank smug perfect toowide widening aside frozen flat sleep blinkflat strain delight weep relief scream fear dread grief glum gasp"):gmatch("%S+") do keep[n] = true end for n in F.SETS do if not keep[n] then F.SETS[n] = nil end end end
+do local keep = {} for n in ("calm happy worried sad shock laugh grin talk angry yell blank smug perfect toowide widening aside frozen flat sleep blinkflat strain delight weep relief scream fear dread grief glum gasp blink"):gmatch("%S+") do keep[n] = true end for n in F.SETS do if not keep[n] then F.SETS[n] = nil end end end
 function F.add(rig, o) o = o or {} for _, q in rig:GetChildren() do if q.Name == "FacePlate" then q:Destroy() end end
 	local W, r = o.width or 1.2, (o.width or 1.2) / 2 local UP, EX = o.up or .09, .135
 	local function plate(x, y) local p = Instance.new("Part") p.Name = "FacePlate" p.Size = Vector3.new(.8 * W, .8 * W, .02) p.Transparency = 1 p.CanCollide = false p.CanQuery = false p.Massless = true p.CastShadow = false
