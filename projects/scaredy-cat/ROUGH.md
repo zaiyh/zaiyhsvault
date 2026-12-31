@@ -70,5 +70,6 @@
 55. **`contact.py` signs differ by column.** heads and body: plus = apart. mitten, hair and own: plus = inside.
 56. **A lens over a shoulder:** both her arms go back, or the near sleeve hides his face (s27). Start the arc where his face is clear.
 57. **Wides measure closer than they look.** From high up or low down a person still fills over 30%: open the lens to 63-78 instead of walking back through a wall (s21, s25, s31).
+57b. **Hide the Moon Animator window before `record.py`:** over the viewport it dims the marker flash and the check stops with `list index out of range`.
 58. **Ready to reuse:** `cuff` (frost out of wool), `rime` (frozen feet), `plaid`, `hallfill` (hall dressing), `laneend` (the near end of the street). The cat on the wall is the generated mesh `Store.cat`, asset 109386745095140; it lives in the place file.
 59. **Left as it was:** s20, a laughing kid's leg sits .03-.06 deep in the sofa cushion and a mitten .32 in the next kid's sleeve. s53, her own arm .25 in her head as she lifts the cape off. s10, gran's arm .13 in her own head. s31 pushes at 5%/s, slow when judged alone.
