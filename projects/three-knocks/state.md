@@ -1,8 +1,8 @@
 # Three Knocks: state
 
-**Rough cut answer (2026-12-31, 13:11):** "Other than that, it seems pretty good", with one note: scenes that do not need the built set go to other places. 12 cards moved and made (s4 s7 s12 s15-s18 s25 s26 s30 s47 s48).
-**Now (2026-12-31, 14:08):** STOP 2, second version sent to zaiyh with the 12 shots in new places; waiting for the word on those. HOME is down to 35 shots. Bare figures, allowed here only. Made on the SECOND computer; Scaredy-Cat is on the first.
-**Next:** quote zaiyh's yes into `roughcut_yes` and their notes into `zaiyh.md` and the cards. After that yes: dress the cast (who the brother looks like is zaiyh's choice), then the first clip, big acting moments in Moon Animator. All shots: `ROUGH.md`. Remake every still: the times are in `studio/still_times.txt`.
+**Rough cut: APPROVED (2026-12-31, 14:26):** "Yep, continue, go." It locks order, angles, sizes and places. Told with it: s13 s48 s30 get fixed; the brother is Eli.
+**Now (2026-12-31, 14:30):** step 4, first clip. A cast chat dresses everyone. Made on the SECOND computer; Scaredy-Cat is on the first.
+**Next, one chat at a time in Studio:** 1 cast (`briefs/cast.md`); 2 fixes to s13 s48 s30; 3 sets finished, PORCH and HOME first, then CLASS, PARK, OTHER; 4 hard samples (s60, s43-s46, s34), big acting in Moon Animator; 5 the opening s1-s10 (12.9 s) recorded with a still of every set and main character: STOP 3. ROOMS, SHOP, PHOTO and the night class come with their scenes, but each needs its still for STOP 3.
 **Moon Animator:** works here (tested 2026-12-31 with `moon_status` on our place): Moon Animator 2 plus moon-animator-mcp 0.1.4 in `out/tools/`, helper `lab/anim-tools-test/moon.py`. For the big acting moments from the first clip on.
 **Approved (quoted, dated):** story: "That script is approved" (2026-12-31) | look: | finished:
 **Locked by it:** every word of `script.txt`, the title Family Always Knocks Three Times, the crown as story prop.

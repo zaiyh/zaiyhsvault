@@ -33,7 +33,7 @@
 | CLASS | the smiling teacher: a neat empty homework tray | flat mint day | the teacher at the board | `classroom` |
 
 ## Cast
-- **The brother (narrator):** the recurring main character's look, unless zaiyh says otherwise.
+- **The brother (narrator):** Eli, the recurring main character (zaiyh said go on, 2026-12-31): short swept brown hair, `projects/eyes-down/cast.md`. Home clothes in deep teal as in the rough cut, not his red hoodie: no full red in this video.
 - **Real June:** the smallest shape, wild hair, striped pyjamas, big rain boots. Memories: crown on. Outside: mud, dripping, **no crown** until the end.
 - **The copy:** the same June, spotless and brushed flat, hands together, feet together. She never blinks and never stops smiling. She has no mud, no crown, dry in the rain.
 - **The teacher:** tall and thin, grey bun, a smile too wide.
