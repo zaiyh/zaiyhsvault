@@ -42,6 +42,7 @@ A parent or grandparent secretly paying for the child was common in the slower v
 - **No 20 seconds where nothing goes wrong.** A sweet getting-to-know-you stretch lost him 12 of every 100 viewers. Mark each line "wrong", "worse", "clue" or "calm"; two calm lines together is the limit.
 - **Say the twist once, then move.** Explaining it again with examples lost him 4 of every 100. The way his 6.5M Float does it: the hero finds an object and works it out himself, never a speech;
   each short line changes the meaning of something we already saw; danger hits straight after. So plant two or three odd habits early that look mean or cowardly.
+  A rule that needs two things tracked at once loses people: one object, one step (Scaredy-Cat's jars, 2026-12-30).
 
 **Then the story prop** (zaiyh, 2026-12-30: "make sure this in the scripts it makes use of props too in our stories"). One object, three lines:
 
