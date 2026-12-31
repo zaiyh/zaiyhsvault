@@ -40,7 +40,8 @@ A parent or grandparent secretly paying for the child was common in the slower v
 - **One-sentence test.** Write the whole idea as one sentence. A listener who asks "who?" or "what do you mean?" means fix it before drafting. Call each person and thing by the same name every time; no loose "they" or "it".
 - **Nothing before the rule.** No joke or spoken line first. The whole idea is clear by about 4 seconds.
 - **No 20 seconds where nothing goes wrong.** A sweet getting-to-know-you stretch lost him 12 of every 100 viewers. Mark each line "wrong", "worse", "clue" or "calm"; two calm lines together is the limit.
-- **Say the twist once, then move.** Explaining it again with examples lost him 4 of every 100.
+- **Say the twist once, then move.** Explaining it again with examples lost him 4 of every 100. The way his 6.5M Float does it: the hero finds an object and works it out himself, never a speech;
+  each short line changes the meaning of something we already saw; danger hits straight after. So plant two or three odd habits early that look mean or cowardly.
 
 **Then the story prop** (zaiyh, 2026-12-30: "make sure this in the scripts it makes use of props too in our stories"). One object, three lines:
 
@@ -62,8 +63,8 @@ Skill: `story-craft`. Mistakes: M03, M04.
    **Leave holes people will argue about** (zaiyh, 2026-12-29: "leave some sort of holes in the plot to get comments"): two to four open questions that do not hurt
    the story. Close any hole that makes the twist, the rule or the ending confusing. List both kinds for him with the script.
    **Search YouTube before drafting** (zaiyh, 2026-12-30: "I will do a in depth search for the next videos"): the working title, the rule in several
-   wordings, and the twist. Read the transcripts of the closest matches, not only their titles. A shared rule is fine if the twist and ending are ours.
-   The same rule AND twist: change the story now. Search the final titles again before sending. If YouTube can't be searched, tell zaiyh; never skip it silently.
+   wordings, and the twist. Read the transcripts of the closest matches, not only their titles. A shared idea is fine; our story has to be different
+   (zaiyh, 2026-12-30: "as long as our story differentiates", "But I'm not saying be a copycat"). The same rule, twist AND main scenes: change the story now. Search the final titles again before sending. If YouTube can't be searched, tell zaiyh; never skip it silently.
 4. Draft. Then map the first 30 s second by second: what is at stake now, and why would a stranger stay?
 5. **Cold read.** A fresh agent gets only the spoken words, nothing else, and answers: what happened, who is telling it, what the rule does to
    people, what the last line means, which lines it had to guess. Never do this read yourself: you know the answer. A wrong answer, "I don't
