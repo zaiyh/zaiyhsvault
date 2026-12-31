@@ -36,5 +36,9 @@ Slower: Good Luck 127K, Soulmate Clock 118K, Did I Ever Tell You 81K, Hide And S
 In both groups, so not the difference: one rule in the first line, a joke every few lines, a phrase that returns with a new meaning, about 2:45 long.
 **Limits:** one channel, picked by hand, judged by one reader. All six hits came after the channel took off; five of the nine slower ones came before. A pattern to test, not a rule.
 
+**Added later the same day:** Bruises (1.5M) also has an older brother secretly paying, so the last row looks like a parent and grandparent problem, not a secret-paying one.
+**Script reviewer tested on this channel:** one fresh reader per script, same questions, titles and views not given. Float (6.5M) 8.75, Until I Say So (5.9M) 9.0, Good Luck (127K) 8.75, Last Gas (43K) 8.5. All passed.
+A reader's score does not tell a hit from a slow video. Not fully blind: the readers could see one tab title and knew the scripts came from someone's videos.
+
 **Shape of the hits, to test with our own ideas:** a rule that ties two people together; meet the other person early, doing something; the hero gets them wrong and hurts them; a clue shows the truth;
 a race to put it right, using the same rule; they are together and the phrase returns.

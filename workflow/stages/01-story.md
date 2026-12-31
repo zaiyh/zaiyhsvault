@@ -6,8 +6,8 @@ Most viewers who leave do it in the first 10 seconds, while the story is still s
 
 | # | Rule | Do | Don't |
 |---|---|---|---|
-| 1 | **Stay in the strange moment for the first 10 seconds.** | Keep showing the strange thing happening. | "Three weeks earlier...", a normal day, scenery. |
-| 2 | **Say who, what is strange, and what it costs, right away.** | "My shadow left this morning. I have until dark to find it." | "In this town, shadows can leave." (no cost) |
+| 1 | **The rule is the first sentence, then stay with the strange thing for 10 seconds.** | Say the rule, then show it happening to someone. | "Three weeks earlier...", a normal day, scenery. |
+| 2 | **Say who, what is strange, and what it costs, right away.** | "In this town, if your shadow leaves, you have until dark to find it." | "In this town, shadows can leave." (no cost) |
 | 3 | **That person's own problem starts by 15 seconds, and it involves someone they love.** | "My little sister's shadow left too." | 25 seconds of how the town works. |
 | 4 | **One rule you can see and argue with. The same rule solves the ending.** | Only feet count as steps, so he walks on his hands. | A new power or a second rule saves them. |
 
@@ -33,7 +33,14 @@ Two family members, no dad for now. Fill in one line each:
 - **The race to put it right, using the same rule:**
 - **The phrase that comes back at the end with a new meaning:**
 
-An older relative secretly paying for the child was more common in the slower videos (6 of 9) than the hits (1 of 6). Using it needs a reason, told to zaiyh.
+A parent or grandparent secretly paying for the child was common in the slower videos. A brother doing it was not a problem: Float (6.5M) and Bruises (1.5M) both use it.
+
+**Then four checks from the same channel owner** (his two videos, read again in full 2026-12-30; his numbers, one channel):
+
+- **One-sentence test.** Write the whole idea as one sentence. A listener who asks "who?" or "what do you mean?" means fix it before drafting. Call each person and thing by the same name every time; no loose "they" or "it".
+- **Nothing before the rule.** No joke or spoken line first. The whole idea is clear by about 4 seconds.
+- **No 20 seconds where nothing goes wrong.** A sweet getting-to-know-you stretch lost him 12 of every 100 viewers. Mark each line "wrong", "worse", "clue" or "calm"; two calm lines together is the limit.
+- **Say the twist once, then move.** Explaining it again with examples lost him 4 of every 100.
 
 **Then the story prop** (zaiyh, 2026-12-30: "make sure this in the scripts it makes use of props too in our stories"). One object, three lines:
 
@@ -61,6 +68,7 @@ Skill: `story-craft`. Mistakes: M03, M04.
 5. **Cold read.** A fresh agent gets only the spoken words, nothing else, and answers: what happened, who is telling it, what the rule does to
    people, what the last line means, which lines it had to guess. Never do this read yourself: you know the answer. A wrong answer, "I don't
    know", or a guess about the twist, the rule or the ending means rewrite and use a new reader.
+   **Its scores decide nothing** (tested 2026-12-30: two scripts with millions of views got 8.75 and 9.0, two slow ones got 8.5 and 8.75, all passed). Use only where it got lost.
 6. Rewrite once, harder. Score the story gates honestly; anything under 10 is fixed before zaiyh sees it.
 
 **Exit:** the four opening lines filled in and true of the final script, the story prop's three lines (or why there is none), script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, the closest YouTube matches (link, views, what is different in ours), and the story in three plain sentences

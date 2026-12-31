@@ -55,7 +55,7 @@ still white and settles in 0.3 s.
 - Models made from code live only while Studio is open. After reopening the place they are empty: run `build`, or `play()` rebuilds them.
 - Never saves the place. zaiyh presses Ctrl+S.
 - Still off in the test: hospital too yellow and bright (his is greyer, in shadow), laugh shot less orange, glass edges plainer, visitor's hair ribbed.
-- Tested on one 4 s practice clip, not in a finished video. The four stops and the reviewer still apply.
+- Tested on one 4 s practice clip, not in a finished video. The four stops still apply; no reviewer agent unless zaiyh asks (2026-12-29).
 
 ## When it goes wrong
 "Washed out": ambient and key down before anything else. "Face looks off": it floats on one flat plate, or sits at the edge of the head from this lens; see 7.

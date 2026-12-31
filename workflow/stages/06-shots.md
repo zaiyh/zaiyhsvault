@@ -9,7 +9,7 @@ sad moment, is the face clear of props and arms? A no is fixed before the next s
    middle and last frame full size, and eight frames in a row. Blind look. Failed twice: change the staging.
    **Nothing else is staged until these pass.**
 2. **First scene**, 10-15 s including the opening. Record once, raw, then grade. Watch the clip through myself.
-   **Before it is recorded,** the reviewer judges the first, middle and last still of every shot, and fast or handled actions as eight frames in a row. Fix there. A
+   **Before it is recorded,** I look at the first, middle and last still of every shot once (no reviewer agent, zaiyh 2026-12-29), and fast or handled actions as eight frames in a row. Fix there. A
    recording is never used to find faults. Afterwards only the shots that fail are recorded again (zaiyh, 2026-12-28: "11 takes is not good").
    **A shot zaiyh likes is locked.** A new version replaces it only if it is better side by side; otherwise the liked one stays (zaiyh, 2026-12-28: "we keep fixing stuff and making it
    worse"). Measure what holds each person up on every frame (`projects/monster-dad/studio/support_check.py`): "he's floating on nothing".
