@@ -15,6 +15,9 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
   the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
 
 **2026-12-30**
+- **A quick check against the master prompt at every step change.** "Every time [...] you finish a task, you're going on to the next step, review it, do a quick review over it with a master prompt to make sure you completed
+  everything. Instead of having to review it all and then go back and fixing it." Said after the Scaredy-Cat bridge and street were built without the reasons table (`set-building` step 0). How: finish a step, open `MASTER.md` and the stage
+  file, tick each line done or missed in the chat, fix the misses, then start the next step. Also after a chat is condensed: the files, never the memory of them.
 - **Next stories: two family members, no dad, about 1:30, the rule in the first line.** "Doesn't really have to be exactly a brother or sister, but it has to be 2 family members. No dad";
   "let's go back to putting [...] the rule in the first line"; "We'll make it 1:30". Opening on a moment was "not bad", so it is a change of habit, not a ban. The rule's cost stays in the same line.
 - **The script workflow was checked against the new strategy.** "we're doing a new strategy for scripts. Could my old workflow be flawed for the script writing". It was, in three places, now fixed: the shape of the hits

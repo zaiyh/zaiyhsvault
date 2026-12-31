@@ -1,0 +1,41 @@
+-- What the story puts on people: the cape (real cloth, moved point by point), the mittens and the frost. Everything is a function of time, so any frame renders alone.
+local W, AS, V, CF, A, C, rad, sin, cos = {}, game:GetService("AssetService"), Vector3.new, CFrame.new, CFrame.Angles, Color3.fromRGB, math.rad, math.sin, math.cos
+W.RED = C(200, 26, 34)
+local function weld(rig, limb, n, size, c0, col, mat, shape) local u = rig:GetScale() local p = Instance.new("Part") p.Name = n p.Size = size * u p.Color = col p.Material = mat or Enum.Material.SmoothPlastic p.CanCollide = false p.CanQuery = false p.Massless = true p.TopSurface = 0 p.BottomSurface = 0 if shape then p.Shape = shape end
+	local w = Instance.new("Weld") w.Part0 = limb w.Part1 = p w.C0 = CF(c0.Position * u) * c0.Rotation w.Parent = p p.Parent = rig return p end
+-- cape(rig) -> move(t, o). o.lift 0 hangs, 1 flies; o.flap degrees of ripple; o.wind world direction it is blown (default: behind the back); o.floor world height it may not go under; o.len
+local NX, NY = 12, 16
+function W.cape(rig, col, len) local u, em, id = rig:GetScale(), AS:CreateEditableMesh(), {} col = col or W.RED
+	for j = 0, NY do id[j] = {} for i = 0, NX do id[j][i] = em:AddVertex(V(i / NX * 2 - 1, -j / NY * 3, 0)) end end
+	for _, s in { -1, 1 } do local a = V(9, 9, 9) * s em:AddTriangle(em:AddVertex(a), em:AddVertex(a - V(.002, 0, 0) * s), em:AddVertex(a - V(0, .002, 0) * s)) end   -- keeps the mesh's box the same size while the cloth moves
+	for j = 0, NY - 1 do for i = 0, NX - 1 do em:AddTriangle(id[j][i], id[j + 1][i], id[j + 1][i + 1]) em:AddTriangle(id[j][i], id[j + 1][i + 1], id[j][i + 1]) end end
+	local p = AS:CreateMeshPartAsync(Content.fromObject(em), { CollisionFidelity = Enum.CollisionFidelity.Box }) p.Name = "Cape" p.Anchored = true p.CanCollide = false p.CanQuery = false p.DoubleSided = true p.Color = col p.Material = Enum.Material.SmoothPlastic p.Parent = rig
+	local T = rig.Torso weld(rig, T, "CapeCollar", V(2.08, .2, 1.1), CF(0, 1.0, 0), col) weld(rig, T, "CapeKnot", V(.42, .42, .3), CF(0, .84, -.58), col:Lerp(C(0, 0, 0), .12), nil, Enum.PartType.Ball) for _, s in { -1, 1 } do weld(rig, T, "CapeTie", V(.2, .5, .1), CF(s * .16, .6, -.56) * A(0, 0, rad(s * 22)), col) end
+	return function(t, o) o = o or {} local lift, flap, L = o.lift or .06, o.flap or 5, (len or 3.1) * u local tc = T.CFrame local back = tc.ZVector * V(1, 0, 1) back = back.Magnitude > .2 and back.Unit or V(0, 0, 1) local w = o.wind and o.wind.Unit or back local o0 = CF(tc.Position) p.CFrame = o0
+		for i = 0, NX do local x = i / NX * 2 - 1 local q = (tc * CF(x * 1.0 * u, 1.0 * u, .53 * u)).Position local side = tc.XVector * x
+			for j = 0, NY do local v = j / NY if j > 0 then local a = rad(5 + 74 * lift * (.45 + .55 * v) + flap * (.3 + v) * sin(t * 9.4 - v * 5.2 + x * .9)) q += (V(0, -cos(a), 0) + w * sin(a)) * (L / NY) + side * (.42 * u / NY) end
+				local r = q + back * (.13 * u * v * cos(x * 7.8 + sin(t * 3.1) * .5)) local l = tc:PointToObjectSpace(r) if l.Z < .54 * u and l.Y > -3 * u and l.Y < 1.05 * u and math.abs(l.X) < 1.6 * u then r = tc * V(l.X, l.Y, (.54 + .03 * v) * u) end
+				if o.floor and r.Y < o.floor + .05 then r = V(r.X, o.floor + .05 + .04 * cos(x * 7.8), r.Z) + w * (o.floor - r.Y) * .6 end em:SetPosition(id[j][i], o0:PointToObjectSpace(r)) end end end end
+-- mittens: the knitted model from scripts/blender/props/mitten.py (library/props/mitten, pushed with library/mesh/push.py scaredy-cat mitten ...). k 1 small, 1.35 the biggest
+function W.mittens(rig, k) k = k or 1 for _, x in rig:GetChildren() do if x.Name == "Mitten" then x:Destroy() end end local SS, u = game.ServerStorage, rig:GetScale() * k
+	local kit = SS:FindFirstChild("MittKit") if not kit then kit = Instance.new("Folder") kit.Name = "MittKit" for n, l in require(SS.PaintedMesh:Clone()).build(SS.MeshData.mitten, kit) do for _, p in l do p:SetAttribute("Of", n) end end kit.Parent = SS end
+	for _, s in { "Left", "Right" } do local arm = rig[s .. " Arm"] for _, q in kit:GetChildren() do if q:GetAttribute("Of") == "mitt" .. s:sub(1, 1) then local p = q:Clone() p.Name = "Mitten" p.Anchored = false p.CanCollide = false p.Massless = true p.Size *= u
+		local w = Instance.new("Weld") w.Part0 = arm w.Part1 = p w.C0 = CF(q:GetAttribute("Mid") * u - V(0, arm.Size.Y / 2, 0)) w.Parent = p p.Parent = rig end end end end
+-- frost: k 0..1 climbs from the hands and feet up to the face. Skin goes blue, a skin of ice lies on the clothes, needles grow on edges
+local BLUE, ICE = C(120, 178, 226), C(120, 184, 234)
+local function icicle(rig, limb, len, w, at, u) local q = weld(rig, limb, "Frost", V(w, len, w), CF(0, 0, 0), C(226, 242, 255)) q.Transparency = .12 q.CastShadow = false local m = Instance.new("SpecialMesh") m.MeshType = Enum.MeshType.Sphere m.Parent = q
+	local wd = q:FindFirstChildOfClass("Weld") local p = limb.CFrame * CF(at * u) wd.C0 = limb.CFrame:Inverse() * CF(p.Position - V(0, len * u * .5, 0)) * A(math.pi, 0, 0) return q end   -- hangs straight down whatever the limb does: put the frost on after the pose
+function W.frost(rig, k, only) local u, rnd = rig:GetScale(), Random.new(5) for _, x in rig:GetChildren() do if x.Name == "Frost" then x:Destroy() end end local bc = rig:FindFirstChildOfClass("BodyColors") local sk = rig:GetAttribute("Skin") or rig.Head.Color rig:SetAttribute("Skin", sk)
+	local function amt(a, b) return math.clamp((k - a) / (b - a), 0, 1) end
+	local P = { ["Left Arm"] = amt(0, .4), ["Right Arm"] = amt(0, .4), ["Left Leg"] = only and 0 or amt(.1, .5), ["Right Leg"] = only and 0 or amt(.1, .5), Torso = only and 0 or amt(.35, .8), Head = only and 0 or amt(.65, 1) }
+	for n, a in P do local l = rig[n] local col = sk:Lerp(BLUE, a) l.Color = col if bc then local key = n:gsub(" ", "") .. "Color3" bc[key] = col end
+		if a > 0 and n ~= "Head" then local s = l.Size / u local h = s.Y * a local mit = n:find("Arm") and rig:FindFirstChild("Mitten") if mit then h = math.max(0, h - .95) end local up = n:find("Leg") or n:find("Arm") local lo = -s.Y / 2 + (mit and .95 or 0) local y = lo + h / 2 local p = weld(rig, l, "Frost", V(s.X + .035, math.max(h, .02), s.Z + .035), CF(0, y, 0), ICE, Enum.Material.Ice) p.Transparency = .5 p.CastShadow = false
+			for i = 1, n:find("Leg") and 0 or math.floor(6 * a) do local side = i % 2 * 2 - 1 icicle(rig, l, rnd:NextNumber(.34, .8), rnd:NextNumber(.08, .13), V(side * (s.X / 2 - .06), n == "Torso" and -s.Y / 2 + .05 or lo + .04, rnd:NextNumber(-.42, .42)), u) end end end
+	if P.Head > 0 then for _, h in rig:GetChildren() do if h:IsA("Accessory") and h:FindFirstChild("Handle") and h.Name ~= "Cape" then local hb = h.Handle for i = 1, math.floor(7 * P.Head) do local a = i * .9 icicle(rig, rig.Head, rnd:NextNumber(.16, .34), .11, V(sin(a) * .6, .12, cos(a) * .6), u) end break end end end end
+-- a round man: the torso itself is deeper and wider, so his shirt still wraps it; arms and legs move out to fit
+function W.belly(rig, d, w) local T = rig.Torso w = w or 1.12 local x = T.Size.X T.Size = V(x * w, T.Size.Y, T.Size.Z * (d or 1.5)) for _, q in { { "Left Shoulder", -1 }, { "Right Shoulder", 1 } } do T[q[1]].C0 += V(q[2] * x * (w - 1) / 2, 0, 0) end end
+-- a wasp: striped body, two wings, sting. Its own +z is the tail
+function W.wasp(k) local m = Instance.new("Model") m.Name = "Wasp" local function p(n, sz, cf, col, tr) local q = Instance.new("Part") q.Name = n q.Anchored = true q.CanCollide = false q.CastShadow = false q.Size = sz * k q.CFrame = CF(cf.Position * k) * cf.Rotation q.Color = col q.Material = Enum.Material.SmoothPlastic q.Transparency = tr or 0 local s = Instance.new("SpecialMesh") s.MeshType = Enum.MeshType.Sphere s.Parent = q q.Parent = m return q end
+	local Y, K = C(250, 196, 40), C(30, 26, 26) p("Head", V(.34, .32, .3), CF(0, .04, -.44), K) p("Chest", V(.36, .36, .4), CF(0, .06, -.16), Y) for i, z in { .12, .26, .4, .54 } do p("Band", V(.42 - i * .05, .4 - i * .05, .22), CF(0, -.02 * i, z), i % 2 == 1 and K or Y) end p("Sting", V(.06, .06, .24), CF(0, -.09, .7), K)
+	for _, x in { -1, 1 } do p("Wing", V(.62, .03, .28), CF(x * .36, .26, 0) * A(0, rad(x * 24), rad(x * 22)), C(236, 246, 255), .25) p("EyeW", V(.13, .15, .11), CF(x * .11, .1, -.53), C(250, 250, 246)) end return m end
+return W

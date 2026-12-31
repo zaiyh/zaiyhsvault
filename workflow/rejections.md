@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-30, Scaredy-Cat, Wren's mittens (seen while they were being built, before any send)
+**zaiyh:** "The model on those mittens look completely terrible."
+**Wrong:** a ball, a stub and stacked square plates on the arm: no mitten outline, a thumb that is stuck on, no knitting. They are the second story thread and are seen in close-ups.
+**Cause:** 8 rushed. A story prop was made from plain Studio shapes, three times over, with no picture of a real mitten beside it. After the second bad try the method should have changed, not the sizes.
+**Change:** the mitten is sculpted in Blender as one skin with a blended thumb, a ribbed cuff and knitted stitches, from photos of real ones. Any prop that carries the story starts as a real model with a reference picture, never as stacked parts.
+**Tested:** not yet. The new one goes beside the photo and on her arm before it is used.
+
 ## 2026-12-30, acting test, third round (told what the props were, before the clip was sent)
 **zaiyh:** "you just place random props, well, in a random area." Then: "You need to figure out what a theme is and where stuff should be placed. You can't just place stuff randomly with code and expect it to just work out."
 **Wrong:** each prop had a job in the action but no reason to be in that place: a duck, barrels from nowhere, a standing lamp before a kitchen sink, a cake on a bare table.
