@@ -2,6 +2,8 @@
 
 Add every new sentence here the moment it is said.
 
+- 2026-12-31, starting this chat: "I approved the script. Another computer is making Scaredy-Cat, so never touch projects/scaredy-cat."; "Don't change a word of the script."; "Stop and show me the rough cut. That is my next approval."; "ask before you download or install anything"
+- 2026-12-31, on this computer's unsaved work: "Yes, you can save 65 commits and all the unserved stuff and download the newest reference files from the project."
 - 2026-12-31, right after the script yes: "And we can improve on it then next video" (this script is locked as it is; its weak spots are lessons for the next script)
 - 2026-12-31, after reading the full script, titles, closest matches and weak spots in the script chat: "I say let's go with it" (the script yes, for `script.txt` at commit 17e830cb, 341 words. No title, length or name change was mentioned)
 - 2026-12-31, on the script: "That script is approved how to get started on the next video on the next pc"
