@@ -15,7 +15,7 @@ function W.cape(rig, col, len) local u, em, id = rig:GetScale(), AS:CreateEditab
 		for i = 0, NX do local x = i / NX * 2 - 1 local q = (tc * CF(x * 1.0 * u, 1.0 * u, .53 * u)).Position local side = tc.XVector * x
 			for j = 0, NY do local v = j / NY if j > 0 then local a = rad(5 + 74 * lift * (.45 + .55 * v) + flap * (.3 + v) * sin(t * 9.4 - v * 5.2 + x * .9)) q += (V(0, -cos(a), 0) + w * sin(a)) * (L / NY) + side * (.42 * u / NY) end
 				local r = q + back * (.13 * u * v * cos(x * 7.8 + sin(t * 3.1) * .5)) local l = tc:PointToObjectSpace(r) if l.Z < .54 * u and l.Y > -3 * u and l.Y < 1.05 * u and math.abs(l.X) < 1.6 * u then r = tc * V(l.X, l.Y, (.54 + .03 * v) * u) end
-				if o.floor and r.Y < o.floor + .05 then r = V(r.X, o.floor + .05 + .04 * cos(x * 7.8), r.Z) + w * (o.floor - r.Y) * .6 end em:SetPosition(id[j][i], o0:PointToObjectSpace(r)) end end end end
+				if o.floor and r.Y < o.floor + .05 then r = V(r.X, o.floor + .05 + .04 * cos(x * 7.8), r.Z) + w * (o.floor - r.Y) * .6 end if o.lay then r = o.lay(x, v) end em:SetPosition(id[j][i], o0:PointToObjectSpace(r)) end end end end
 -- mittens: the knitted model from scripts/blender/props/mitten.py (library/props/mitten, pushed with library/mesh/push.py scaredy-cat mitten ...). k 1 small, 1.35 the biggest
 function W.mittens(rig, k) k = k or 1 for _, x in rig:GetChildren() do if x.Name == "Mitten" then x:Destroy() end end local SS, u = game.ServerStorage, rig:GetScale() * k
 	local kit = SS:FindFirstChild("MittKit") if not kit then kit = Instance.new("Folder") kit.Name = "MittKit" for n, l in require(SS.PaintedMesh:Clone()).build(SS.MeshData.mitten, kit) do for _, p in l do p:SetAttribute("Of", n) end end kit.Parent = SS end
