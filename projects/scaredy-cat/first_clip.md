@@ -41,6 +41,12 @@ Ours ran 31% (s1), 43% (s3) and 31% (s5) before this was measured. Now s1 whips 
 - `flicker_check` LOOK: sheet opened. The biggest mark, the house wall in s5, was looked at six frames in a row: the boards slide past, nothing blinks.
 - Clip: `out/scaredy-cat/clip/scaredy-cat first clip s1-s10 v2.mp4`; frames in `rec3`.
 
+### s4: "fix the hat on the dog" (zaiyh, after version 2; recorded 18:05)
+- The hat hung at a fixed spot in the world and was as wide as the dog. Now it is 56% of that size and fixed to the dog's own mesh, front tipped 20 degrees down to the brow, brim just over the collar.
+- Measured on exact collision copies: 0 contacts at 8 moments, drift from the head under .001 studs, smallest gap under the brim .06.
+- She holds it by the brim and lets go at .34 s; it lands at .5 s. Her hand cannot reach the head: 3.2 studs away, arm 1.7, the dog's body between.
+- `record.py` PASS on s4, no waiver. Only the hat and its shadow changed in the picture. No other shot has a hat on the dog.
+
 **Still behind theirs:** a warm light or an effect on nearly every line; ours is plain daylight.
 
 ## Changed from the card

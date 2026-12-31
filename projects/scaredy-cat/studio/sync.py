@@ -9,6 +9,8 @@ stamp = hashlib.sha1("".join(rd(f) for f in [*MODS.values(), "acting.luau", "set
 want = rd("shots_head.lua.txt").replace("@FILM@", film()) % stamp; F = D / "Shots.lua"
 if not F.exists() or F.read_text(encoding="utf8") != want: F.write_text(want, encoding="utf8")       # its new time makes every older check stale
 put = lambda n, t: s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{t}]=====] m.Parent=S return 1')
+# Moon Animator's window lies over the recorder's picture and also fools the camera ruler: hidden before every check and recording (2026-12-31)
+s.luau('local f=game:GetService("CoreGui"):FindFirstChild("MoonAnimator2Gui") for _,g in f and f:GetChildren() or {} do if g:IsA("ScreenGui") then g.Enabled=false end end return 1')
 for n in MODS: put(n, src(n))
 put("Shots", want); print("synced", stamp, flush=True)
 if len(sys.argv) > 1:

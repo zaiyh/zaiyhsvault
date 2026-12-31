@@ -2,6 +2,16 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## First clip version 3 (2026-12-31, 18:10)
+- "The cameras look all right. I feel like the movement could be a lot more detailed. I would like for you to, yet again, show like the fluidity movement of Old Souls and the rest of his stuff."
+  (Cameras on s1-s10 stay as they are. The movement is not good enough: study it in all his videos, show it, bring ours up. Not a yes to the first clip.)
+
+## First clip (2026-12-31, about 17:55)
+- "Just send me the clip"
+  (Said after being told look_check and video_check fail and block it. A yes to SENDING this clip, not a yes to how it looks.)
+
+- After watching it (about 18:00): "I have like a wasp sound effect for sure. And fix the hat on the dog."
+  (Read as: add a wasp buzz. If they have their own file, it replaces ours. Nothing said yet about the cameras, light or movement.)
 ## Rough cut version 2 (2026-12-31, 16:12)
 - "I can't really tell from the shots and camera angles, but it still looks like Old Souls has better, but I think we should just go on with it."
   (Go on to the first clip. The cameras are not approved: still behind Old Souls, and hard to judge from stills. So the first clip is where the cameras have to prove themselves, in motion, beside Old Souls.)

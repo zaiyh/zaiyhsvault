@@ -2,6 +2,7 @@
 usage (studio folder): .venv\\Scripts\\python scripts/sfx_synth.py [name ...]     writes sfx/<name>.wav, 30 s loops at 48 kHz stereo
 
   city_traffic  street bed: low engine rumble, cars passing left/right on a damp road, a far horn now and then
+  wasp_buzz     a wasp hovering (3 s); wasp_land: it flies in, lands, stops (1.5 s)
   lunch_room    school lunch room bed: room tone, many far voices babbling, kids' giggles, trays and cutlery
 """
 import sys, os, wave
@@ -221,6 +222,24 @@ def riser_soft():
     y += band(rng.standard_normal(len(t)), 4000, 11000) * 0.3
     return mono_out(y * _swell(t, L, 2.0), 0.6)
 
+def _wings(L, f0, vol):
+    """a wasp's wings: a thin saw at about 230 beats a second that never holds one pitch. f0, vol: one value per sample"""
+    n = int(L * SR); drift = lambda per_s: np.interp(np.arange(n), np.arange(per_s * 4) * SR / per_s, rng.standard_normal(per_s * 4))   # covers 4 s
+    ph = 2 * np.pi * np.cumsum(f0 * (1 + 0.035 * drift(20))) / SR
+    y = sum(np.sin(k * ph + k * k) * k ** -0.75 for k in range(1, 18))
+    y = y * (1 + 0.25 * drift(40))
+    y = band(y + 0.5 * rng.standard_normal(n) * (np.sin(ph) > 0.3), 180, 5200)
+    return y / np.abs(y).max() * vol
+def wasp_buzz():
+    """a wasp hanging in the air nearby, 3 s, swelling as it circles"""
+    t = np.arange(3 * SR) / SR
+    return mono_out(_wings(3, 228 + 14 * np.sin(2 * np.pi * 0.9 * t), (0.62 + 0.38 * np.sin(2 * np.pi * 0.9 * t + 1)) * np.minimum(1, np.minimum(t, 3 - t) / 0.15)), 0.6)
+def wasp_land():
+    """a wasp flies in past the ear (0.92 s), lands and stops dead, then two short angry flutters while it sits"""
+    t = np.arange(int(1.5 * SR)) / SR; T = 0.92
+    fly = np.where(t < T, 0.12 + 0.88 * (t / T) ** 2.2, np.exp(-(t - T) / 0.012)); sit = sum(np.exp(-((t - a) / 0.045) ** 4) for a in (1.12, 1.31))
+    return mono_out(_wings(1.5, np.where(t < T, 255 - 45 * (t / T) ** 3, 262), fly + 0.4 * sit), 0.7)
+
 def save(path, st):
     pcm = (np.clip(st, -1, 1) * 32767).astype("<i2")
     with wave.open(path, "wb") as w:
@@ -228,7 +247,8 @@ def save(path, st):
 
 MAKERS = {"city_traffic": city_traffic, "lunch_room": lunch_room, "slip_squeak": slip_squeak, "soft_thud": soft_thud, "oof_kid": oof_kid,
           "yeah_kid": yeah_kid, "whisper_hi": whisper_hi, "glass_shimmer": glass_shimmer,
-          "riser_whoosh": riser_whoosh, "riser_hook": riser_hook, "riser_tone": riser_tone, "riser_hit": riser_hit, "riser_soft": riser_soft}
+          "riser_whoosh": riser_whoosh, "riser_hook": riser_hook, "riser_tone": riser_tone, "riser_hit": riser_hit, "riser_soft": riser_soft,
+          "wasp_buzz": wasp_buzz, "wasp_land": wasp_land}
 # yeah_kid and whisper_hi in sfx/ are now real CC0 recordings (see sfx/credits.json); name them explicitly to remake the synthesized ones
 if __name__ == "__main__":
     os.makedirs("sfx", exist_ok=True)
