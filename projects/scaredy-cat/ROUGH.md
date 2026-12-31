@@ -51,3 +51,9 @@
 38. **The set needs the meshes `stone_a`, `stone_b`, `stone_c`** (`library/props/make_stones.py`). After a Studio restart without a saved place, push them again before `build_world.py`.
 39. **The steam at the cylinders is ParticleEmitters.** A frame-by-frame recording has to emit them by hand (`library` notes on particles in `workflow/engine.md`).
 40. **The low moon is cropped at the left edge of s97 and s98:** it is moved away in those two shots.
+41. **The animals are pushed data:** `lion shark bird fish wasp dog_bits frost_hand sea_top zoo_bits` (`library/props/<name>/<name>.json`, `push.py scaredy-cat <name> <json>`). After a restart push them again, then `build_world.py SEA ZOO`.
+42. **The bulldog's own mesh is locked** (a store model: Studio answers "no permission to load asset"). `store(DOG, ...)` dresses it by itself with `Wr.dog`: wet nose, glint, nose fold, tag; a fourth argument `true` adds drool. Fur grain and brindle are not possible without its mesh.
+43. **The boy asleep on the lion:** `R.at(b, Wr.onLion(o, k))` and `cp(t, { lay = Wr.lionCape(o, side, k, kick) })`, side 1 toward the pen (s13), -1 toward the path (s64). The cape follows the lion's real height; the mane is a stud higher than the back, so he is pitched, never level.
+44. **The sea is one painted sheet, `sea_top`,** and the shot lets it drift: borrow the parts whose name starts with it, move them a little with t (s12, s63).
+45. **`burst()` throws clear blue shards** in every shot that uses it (s4, s55, s92, s93, s97, s101). `papers(n, seed, col, true)` puts stamps and lines on the letters (s2, s3).
+46. **Tried and taken out:** icicles under Mr. Pell's sleeve in s7 (two tries): grains of rice at phone size.

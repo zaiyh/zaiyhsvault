@@ -34,8 +34,31 @@ function W.frost(rig, k, only) local u, rnd = rig:GetScale(), Random.new(5) for 
 	if P.Head > 0 then for _, h in rig:GetChildren() do if h:IsA("Accessory") and h:FindFirstChild("Handle") and h.Name ~= "Cape" then local hb = h.Handle for i = 1, math.floor(7 * P.Head) do local a = i * .9 icicle(rig, rig.Head, rnd:NextNumber(.16, .34), .11, V(sin(a) * .6, .12, cos(a) * .6), u) end break end end end end
 -- a round man: the torso itself is deeper and wider, so his shirt still wraps it; arms and legs move out to fit
 function W.belly(rig, d, w) local T = rig.Torso w = w or 1.12 local x = T.Size.X T.Size = V(x * w, T.Size.Y, T.Size.Z * (d or 1.5)) for _, q in { { "Left Shoulder", -1 }, { "Right Shoulder", 1 } } do T[q[1]].C0 += V(q[2] * x * (w - 1) / 2, 0, 0) end end
--- a wasp: striped body, two wings, sting. Its own +z is the tail
-function W.wasp(k) local m = Instance.new("Model") m.Name = "Wasp" local function p(n, sz, cf, col, tr) local q = Instance.new("Part") q.Name = n q.Anchored = true q.CanCollide = false q.CastShadow = false q.Size = sz * k q.CFrame = CF(cf.Position * k) * cf.Rotation q.Color = col q.Material = Enum.Material.SmoothPlastic q.Transparency = tr or 0 local s = Instance.new("SpecialMesh") s.MeshType = Enum.MeshType.Sphere s.Parent = q q.Parent = m return q end
-	local Y, K = C(250, 196, 40), C(30, 26, 26) p("Head", V(.34, .32, .3), CF(0, .04, -.44), K) p("Chest", V(.36, .36, .4), CF(0, .06, -.16), Y) for i, z in { .12, .26, .4, .54 } do p("Band", V(.42 - i * .05, .4 - i * .05, .22), CF(0, -.02 * i, z), i % 2 == 1 and K or Y) end p("Sting", V(.06, .06, .24), CF(0, -.09, .7), K)
-	for _, x in { -1, 1 } do p("Wing", V(.62, .03, .28), CF(x * .36, .26, 0) * A(0, rad(x * 24), rad(x * 22)), C(236, 246, 255), .25) p("EyeW", V(.13, .15, .11), CF(x * .11, .1, -.53), C(250, 250, 246)) end return m end
+-- a wasp (library/props/wasp): veined wings, six legs. Its own +z is the tail; the pivot is where the first, ball-built one had it, so it still lands on a nose
+function W.wasp(k) local SS = game:GetService("ServerStorage") local m = Instance.new("Model") m.Name = "Wasp" for _, l in require(SS.PaintedMesh:Clone()).build(SS.MeshData.wasp, m) do for _, p in l do p.Anchored = true p.CanCollide = false p.CastShadow = false p.Size *= k p.CFrame = CF(p:GetAttribute("Mid") * k) if p.Name:find("wing") then p.Transparency = .3 end end end m.WorldPivot = CF(0, -.09 * k, .1 * k) return m end
+-- the store bulldog's extras (library/props/dog_bits): wet nose, glint in the eyes, folds, worn tag. Its own mesh stays as it is. drool: true keeps the string at its lips
+function W.dog(m, drool) local SS = game:GetService("ServerStorage") local d = m:FindFirstChild("English Bulldog", true) local k = d.Size.Y / 2.714187 for _, l in require(SS.PaintedMesh:Clone()).build(SS.MeshData.dog_bits, m) do for _, p in l do if p.Name:find("drool") and not drool then p:Destroy() continue end p.Anchored = true p.CanCollide = false p.Size *= k p.CFrame = d.CFrame * CF(p:GetAttribute("Mid") * k - Vector3.new(0, 1.357 * k, 0)) if p.Name:find("drool") then p.Transparency = .35 p.CastShadow = false elseif p.Name:find("tag") then p.Material = Enum.Material.Metal end end end end
+-- s13, s64: the brother asleep on the lion. LION[s][c]: how high the lion's top is (library/props/lion at y 1.62), s -3.5 .. 1 along him by .5, c -2.5 .. 2.5 across him by .25 (+ is the pen side)
+local LION = {
+	{ 4.19, 4.21, 4.26, 4.41, 4.59, 4.67, 4.68, 4.65, 4.62, 4.51, 4.35, 4.25, 4.21, 4.10, 3.86, 3.28, 1.90, 1.90, 1.99, 2.36, 2.49 },
+	{ 4.20, 4.22, 4.47, 4.64, 4.79, 4.93, 4.97, 4.94, 4.86, 4.78, 4.66, 4.48, 4.21, 4.09, 3.87, 3.34, 2.28, 1.90, 1.99, 2.18, 2.61 },
+	{ 4.22, 4.29, 4.57, 4.74, 4.86, 4.96, 5.02, 5.01, 4.95, 4.87, 4.77, 4.61, 4.36, 4.01, 3.67, 3.06, 2.69, 2.12, 1.90, 1.91, 1.90 },
+	{ 4.14, 4.26, 4.54, 4.70, 4.83, 4.93, 5.00, 5.04, 5.02, 4.92, 4.81, 4.70, 4.52, 4.30, 3.88, 3.03, 2.67, 2.29, 2.17, 1.90, 1.90 },
+	{ 3.79, 4.05, 4.36, 4.58, 4.75, 4.86, 4.96, 5.08, 5.09, 5.05, 4.98, 4.90, 4.78, 4.63, 4.37, 3.92, 2.35, 2.34, 2.26, 2.04, 1.90 },
+	{ 3.06, 3.58, 4.19, 4.51, 4.74, 4.91, 5.02, 5.14, 5.22, 5.22, 5.14, 5.06, 4.97, 4.85, 4.62, 4.39, 3.92, 2.20, 2.36, 1.90, 1.90 },
+	{ 2.37, 2.78, 4.09, 4.51, 4.72, 4.92, 5.05, 5.14, 5.23, 5.24, 5.21, 5.14, 5.04, 4.93, 4.78, 4.68, 4.58, 4.63, 4.61, 4.13, 3.78 },
+	{ 2.32, 2.30, 3.98, 4.46, 4.69, 4.89, 5.04, 5.11, 5.19, 5.22, 6.09, 6.00, 5.91, 5.90, 5.69, 5.69, 5.59, 5.56, 5.19, 4.91, 4.45 },
+	{ 3.77, 3.74, 4.80, 5.02, 5.40, 5.54, 5.74, 6.05, 6.08, 6.18, 6.19, 6.21, 6.26, 6.16, 6.05, 5.92, 5.83, 5.69, 5.44, 5.22, 4.68 },
+	{ 4.09, 4.62, 4.85, 5.21, 5.55, 5.74, 5.79, 6.08, 6.31, 6.25, 6.22, 6.22, 6.26, 6.23, 6.17, 6.00, 5.93, 5.75, 5.58, 5.39, 5.07 },
+}
+local HX, HZ = .8902, .4555
+local function lionTop(s, c) local a, b = math.clamp((s + 3.5) * 2, 0, 8.99), math.clamp((c + 2.5) * 4, 0, 19.99) local i, j = math.floor(a), math.floor(b) local p, q = LION[i + 1], LION[i + 2] a -= i b -= j return (p[j + 1] * (1 - b) + p[j + 2] * b) * (1 - a) + (q[j + 1] * (1 - b) + q[j + 2] * b) * a end
+-- on(k): his root, hips down on the lion's back, chest and cheek up on the mane. lay(o, side, k): the cape over him and down the lion's side; side 1 toward the pen, -1 toward the path. k: the breath, kick: a leg twitching under it
+function W.onLion(o, k) local H = V(HX * .884, .467, HZ * .884).Unit local X = H:Cross(V(0, 1, 0)).Unit return CF(o + V(-.36, 6.13 * k, -.03)) * CFrame.fromMatrix(V(0, 0, 0), X, H, X:Cross(H).Unit) end
+local ACR = { -1.3, -1.05, -.8, -.4, 0, .4, .75, .95, 1.1, 1.28, 1.48, 1.68, 1.9 }
+function W.lionCape(o, side, k, kick) return function(x, v) local u = (1 - x) / 2 * NX local i = math.clamp(math.floor(u), 0, NX - 1) local c = ACR[i + 1] + (ACR[i + 2] - ACR[i + 1]) * (u - i) local s = .28 - .5 * math.clamp((c - .55) / .5, 0, 1) - 2.75 * v
+	local y = math.max(6.72 + .53 * (s + .3), 6.33 + .25 * (s + 1) + (kick or 0) * math.clamp(-s - .8, 0, 1.6)) - math.max(0, math.abs(c) - .8) * 3.1 + .05 * sin(v * 9 + c * 5) y = math.max(y, lionTop(s, c * side) + .07 + .03 * sin(c * 9 + v * 4)) return o + V(-.1 + HX * s - HZ * c * side, y * k, .1 + HZ * s + HX * c * side) end end
+-- a frozen hand on each arm (library/props/frost_hand): grow(k) 0 finger tips only .. 1 the whole hand
+function W.frostHands(rig) local SS, u, L = game:GetService("ServerStorage"), rig:GetScale(), {} for _, n in { "Left Arm", "Right Arm" } do for _, l in require(SS.PaintedMesh:Clone()).build(SS.MeshData.frost_hand, rig) do for _, p in l do p.Anchored = true p.CanCollide = false p.CastShadow = false table.insert(L, { p, rig[n], p.Size * u, p:GetAttribute("Mid") * u }) end end end
+	return function(k) local g = .12 + .88 * k for _, q in L do q[1].Size = q[3] * V(1, g, 1) q[1].CFrame = q[2].CFrame * CF(q[4].X, q[4].Y * g - 1.09 * u, q[4].Z) end end end
 return W
