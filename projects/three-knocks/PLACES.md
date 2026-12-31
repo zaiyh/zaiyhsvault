@@ -44,3 +44,14 @@ No reason, no object. The middle stays free. Yellow is only the crown.
 | Desks in two rows, pupils bolt upright | school | nobody dares to move |
 | Bin by her desk, stack of homework | she drops it in | the joke |
 | Classroom door to a dark corridor | where she opened for two | behind her in the first picture |
+
+## Small places for single shots (zaiyh, 2026-12-31: a scene that does not need the set goes somewhere else)
+Simple, but each has its own light and one big shape. A few good things in them, no empty floor to the edge of the picture.
+| Set | Shots | Big shape and light | Why there |
+|---|---|---|---|
+| PARK | s7 noon; s16 s17 s18 low gold sun; s48 sunset | wooden climbing tower on a green hill, swings, picnic table | the first daylight; real June's castle; the secret knock is on its planks, so s49 (alone in the rain) hurts more |
+| SHOP | s15 wild, s26 perfect | one long aisle with a tower of cereal boxes | the same place twice: she wrecks it, then the copy stands in it neat as a pin; the crown is cut from one of those boxes |
+| PHOTO | s25 | plain soft blue school photo backdrop, flash | "perfect" is a pose |
+| OTHER | s4 | another family's hall, cold teal, their own door | the rule is the whole town's |
+| CLASS at night | s47 | rows of copies, three chalk marks, one hard white light | "even a monster can learn three" is a lesson |
+| PORCH, new sides | s12 the outside of the slot with a wild shadow; s30 the street going dark | rain, blue | the shadow is June's hair: a clue nobody can read yet |

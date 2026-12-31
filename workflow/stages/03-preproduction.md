@@ -20,6 +20,7 @@ Skills: `camera`, `animation`, `physical-contact`. Mistakes: M06, M07, M26.
 2. "Must be seen" is one thing: a face, a hand on an object, a sign, a place. Two things usually means two shots.
    **Props act:** each wide has one prop doing something that tells the line, written in "what moves besides them". Mark the rows where the story prop is first seen, changes and
    pays off. A wide may go without when the person's own action is the point.
+   **Places:** for every shot in the busiest place ask "does this line need this set?" No (a memory, a joke, a comparison, a general line): put it somewhere else that shows the line, and use that place twice. Never move a clue, a shot in the middle of a tense scene, or one that breaks the story's logic.
 3. Read the rows without the script. The story should still be clear.
 4. Check the paper once myself, the four lines first: each named shot must really show it. Fix, then stop.
    **Then `scripts/plan_count.py <shots.md> <words.json>` must say PASS** before any set is built: wides, full bodies, close-ups, zooms in, pull-backs, sideways moves, no blank card.
