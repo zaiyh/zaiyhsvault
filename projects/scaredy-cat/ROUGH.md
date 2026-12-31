@@ -63,3 +63,12 @@
 50. **The carry is one function, `Wr.under(w, b, t, pitch, fw)`** (s94-s97): he lies against her side, her arm and mitten over his back. `Wr.wrist` bends a mitten at the wrist.
 51. **s93 is a pat on the back from behind, not the hug** (its card says a mitten landing on his back). s76: he stands on the school bag, as in s90, or his arms cross his own face.
 52. **Left as it was:** s13, the mane reaches .31 into his jumper and reads as fur around him. Fringes still go up to .24 into the other forehead at a hit; `Wr.press` can shorten a fringe, not tried.
+
+## New angles, batch 1 (2026-12-31): s2 to s58, 24 shots
+53. **A low lens saw the top edge of the painted sky.** `sky.luau` now has a `SkyLid` just inside the four sky walls, in the top colour. Never level with the wall tops: that is a new flicker fault.
+54. **`record.py --from/--to` are frame numbers, not shot numbers.** Given shot numbers it measured the whole video for ten minutes. If it is killed, its video capture and the tall window stay on: run `studio_vrec.plugin(s, False)` and `studio_vrec.RESTORE`, and delete the clip it wrote.
+55. **`contact.py` signs differ by column.** heads and body: plus = apart. mitten, hair and own: plus = inside.
+56. **A lens over a shoulder:** both her arms go back, or the near sleeve hides his face (s27). Start the arc where his face is clear.
+57. **Wides measure closer than they look.** From high up or low down a person still fills over 30%: open the lens to 63-78 instead of walking back through a wall (s21, s25, s31).
+58. **Ready to reuse:** `cuff` (frost out of wool), `rime` (frozen feet), `plaid`, `hallfill` (hall dressing), `laneend` (the near end of the street). The cat on the wall is the generated mesh `Store.cat`, asset 109386745095140; it lives in the place file.
+59. **Left as it was:** s20, a laughing kid's leg sits .03-.06 deep in the sofa cushion and a mitten .32 in the next kid's sleeve. s53, her own arm .25 in her head as she lifts the cape off. s10, gran's arm .13 in her own head. s31 pushes at 5%/s, slow when judged alone.
