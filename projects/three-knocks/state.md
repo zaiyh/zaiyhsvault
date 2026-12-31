@@ -1,7 +1,7 @@
 # Three Knocks: state
 
 **Rough cut: APPROVED (2026-12-31, 14:26):** "Yep, continue, go." It locks order, angles, sizes and places. Told with it: s13 s48 s30 get fixed; the brother is Eli.
-**Now (2026-12-31, 17:50):** step 4, first clip. Cast, PORCH and HOME finished and looked at by the main chat; zaiyh has not seen the sets. tk-rough-1 first repairs s12 (shadow must be wild hair and a raised fist), s30 (windows lit, then out; too dark), the yellow porch lamp and the white disc in s24, then builds CLASS, OTHER and PARK (`briefs/sets_2_class_park_other.md`).
+**Now (2026-12-31, evening):** step 4, first clip. Cast, PORCH, HOME, CLASS, OTHER and PARK finished; zaiyh has not seen the last three, and the main chat has yet to look at them. The repairs of s12, s30, the porch lamp and s24 are in. Open: s33 fails the camera check on the edge (see `ROUGH.md`), `studio_vrec.py` flashes in s40-s42, ROOMS, SHOP and PHOTO are still rough blocks. The Studio place has not been saved since 10:03: `build_world.py` makes all of it again, then `zfight_fix.py` per set.
 **Next, one chat at a time in Studio:** 1 the white card fix in `scripts/roblox/studio_vrec.py` (s40-s42), only while no chat records; 2 hard samples (s60, s43-s46, s34), big acting in Moon Animator; 3 the opening s1-s10 (12.9 s) recorded with a still of every set and main character: STOP 3. ROOMS, SHOP and PHOTO still need their finished look before that still.
 **Moon Animator:** works here (tested 2026-12-31 with `moon_status` on our place): Moon Animator 2 plus moon-animator-mcp 0.1.4 in `out/tools/`, helper `lab/anim-tools-test/moon.py`. For the big acting moments from the first clip on.
 **Approved (quoted, dated):** story: "That script is approved" (2026-12-31) | look: | finished:

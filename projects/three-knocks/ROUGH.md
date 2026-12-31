@@ -73,6 +73,21 @@ The house, its rooms and the street are one file, `studio/housekit.luau`; the fr
 Free store models, put back by `build_world.py`: can 5398624477, street lamp 11324928349, wall lantern 14176164328, lamp shade 10298928014, shelf 130330677724044, clock 13044963069, bush 8174229353, bare tree 2953179150 (s20), catalog coat 94716746126775.
 **After every rebuild of a set run the flicker fix on it, while it is the set in the window** (take a still of it first): `ZF_ROOT=SET_HOME .venv/Scripts/python.exe scripts/roblox/zfight_fix.py projects/three-knocks`. It moves about 10 parts by .04. A set that is not in the window gives "no such set", which looks like a fault and is none.
 
+## CLASS, OTHER and PARK, finished (2026-12-31)
+`studio/placekit.luau` holds what they share (`mesh`, `planks`, `boards`, `desk`, `chalk`); `build_world.py` gives them the helpers at the top of `housekit.luau` too (down to `-- HELPERS END`). Names and places the shots rely on did not move: `TDesk..`, `HomeworkTray`, `BIN`, `CD_..`, `SWING_1..4`, `Hinge`, `Swing`.
+
+| Set | What it is now |
+|---|---|
+| CLASS | three windows on the left throw the day across the floor; oak planks, mint walls with boards below, the board with sums, wire bin, children's drawings, pegs with bags. Desks are our own (`desk()`: steel tubes, oak top, bent back), made to the pupils: the store desk 13773403437 has a closed box where the thighs go and red blots like blood. Bookcase 11312820132, globe 17633595556. s47 clones the same desk to the back and takes `Lamp..` away |
+| OTHER | teal wallpaper, white boards, marble tiles, pot with rolled umbrellas, coat stand 11443693510, two small and two big boots, post on a table, round mirror. The slide of s4 ends .3 from the wall: `clear()` takes the stripes there away |
+| PARK | the lawn is **Terrain grass**, pines 14886003734, oaks 128707014921507, bushes, rail fence, hills. Round posts, net, slide, chains with links. Trees do not cast shadows |
+
+- Terrain: the surface stands 2 above a fill, so fill to -2 for a floor at 0. Blades cannot be shorter than about .8 (`GrassLength` .1), and only `Grass` grows them. s18's lens is at .97, so its strip is `LeafyGrass` with a dark `Neon` slab and 2100 small wedges: every lit material glares white against the low sun. The Terrain stays in the place, `build_world.py PARK` clears and refills it.
+- `Fabric` draws black here: use SmoothPlastic. Text on a set part did not show in stills: chalk is drawn as strokes.
+- **Checks after these sets (2026-12-31 evening):** flicker 0 pairs on CLASS, OTHER, PARK, PORCH, HOME; record check passes on 0-520, 520-959 and 1844-2114. On 1056-1371 only s33 fails, camera alone: its arc (17 degrees in the code) measures 1% sideways, on the edge of the limit; its camera was not changed.
+- **`zfight_fix.py` moves parts in the open window only.** Every rebuild of a set undoes that: run it last, on that set.
+
+
 ## The sets
 | Set | Where things stand |
 |---|---|
@@ -91,7 +106,8 @@ A shot can stand anywhere in a set: `o += V(x, 0, z)` right after `begin` moves 
 - PARK has the default blue sky by day. A sunset is `skycard(a, low, middle, high, sun x, sun y)` with `a` = the lens side of the shot; when `a` changes, change it there too.
 - Trees and hills shade the whole park when the sun is low: their `CastShadow` is off.
 - Studio's grass materials shine like water or go black in low sun. The lawn is Plaster.
-- A shadow of a person on a door (s12): one hard spot far behind the lens (`ShadowSoftness` 0), the person between lamp and door with the arms down, other lamps low. Rain must not cast shadows. Arms up give one big blot.
+- The shadow on the door in s12 is drawn, not cast: Studio blurs every shadow at that size. `shade()` in `rough5.luau` puts black plates (wild hair, fist, legs, gap for the slot) in a ViewportFrame at `ImageTransparency` .4. Its SurfaceGui must sit in StarterGui with `Adornee`; `begin()` removes the old one.
+- A Neon part with 255 in red burns to yellow. Peach is about (200, 112, 82), for lamps and lit windows alike: yellow is the crown's. s30 is lit at 0, half dark at .5, dark from .8: take its still at .5.
 - Twenty boxes flying (s15): let each one fly to its own place in a ring round the person and ride along with the cart. Real falling puts a box over the lens or empties the picture in half a second.
 - A dark thing near the lens at the edge (the card's coat in s4) read as a black bar and cut a face: left out.
 - Our Studio grew from 2 to 6 GB in half an hour of pictures and checks, and this computer has 16. Before a long run: save, close only our own window (by its process id), open it again. Tried on 2026-12-31: `build_world.py` alone brings everything back after a restart, cast and shoes included. Checking a whole third of the film filled the memory (7.3 GB, 0.4 GB free); check 8 to 10 shots at a time and look at the free memory in between.
