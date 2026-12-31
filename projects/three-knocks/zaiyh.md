@@ -2,6 +2,7 @@
 
 Add every new sentence here the moment it is said.
 
+- 2026-12-31, to "Do you approve this rough cut?" (second version; told that s13, s48 and s30 get fixed, the cast is dressed with the usual main character as the brother, then the first clip): "Yep, continue, go."
 - 2026-12-31, after the rough cut: "I like the story. I feel like what Neef does in his videos is for some certain scenes that don't need an exact set, you can put those in like a random area to make it look different, if you get what I'm saying. Like a scene that doesn't need to be in a house, or for a scene that doesn't need to be exactly for what we built the set for, you add that to kind of change variety for the video. Other than that, it seems pretty good." (taken as: the other 59 shots are good; 12 shots move to other places. Asked if the brother may be the usual main character: not answered)
 - 2026-12-31, to the plan (Moon Animator set up, camera angles on every card, two fixes, s19-s71 in one chat with bare characters, then stop at the rough cut): "Go ahead."
 - 2026-12-31, on bare figures in the rough cut: "Okay, so if you're just doing a rough draft, then yes, that's fine. But I want, as long as the final draft isn't going to look like that. Because if you're doing a rough draft, you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything."
