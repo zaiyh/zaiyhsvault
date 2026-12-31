@@ -76,3 +76,13 @@
 60. **Second pass on four (14:34):** s2 letters burst behind the dog, so his face stays clear. s11 is wider, with both inside the frame and a gap between them. s29 turns his back to the lens and the cape blows out. s31 has two seated and two standing kids beside the lens.
 61. **`shot_mix` counts anyone whose middle is inside the frame**, so a near back must sit with its middle past the edge or a wide reads as a full (s31 .61, then .29).
 62. **Left in s31:** the middle of the floor is still bare, and the push is 16% at 5%/s: `camera_move` fails when it is judged alone.
+
+## New angles, batch 2 (2026-12-31): s60 to s103, 23 shots
+63. **Which version won.** Two lenses tried per shot beside the old still. Card's lens: s62 s79 s83 s84 s89 s91 s94 s101. The other one: s61 s66 s67 s69 s75 s77 s82 s92 s93 s98 s103. s60 s80 s85b s100 keep their lens, only the Fix. No old still was kept.
+64. **Off the card, with the reason.** s75 stays inside the bridge, low over the rail: from outside, the handrail cut across both bodies. s93 is a soft pat seen from the front: over her shoulder her mitten hid him. s103 is over the bin, not from inside it: the bin's mouth read as a black window frame. s69 is turned a quarter, so the row runs down the tall picture.
+65. **A big mitten between the lens and a face hides the whole person** (s92, s93, s103). Put the lens on the far side of the mitten, or drop that arm once the hit is over.
+66. **s75: his hands go either side of her arm** (reach to 1.03 studs in front and behind it). His arm was .78 deep in hers for the two heaves; now it only reaches .42, for a moment, as he sinks. The sinking pose is the old one: moved back or turned, his legs land in the rail.
+67. **Less stepping back brings contact back.** s92: she stayed closer to keep him in frame, and the mitten went .36 into his arm. A quick step back (.2 to .36 s) and a small return keeps it clear.
+68. **A lens straight down has no "drop" for `camera_move`:** going down reads as a push. s69 also slides along the row.
+69. **Ready to reuse in `acting.luau`:** `walltop` (cat on the wall), `stopsign`, `nightend` (lit lane end with a shop and bike), `sparks`, and `village(s)` in `rough3.luau` (far lights by the river).
+70. **Weak in batch 2:** s100, the kids are small and at the edges. s77, we see her, not his face. s82, his face is under his hair. s61, much empty sky. Contact left: s75 her mitten .57 in his head as he sinks (as before), s77 .24 arm and .19 mitten. s61, s66, s67, s93 and s100 move at 4.5 to 5.4%/s, slow when judged alone.
