@@ -73,3 +73,6 @@
 57b. **Hide the Moon Animator window before `record.py`:** over the viewport it dims the marker flash and the check stops with `list index out of range`.
 58. **Ready to reuse:** `cuff` (frost out of wool), `rime` (frozen feet), `plaid`, `hallfill` (hall dressing), `laneend` (the near end of the street). The cat on the wall is the generated mesh `Store.cat`, asset 109386745095140; it lives in the place file.
 59. **Left as it was:** s20, a laughing kid's leg sits .03-.06 deep in the sofa cushion and a mitten .32 in the next kid's sleeve. s53, her own arm .25 in her head as she lifts the cape off. s10, gran's arm .13 in her own head. s31 pushes at 5%/s, slow when judged alone.
+60. **Second pass on four (14:34):** s2 letters burst behind the dog, so his face stays clear. s11 is wider, with both inside the frame and a gap between them. s29 turns his back to the lens and the cape blows out. s31 has two seated and two standing kids beside the lens.
+61. **`shot_mix` counts anyone whose middle is inside the frame**, so a near back must sit with its middle past the edge or a wide reads as a full (s31 .61, then .29).
+62. **Left in s31:** the middle of the floor is still bare, and the push is 16% at 5%/s: `camera_move` fails when it is judged alone.
