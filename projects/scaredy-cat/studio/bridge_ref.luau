@@ -17,7 +17,7 @@ for _, z in { -49, 49 } do for i = 0, 11 do local w, d = 9.6 + i * .5, 4.6 + i *
 -- the bag hook: an iron arm out over the drop, halfway across, where the railwayman hangs his lamp
 B("Hook", 6.4, 9.6, 5.0, 5.25, -.14, .14, C(36, 40, 44), MT.Metal) B("HookEnd", 9.35, 9.6, 5.25, 5.65, -.14, .14, C(36, 40, 44), MT.Metal)
 -- land at both ends, the gorge between, the river at the bottom
-local T = workspace.Terrain T:Clear() local function tb(x0, x1, y0, y1, z0, z1, m) T:FillBlock(CF(O + V((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)), V(x1 - x0, y1 - y0, z1 - z0), m) end
+local T = workspace.Terrain T:FillBlock(CF(O + V(0, -20, -60)), V(720, 420, 1000), MT.Air) local function tb(x0, x1, y0, y1, z0, z1, m) T:FillBlock(CF(O + V((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)), V(x1 - x0, y1 - y0, z1 - z0), m) end
 for _, s in { -1, 1 } do local a, b = s * 116, s * 260 tb(-320, 320, Y - 12, -4, math.min(a, b), math.max(a, b), MT.Rock) tb(-320, 320, -8, -1.2, math.min(a, b), math.max(a, b), MT.Grass) task.wait()
 	for x = -310, 310, 15 do for y = 0, 3 do local r = rnd:NextNumber(9, 15) T:FillBall(O + V(x + rnd:NextNumber(-5, 5), Y + 2 + y * 17, s * (112 - (3 - y) * 7 + rnd:NextNumber(-4, 5))), r, y == 3 and math.abs(x) > 16 and rnd:NextNumber() < .5 and MT.Grass or MT.Rock) end end task.wait()
 	for x = -300, 300, 46 do T:FillBall(O + V(x + rnd:NextNumber(-14, 14), -22, s * (300 + rnd:NextNumber(-12, 26))), rnd:NextNumber(44, 72), MT.Grass) end task.wait() end

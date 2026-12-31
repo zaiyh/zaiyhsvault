@@ -3,7 +3,9 @@ local SS, V, CF, A, C, rad, sin, cos, pi = game.ServerStorage, Vector3.new, CFra
 local R, F, W, Wr = require(SS.Rig:Clone()), require(SS.Faces:Clone()), require(SS.World:Clone()), require(SS.Wear:Clone()) local sm, bump, out = R.sm, R.bump, R.out
 local O, cur, up, Act, Pr, o = {}, nil, nil O.frames = { --FRAMES-- } function O.build() cur, up = nil, nil return 1 end
 local AWAY = CF(0, -900, 0)
-local function begin(n) o = W.use(n) Act, Pr = R.stage() return W.folder(n) end
+-- parts of a set that move in one shot (a door): borrowed, and put back when the next shot begins
+local CS = game:GetService("CollectionService") local function borrow(f, test) local L = {} for _, p in f:GetDescendants() do if p:IsA("BasePart") and test(p) then p:SetAttribute("Home", p.CFrame) CS:AddTag(p, "Borrowed") table.insert(L, { p, p.CFrame }) end end assert(#L > 0, "nothing to borrow") return L end
+local function begin(n) for _, p in CS:GetTagged("Borrowed") do p.CFrame = p:GetAttribute("Home") CS:RemoveTag(p, "Borrowed") end o = W.use(n) Act, Pr = R.stage() return W.folder(n) end
 local function who(n, face, k, id) local r = SS.Outfits[n]:Clone() if k then r:ScaleTo(k) end r.Name = id or n r.Parent = Act F.set(r, face) return r end
 -- at: feet on y at x, z, turned yaw, leaning forward, rolled
 local function at(r, x, z, yaw, lean, roll, y) R.at(r, CF(o + V(x, (y or 0) + 3 * r:GetScale(), z)) * A(0, rad(yaw), 0) * A(-rad(lean or 0), 0, rad(roll or 0))) end
