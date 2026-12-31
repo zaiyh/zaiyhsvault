@@ -1,6 +1,6 @@
 """Writes the one brief a new chat gets, so it has everything and nothing is remembered from an old chat.
 usage: python scripts/brief.py <video> <job> <s1-s8 | s1,s4 | all> --goal "<what is made>" --done "<what finished looks like>" [--extra "<facts this job needs>"]
-jobs: stills (stage and light shots) | acting (the big moments) | set | cast | clip (record a range) | edit
+jobs: rough (one simple still per shot for the rough cut) | stills (stage and light shots) | acting (the big moments) | set | cast | clip (record a range) | edit
 Copies in: zaiyh's own words for this video (zaiyh.md), the rules page, the shot cards with the shot before and after, the reference pictures of those cards (cut out
 of the reference videos into out/<video>/briefs/refs/), the camera page, the rejected models, the video's places and look, the commands. Refuses when anything is blank.
 Prints the brief's path and the prompt to start the chat with."""
@@ -8,7 +8,7 @@ import argparse, re, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "scripts"))
 import cards as C
-JOBS = {"stills": ("06-shots", ["scene-match", "camera", "lighting", "physical-contact", "vfx"]), "acting": ("06-shots", ["scene-match", "animation", "physical-contact", "characters"]),
+JOBS = {"rough": ("03-preproduction", ["camera"]), "stills": ("06-shots", ["scene-match", "camera", "lighting", "physical-contact", "vfx"]), "acting": ("06-shots", ["scene-match", "animation", "physical-contact", "characters"]),
         "set": ("04-environment", ["scene-match", "set-building", "materials", "lighting"]), "cast": ("05-characters", ["characters", "animation"]),
         "clip": ("06-shots", ["camera"]), "edit": ("09-post", ["edit-and-sound"])}
 FILES = {"ghost": "os-ghost-1080.mp4", "hexed": "os-hexed-1080.mp4", "skins": "os-skins-1080.mp4", "old-souls": "old-souls.mp4", "stitched": "os-stitched-360.mp4"}
@@ -52,6 +52,7 @@ def make(video, job, want, goal, done, extra=""):
     index, refs = read(ROOT / "library/references/index.md"), {}
     for c in sel:
         for r in re.findall(r"\bR\d+\b", c.get("reference", "")): refs[r] = refs.get(r) or ref_block(r, index, ROOT / f"out/{video}/briefs/refs") or bad.append(f"{c['shot']}: {r} is not in the reference index")
+    if len(sel) > 22: bad.append(f"{len(sel)} shots is too long to be followed: 20 or so in one brief")
     if bad: print("\n".join(bad[:40])); sys.exit(f"BRIEF NOT WRITTEN: {len(bad)} blanks")
     L = [f"# Brief: {video}, {job}, {want}", "", "This page is everything. Do not go by memory of another chat. Read it to the end, open the pictures, then start.", "", f"**Make:** {goal}", f"**Finished means:** {done}", f"**Load these skills first:** {', '.join(skills)}. **Stage file:** `workflow/stages/{stage}.md`", ""]
     if extra: L += [f"**Facts for this job:** {extra}", ""]

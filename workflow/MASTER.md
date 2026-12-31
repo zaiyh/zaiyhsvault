@@ -26,7 +26,7 @@ One row per shot in `projects/<video>/shots.md`. All of it is filled in before t
 A long chat gets summarised and loses rules. So the work is done in short, fresh chats and everything they need is in files.
 - **The main chat** talks with zaiyh, keeps the state, sends clips and takes the yeses. It writes no scenes itself.
 - **A fresh chat** for each stage, and for each scene while filming. `scripts/brief.py <video> <job> <shots> --goal --done` writes its brief: zaiyh's words, the rules, its cards with the shots before and after,
-  the reference pictures, the camera page, the rejected models, places and look, the commands. It refuses when something is blank. Only that brief is given; nothing is added from memory.
+  the reference pictures, the camera page, the rejected models, places and look, the commands. It refuses when something is blank. Only that brief is given; nothing is added from memory. At most about 20 shots in one brief: a longer one is not followed.
 - Start it with `start_session` (fresh, `use_worktree: false`: Studio reads this folder), using the prompt `brief.py` prints. **One at a time when it needs Studio.** Two may never write the same files.
 - When it reports back, the main chat opens its pictures and reruns `record.py --check-only` before zaiyh sees anything. Then it updates `state.md`.
 - zaiyh's words go into `projects/<video>/zaiyh.md` the moment they are said, exactly.

@@ -1,8 +1,8 @@
 # Scaredy-Cat: state
 
-**Now (2026-12-30, 22:05):** stage 6. Script 24 (`script.txt`), voice (166.6 s) and shot plan (107 shots, `shots.md`) are done. The sets, cast and acted-shot tools are in `studio/`. **Hard shots staged and looked at in motion:** frost, thaw, door with teeth (five frames), headbutt at home, shark, lion, cape handover, and the bridge (s73-s78, s90-s94). First clip = s1-s8, 341 frames.
-**Next:** STOP 2, the first clip with a still of every set and main character. Then scene by scene.
-**Owed:** song and its licence (the clip has voice and sounds only), a wasp buzz, timed reel, school, his room, her room and gold-hour bridge rebuilt for `Worlds`, a green patch in Wren's frosted shoulder in s76, eight frames in a row for s19.
+**Now (2026-12-31, 06:00):** step 3 of the new workflow (`workflow/MASTER.md`). Script 24, voice (166.6 s) and all 107 shot cards are done. Sets, cast and acted-shot tools are in `studio/`. Hard shots staged once: frost, thaw, door with teeth, headbutt at home, shark, lion, cape handover, the bridge (s73-s78, s90-s94).
+**Next:** the rough cut (STOP 2): one still per shot at the size and angle on its card, `scripts/roughcut.py`. Then the opening is reframed to its cards (it was too close and too slow) and s76 redone.
+**Owed:** song and its licence (the clip has voice and sounds only), a wasp buzz, school, his room, her room and gold-hour bridge rebuilt for `Worlds`, a green patch in Wren's frosted shoulder in s76, eight frames in a row for s19.
 **Small choices of mine:** the brother is a new kid, not Eli. An unseen carrier moves the cape in s53.
 **Compared in pairs, two viewers each, opposite orders:** 23 beat 15 (80, 72%). 24 beat 23 (72, 68%). Float beat 23 (80, 75%) and 24 (70, 64%). The viewers' notes mentioned Float, so those were not fully blind.
 **Different in 24:** Mr. Pell is back in the opening; the brother's own stunts froze her; the headbutts turn out to be hugs only on the bridge, when his own arms freeze. Weakest spot, named by three of four: "The shark froze her fingers. The lion froze her arms. The stamping was her clapping."
@@ -22,5 +22,5 @@ New since the headbutt ending: `6nvyl3btrtU` (12 views): a frozen sister is thaw
 **Kid and editor reads:** versions 16, 17, 18 and 21 were retold correctly. The editor said yes to animating 18, no to 21 until three small fixes, then yes to 22. Version 23 is 22 with the editor's own three word fixes, not read again.
 **Small holes left:** the bridge is a lot of tries for a train that is coming; the whole school headbutting is quick.
 **Holes left for comments:** would you give up the cape? Whose turn is it?
-**Notes from zaiyh that apply to every scene:** none yet
+**Notes from zaiyh that apply to every scene:** `zaiyh.md`
 **Unchecked:** nobody has heard the voice or the sounds
