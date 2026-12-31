@@ -22,6 +22,15 @@ Most viewers who leave do it in the first 10 seconds, while the story is still s
 3. Their own problem, who they love, at which second:
 4. The rule, and how it solves the ending:
 
+**Then the story prop** (zaiyh, 2026-12-30: "make sure this in the scripts it makes use of props too in our stories"). One object, three lines:
+
+- **What it is, and why this person has it:**
+- **Early / middle / end:** where we first see it, how it changes, what it shows in the last shots:
+- **The line of the script that names it:**
+
+Example of the shape, never to reuse: a boy drags his suitcase to a train; at the end the suitcase sits beside Dad and the boy is gone.
+No object fits this story? Write why in one line and tell zaiyh with the script. Never force one in.
+
 ## Steps
 
 Skill: `story-craft`. Mistakes: M03, M04.
@@ -41,7 +50,7 @@ Skill: `story-craft`. Mistakes: M03, M04.
    know", or a guess about the twist, the rule or the ending means rewrite and use a new reader.
 6. Rewrite once, harder. Score the story gates honestly; anything under 10 is fixed before zaiyh sees it.
 
-**Exit:** the four opening lines filled in and true of the final script, script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, the closest YouTube matches (link, views, what is different in ours), and the story in three plain sentences
+**Exit:** the four opening lines filled in and true of the final script, the story prop's three lines (or why there is none), script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, the closest YouTube matches (link, views, what is different in ours), and the story in three plain sentences
 (what is going on, the twist, what the ending means).
 
 **STOP 1, SCRIPT.** Send zaiyh the script, titles, the closest YouTube matches and the three plain sentences, and wait. Make nothing before his yes: no voice, sets, characters or

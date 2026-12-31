@@ -2,6 +2,20 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-30, acting test, third round (told what the props were, before the clip was sent)
+**zaiyh:** "you just place random props, well, in a random area." Then: "You need to figure out what a theme is and where stuff should be placed. You can't just place stuff randomly with code and expect it to just work out."
+**Wrong:** each prop had a job in the action but no reason to be in that place: a duck, barrels from nowhere, a standing lamp before a kitchen sink, a cake on a bare table.
+**Cause:** 4 bad judgement. I picked props by what they could do, and skipped `set-building` principle 2 (who uses this place, what were they just doing).
+**Change:** `set-building` step 0: theme and a reason for every object, on paper, before any model.
+**Tested:** all six shots moved into one place, a station (`library/actions/acting-test/PLACES.md`), and recorded again. Waiting for his word.
+
+## 2026-12-30, acting test beside Old Souls, second round
+**zaiyh:** "I don't like his hair ... in some frames, you didn't do the face correct, like the wide eyes when he looks like scared or something. Those don't look good. Like the old souls did a lot better at projecting that ... his wides are a lot better because he has actual props that do something instead of ours that don't have anything of the sorts."
+**Wrong:** (1) the boy's second hair; (2) the scared, screaming and pain faces; (3) the wides have a clean backdrop but no prop that takes part in the action.
+**Cause:** 1 knowledge missing. The old scared faces had pupils, dark rings and a small round mouth, which is surprise; they sat .12 of a head too high, under the hair; and they were never put beside his close-ups.
+**Change:** `library/faces/Strong.luau` and a line in `characters`. Props: see the entry above. Hair: blonde, short and spiky for this test only; the main character stays his pick.
+**Tested:** faces compared with his by eye on stills. Waiting for his word.
+
 ## 2026-12-30, acting test beside Old Souls (practice clip, six moments)
 **zaiyh:** "he just does his wides better. And that's a big part of why his clips are better ... his backgrounds are a lot cleaner, and some of them are even lower texture than mine, but the way they come together and the way everything's placed is just makes it a lot better."
 **Wrong:** ours were framed tighter (person 49-75% of the height, his 36-52%), stood on dark ground (128-140, his 195-212 outdoors), had busy things right behind the head (windows, flowers, fence), and 54-71% of the area behind them indoors was near black (his 2-28%).
