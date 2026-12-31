@@ -2,12 +2,19 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-30, Scaredy-Cat, first footage of the opening (s1-s8), too close
+**zaiyh:** "it looks like you have a lot of close-ups. We just did a lot of research on getting our close-ups wide and everything set up, right? And it looks like this whole video is straight close-ups from what I'm looking at, and that's not good if it's like that."
+**Wrong:** 1 true wide in the 21 shots staged so far. The two planned wides in the clip (s1, s6) had the person at 58-60% of the frame height instead of 20-35%, and s13 was 42%.
+**Cause:** M18 again. I framed each shot by eye on small stills, where a big person looks good, and recorded without running `shot_mix`.
+**Change:** `shot_mix` runs as soon as a scene is staged, before any still is judged and before any recording; a shot larger than its paper size is reframed first.
+**Tested:** not yet.
+
 ## 2026-12-30, Scaredy-Cat, Wren's mittens (seen while they were being built, before any send)
 **zaiyh:** "The model on those mittens look completely terrible."
 **Wrong:** a ball, a stub and stacked square plates on the arm: no mitten outline, a thumb that is stuck on, no knitting. They are the second story thread and are seen in close-ups.
 **Cause:** 8 rushed. A story prop was made from plain Studio shapes, three times over, with no picture of a real mitten beside it. After the second bad try the method should have changed, not the sizes.
 **Change:** the mitten is sculpted in Blender as one skin with a blended thumb, a ribbed cuff and knitted stitches, from photos of real ones. Any prop that carries the story starts as a real model with a reference picture, never as stacked parts.
-**Tested:** not yet. The new one goes beside the photo and on her arm before it is used.
+**Tested:** the sculpted mitten was sent to zaiyh as a picture on 2026-12-30 (no word on it yet) and is worn in every staged Wren shot since.
 
 ## 2026-12-30, acting test, third round (told what the props were, before the clip was sent)
 **zaiyh:** "you just place random props, well, in a random area." Then: "You need to figure out what a theme is and where stuff should be placed. You can't just place stuff randomly with code and expect it to just work out."
