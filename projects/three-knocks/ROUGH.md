@@ -1,6 +1,6 @@
 # Three Knocks, rough cut: how the shots are made
 
-All 71 shots are made: s1 to s18 in `studio/rough1.luau`, s19 to s37 in `rough2.luau`, s38 to s54 in `rough3.luau`, s55 to s71 in `rough4.luau`. The film is frames 0 to 3078. Next: the main chat makes the rough cut video. Each file is picked up by itself. Frame numbers of every shot: `.venv\Scripts\python.exe projects/three-knocks/studio/scenes.py`.
+All 71 shots are made and the whole film passes the record check (0 to 3078, 2026-12-31 12:55): s1 to s18 in `studio/rough1.luau`, s19 to s37 in `rough2.luau`, s38 to s54 in `rough3.luau`, s55 to s71 in `rough4.luau`. The film is frames 0 to 3078. Next: the main chat makes the rough cut video. Each file is picked up by itself. Frame numbers of every shot: `.venv\Scripts\python.exe projects/three-knocks/studio/scenes.py`.
 
 ## Open the place
 Only one chat at a time in our Studio. The place is `studio/place/three-knocks.rbxlx` (on this computer only, git does not carry it). Is it open? `find("three-knocks")` in `library/mesh/push.py` answers. If not, start the **newest** installed Studio with it, the older one stops at "out of date, reinstall" (do not press that; nothing has to be installed):
@@ -68,4 +68,8 @@ Twins (s1, s5): two `who("Mum", face, nil, "OtherName")`, each needs its own nam
 - After a change in `Faces.luau` or `cast.luau`: `build_world.py CAST`. A smile with shut eyes is `blink` (s69), `sleep` has a small round mouth.
 - A kneeling grown-up cannot reach over a child's head. In s67 he stands stooped at her side and both arm ends come down with the crown.
 - Someone sitting at the edge of a picture (s70): turn the body side-on. From behind, the arm on the inner side covers what we look at.
-- Thin white lines low in some night stills (s49, s60) are Studio's own floor grid, not part of the set. Look for them in the recorded clip.
+- Thin white lines low in night stills were guide lines of Studio's Select tool (`CoreGui.DraggerUI`), made again after every camera jump. `rough_stills.py` now hides them on every frame, as `studio_vrec.py` does while recording.
+- An arm that reaches past a face: use the arm on the far side from the lens (s4), the near one covers eyes and mouth.
+- A thing held between two small people in a dark room (s57): hold it out with both hands clear of the bodies, and light the floor behind it. A lamp on the thing alone does not show it.
+- A hand on a bolt (s62): bring it in from below, with the lens a little higher than the bolt. A fist at bolt height covers all of it.
+- Low lens on a street (s60): the road's share of the picture is set by the tilt. Look higher (`c.Y` 6.5, `p` 13) and the people stay the same size.
