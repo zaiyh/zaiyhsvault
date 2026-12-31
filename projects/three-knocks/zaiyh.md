@@ -2,6 +2,7 @@
 
 Add every new sentence here the moment it is said.
 
+- 2026-12-31, right after the script yes: "And we can improve on it then next video" (this script is locked as it is; its weak spots are lessons for the next script)
 - 2026-12-31, after reading the full script, titles, closest matches and weak spots in the script chat: "I say let's go with it" (the script yes, for `script.txt` at commit 17e830cb, 341 words. No title, length or name change was mentioned)
 - 2026-12-31: "Started on a new video too." (taken as: start one. The idea was picked by the main chat, idea A in `workflow/story-ideas-2026-12-30.md`; zaiyh has not chosen it yet)
 

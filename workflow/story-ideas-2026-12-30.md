@@ -32,3 +32,11 @@ Each was searched on YouTube and its closest matches were read in full. Most rul
 One jar of tears, extra plate, lost things go to who loves you, birthday song, the sea at night, house leaves when empty (`Dikxkq8JWMI`, 21K, even the grandparent who never saw the sea),
 full name freezes you (126K), grandma gives away her memories (`2tsO-EWDuo4`), holding hands takes pain (`3uPN7QoCK6Y`, same "half each" ending as our first draft of Scaredy-Cat),
 soup tastes like feelings, nickname comes true (1.5M), shared voice, slammed door, shared luck, giving away height.
+
+## For the next script (from Three Knocks, 2026-12-31)
+zaiyh said yes to idea A and: "And we can improve on it then next video". So the next script should do better on these:
+- **A less crowded rule.** Dozens of knock Shorts went up in the same week. Search the rule first, on the day, and drop it if the page is full. The searches behind this page were out of date a day later.
+- **An escape that costs the hero something.** Here one line and the copy leaves.
+- **No backstory stretch before 30 s.** Here 19 to 27 s explains who June was.
+- **Written to length:** about 300 words for 1:30. This one is 341.
+- **Not a third sibling the hero was cruel to.** Scaredy-Cat and Three Knocks both do that.
