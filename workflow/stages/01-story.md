@@ -75,7 +75,8 @@ Skill: `story-craft`. Mistakes: M03, M04.
    Tell it: guessing the secret early is not a fault. Good is seeing the truth before the main character and staying to see how they find out; bad is guessing it and no longer caring. Then ask:
    which early things turned out to be for the other person, and did each land? Did the main character work it out alone, and then do something that costs them? Did you feel it, or only understand it?
    Mix our script in with two or three others, unnamed, and ask which it would finish, rewatch and send. Never ask for a score: scores passed everything. It shows where people drop off; zaiyh decides.
-   Test behind it: it put four stories in the order of their views (6.5M, 5.9M, 127K, 43K), but only 55 to 62% sure, and its notes had mentioned the first one. One run, not proof.
+   Test behind it: it put four stories in the order of their views (6.5M, 5.9M, 127K, 43K), but only 55 to 62% sure, and its notes had mentioned the first one. A second run put the 127K story just above the 5.9M one (55%), so its ranking does not predict views. Its notes on where it got lost were useful both times.
+   What it liked most in the top stories: the jokes are the clues, and later they turn out to be the love.
 6. Rewrite once, harder. Score the story gates honestly; anything under 10 is fixed before zaiyh sees it.
 
 **Exit:** the four opening lines filled in and true of the final script, the story prop's three lines (or why there is none), script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, the closest YouTube matches (link, views, what is different in ours), and the story in three plain sentences
