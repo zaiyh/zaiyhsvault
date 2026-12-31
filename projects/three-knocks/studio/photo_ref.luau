@@ -1,0 +1,7 @@
+-- PHOTO: a school photo corner. Soft blue cloth hanging at z -5 and running out over the floor, a stool at the origin (seat y 1.9), two lamps on stands.
+local BLU = C(150, 188, 226) B("Floor", -26, 26, -.4, -.02, -14, 26, C(150, 150, 156)) B("Wall", -26, 26, 0, 20, -9, -8.6, C(196, 200, 206)) B("Cloth", -9, 9, 3, 18, -5.2, -5, BLU) B("ClothFloor", -9, 9, -.02, .05, -2, 9, BLU)
+for i = 0, 5 do local a, b = rad(i * 15), rad(i * 15 + 7.5) P("ClothBend", V(18, .86, .1), CF(0, 3.05 - 3 * math.sin(b), -2.0 - 3.05 * math.cos(b)) * A(rad(-i * 15 - 7.5), 0, 0), BLU) end P("ClothRod", V(19, .3, .3), CF(0, 18.1, -5.1), C(90, 94, 104), nil, CYL)
+P("STOOL", V(.24, 1.7, 1.7), CF(0, 1.78, 0) * A(0, 0, rad(90)), WOOD, MT.Wood, CYL) for i = 0, 3 do P("STOOL", V(.18, 1.8, .18), CF(0, .86, 0) * A(0, rad(45 + i * 90), 0) * CF(0, 0, .6) * A(rad(-9), 0, 0), WOOD2, MT.Wood) end
+for _, s in { -1, 1 } do B("Stand", s * 5.4 - .08, s * 5.4 + .08, .06, 7, 4.9, 5.1, C(60, 62, 70)) P("SoftBox", V(2.6, 3.4, .5), CFrame.lookAt(V(s * 5.4, 7.4, 5), V(0, 3.6, 0)), C(250, 250, 255), MT.Neon) end
+light("SpotLight", "Halo", V(0, 7, 1.5), 1.2, 16, C(226, 240, 255), false, V(0, 4.2, -5), 74) light("SpotLight", "Key", V(-5, 7.4, 5), .8, 20, C(255, 252, 246), false, V(0, 3.6, 0), 70) light("SpotLight", "Fill", V(5, 7.4, 5), .45, 20, C(236, 244, 255), false, V(0, 3.6, 0), 70)
+grade({ clock = 0, amb = C(128, 136, 150), exp = .05, tint = C(250, 252, 255), con = .08, sat = .06 })
