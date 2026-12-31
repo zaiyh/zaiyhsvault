@@ -1,6 +1,6 @@
 # Scaredy-Cat: state
 
-**Now (2026-12-30):** script approved: version 24 (`script.txt`). Stage 2 page written (`look.md`). Next: stage 3, voice and `shots.md`, `plan_count.py` PASS before any set. Some notes below still describe 23.
+**Now (2026-12-30):** script approved: version 24 (`script.txt`). Look page (`look.md`), voice (166.6 s) and shot plan (107 shots, `shots.md`) done and checked. Next: stage 4, the bridge first (hardest and most seen), in its own Studio window `studio/place/scaredy-cat.rbxlx`. Owed: timed reel, song and its licence. Some notes below still describe 23.
 **Compared in pairs, two viewers each, opposite orders:** 23 beat 15 (80, 72%). 24 beat 23 (72, 68%). Float beat 23 (80, 75%) and 24 (70, 64%). The viewers' notes mentioned Float, so those were not fully blind.
 **Different in 24:** Mr. Pell is back in the opening; the brother's own stunts froze her; the headbutts turn out to be hugs only on the bridge, when his own arms freeze. Weakest spot, named by three of four: "The shark froze her fingers. The lion froze her arms. The stamping was her clapping."
 **Titles offered:** Never Call Your Sister Scaredy-Cat 🥶 (recommended), In This Town, Every Family Gets One Cape 🥶
