@@ -1,5 +1,5 @@
 """Painted meshes out of a .blend for Studio, with their vertex colours. blender -b <file.blend> -P scripts/blender/props/to_studio.py -- <out.json> <object> [object ...]
-One entry per object and material: positions, normals, colours and faces, in Roblox axes (a model that faces -Y in Blender faces -Z in Roblox). Load with library/mesh/PaintedMesh.luau."""
+"Nrm" (animal_kit.py) wins over Blender's own normals. One entry per object and material: positions, normals, colours and faces, in Roblox axes (a model that faces -Y in Blender faces -Z in Roblox). Load with library/mesh/PaintedMesh.luau."""
 import bpy, sys, json, base64
 import numpy as np
 A = sys.argv[sys.argv.index("--") + 1:]; res = {}; dg = bpy.context.evaluated_depsgraph_get()
@@ -7,7 +7,7 @@ srgb = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.clip(c, 1e-6, 1) 
 for name in A[1:]:
     o = bpy.data.objects[name]; me = o.evaluated_get(dg).to_mesh(); me.calc_loop_triangles(); n = len(me.vertices); T = len(me.loop_triangles); M = np.array(o.matrix_world)
     get = lambda c, k, w, d=np.float32: (lambda b: (c.foreach_get(k, b), b.reshape(-1, w))[1])(np.empty(len(c) * w, d))
-    co = get(me.vertices, "co", 3) @ M[:3, :3].T + M[:3, 3]; no = get(me.vertices, "normal", 3) @ M[:3, :3].T; no /= np.linalg.norm(no, axis=1, keepdims=True) + 1e-9
+    co = get(me.vertices, "co", 3) @ M[:3, :3].T + M[:3, 3]; no = (get(me.attributes["Nrm"].data, "vector", 3) if "Nrm" in me.attributes else get(me.vertices, "normal", 3)) @ M[:3, :3].T; no /= np.linalg.norm(no, axis=1, keepdims=True) + 1e-9
     col = get(me.color_attributes["Col"].data, "color", 4)[:, :3]; tri = get(me.loop_triangles, "vertices", 3, np.int32); mi = get(me.loop_triangles, "material_index", 1, np.int32)[:, 0]
     co, no = [np.c_[-a[:, 0], a[:, 2], a[:, 1]] for a in (co, no)]; res[name] = []
     for m, j in ((m, j) for m in np.unique(mi) for j in range(-(-int((mi == m).sum()) // 19500))):
