@@ -1,0 +1,53 @@
+# Three Knocks, rough cut: how to make the next shots
+
+s1 to s18 are made (`studio/rough1.luau`), all six checks pass on frames 0 to 713; s19 starts at frame 713. The next chat makes s19 to s37 in a new file, `studio/rough2.luau`, then `rough3.luau`, `rough4.luau`. Each file is picked up by itself; nobody edits another chat's file. Frame numbers of every shot: `.venv\Scripts\python.exe projects/three-knocks/studio/scenes.py`.
+
+## Open the place
+Only one chat at a time in our Studio. The place is `studio/place/three-knocks.rbxlx` (on this computer only, git does not carry it). Is it open? `find("three-knocks")` in `library/mesh/push.py` answers. If not, start the **newest** installed Studio with it, the older one stops at "out of date, reinstall" (do not press that; nothing has to be installed):
+`& "$env:LOCALAPPDATA\Roblox\Versions\version-0f7d2691d8c34f57\RobloxStudioBeta.exe" "D:\zaiyhsvault\projects\three-knocks\studio\place\three-knocks.rbxlx"`
+`pie` and `three-words` may be open beside it. Their real content is only in those windows: never close, save or change them.
+Place lost or empty: `build_world.py` makes all of it again from the files in 7 seconds.
+
+## Make, look, check
+| Step | Command (from D:/zaiyhsvault, `.venv\Scripts\python.exe` first) | Time |
+|---|---|---|
+| cast and sets, after a change | `projects/three-knocks/studio/build_world.py [CAST HOME PORCH ROOMS CLASS]` | 7 s |
+| try pictures at any second of a shot | `projects/three-knocks/studio/rough_stills.py --test s19:.1 s19:1.2` → `out/three-knocks/look/` | 2 s each |
+| the real still | the same without `--test` → `out/three-knocks/rough_stills/s19.jpg` | 2 s each |
+| the vault's checks | `projects/three-knocks/studio/sync.py scripts/roblox/record.py projects/three-knocks/studio/Shots.lua out/three-knocks/rough --from A --to B --check-only` | 2-3 min for 18 shots, run it in the background |
+| save the place | `powershell -NoProfile -ExecutionPolicy Bypass -File projects\three-knocks\studio\save_place.ps1` (it presses Ctrl+S only when our window is really in front, then prints the file's size, about 88 MB) | 5 s |
+
+`rough_stills.py` prints each person's size: % of the frame's height, and in brackets the number the check uses (W under .30, F .30 to .85, M .85 to 1.0, C over 1.0, taken at the middle frame of the nearest person in view). Children are small (.62 to .9 of a grown-up), so a child at F .80 fills only 55-60%.
+Never start `record.py` alone: `sync.py` gives it our window and the newest files.
+
+## A shot
+```lua
+function S.s19() local f = begin("ROOMS") local h = who("Brother", "sad")   -- once: set, people, props, lamps
+	return function(t) at(h, x, z, yaw) arms(h, 10) head(h, up, left)       -- every frame, from t alone
+		shot("s19", t, { c0 = V(..), c1 = V(..), a0 = 10, a1 = -6, v0 = .28, v1 = .31, h0 = 1, h1 = 1 }) end end
+```
+`begin("SET")` must stand there as plain text and be the set on the card. The helpers and what they take are described in one line each in `studio/acting.luau`. Most used: `at` `sit` `lie` `reach` `arms` `legs` `head` `fist`, `door(f)` → `(open, jump, flap)`, `hanging(f)` (the lamp), `away(f, "Name")` hides a part of the set for one shot, `gloom(.28)` makes the hall behind the table dark, `amber()` for a memory, `crown` + `wear`, `mud`, `cape`, `rain`, `lamp`, `supper` + `hold`.
+**Camera, `shot`:** `c` is the point looked at, `a` the side the lens stands on (0 = +z, plus = further right), `v` the size (see above), `h` the lens height over the point. Push = `v1` bigger (12% push: `v1 = 1.12 * v0`). Slide = move `c` sideways. Arc = change `a`. Rise = change `c.Y` and `h`. `dolly` takes plain points instead.
+Directions: x right, y up, z toward the lens in HOME, PORCH, ROOMS and CLASS. Yaw 180 looks at +z, 0 at -z, 90 at -x, 270 at +x.
+
+## The two Junes
+`who("June", ..)` = real: wild hair, boots, then `mud(j)` and/or `crown(.86)` + `wear(j, k)`. `who("Copy", ..)` = brushed flat, white shoes, spotless, never a crown. Faces `perfect` and `toowide` are for copies. Yellow is only the crown.
+Twins (s1, s5): two `who("Mum", face, nil, "OtherName")`, each needs its own name.
+
+## The sets
+| Set | Where things stand |
+|---|---|
+| HOME | front door z 0 (x -1.9 to 1.9, knob right, mail slot y 2.9), hall x ±4 to z 7, room x ±8 to z 36. Table top y 3.0, x ±3.4, z 13.8-16.6. His seat x -1.8, hers x 1.8, z 12.4, both look at +z. Lamp over the table. Coat on the left hall wall, bin and bag at x 5.6 to 7, z 9 |
+| PORCH | the outside of the same door, step to z 3.9 (y .5), path, street z 20-34, houses behind it. Window above the door: floor y 11.05. Lamp post x -8.5, z 18.2 |
+| ROOMS | his bed left, hers right, the wall between them at x 0, heads at that wall. Mattress top y 2.0, z -5.4 to -1.4. His doorway x -6.4 to -2.6, down the hall to the front door at z -34. Open side is +z |
+| CLASS | board wall z -10, door x 5.6-9.4, clock (4.45, 7.3), desks at z -1 and 3.4, bin (3.6, -5.6) |
+
+## Traps found
+- Our Studio grew from 2 to 6 GB in half an hour of pictures and checks, and this computer has 16. Before a long run: save, close only our own window (by its process id), open it again.
+- Do not put a time limit on the check: cut off, it says "the check pictures were not made".
+- `shot` measures sizes at the middle frame. A 30% pull that starts at .33 is still a W because the middle is under .30.
+- This Studio drops the camera's roll unless the camera is held every frame. `rough_stills.py` holds it. A first frame rolled 10-20 degrees (s1) must be looked at in the recorded clip, not only in the still.
+- The hall is 8 wide: a lens further than x ±3.4 at z under 7.7 sits in the wall and the picture is one brown board.
+- Two people side by side are wider than an M or F frame. One nearer or half behind the other.
+- `head(r, up, left)`: plus turns left, the same way as yaw. Over 55 looks broken.
+- A small thing on the table is hidden by the seated person's own arm: `reach` the arm to a chosen point, not `arms`.

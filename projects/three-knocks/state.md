@@ -1,7 +1,7 @@
 # Three Knocks: state
 
 **Now (2026-12-31, 09:35):** step 2 of `workflow/MASTER.md` done: look (`look.md`), places (`PLACES.md`), 71 full cards (`shots.md`), voice (1:42). Made on the SECOND computer; Scaredy-Cat is on the first.
-**Next:** step 3, the rough cut, in fresh chats from `scripts/brief.py`, one at a time in Studio: s1-s18 (that chat also makes the place, the grey sets and the scripts), s19-s37, s38-s54, s55-s71. Then `scripts/roughcut.py`, STOP 2.
+**Next:** step 3, the rough cut, in fresh chats from `scripts/brief.py`, one at a time in Studio: s1-s18 DONE (2026-12-31, place, four grey sets, cast, scripts, 18 stills; how to go on: `ROUGH.md`), then s19-s37, s38-s54, s55-s71. Then `scripts/roughcut.py`, STOP 2.
 **Approved (quoted, dated):** story: "That script is approved" (2026-12-31) | look: | finished:
 **Locked by it:** every word of `script.txt`, the title Family Always Knocks Three Times, the crown as story prop.
 **Hard shots, make first:** the two Junes passing in the doorway (s60); the table test (s43 to s46); the wet crown through the mail slot (s34).
