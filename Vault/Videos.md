@@ -10,7 +10,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
-| Everyone Is Born With A Number 🔢 (`three-words`; made as My Dad Has Three Words Left) | final, approved by zaiyh 2026-12-30 ("Yes"; 41 shots, 51.6 s) | – | Not uploaded; song is a Fallen Down cover, rights not confirmed. Known when approved: Dad's coat and hair nearly black at the lake and hospital. [[projects/three-words/notes\|notes]] |
+| My Dad Won't Say My Name 💔 (`three-words`; made as My Dad Has Three Words Left) | final, approved by zaiyh 2026-12-30 ("Yes"; 41 shots, 51.6 s) | – | Not uploaded; song is a Fallen Down cover, rights not confirmed. Known when approved: Dad's coat and hair nearly black at the lake and hospital. [[projects/three-words/notes\|notes]] |
 | Never Eat A Pie With No Name (`pie`) | done | – | 46 s, approved 2026-12-29; first video with a jointed Blender fur dog and `glitch_scan.py`; song rights not confirmed |
 | My Dad Is The Monster 👹 (`monster-dad`) | **final approved 2026-12-29** ("Yes"; 42 shots, 46.0 s, one song, thumbnail A). Posted by zaiyh 2026-12-29 ("I posted it"). Known when approved: video_check fails on 32 jumps, look_check on brightness (0.81x), sharpness and detail; the square is close to half the video | – | [[projects/monster-dad/notes\|notes]], [[projects/monster-dad/shots\|shots]] |
 | Never Win The Town Raffle 🎟️ (`raffle`) | in progress 2026-12-25 (~35 s): script and voice done, 33-shot plan approved 2026-12-26 (`plan_yes`); props, faces, clothes, town, shot scripts and sound mix made and tested without Studio; nothing built in Studio yet | – | [[projects/raffle/notes\|notes]], [[projects/raffle/shots\|shots]] |
