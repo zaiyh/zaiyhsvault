@@ -15,6 +15,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
   the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
 
 **2026-12-30**
+- **Brother and sister stories next.** "I think the family one sounds pretty nice [...] everything we have been doing has been about dads. We haven't really stepped into [...] siblings territories". Why: `lab/research/New channels that blew up fast/pinky_view_jail.md`.
 - **Substance, not slop.** "I'm trying to make a channel that actually has substance and looks like more authentic content". The model is Gneef's kind of channel, "just more refined and better, because their videos mean
   something [...] It's more of a longevity type of channel". Fast mass-posted template channels are never the model, whatever their views. Example channels are judged by story, camera and art in motion.
 - **About ten sad stories first.** "we might just do 10 videos of sad stories. And if I don't have a breakout by the 10th video, then we go to funny stories". The 6-week plan is on hold. zaiyh brings each idea.

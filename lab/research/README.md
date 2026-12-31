@@ -7,7 +7,7 @@ These are cleaned copies: lines about our own channel are left out because this 
 The full originals, the reports and our own numbers are in the private repo `zaiyh/zaiyhsvault-ref`, folder `research-2026-12/`.
 Other channels' numbers are public totals on the day they were read.
 
-- `New channels that blew up fast/`: channels that took off within 8 weeks, December starters, stats and openings of hits
+- `New channels that blew up fast/`: channels that took off within 8 weeks, December starters, stats and openings of hits, and Pinky (`pinky_view_jail.md`), stuck at 20K-60K and then out of it with our tools
 - `Sad stories and a broader audience/`: sad situations that travel, switching genres, stalled against growing Shorts
 - `Roblox story Shorts comments and shares/`: what gets comments, calls to action, matched pairs, YouTube's own statements
 - `Small Shorts channels that broke out/`: before and after a breakout, premise hit rates, money routes, testing
