@@ -32,9 +32,15 @@ def ref_block(code, index, folder):
     m = re.search(rf"^### {code} .*?(?=^### |\Z)", index, re.M | re.S)
     if not m: return None
     t = m.group(0).strip(); f = re.search(r"`([\w-]+) @ (?:(\d+):)?(\d+(?:\.\d+)?)(?:-(?:(\d+):)?(\d+(?:\.\d+)?))?", t); vid = f and FILES.get(f.group(1)); src = ROOT / "reference videos" / str(vid)
+    p = folder / f"{code}.jpg"; two = ROOT / f"out/ref/deep_{f.group(1) if f else ''}/os_30"
+    if vid and not src.exists() and two.exists():   # this computer lacks the video: its 30-a-second frames from the private repo zaiyhsvault-ref (2026-12-31)
+        import cv2, numpy as np
+        a = int(f.group(2) or 0) * 60 + float(f.group(3)); b = int(f.group(4) or 0) * 60 + float(f.group(5)) if f.group(5) else a + 1
+        ims = [cv2.imdecode(np.fromfile(str(q), np.uint8), 1) for k in (.1, .5, .9) if (q := two / f"{round(30 * (a + (b - a) * k)):05d}.jpg").exists()]
+        if ims and not p.exists(): folder.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(p), cv2.hconcat([cv2.resize(im, (int(im.shape[1] * 800 / im.shape[0]), 800)) for im in ims]))
+        if p.exists(): t = f"PICTURE, open it first (start, middle, end): `{p.relative_to(ROOT).as_posix()}`\n" + t
     if vid and src.exists():
         import cv2
-        p = folder / f"{code}.jpg"
         if not p.exists():
             a = int(f.group(2) or 0) * 60 + float(f.group(3)); b = int(f.group(4) or 0) * 60 + float(f.group(5)) if f.group(5) else a + 1; cap = cv2.VideoCapture(str(src)); ims = []
             for k in (.1, .5, .9):   # start, middle, end of the shot side by side, so the camera move shows
