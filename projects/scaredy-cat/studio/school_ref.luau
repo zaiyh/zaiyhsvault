@@ -14,6 +14,6 @@ do local BC = { C(70, 130, 190), C(240, 190, 70), C(90, 160, 120), C(150, 110, 1
 for i, q in { { -7.4, -11.6, C(96, 150, 200) }, { -6.5, -12.2, C(240, 190, 80) }, { -7.9, -12.6, C(130, 180, 120) }, { -6.9, -11.2, C(170, 130, 190) } } do local p = B("Bag", 0, 1.1, 0, 1.3, 0, .7, q[3]) p.CFrame = CF(O + V(q[1], .55, q[2])) * A(rad(i * 23 - 40), rad(i * 61), rad(i * 17)) local k = B("Pocket", 0, .8, 0, .6, 0, .2, q[3]:Lerp(C(40, 40, 60), .25)) k.CFrame = p.CFrame * CF(0, -.25, .42) end
 for i = 0, 4 do for _, s in { -1, 1 } do put(SS.Kit.real_oak_far, s * (30 + i * 9), -.2, -26 - (i % 3) * 14, i * 71 + s * 20) end end for i = 0, 3 do for _, s in { -1, 1 } do put(SS.Kit.real_bush, s * (12 + i * 6), -.1, -17 - (i % 2) * 1.4, i * 67) end end
 --SKY--
-game.Lighting.GeographicLatitude = 30 game.Lighting.ClockTime = 11 game.Lighting.Brightness = 2.3 light("SpotLight", "Lane", 2, 9, 17, 1.1, 34, C(255, 244, 226), false, 60, V(0, 3, 0))   -- high sun, and a soft push on the faces in the lane
+game.Lighting.GeographicLatitude = 66 game.Lighting.ClockTime = 10.6 game.Lighting.Brightness = 2.6 game.Lighting.ExposureCompensation += .1 light("SpotLight", "Lane", 2, 9, 17, 1.1, 34, C(255, 244, 226), false, 60, V(0, 3, 0))   -- high sun, and a soft push on the faces in the lane
 --ACT--
 return "school " .. #K:GetDescendants()

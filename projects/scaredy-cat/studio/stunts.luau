@@ -2,7 +2,7 @@
 -- water thrown up at t0 from a point on the surface, falling back
 local function spray(n, seed, p0, vx) local q, L = Random.new(seed), {} for i = 1, n do local s = q:NextNumber(.12, .42) local p = part("Drop", V(s, s, s), AWAY, i % 3 == 0 and C(196, 232, 244) or C(250, 253, 255), MT.SmoothPlastic, BALL) p.CastShadow = false L[i] = { p, V(q:NextNumber(-4, 4) + (vx or 0), q:NextNumber(8, 19), q:NextNumber(-3, 4)), q:NextNumber(0, .22) } end
 	return function(t) for _, x in L do local h = t - x[3] local y = x[2].Y * h - 16 * h * h x[1].CFrame = (h <= 0 or y < -.3) and AWAY or CF(o + p0 + V(x[2].X * h, y, x[2].Z * h)) end end end
-function S.s12() begin("SEA") local sh, s1, s2 = model("shark"), model("splash"), model("splash", .62) local b, w = who("Brother", "laugh"), who("Wren", "worried") Wr.mittens(w, 1) local cp = Wr.cape(b, nil, 7) local sp = spray(54, 5, V(-4.6, 0, 2.4), 1.5)
+function S.s12() begin("SEA") local sh, s1, s2 = model("shark"), model("splash"), model("splash", .62) local b, w = who("Brother", "laugh"), who("Wren", "worried") local cp = Wr.cape(b, nil, 7) local sp = spray(54, 5, V(-4.6, 0, 2.4), 1.5)
 	at(w, 5.4, -31.5, 170, 0, 0, .3) R.j(w, "LA", 146, -22) R.j(w, "RA", 146, -22) local fwd = V(.848, 0, .53)
 	return function(t) local e = t - .55 local J = CF(o + V(-.6, 6.3 - 9 * e * e, 0) + fwd * 7 * e) * A(0, rad(-122), 0) * A(rad(24 - 40 * e), 0, rad(6 * sin(t * 6))) sh(J)
 		R.at(b, J * CF(0, 3.05, .35) * A(rad(-10 + 14 * e), 0, 0) * A(0, rad(-42), 0)) R.j(b, "RL", 34, 38) R.j(b, "LL", 34, 38) R.j(b, "RA", 168 + 14 * sin(t * 15), 16 + 10 * cos(t * 15)) R.j(b, "LA", 58, -4) R.j(b, "NK", -4, -26, 0) cp(t, { lift = 1.35, flap = 13, wind = V(-1, .75, -.1) })

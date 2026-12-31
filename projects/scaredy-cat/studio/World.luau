@@ -1,6 +1,6 @@
 -- Every Scaredy-Cat set, built once by build_world.py and swapped in whole with its own light. W.use("BANK") -> origin. One set in the world at a time: far lamps shine through otherwise.
 local SS, L, W = game.ServerStorage, game.Lighting, {}
-W.AT = { STREET = Vector3.new(1200, 0, 4000), HOME = Vector3.new(2400, 0, 4000), SCHOOL = Vector3.new(3200, 0, 4000), SEA = Vector3.new(4400, 0, 4000), ZOO = Vector3.new(5600, 0, 4000), BEDROOM = Vector3.new(2800, 0, 4000), HERS = Vector3.new(2800, 0, 4000), PAST = Vector3.new(2800, 0, 4000), NIGHT = Vector3.new(0, 0, 4000), GOLD = Vector3.new(0, 0, 4000) }
+W.AT = { STREET = Vector3.new(1200, 0, 4000), LANE = Vector3.new(1200, 0, 4000), HOME = Vector3.new(2400, 0, 4000), SCHOOL = Vector3.new(3200, 0, 4000), SEA = Vector3.new(4400, 0, 4000), ZOO = Vector3.new(5600, 0, 4000), BEDROOM = Vector3.new(2800, 0, 4000), HERS = Vector3.new(2800, 0, 4000), PAST = Vector3.new(2800, 0, 4000), NIGHT = Vector3.new(0, 0, 4000), GOLD = Vector3.new(0, 0, 4000) }
 local H = { "Density", "Offset", "Haze", "Glare", "Color", "Decay" }   -- the haze is part of a set's light too
 local P = { "ClockTime", "GeographicLatitude", "Brightness", "Ambient", "OutdoorAmbient", "EnvironmentDiffuseScale", "EnvironmentSpecularScale", "ExposureCompensation", "ShadowSoftness", "ColorShift_Top" }
 local Q = { BloomEffect = { "Intensity", "Size", "Threshold" }, ColorCorrectionEffect = { "TintColor", "Contrast", "Saturation", "Brightness" } }

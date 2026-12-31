@@ -1,6 +1,6 @@
-"""Builds the sets once and keeps them in ServerStorage.Worlds for World.luau.   build_world.py [NAME ...]   One file can give several sets: the bridge at night and at gold hour, the bedroom as his, hers and years ago."""
+"""Builds the sets once and keeps them in ServerStorage.Worlds for World.luau.   build_world.py [NAME ...]   One file can give several sets: the street by day and at night (LANE), the bridge at night and at gold hour, the bedroom as his, hers and years ago."""
 import sys; sys.path[:0] = ["library/mesh", "scripts/roblox", "projects/scaredy-cat/studio"]; from push import find; from scenes import rd
-FILE = dict(STREET=("street", "", "STREET"), HOME=("home", "", "HOME"), SCHOOL=("school", "", "SCHOOL"), SEA=("sea", "", "SEA"), ZOO=("zoo", "", "ZOO"), BEDROOM=("bedroom", "", "PAST"), HERS=("bedroom", "hers", "PAST"), PAST=("bedroom", "past", "PAST"), NIGHT=("bridge", "night", "BRIDGE"), GOLD=("bridge", "gold", "BRIDGE"))
+FILE = dict(STREET=("street", "", "STREET"), LANE=("street", "night", "STREET"), HOME=("home", "", "HOME"), SCHOOL=("school", "", "SCHOOL"), SEA=("sea", "", "SEA"), ZOO=("zoo", "", "ZOO"), BEDROOM=("bedroom", "", "PAST"), HERS=("bedroom", "hers", "PAST"), PAST=("bedroom", "past", "PAST"), NIGHT=("bridge", "night", "BRIDGE"), GOLD=("bridge", "gold", "BRIDGE"))
 s = find("scaredy-cat"); s.timeout = 55
 for n, f in dict(Strong="Strong.luau", Faces="Faces.luau", Rig="Rig.luau", Wear="Wear.luau", World="World.luau").items(): s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{rd(f)}]=====] m.Parent=S return 1')
 for n in sys.argv[1:] or FILE:
