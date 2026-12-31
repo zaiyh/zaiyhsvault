@@ -20,3 +20,21 @@ another channel's red string Short got 38K against 10M here. Do not copy the pac
 
 **Until I Say So (5.9M, 2:53), from its captions:** we meet the little sister first, with a game, a toy and a joke that repeats. Then she is lost. The rule causes the loss and solves it, the brother's
 own words are the reason, and her last line repeats her first one. Good Luck, about a dad, is built the same way and got 127K, so structure alone does not explain it.
+
+## Fifteen scripts compared (captions read in full, 30 December 2026)
+
+Hits: Soulmate Shadow 13.2M, Red String 10.6M, Nice Hair 8.2M, Taste Buds 7.4M, Float 6.5M, Until I Say So 6.0M.
+Slower: Good Luck 127K, Soulmate Clock 118K, Did I Ever Tell You 81K, Hide And Seek 79K, Daily Power 59K, Airball 52K, The Shelf 46K, Last Gas 44K, Rizz Meter 39K.
+
+| What the script does | Hits | Slower |
+|---|---|---|
+| The hero misjudges someone who cares about them, and hurts them | 6 of 6 | 3 of 9 (the dad, grandpa and seeker stories) |
+| Ends with the two together again, or one saving the other | 6 of 6 | 5 of 9; three end dark |
+| The hero's own story starts by about 18 s | 6 of 6 | 3 of the 8 timed; the others about 25-65 s |
+| An older relative secretly pays for the child | 1 of 6 (Float) | 6 of 9 |
+
+In both groups, so not the difference: one rule in the first line, a joke every few lines, a phrase that returns with a new meaning, about 2:45 long.
+**Limits:** one channel, picked by hand, judged by one reader. All six hits came after the channel took off; five of the nine slower ones came before. A pattern to test, not a rule.
+
+**Shape of the hits, to test with our own ideas:** a rule that ties two people together; meet the other person early, doing something; the hero gets them wrong and hurts them; a clue shows the truth;
+a race to put it right, using the same rule; they are together and the phrase returns.
