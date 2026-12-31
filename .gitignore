@@ -37,3 +37,4 @@ assets/mixamo/_incoming/
 
 # Studio places stay on the PC
 projects/*/studio/place/
+.claude/live_video.txt

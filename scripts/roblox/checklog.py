@@ -11,8 +11,11 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 
 def live_gates(root=ROOT):
-    """the open videos' gates.json files; a video zaiyh closed ("closed" set in its gates.json) is never the live one"""
+    """the open videos' gates.json files; a video zaiyh closed ("closed" set in its gates.json) is never the live one.
+    Two computers, two videos (zaiyh 2026-12-31): .claude/live_video.txt (never in git) names the one this computer works on."""
     out = []
+    try: mine = open(os.path.join(root, ".claude", "live_video.txt"), encoding="utf-8-sig").read().strip()
+    except OSError: mine = ""
     for g in glob.glob(os.path.join(root, "projects", "*", "gates.json")):
         try:
             if json.load(open(g, encoding="utf-8-sig")).get("closed"):
@@ -20,7 +23,7 @@ def live_gates(root=ROOT):
         except (OSError, ValueError):
             pass
         out.append(g)
-    return out
+    return [g for g in out if os.path.basename(os.path.dirname(g)) == mine] or out
 
 
 def video_for(target, root=ROOT):

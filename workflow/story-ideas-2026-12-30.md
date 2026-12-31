@@ -1,6 +1,6 @@
 # Story ideas, 2026-12-30 (two family members, no dad, about 1:30, rule in the first line)
 
-zaiyh picked **Scaredy-Cat** (script: `projects/scaredy-cat/script.txt`). The ideas below are for the second video. None has a yes yet.
+zaiyh picked **Scaredy-Cat** (script: `projects/scaredy-cat/script.txt`). The ideas below are for the second video. A was scripted and approved on 2026-12-31 (`projects/three-knocks`).
 Each was searched on YouTube and its closest matches were read in full. Most rules in this niche already exist somewhere, so the twist and the ending must be ours.
 
 ## A. Family Always Knocks Three Times 🚪 (scary, then warm; recommended)
