@@ -57,3 +57,9 @@
 44. **The sea is one painted sheet, `sea_top`,** and the shot lets it drift: borrow the parts whose name starts with it, move them a little with t (s12, s63).
 45. **`burst()` throws clear blue shards** in every shot that uses it (s4, s55, s92, s93, s97, s101). `papers(n, seed, col, true)` puts stamps and lines on the letters (s2, s3).
 46. **Tried and taken out:** icicles under Mr. Pell's sleeve in s7 (two tries): grains of rice at phone size.
+47. **Two bodies are put together by measuring, never by a guessed distance:** `Wr.touch(r, { { other's part, r's part } }, dir, g)` in `Wear.luau`. Hits: `Wr.bonk(t, T, run, back)` gives the air between the heads, `heads()` (`night.luau`), `brow()` (`rough4.luau`) and `act_headbutt.luau` use it.
+48. **Check it over the whole move:** `contact.py <tag> s24 s91 ...` (about 10 s a shot) prints the deepest overlap and the frame. It does not see mitten in mitten, hair in hair, or anybody in the set.
+49. **What looked like heads inside each other was the far arms** (up to .86 studs). Turn the bodies only a third of the way to the lens and let the neck do the rest, arms a little back.
+50. **The carry is one function, `Wr.under(w, b, t, pitch, fw)`** (s94-s97): he lies against her side, her arm and mitten over his back. `Wr.wrist` bends a mitten at the wrist.
+51. **s93 is a pat on the back from behind, not the hug** (its card says a mitten landing on his back). s76: he stands on the school bag, as in s90, or his arms cross his own face.
+52. **Left as it was:** s13, the mane reaches .31 into his jumper and reads as fur around him. Fringes still go up to .24 into the other forehead at a hit; `Wr.press` can shorten a fringe, not tried.
