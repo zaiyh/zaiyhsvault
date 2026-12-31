@@ -1,0 +1,38 @@
+-- Strong faces for fear, screaming, pain and grief (zaiyh 2026-12-30: "do your research ... as good as the original or better"). Measured on 18 close-ups, in head widths:
+-- scream mouth .30-.38 wide and .35-.42 tall, outline .045, flat red. Fear is NOT surprise: wide turned-down mouth with teeth, never a small round O. Terror eyes are blank white, .13 x .20, thin line, shake marks at the outer corner.
+-- Pain is > < with crooked gritted teeth. Marks sit close together and low enough to clear the fringe: F.add(rig, { up = -.03 }), never the default .09.
+-- Strong.add(F) puts the faces in F.SETS (call it before F.add). Pairs ending in 2 are for swapping every 3 frames, so a shaking mouth moves. Strong.drop(parent, h) gives a comic teardrop that always faces the lens.
+local S = {} local V2, RGB = Vector2.new, Color3.fromRGB local INK, RED, DEEP, WHITE, BLUE = RGB(30, 18, 16), RGB(226, 28, 32), RGB(120, 12, 22), RGB(255, 254, 250), RGB(96, 196, 246) local U, c = 625, 250
+local function fr(g, x, y, w, h, col, rot, cor, z) local f = Instance.new("Frame") f.AnchorPoint = V2(.5, .5) f.Position = UDim2.fromOffset(x, y) f.Size = UDim2.fromOffset(w, h) f.BackgroundColor3 = col f.BorderSizePixel = 0 f.Rotation = rot or 0 f.ZIndex = z or 1 f.Parent = g if cor then local k = Instance.new("UICorner") k.CornerRadius = UDim.new(0, cor) k.Parent = f end return f end
+local function line(g, p, th, z, col) for i = 1, #p - 1 do local a, b = p[i], p[i + 1] local dx, dy = b[1] - a[1], b[2] - a[2] fr(g, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, math.sqrt(dx * dx + dy * dy) + th * .97, th, col or INK, math.deg(math.atan2(dy, dx)), th / 2, z) end end
+-- smooth closed curve through points given in head widths from the plate's middle
+local function loop(p, n) local o, m = {}, #p for i = 1, m do local a, b, d, e = p[(i - 2) % m + 1], p[i], p[i % m + 1], p[(i + 1) % m + 1] for j = 0, n - 1 do local t = j / n local function q(k) return .5 * (2 * b[k] + (d[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * d[k] - e[k]) * t * t + (3 * b[k] - a[k] - 3 * d[k] + e[k]) * t ^ 3) end o[#o + 1] = { c + q(1) * U, c + q(2) * U } end end return o end
+local function fill(g, p, col, z) local lo, hi = 1e9, -1e9 for _, q in p do lo, hi = math.min(lo, q[2]), math.max(hi, q[2]) end for y = lo + 2, hi, 4 do local x = {} for i = 1, #p do local a, b = p[i], p[i % #p + 1] if (a[2] <= y) ~= (b[2] <= y) then x[#x + 1] = a[1] + (y - a[2]) / (b[2] - a[2]) * (b[1] - a[1]) end end table.sort(x) for i = 1, #x - 1, 2 do fr(g, (x[i] + x[i + 1]) / 2, y, x[i + 1] - x[i], 5, col, 0, nil, z) end end end
+local function shape(g, pts, col, th, n) local p = loop(pts, n or 6) fill(g, p, col, 2) p[#p + 1] = p[1] line(g, p, th * U, 5) return p end
+local function ell(x, y, w, h) local p = {} for i = 0, 11 do local a = i / 12 * 2 * math.pi p[i + 1] = { x + w / 2 * math.cos(a), y + h / 2 * math.sin(a) } end return p end
+-- eyes: s = the side of the nose
+local function blank(w, h, dot) return function(g, s) shape(g, ell(0, 0, w, h), WHITE, .02, 3) if dot then fr(g, c + dot[1] * U, c + dot[2] * U, .032 * U, .04 * U, INK, 0, .016 * U, 6) end for i, k in { 1.0, 1.28 } do local p = {} for j = 0, 5 do local a = math.rad(28 + j * 9 + (i - 1) * 4) p[#p + 1] = { c - s * (w / 2 + .035 * k) * math.cos(a) * 1.12 * U, c + (h / 2 + .035 * k) * math.sin(a) * U } end if i == 1 or w > .14 then line(g, p, .016 * U, 5) end end end end
+local function squeeze(k) return function(g, s) line(g, { { c - s * .085 * k * U, c - .085 * k * U }, { c + s * .075 * U, c + .005 * U }, { c - s * .085 * k * U, c + .08 * k * U } }, .05 * U, 5) end end
+local function lash(g, s) shape(g, { { -.055, -.05 }, { .055, -.05 }, { .05, .05 }, { 0, .085 }, { -.05, .05 } }, WHITE, .02, 4) line(g, { { c - .085 * U, c + .12 * U }, { c - .04 * U, c + .095 * U }, { c + .04 * U, c + .095 * U }, { c + .085 * U, c + .12 * U } }, .026 * U, 5) end
+local function dark(w, h) return function(g) fr(g, c, c, w * U, h * U, INK, 0, w * U / 2, 5) end end
+local function brow(e, y, tilt, th) return function(g, s) e(g, s) line(g, { { c + s * .07 * U, c - (y + tilt) * U }, { c + s * .01 * U, c - (y + tilt * .55) * U }, { c - s * .085 * U, c - (y - tilt) * U } }, (th or .042) * U, 6) end end
+-- mouths
+local function howl(w, h, teeth) return function(g) local y = .075 local p = { { -w * .38, y - h * .33 }, { 0, y - h / 2 }, { w * .38, y - h * .33 }, { w * .49, y }, { w * .5, y + h * .42 }, { w * .3, y + h / 2 }, { -w * .3, y + h / 2 }, { -w * .5, y + h * .42 }, { -w * .49, y } }
+	local q = shape(g, p, RED, .045) if teeth then local t = {} for _, v in q do t[#t + 1] = { v[1], math.min(v[2], c + (y - h * .27) * U) } end fill(g, t, WHITE, 3) end end end
+local function grit(w, h, tilt, bars, k) return function(g) local y = .045 local p = { { -w * .46, y + h * .34 + tilt }, { -w * .40, y - h * .16 + tilt }, { -w * .15, y - h * .5 + tilt * .3 }, { w * .15, y - h * .5 - tilt * .3 }, { w * .40, y - h * .16 - tilt }, { w * .46, y + h * .34 - tilt }, { w * .2, y + h * (.34 - (k or .1)) - tilt * .4 }, { -w * .2, y + h * (.34 - (k or .1)) + tilt * .4 } }
+	shape(g, p, WHITE, .04) for i = 1, bars do local x = (i / (bars + 1) - .5) * w * .92 local yy = y - tilt * x / w * 2 line(g, { { c + x * U, c + (yy - h * .34) * U }, { c + x * U, c + (yy + h * .2) * U } }, .018 * U, 4) end end end
+local function frown(w, h) return function(g) local p = {} for i = 0, 14 do local u = i / 7 - 1 p[#p + 1] = { c + u * w / 2 * U, c + (.02 + h * math.abs(u) ^ 2.6) * U } end line(g, p, .05 * U, 5) end end
+local function gulp(w, h) return function(g) shape(g, ell(0, .05, w, h), RED, .04, 3) end end
+S.SETS = {
+	scream = { brow(blank(.135, .21), .165, .03), howl(.34, .37) }, scream2 = { brow(blank(.145, .225), .175, .035), howl(.37, .42) }, screamT = { brow(blank(.135, .21), .165, .03), howl(.35, .38, true) },
+	fear = { brow(blank(.13, .20), .16, .03, .034), grit(.42, .15, .018, 0) }, fear2 = { brow(blank(.13, .20), .165, .034, .034), grit(.40, .135, -.014, 0) }, wail = { brow(blank(.14, .21), .17, .035), grit(.40, .25, .012, 0, .02) },
+	dread = { brow(blank(.14, .205, { 0, .045 }), .165, .034, .034), grit(.30, .10, .012, 0) }, gasp = { brow(blank(.155, .24), .19, .01, .034), gulp(.15, .19) },
+	pain = { squeeze(1), grit(.34, .15, .022, 2) }, pain2 = { squeeze(.88), grit(.37, .135, .03, 3) },
+	grief = { brow(lash, .10, .025, .05), frown(.30, .17) }, glum = { brow(dark(.115, .165), .15, .032), frown(.24, .08) } }
+function S.add(F) for n, q in S.SETS do F.SETS[n] = q end end
+function S.drop(parent, h) local p = Instance.new("Part") p.Name = "Drop" p.Size = Vector3.new(.05, .05, .05) p.Transparency = 1 p.Anchored = true p.CanCollide = false p.CanQuery = false p.CastShadow = false p.CFrame = CFrame.new(0, -900, 0) p.Parent = parent
+	local g = Instance.new("BillboardGui") g.Size = UDim2.fromScale(h, h) g.LightInfluence = 0 g.Parent = p local r = Instance.new("CanvasGroup") r.Size = UDim2.fromScale(1, 1) r.BackgroundTransparency = 1 r.Parent = g local sc = Instance.new("Frame") sc.BackgroundTransparency = 1 sc.Size = UDim2.fromScale(1, 1) sc.Parent = r
+	-- drawn in scale, so any size on screen stays sharp
+	local function bar(x, y, w, hh, col, z, cor) local f = Instance.new("Frame") f.AnchorPoint = V2(.5, .5) f.Position = UDim2.fromScale(x, y) f.Size = UDim2.fromScale(w, hh) f.BackgroundColor3 = col f.BorderSizePixel = 0 f.ZIndex = z f.Parent = sc if cor then local k = Instance.new("UICorner") k.CornerRadius = UDim.new(.5, 0) k.Parent = f end end
+	for i = 0, 27 do local u = i / 27 local w = .52 * u ^ 1.35 bar(.5, .06 + u * .56, w, .026, BLUE, 1) end bar(.5, .66, .56, .56, BLUE, 1, true) bar(.42, .72, .13, .2, WHITE, 2, true) return p end
+return S
