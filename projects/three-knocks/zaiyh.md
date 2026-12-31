@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said.
 
+- 2026-12-31, to the plan (Moon Animator set up, camera angles on every card, two fixes, s19-s71 in one chat with bare characters, then stop at the rough cut): "Go ahead."
+- 2026-12-31, on bare figures in the rough cut: "Okay, so if you're just doing a rough draft, then yes, that's fine. But I want, as long as the final draft isn't going to look like that. Because if you're doing a rough draft, you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything."
+- 2026-12-31, after seeing the first rough stills: "Why are you making them look like that and not how I like them to look like? You should have references of how my videos look, how old souls look. We go over this every video."
+- 2026-12-31: "And yes, download Mode Animator and set it up."
 - 2026-12-31, starting this chat: "I approved the script. Another computer is making Scaredy-Cat, so never touch projects/scaredy-cat."; "Don't change a word of the script."; "Stop and show me the rough cut. That is my next approval."; "ask before you download or install anything"
 - 2026-12-31, on this computer's unsaved work: "Yes, you can save 65 commits and all the unserved stuff and download the newest reference files from the project."
 - 2026-12-31, right after the script yes: "And we can improve on it then next video" (this script is locked as it is; its weak spots are lessons for the next script)

@@ -1,7 +1,8 @@
 # Three Knocks: state
 
-**Now (2026-12-31, 10:15):** step 3, the rough cut. s1 to s18 are made and looked at by the main chat. Look, places, 71 cards and the voice (1:42) are done. Made on the SECOND computer; Scaredy-Cat is on the first.
-**Next:** chat 2 makes s19-s37 (and two fixes: the copy's hair the same brown as June's, the brother's knees on the floor in s18), then s38-s54, then s55-s71, one at a time in Studio (`ROUGH.md`). Then `scripts/roughcut.py`, STOP 2.
+**Now (2026-12-31, 10:55):** step 3, the rough cut. s1 to s18 are made. zaiyh: bare figures are fine here, not in the final. Every card now says where the lens stands and why. Made on the SECOND computer; Scaredy-Cat is on the first.
+**Next:** ONE chat (zaiyh's "Go ahead.") redoes the angle of s2 s3 s4 s7 s10-s16 s18, fixes the copy's hair and the floating brother in s18, then makes s19-s37, s38-s54, s55-s71 from their three briefs (`ROUGH.md`). Then `scripts/roughcut.py`, STOP 2. After that yes: dress the cast before the first clip.
+**Moon Animator:** works here (tested 2026-12-31 with `moon_status` on our place): Moon Animator 2 plus moon-animator-mcp 0.1.4 in `out/tools/`, helper `lab/anim-tools-test/moon.py`. For the big acting moments from the first clip on.
 **Approved (quoted, dated):** story: "That script is approved" (2026-12-31) | look: | finished:
 **Locked by it:** every word of `script.txt`, the title Family Always Knocks Three Times, the crown as story prop.
 **Hard shots, make first:** the two Junes passing in the doorway (s60); the table test (s43 to s46); the wet crown through the mail slot (s34).

@@ -2,17 +2,21 @@
 
 This page is everything. Do not go by memory of another chat. Read it to the end, open the pictures, then start.
 
-**Make:** First two small fixes to s1-s18, then one simple still for each of s19 to s37, posed and framed as its card says, in a new file projects/three-knocks/studio/rough2.luau
-**Finished means:** out/three-knocks/rough_stills/s19.jpg to s37.jpg (540x960) exist and were each looked at; the two fixes are made and the stills they touch remade; every person has the size on the card; the record check on s19 to s37 is run and its result reported; the place is saved; ROUGH.md has what the next chat needs for s38 on; own files committed by path and pushed
+**Make:** First repair s1-s18 (facts 8 to 10), then one simple still for each of s19 to s37, posed and framed as its card says, in a new file projects/three-knocks/studio/rough2.luau
+**Finished means:** the twelve new angles and the two fixes are made and their stills remade; out/three-knocks/rough_stills/s19.jpg to s37.jpg (540x960) exist and were each looked at; every person has the size and every lens the place on the card; the record check on s19 to s37 is run and its result reported; ROUGH.md is up to date; own files committed by path and pushed
 **Load these skills first:** camera. **Stage file:** `workflow/stages/03-preproduction.md`
 
-**Facts for this job:** (1) Read projects/three-knocks/ROUGH.md first: the place, the commands, the helpers and the traps are all there. Our Studio window may still be open (find it by name). (2) FIX ONE: the copy's hair must be the very same colour as real June's (brown); only the brushing differs. Change it in studio/cast.luau and remake s13 and s14, and every other still the copy is in. (3) FIX TWO: in s18 the brother looks as if he floats: his hands and knees must stand on the floor, his shadow touching them. Fix it in rough1.luau and remake s18. No other change to s1-s18. (4) NEVER touch projects/scaredy-cat. Do not change, save or close the Studio windows pie and three-words. (5) Nothing is finished before zaiyh's yes: no time on detail, but the two Junes must be told apart at a glance: real = wild hair, boots, mud or yellow crown; copy = brushed, spotless, no crown, dry. Yellow is only the crown. (6) Start with s34 (wet crown through the mail slot: it must be seen going through the slot, not in front of it), then s21 (the throw) and s27 (both rooms), then the rest. (7) s24 is a clue: she stands bone dry while it pours behind her; that must be seen without words. (8) Do not change script.txt, words.json or the cards' words; download or install nothing. (9) Pull before you start. Commit only files in projects/three-knocks, by path; no audio, no stills. (10) R39 and R47 are from our own older videos and have no picture on this computer: go by their text.
+**Facts for this job:** (1) Read projects/three-knocks/ROUGH.md first: the place, the commands, the helpers and the traps are all there. (2) NEVER touch projects/scaredy-cat. Do not change, save or close the Studio windows pie and three-words. (3) Bare figures are right for this step (zaiyh said so): no time on clothes or detail, but the two Junes must be told apart at a glance: same brown hair; real = wild hair, boots, mud or yellow crown; copy = brushed, spotless, no crown, dry. Yellow is only the crown. (4) Do not change script.txt, words.json or the cards' words; download or install nothing. (5) Pull before you start. Commit only files in projects/three-knocks, by path; no audio, no stills. (6) R39, R47 and R48 are from our own older videos and have no picture on this computer: go by their text. (7) Every card has a line 'lens and why': the height, side and tilt of the camera are BINDING like the size. If the set makes one impossible, take the nearest that keeps the reason, and say so in the report. Neighbours never share height and side. (8) NEW ANGLES: s2 s3 s4 s7 s10 s11 s12 s13 s14 s15 s16 s18 stood in front or level. Read their rows in projects/three-knocks/shots.md (last column) and move only the camera in rough1.luau; the acting may change only where the new view hides it. Cards that say KEEP stay as they are. (9) The copy's hair must be the very same brown as real June's; only the brushing differs (studio/cast.luau); remake every still she is in. (10) In s18 the brother looks as if he floats: hands and knees on the floor, his shadow touching them. (11) Start the new shots with s34 (the wet crown must be seen going THROUGH the slot), then s21 (the throw) and s27 (both rooms), then the rest. (12) s24 is a clue: she stands bone dry while it pours behind her; that must be seen without words.
 
 ## What zaiyh said, word for word
 # Three Knocks: what zaiyh said (exact words, newest first)
 
 Add every new sentence here the moment it is said.
 
+- 2026-12-31, to the plan (Moon Animator set up, camera angles on every card, two fixes, s19-s71 in one chat with bare characters, then stop at the rough cut): "Go ahead."
+- 2026-12-31, on bare figures in the rough cut: "Okay, so if you're just doing a rough draft, then yes, that's fine. But I want, as long as the final draft isn't going to look like that. Because if you're doing a rough draft, you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything."
+- 2026-12-31, after seeing the first rough stills: "Why are you making them look like that and not how I like them to look like? You should have references of how my videos look, how old souls look. We go over this every video."
+- 2026-12-31: "And yes, download Mode Animator and set it up."
 - 2026-12-31, starting this chat: "I approved the script. Another computer is making Scaredy-Cat, so never touch projects/scaredy-cat."; "Don't change a word of the script."; "Stop and show me the rough cut. That is my next approval."; "ask before you download or install anything"
 - 2026-12-31, on this computer's unsaved work: "Yes, you can save 65 commits and all the unserved stuff and download the newest reference files from the project."
 - 2026-12-31, right after the script yes: "And we can improve on it then next video" (this script is locked as it is; its weak spots are lessons for the next script)
@@ -63,6 +67,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide R through the shared wall
 - **props:** two beds, wall, pillow
 - **reference:** R05
+- **lens and why:** SQUARE ON PURPOSE, a little high, down 8: both rooms cut open like a doll's house
 ### s20: "So in the big storm,"
 - before: s19 (W, slide R through the shared wall): both rooms cut open, her knocking, him under his pillow
 - after: s21 (F, pull 25% with the crown): him in the doorway throwing the crown
@@ -77,6 +82,7 @@ Add every new sentence here the moment it is said.
 - **camera:** drop from the sky to the door, push 10%
 - **props:** house, trees
 - **reference:** R01
+- **lens and why:** low in the wet garden, right 25, up 14: the storm is bigger than the house
 ### s21: "I threw her crown outside,"
 - before: s20 (W, drop from the sky to the door, push 10%): the little house alone under lightning
 - after: s22 (W, follow her down the path): small June running into the rain after a yellow dot
@@ -92,6 +98,7 @@ Add every new sentence here the moment it is said.
 - **camera:** pull 25% with the crown
 - **props:** crown, door
 - **reference:** R47
+- **lens and why:** low on the path, left 15, up 20: the crown flies over the lens
 ### s22: "and she ran after it."
 - before: s21 (F, pull 25% with the crown): him in the doorway throwing the crown
 - after: s23 (M, push 10% + slide L): him against the door, jolted three times
@@ -107,6 +114,7 @@ Add every new sentence here the moment it is said.
 - **camera:** follow her down the path
 - **props:** crown, puddles
 - **reference:** R47
+- **lens and why:** high, from the window over the door, down 35: she is tiny, the crown is one yellow dot
 ### s23: "Then I heard three knocks,"
 - before: s22 (W, follow her down the path): small June running into the rain after a yellow dot
 - after: s24 (F, arc R 18 past his shoulder): June on the step, bone dry in the pouring rain
@@ -121,6 +129,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 10% + slide L
 - **props:** door, chain
 - **reference:** R19
+- **lens and why:** floor height, right 40, up 6: the door stands over him
 ### s24: "so I let her in."
 - before: s23 (M, push 10% + slide L): him against the door, jolted three times
 - after: s25 (C, push 14%): her perfect smile
@@ -136,6 +145,7 @@ Add every new sentence here the moment it is said.
 - **camera:** arc R 18 past his shoulder
 - **props:** door, mat
 - **reference:** R39
+- **lens and why:** behind his arm, child height, left 20, level: we open the door with him; the dry child is framed by rain
 ### s25: "And now she's perfect."
 - before: s24 (F, arc R 18 past his shoulder): June on the step, bone dry in the pouring rain
 - after: s26 (M, slide L across the table): June holding out her empty plate politely
@@ -150,6 +160,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 14%
 - **props:** door
 - **reference:** R20
+- **lens and why:** from his eyes, down 22: she looks up at him
 ### s26: "She says please."
 - before: s25 (C, push 14%): her perfect smile
 - after: s27 (W, slide R through the wall, push 8%): him fast asleep, her sitting bolt upright facing the wall
@@ -164,6 +175,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide L across the table
 - **props:** plate, table
 - **reference:** R26
+- **lens and why:** plate height across the table, left 30, up 8: the plate comes to us first
 ### s27: "She lets me sleep."
 - before: s26 (M, slide L across the table): June holding out her empty plate politely
 - after: s28 (M, arc L 14): him lying back in his chair, thumb pointing at the bag
@@ -179,6 +191,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide R through the wall, push 8%
 - **props:** two beds, wall
 - **reference:** R05
+- **lens and why:** high, square, down 32: two beds like two boxes, one asleep, one not
 ### s28: "I say, "June, take out the trash,""
 - before: s27 (W, slide R through the wall, push 8%): him fast asleep, her sitting bolt upright facing the wall
 - after: s29 (F, follow her from the side): June marching the trash bag to the door
@@ -193,6 +206,7 @@ Add every new sentence here the moment it is said.
 - **camera:** arc L 14
 - **props:** trash bag, chair
 - **reference:** R28
+- **lens and why:** behind his feet on the table, right 20, up 12: big lazy feet, a lazy king
 ### s29: "and she just does it."
 - before: s28 (M, arc L 14): him lying back in his chair, thumb pointing at the bag
 - after: s30 (W, pull 25% from the door): the whole room stopping as the door jumps twice
@@ -208,6 +222,7 @@ Add every new sentence here the moment it is said.
 - **camera:** follow her from the side
 - **props:** trash bag, door
 - **reference:** R21
+- **lens and why:** hip height, side on, left 70, level: tiny neat steps read from the side
 ### s30: "Knock. Knock."
 - before: s29 (F, follow her from the side): June marching the trash bag to the door
 - after: s31 (I, push 15% + drop): cold breath coming in through the slot
@@ -222,6 +237,7 @@ Add every new sentence here the moment it is said.
 - **camera:** pull 25% from the door
 - **props:** door, table, lamp
 - **reference:** R25
+- **lens and why:** low at the far end of the table, left 25, up 6: the door jumps in the gap between the two heads
 ### s31: ""Peasant? I'm cold.""
 - before: s30 (W, pull 25% from the door): the whole room stopping as the door jumps twice
 - after: s32 (F, slide R along the hall): him yelling at the shut door
@@ -236,6 +252,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 15% + drop
 - **props:** mail slot
 - **reference:** R18
+- **lens and why:** on the floor under the slot, left 25, up 28: the cold falls down on us
 ### s32: ""Go away!" I yelled."
 - before: s31 (I, push 15% + drop): cold breath coming in through the slot
 - after: s33 (W, pull 20% + arc L): him pointing back at the smiling June far behind
@@ -250,6 +267,7 @@ Add every new sentence here the moment it is said.
 - **camera:** slide R along the hall
 - **props:** door, coat
 - **reference:** R27
+- **lens and why:** beside the door, looking back at him, right 35, up 12: his face, not his back
 ### s33: ""I like this sister better!""
 - before: s32 (F, slide R along the hall): him yelling at the shut door
 - after: s34 (I, push 18%): a crushed yellow crown squeezing through the slot
@@ -264,6 +282,7 @@ Add every new sentence here the moment it is said.
 - **camera:** pull 20% + arc L
 - **props:** door, table
 - **reference:** R28
+- **lens and why:** high by the coat hook, looking into the room, left 25, down 16: him near and loud, her far and neat in one line
 ### s34: "Then June's crown came through the mail slot."
 - before: s33 (W, pull 20% + arc L): him pointing back at the smiling June far behind
 - after: s35 (M, drop from his face to the crown): him kneeling with the dripping crown
@@ -279,6 +298,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 18%
 - **props:** crown, mail slot
 - **reference:** R39
+- **lens and why:** close along the door, left 45, level: side view: the crown is seen coming THROUGH the slot
 ### s35: "Soaking wet."
 - before: s34 (I, push 18%): a crushed yellow crown squeezing through the slot
 - after: s36 (F, arc R 16 to her): June right behind him holding the bin open
@@ -293,6 +313,7 @@ Add every new sentence here the moment it is said.
 - **camera:** drop from his face to the crown
 - **props:** crown, puddle
 - **reference:** R30
+- **lens and why:** floor height, right 25, up 16: his face shows although he looks down
 ### s36: ""Throw it away, please,""
 - before: s35 (M, drop from his face to the crown): him kneeling with the dripping crown
 - after: s37 (C, push 12% + arc L): her smile, not blinking
@@ -307,6 +328,7 @@ Add every new sentence here the moment it is said.
 - **camera:** arc R 16 to her
 - **props:** crown, bin
 - **reference:** R28
+- **lens and why:** his height, over his shoulder, right 30, level: she is suddenly there
 ### s37: "said June."
 - before: s36 (F, arc R 16 to her): June right behind him holding the bin open
 - after: s38 (M, slide L across him): him looking from the crown to the door
@@ -321,6 +343,7 @@ Add every new sentence here the moment it is said.
 - **camera:** push 12% + arc L
 - **props:** bin
 - **reference:** R20
+- **lens and why:** STRAIGHT ON PURPOSE, level: a stare has no side
 
 ## Reference pictures
 PICTURE, open it first (start, middle, end): `out/three-knocks/briefs/refs/R05.jpg`
