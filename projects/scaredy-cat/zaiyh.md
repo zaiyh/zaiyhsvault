@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## The clipping before and after pictures (2026-12-31, answering "Which numbers don't you like?")
+- "It was good. Continue."
+  (A yes to the 18 clipping pairs as stills. 92, 93 and 100 were named to zaiyh as weak and as being redone. Not a yes to the rough cut.)
+
 ## Angles, wides, props and backgrounds (2026-12-31, after the animals and train pictures)
 - "Okay, now I want you to test those against old souls and their cutouts. Make sure the wides are right. Make sure we talk about props and stuff like that. There's props and scenes that fill the void. The backgrounds are nice. I like where we're going with this. However, like I said, every video we want to improve. So let's make sure the backgrounds are nice, the wides are nice. The shots aren't all straight on shots, and the shots can be held from different angles, because that's a big thing we went over in another video, that every shot should not be the same angle. It can be, but we kind of want to have some shots at different angles to show off more of our world and show that we have an actual person behind these and not just a robot trying to push out content."
 - "Remember, we're not trying to match exactly what old source has. At the end of the day, it's a different story with a different scenario, but I'm just trying to use it as something to help bring us up and get us better. Not a copy, but a copy of quality, not a copy of work entirely."
