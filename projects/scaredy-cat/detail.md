@@ -138,6 +138,58 @@ Fix = what must change. Add = worth trying, only if it wins the before and after
 | s105 | her face | Leave |
 | s106 | his mittens | Leave |
 
+## C. Angles, wides and full backgrounds (zaiyh, 2026-12-31)
+Compared by eye: all 108 rough stills on one sheet against 72 shots each of skins, hexed and ghost (`out/scaredy-cat/angles/`). Old Souls is the bar for quality, **not a picture to copy**: each angle below comes from our line.
+
+**What the comparison says**
+1. Ours: of 57 cameras that could be read, 41 are within 8 degrees of level, 3 look up, 1 is tilted. His are often level too. What he has more of: backs and shoulders near the lens, people low in the frame with a tall place above them, and high views that show how big the world is.
+2. Our worst runs of one view: the bridge (s72-s98, straight down the track), the school (s27-s32, same gate), the three face close-ups s28 s38 s41.
+3. Our wides are enough in number but several have an empty floor in the bottom third (s25 s29 s31 s61 s81): move the lens, not more objects.
+4. Thin backgrounds: s57 s60 s62 s66 s67 s69.
+
+**Rules for this pass:** a new angle needs a reason from the line. The face still reads when the feeling is the line. Size stays as on the card. Two neighbours never share height and side. Tilt only for fear or a hit. The floor may stay empty if the place is tall behind. Worse than before: the old one goes back.
+
+| Shot | Where the lens goes | Why |
+|---|---|---|
+| s2 | low by the dog's paws, looking up past it at the postman | the dog is huge to him |
+| s10 | dog height, from the side, its head near, the old lady small | tiny lady, no fear |
+| s11 | lower, looking well up at him | he thinks he is the hero |
+| s16 | from inside the bus, through the back window, as it leaves her | she is the one left behind |
+| s20 | from between the laughing kids' backs | she is surrounded |
+| s21 | high in the corner over the lit cake, whole party below | shows the room, loses the dark ceiling |
+| s22 | floor level, the stamping foot near, her face above | the stamp is the line |
+| s25 | on top of the wall behind him, down to tiny Wren, roofs beyond | how high he is, fills the empty paving |
+| s27 | over her shoulder to his face | she takes the hit |
+| s28 | three-quarter from the side, not front | breaks the s28 s38 s41 repeat |
+| s29 | high above the gate, the ring of kids as a shape on the hopscotch | everybody against one |
+| s30 | low, the horns against the school front | he performs |
+| s31 | hip height through the row of kids to her | she walks through them |
+| s32 | a little above her, she looks up | smallest she gets |
+| s39 | low from the deck, the drop behind him | showing off over a drop |
+| s41 | side view, the bridge soft behind | cold, not sad; differs from s38 |
+| s61 | paving level, his feet near, the lamps running away | how far he must run |
+| s62 | beside him, lit windows and lamps passing | speed; the street gets a background |
+| s66 | front, a little low, a lit shop and lamps behind | tears stay readable |
+| s67 | same wall-top view as s25, he hangs near, she is below | the same stunt from the other side of the story |
+| s69 | straight down on the open drawer, small mittens to big | the growing row reads at once |
+| s75 | from outside, through the girders | the bridge is a cage |
+| s77 | over his shoulder to her | he sees it did not work |
+| s79 | low, his awful grin over the lens | the joke is desperate |
+| s82 | high, looking down on him on his knees | he gives up |
+| s83 | rail height, the train standing over both | its biggest moment |
+| s84 | side on, river and far village lights through the girders | a change from the track view |
+| s89 | first pair from the left, low; s89b from the right, high | two hits, not one twice |
+| s91 | side view, the lamp's light between the two foreheads | the touch is the picture |
+| s92 | low, ice flying past the lens | the release |
+| s93 | over her shoulder to his arms round her | the hug they never had |
+| s94 | rail height, she runs at us with the train behind | danger and strength |
+| s98 | sleeper height, the papers blow to the lens | we are where they just were |
+| s101 | low under his hat, sky behind | he is free and big |
+| s103 | from inside the bin, the mitten falls at us | a joke with the camera |
+
+**Not touched, on purpose:** s1 s6 s12 s15 s34 s40 s49 s70 s78 s90 s97 s104 (already strong or a signature shot), and everything not listed.
+**Fill:** s57 a drawing on the wall, slippers; s60 shelf, school photo, night window; s62 s66 lit windows, a shop, a parked bike; s67 a cat on the wall, moss, bins with a reason; s84 far lights by the river. A reason for each, none in the middle (`set-building` step 0).
+
 ## Order
-1. Models that need no Studio: A1, A2, A3, A4 (each beside a real photo and the first version). 2. Railway and train: A5, A6, A7. 3. Contact: A8. 4. The "Fix" lines. 5. The "Add" lines, only the ones that win.
+1. Models that need no Studio: A1, A2, A3, A4 (each beside a real photo and the first version). 2. Railway and train: A5, A6, A7. 3. Contact: A8. 4. Part C (angles and backgrounds) together with the "Fix" lines, so each shot is opened once. 5. The "Add" lines, only the ones that win.
 Then the changed shots go back into the rough cut and through `record.py --check-only`.

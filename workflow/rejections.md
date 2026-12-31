@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-31, Scaredy-Cat, rough cut: too many straight-on shots (likes the backgrounds and the direction)
+**zaiyh:** "The shots aren't all straight on shots, and the shots can be held from different angles [...] every shot should not be the same angle. It can be, but we kind of want to have some shots at different angles to show off more of our world and show that we have an actual person behind these". Full words: `projects/scaredy-cat/zaiyh.md`.
+**Wrong:** of the 57 shots whose camera is written as plain numbers, 41 are within 8 degrees of level, 3 look up more than 8, 1 is tilted. On the bridge nearly every shot looks straight down the track; the school shots all face the same gate.
+**Cause:** the cards name a size and a move but no height or side, and no check counts them, so the easy eye-level front view came out each time.
+**Change:** each card also says where the lens stands and why (`projects/scaredy-cat/detail.md` part C). Old Souls is a measure of quality, never a picture to copy.
+**Tested:** not yet.
+
 ## 2026-12-31, Scaredy-Cat, rough cut (stop 2): detail, animals, train and track, clipping
 **zaiyh:** "Alright, so there's a few things we do have to work on detail-wise. The textures do look fine, but some stuff like the line and the shark could be a bit more detailed, and scenes like that. I recommend before you're detailing anything, you have to plan it. So there has to be a plan per shot. And obviously, if it's not for the better, don't do it. But so you can take Old Souls as a reference of what detail really needs to look like. Also, some of the shots I've seen, like the train track shot, the train could be a bit more detailed, along with the train tracks. It just kind of stops. You can detail that a little bit more, not too crazy, but just a little more. The train track stops and it's just grass. If the train's coming, where's the train gonna go? On the grass, you know what I'm saying? So you can fix that a bit more. Some scenes I can see the sister clipping and stuff, and if she's meant to hit like a bull or something, to make it look like she actually hits it, not just inside of it. Stuff like that. So just focus on that. The animal models do need a bit of help also."
 **Wrong:** (1) lion, shark and the other animals are too plain; (2) the train and track are plain, and the track ends in grass; (3) Wren goes into things, and the headbutts overlap instead of hitting.
