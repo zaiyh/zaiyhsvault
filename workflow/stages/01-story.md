@@ -11,7 +11,7 @@ Most viewers who leave do it in the first 10 seconds, while the story is still s
 | 3 | **That person's own problem starts by 15 seconds, and it involves someone they love.** | "My little sister's shadow left too." | 25 seconds of how the town works. |
 | 4 | **One rule you can see and argue with. The same rule solves the ending.** | Only feet count as steps, so he walks on his hands. | A new power or a second rule saves them. |
 
-- Starting on the rule is fine if its cost is in the same line: "In this world, if you stop spinning, you die."
+- **Start on the rule, with its cost in the same line** (zaiyh, 2026-12-30; before that we opened on a moment): "In this world, if you stop spinning, you die."
 - A daily routine is fine if the routine IS the strange thing.
 - The examples show the shape. Never reuse them as our story.
 

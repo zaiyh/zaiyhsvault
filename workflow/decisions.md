@@ -15,6 +15,8 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
   the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
 
 **2026-12-30**
+- **Next stories: two family members, no dad, about 1:30, the rule in the first line.** "Doesn't really have to be exactly a brother or sister, but it has to be 2 family members. No dad";
+  "let's go back to putting [...] the rule in the first line"; "We'll make it 1:30". Opening on a moment was "not bad", so it is a change of habit, not a ban. The rule's cost stays in the same line.
 - **Brother and sister stories next.** "I think the family one sounds pretty nice [...] everything we have been doing has been about dads. We haven't really stepped into [...] siblings territories". Why: `lab/research/New channels that blew up fast/pinky_view_jail.md`.
 - **Props help tell the story, starting in the script.** "make sure this in the scripts it makes use of props too in our stories to help more to bring our storytelling together". One story prop per script:
   early, changed, paid off. A reason for every other object, one acting prop per wide. In `MASTER.md`, stages 1 and 3, and `story-craft`. Tried on one practice clip, not yet in a finished video.
