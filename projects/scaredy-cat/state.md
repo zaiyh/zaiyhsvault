@@ -1,6 +1,7 @@
 # Scaredy-Cat: state
 
 **Now (2026-12-31, 06:00):** step 3 of the new workflow (`workflow/MASTER.md`). Script 24, voice (166.6 s) and all 107 shot cards are done. Sets, cast and acted-shot tools are in `studio/`. Hard shots staged once: frost, thaw, door with teeth, headbutt at home, shark, lion, cape handover, the bridge (s73-s78, s90-s94).
+**Rough stills:** s1-s40 made and looked at; s41 on in parts of about 22 (`ROUGH.md`). To fix before the first clip: flicker (zfight) on HOME, SCHOOL, GOLD, SEA, ZOO; dark bridge (s34-s40) and school front; s19 hair over her face.
 **Next:** the rough cut (STOP 2): one still per shot at the size and angle on its card, `scripts/roughcut.py`. Then the opening is reframed to its cards (it was too close and too slow) and s76 redone.
 **Owed:** song and its licence (the clip has voice and sounds only), a wasp buzz, school, his room, her room and gold-hour bridge rebuilt for `Worlds`, a green patch in Wren's frosted shoulder in s76, eight frames in a row for s19.
 **Small choices of mine:** the brother is a new kid, not Eli. An unseen carrier moves the cape in s53.

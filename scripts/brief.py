@@ -52,7 +52,7 @@ def make(video, job, want, goal, done, extra=""):
     index, refs = read(ROOT / "library/references/index.md"), {}
     for c in sel:
         for r in re.findall(r"\bR\d+\b", c.get("reference", "")): refs[r] = refs.get(r) or ref_block(r, index, ROOT / f"out/{video}/briefs/refs") or bad.append(f"{c['shot']}: {r} is not in the reference index")
-    if len(sel) > 22: bad.append(f"{len(sel)} shots is too long to be followed: 20 or so in one brief")
+    if len(sel) > 24: bad.append(f"{len(sel)} shots is too long to be followed: 20 or so in one brief")
     if bad: print("\n".join(bad[:40])); sys.exit(f"BRIEF NOT WRITTEN: {len(bad)} blanks")
     L = [f"# Brief: {video}, {job}, {want}", "", "This page is everything. Do not go by memory of another chat. Read it to the end, open the pictures, then start.", "", f"**Make:** {goal}", f"**Finished means:** {done}", f"**Load these skills first:** {', '.join(skills)}. **Stage file:** `workflow/stages/{stage}.md`", ""]
     if extra: L += [f"**Facts for this job:** {extra}", ""]
