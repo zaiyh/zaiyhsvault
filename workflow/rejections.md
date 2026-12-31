@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-31, Scaredy-Cat, rough cut (stop 2): detail, animals, train and track, clipping
+**zaiyh:** "Alright, so there's a few things we do have to work on detail-wise. The textures do look fine, but some stuff like the line and the shark could be a bit more detailed, and scenes like that. I recommend before you're detailing anything, you have to plan it. So there has to be a plan per shot. And obviously, if it's not for the better, don't do it. But so you can take Old Souls as a reference of what detail really needs to look like. Also, some of the shots I've seen, like the train track shot, the train could be a bit more detailed, along with the train tracks. It just kind of stops. You can detail that a little bit more, not too crazy, but just a little more. The train track stops and it's just grass. If the train's coming, where's the train gonna go? On the grass, you know what I'm saying? So you can fix that a bit more. Some scenes I can see the sister clipping and stuff, and if she's meant to hit like a bull or something, to make it look like she actually hits it, not just inside of it. Stuff like that. So just focus on that. The animal models do need a bit of help also."
+**Wrong:** (1) lion, shark and the other animals are too plain; (2) the train and track are plain, and the track ends in grass; (3) Wren goes into things, and the headbutts overlap instead of hitting.
+**Cause:** 8 rushed on (1) and (2): the models were built from one look and never put beside a detailed picture at shot size. On (3) `overlap_check` lets two people touch, so a head inside a head passed.
+**Change:** a detail plan for every shot on paper first (`projects/<video>/detail.md`), judged against Old Souls, with "leave it" allowed; then the models; contact measured at the hit frame, skin to skin.
+**Tested:** not yet.
+
 ## 2026-12-30, Scaredy-Cat, first footage of the opening (s1-s8), too close
 **zaiyh:** "it looks like you have a lot of close-ups. We just did a lot of research on getting our close-ups wide and everything set up, right? And it looks like this whole video is straight close-ups from what I'm looking at, and that's not good if it's like that."
 **Wrong:** 1 true wide in the 21 shots staged so far. The two planned wides in the clip (s1, s6) had the person at 58-60% of the frame height instead of 20-35%, and s13 was 42%.

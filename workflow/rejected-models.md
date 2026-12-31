@@ -5,6 +5,8 @@ Read before choosing, building or buying a model, prop, face, hair or set. The o
 | What | zaiyh's words | Do this instead |
 |---|---|---|
 | Mittens from stacked Studio parts (Scaredy-Cat) | "look completely terrible" | sculpted in Blender from photos: one skin, ribbed cuff, stitches (`library/props/mitten`) |
+| Lion, shark and the other animals, first versions (Scaredy-Cat) | "could be a bit more detailed"; "The animal models do need a bit of help also" | compare with a detailed picture at shot size; add form first (muzzle, muscle, fins, claws), then surface |
+| Train and track, first version (Scaredy-Cat) | "the train could be a bit more detailed, along with the train tracks. It just kind of stops" | rods, pipes, rivets, lamp; the track runs on past the bridge to somewhere |
 | Pie slice, store model 883564043, and our first flat one (Pie) | "that cherry pie looks horrible"; "super undetailed" | `pie_slice`, `pie_whole`, built from zaiyh's two pictures |
 | Pie with fat strips and loose cherry balls (Pie) | "That's not how pie should look" | food is copied from a picture, never from memory |
 | Plain store dog as Biscuit (Pie) | "a highly detailed dog model instead of using the Roblox one" | `library/props/biscuit_fur`: fur, joints, a tail that moves |

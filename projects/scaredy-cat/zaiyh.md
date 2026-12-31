@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## The rough cut (2026-12-31, after watching it)
+- "Alright, so there's a few things we do have to work on detail-wise. The textures do look fine, but some stuff like the line and the shark could be a bit more detailed, and scenes like that. I recommend before you're detailing anything, you have to plan it. So there has to be a plan per shot. And obviously, if it's not for the better, don't do it. But so you can take Old Souls as a reference of what detail really needs to look like. Also, some of the shots I've seen, like the train track shot, the train could be a bit more detailed, along with the train tracks. It just kind of stops. You can detail that a little bit more, not too crazy, but just a little more. The train track stops and it's just grass. If the train's coming, where's the train gonna go? On the grass, you know what I'm saying? So you can fix that a bit more. Some scenes I can see the sister clipping and stuff, and if she's meant to hit like a bull or something, to make it look like she actually hits it, not just inside of it. Stuff like that. So just focus on that. The animal models do need a bit of help also."
+  (No yes and no no to the order, sizes and angles yet. "the line" is read as the lion; "hit like a bull" as the headbutts.)
+
 ## The opening clip (2026-12-30, 31)
 - "it looks like this whole video is straight close-ups from what I'm looking at, and that's not good if it's like that."
 - "a lot of the times you forget to do the wides, and you forget to do some certain zoom, or you do no zooms and stuff like that."
