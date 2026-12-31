@@ -15,11 +15,11 @@ Ours ran 31% (s1), 43% (s3) and 31% (s5) before this was measured. Now s1 whips 
 | s2 | near rail between us and the person, seen from above (o5, o6) | high inside the garden: pickets and the dog's back pass near the lens, his face is clear, houses fill the top; it follows him as he jumps back (slide left, the card said right). Two lenses lost: today's (his arm hid his face) and a low one (a third of the frame was sky) | new wins |
 | s3 | person low, light climbing (o4) | kept boots to eyes; the letters start beside him, so his mouth is clear while the frost climbs | tuned |
 | s4 | looks down on the burst, which fills the picture with light and pieces (o4, o6, o10) | from above, dog, hat and girl on one side, him on the other; 170 chips, a short flash, he turns to us laughing; arc right with a pull on the burst. A low lens lost (empty sky) | new wins |
-| s5 | an object crosses near the lens, then the face (o13) | starts behind the wasp and swings round him as it lands on his nose | new wins |
-| s6 | the thing in front is bigger than the person (o11) | kept the flowers in front and the pull; a sprinkler now sweeps over him, so the garden moves though he cannot | tuned |
+| s5 | an object crosses near the lens, then the face (o13) | from his side: starts low by the can, the wasp comes in huge past the lens, the lens rises and swings round to his crossed eyes | new wins (version 2) |
+| s6 | the thing in front is bigger than the person (o11) | slow pull, 15% a second instead of 25%; the big flowers sit beside and under the lens, so nothing sweeps across him; sprinkler over him | new wins (version 2) |
 | s7 | high three-quarter, face off centre, a place behind (o2, o13) | from above, sliding along the arm from the bird to his face, flowers near, street and bus behind. A low lens lost (half the frame was sky) | new wins |
-| s8 | over somebody's shoulder to the people who matter (o7) | they play to HIM on his own path; the lens stands beside his frozen arm, so every face shows and the sag reads | new wins |
-| s9 | diagonal rows that lead away (o1) | over the fence along the row of doors; people come out, the cape swings from the hook onto the shoulders | new wins |
+| s8 | over somebody's shoulder to the people who matter (o7) | the lens stands beside his frozen arm; the boy is now the short-haired one (K5, the man's son in s9), so three faces, the fish and the sag all read | new wins (version 2) |
+| s9 | diagonal rows that lead away (o1) | longer lens from further back and higher: the fence is a thin strip, and four capes in four colours can be counted down the row | new wins (version 2) |
 | s10 | the big thing near, the small person beside it, seen from above (o13) | starts high and drops to the dog's face as she pats it, the dog nearer than her. A low lens lost (empty sky) | new wins |
 | s11 | background change behind the head (o15) | kept today's low lens; the house in shade is lit; both stay inside the frame | tuned |
 | s12 | - (no action shot in theirs) | lens down at the water, wave in front, shark right over it, Wren small on the beach | tuned |
@@ -34,7 +34,14 @@ Ours ran 31% (s1), 43% (s3) and 31% (s5) before this was measured. Now s1 whips 
   1080p frames of grass, flowers and paving. Not softened to get a pass.
 - **s11-s13 are not recorded:** 576 frames is over the 450 allowed before zaiyh's yes to a first clip.
 
-**Still behind theirs:** a warm light or an effect on nearly every line (ours is plain daylight), and s5, straight on and at chest height for 2.1 s.
+### Version 2 (17:37): s5, s6, s8, s9 redone, the other six locked
+- `record.py` PASS on s1-s10, then again on s5 and s6, no waiver. Speeds: s5 7 to 12 (the ruler finds it hard to read), s6 15, s8 8, s9 9.
+- `video_check` FAIL: 7 jumps, was 16, all in the locked s1, s2 and s4; middle shot length 1.32 s. Frozen 0, burnt white PASS.
+- `look_check --day` FAIL: sharpness 3.58x, detail 2.29x; brightness 0.94x, black 9.1 against 8.1 and burnt white pass.
+- `flicker_check` LOOK: sheet opened. The biggest mark, the house wall in s5, was looked at six frames in a row: the boards slide past, nothing blinks.
+- Clip: `out/scaredy-cat/clip/scaredy-cat first clip s1-s10 v2.mp4`; frames in `rec3`.
+
+**Still behind theirs:** a warm light or an effect on nearly every line; ours is plain daylight.
 
 ## Changed from the card
 - s4, s8, s9: people stand somewhere else (see the table). s8 the lens arcs right, not left, so his frozen arm stays at the edge. s9 the hooks hang nearer the door, so nobody walks through the hydrangea.
