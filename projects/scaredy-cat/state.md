@@ -2,6 +2,7 @@
 
 **Now (2026-12-31, 06:00):** step 3 of the new workflow (`workflow/MASTER.md`). Script 24, voice (166.6 s) and all 107 shot cards are done. Sets, cast and acted-shot tools are in `studio/`. Hard shots staged once: frost, thaw, door with teeth, headbutt at home, shark, lion, cape handover, the bridge (s73-s78, s90-s94).
 **Rough cut:** all 107 stills made, built 2026-12-31 08:32, sent to zaiyh as STOP 2; no yes yet. zaiyh decides: the tag in s102 says WREN + ME, since the script never names the brother. To fix before the first clip: flicker (zfight) on HOME, SCHOOL, GOLD, SEA, ZOO; dark bridge (s34-s40) and school front; s19 hair over her face.
+**zaiyh on the rough cut (2026-12-31):** wants detail, animals, train, track and clipping worked on, planned per shot first. No yes to the order and angles yet. Plan: `detail.md` (107 lines); work through its Order, then the new stills go back to zaiyh.
 **Next:** the rough cut (STOP 2): one still per shot at the size and angle on its card, `scripts/roughcut.py`. Then the opening is reframed to its cards (it was too close and too slow) and s76 redone.
 **Owed:** song and its licence (the clip has voice and sounds only), a wasp buzz, school, his room, her room and gold-hour bridge rebuilt for `Worlds`, a green patch in Wren's frosted shoulder in s76, eight frames in a row for s19.
 **Small choices of mine:** the brother is a new kid, not Eli. An unseen carrier moves the cape in s53.
