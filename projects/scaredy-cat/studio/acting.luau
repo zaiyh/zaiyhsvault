@@ -14,6 +14,9 @@ local BALL, CYL = Enum.PartType.Ball, Enum.PartType.Cylinder
 local function lamp(cls, p, l, b, r, col, ang, sh) local q = part("Lamp", V(.1, .1, .1), l and CFrame.lookAt(o + p, o + l) or CF(o + p), col) q.Transparency = 1 q.CastShadow = false local x = Instance.new(cls) x.Brightness = b x.Range = r x.Color = col x.Shadows = sh or false if ang then x.Angle = ang x.Face = Enum.NormalId.Front end x.Parent = q return x, q end
 -- the slow camera (zaiyh 2026-12-29): creeps in by share k AND swings yaw degrees AND climbs, at one even speed; the chosen framing is the middle of the move
 local function glide(s, t, p, l, fov, k, yaw, rise, roll) local e = t * 30 / O.frames[s] local q = l + A(0, rad((yaw or 0) * (e - .5)), 0):VectorToWorldSpace(p - l) * (1 - (k or .1) * (e - .5)) + V(0, (rise or 0) * (e - .5), 0) R.cam(o + q, o + l, fov, roll) end
+-- the camera of a shot card, one even speed from first frame to last. dolly: from lens p0 looking at l0, to p1 looking at l1. orbit: round a point c0 -> c1 at angle a (0 = lens on +z, more = lens further right), distance d, lens height h over the point; u = own share for the distance (a pull that starts on a beat)
+local function dolly(s, t, p0, l0, p1, l1, fov, roll) local e = math.min(1, t * 30 / (O.frames[s] - 1)) R.cam(o + p0:Lerp(p1, e), o + l0:Lerp(l1, e), fov, roll) end
+local function orbit(s, t, c0, c1, a0, a1, d0, d1, h0, h1, fov, roll, u) local e = math.min(1, t * 30 / (O.frames[s] - 1)) local c, a, d = o + c0:Lerp(c1, e), rad(a0 + (a1 - a0) * e), d0 + (d1 - d0) * (u or e) R.cam(c + V(sin(a) * d, h0 + (h1 - h0) * e, cos(a) * d), c, fov, roll) end
 -- several props moved as one: rig{ {part, offset}, ... } -> move(cf)
 local function rigid(L) return function(cf) for _, q in L do q[1].CFrame = cf * q[2] end end end
 -- a sculpted model (library/props, one skin): model("bird", .8) -> move(cf), parts
