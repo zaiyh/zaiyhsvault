@@ -71,7 +71,11 @@ Skill: `story-craft`. Mistakes: M03, M04.
 5. **Cold read.** A fresh agent gets only the spoken words, nothing else, and answers: what happened, who is telling it, what the rule does to
    people, what the last line means, which lines it had to guess. Never do this read yourself: you know the answer. A wrong answer, "I don't
    know", or a guess about the twist, the rule or the ending means rewrite and use a new reader.
-   **Its scores decide nothing** (tested 2026-12-30: two scripts with millions of views got 8.75 and 9.0, two slow ones got 8.5 and 8.75, all passed). Use only where it got lost.
+   **It reads as a viewer, not a critic** (rebuilt with zaiyh, 2026-12-30). It gets the story in six pieces, one at a time, and after each writes what it feels, what it thinks is going on, and stay or swipe.
+   Tell it: guessing the secret early is not a fault. Good is seeing the truth before the main character and staying to see how they find out; bad is guessing it and no longer caring. Then ask:
+   which early things turned out to be for the other person, and did each land? Did the main character work it out alone, and then do something that costs them? Did you feel it, or only understand it?
+   Mix our script in with two or three others, unnamed, and ask which it would finish, rewatch and send. Never ask for a score: scores passed everything. It shows where people drop off; zaiyh decides.
+   Test behind it: it put four stories in the order of their views (6.5M, 5.9M, 127K, 43K), but only 55 to 62% sure, and its notes had mentioned the first one. One run, not proof.
 6. Rewrite once, harder. Score the story gates honestly; anything under 10 is fixed before zaiyh sees it.
 
 **Exit:** the four opening lines filled in and true of the final script, the story prop's three lines (or why there is none), script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, the closest YouTube matches (link, views, what is different in ours), and the story in three plain sentences

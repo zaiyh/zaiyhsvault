@@ -21,6 +21,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
   was only in the research note; two lines still asked for an event before the rule; one line left room for a calm ending. The old personal `script-rewrite` skill still says the opposite of today's rules: never follow it.
 - **zaiyh judges a script, the AI reader does not.** "The reviewers are flawed. You guys are flawed because all it took me was one watch to tell what the story was about". Readers kept asking for a better-hidden twist;
   zaiyh guessed the love in Float at once and still liked it all the way through. What holds people: clues that all turn out to be for the other person, the hero putting it together, then the hero going to save them.
+- **The script reader is fixed, not dropped.** "if we can get him to not be flawed, then boom". It now reads piece by piece as a viewer. How and what the test showed: `stages/01-story.md`, step 5.
 - **The twist is obvious to the viewer, hidden from the main character.** "just enough to where everybody watching can tell, and they want to figure out how the main character plays out and how he figures it out and handles it".
 - **Scaredy-Cat tests a longer video, about 2:30.** "we'll see how this longer video does. And if it's a wash, we'll go back to shorter content". Shorter ones have done best on this channel so far.
 - **A shared idea is fine, a copy is not.** "our idea doesn't have to be entirely new [...] as long as our story differentiates. We'll never have a truly original story"; "But I'm not saying be a copycat".
