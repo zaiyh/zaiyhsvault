@@ -6,6 +6,7 @@
 **Railway done (2026-12-31):** detail.md A5, A6, A7: track bed, tunnel, halt, train that rides the line, bridge iron. 14 stills retaken, sheet `out/scaredy-cat/detail/railway.jpg`, checks pass on those frames, NIGHT and GOLD have 0 flicker pairs (GOLD is fixed; HOME, SCHOOL, SEA, ZOO are not). Not seen by zaiyh. Notes 36-40 in `ROUGH.md`.
 **Animals done (2026-12-31):** detail.md A1-A4, nine stills retaken with the same cameras, sheet `out/scaredy-cat/detail/shots_before_after.jpg`, notes 41-46 in `ROUGH.md`. Weak: s64. Flicker left: STREET 34 pairs, SEA 13, ZOO 8, HOME, SCHOOL. **Now:** detail.md step 3, contact (A8).
 **Angles (zaiyh, 2026-12-31):** too many straight-on shots; 35 lines in `detail.md` part C, done after contact, in the same pass as the Fix lines. zaiyh likes the backgrounds and the direction.
+**Contact done (2026-12-31):** detail.md A8, 15 shots, `contact.py`, notes 47-52. Weak: s100, s93, s92. **Now:** part C and the Fix lines in two batches (s2-s58, then s60-s103), one Studio chat at a time.
 **Next:** the rough cut (STOP 2): one still per shot at the size and angle on its card, `scripts/roughcut.py`. Then the opening is reframed to its cards (it was too close and too slow) and s76 redone.
 **Owed:** song and its licence (the clip has voice and sounds only), a wasp buzz, school, his room, her room and gold-hour bridge rebuilt for `Worlds`, a green patch in Wren's frosted shoulder in s76, eight frames in a row for s19.
 **Small choices of mine:** the brother is a new kid, not Eli. An unseen carrier moves the cape in s53.
