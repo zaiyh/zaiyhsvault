@@ -46,3 +46,8 @@
 33. **The white ball in the gap (s90):** 7.6 wide at the train's front, behind the two heads, so it rims both faces.
 34. **s102's tag says WREN + ME:** the brother has no name in the script. Not decided by zaiyh.
 35. **Checks start through `sync.py scripts/roblox/record.py ...`**, never `record.py` alone: alone it looks for another Studio and says "not connected", and no check runs.
+36. **The line is one path, `W.rail(s)`** (`World.luau`): straight from s -124 to 140, bends left to the lit halt (s 228) and right into the tunnel (s -189). Sleepers, ballast, halt and train all sit on it.
+37. **The train is placed only with `W.train(m, z)`** (or `train()` in the scene files, `tr(z, _, light)`): z is its front, every carriage follows the bend, no z puts it out of the world. No loose lamp ball: only s90 and s91 have one. s71 shows only the light on the rail, because the train first comes round the bend in s78.
+38. **The set needs the meshes `stone_a`, `stone_b`, `stone_c`** (`library/props/make_stones.py`). After a Studio restart without a saved place, push them again before `build_world.py`.
+39. **The steam at the cylinders is ParticleEmitters.** A frame-by-frame recording has to emit them by hand (`library` notes on particles in `workflow/engine.md`).
+40. **The low moon is cropped at the left edge of s97 and s98:** it is moved away in those two shots.

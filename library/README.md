@@ -49,6 +49,7 @@ Into Studio: File > Import the .glb, tick Anchored. Record the Roblox asset ids 
 | cave_ceiling | 24 x 24 x 5 | faces down with hanging rocks, pivot at top; tile every 20, random 90 deg turns |
 | cave_floor | 24 x 24 | packed earth plus stones, pivot at surface; tile every 20 |
 | rock_pile | 7 x 5 x 3 | corners and wall feet |
+| stone_a, stone_b, stone_c | about 1 across | faceted ballast stones, one mesh each, coloured by the set; `library/props/make_stones.py` |
 | mine_frame | 14 x 14 | timber support arch |
 In Studio the templates live in `ServerStorage.CaveKit` and the Sky Drill cave is `workspace.CaveShell` (81 pieces, built 2026-12-11 over the terrain cave: walls x 158-242, z 1962-2046, floor y 2, ceiling 27.7).
 
