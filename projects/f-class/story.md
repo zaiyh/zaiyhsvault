@@ -56,7 +56,7 @@ Closed: why he is at the king's (to get help); why the guards come (the king sen
 
 A chair leg sticks out from under the sheet when the guards are there. Bram's "He keeps saying he'll feed my dog to the dungeon" needs the gate in the picture. Ending must show he lives there: three bowls, the chair at the table, a bed with a dog blanket. The mirror and the badge draw !!! the same way, so the eye links them. Badge changes to SSS on "I was triple S". Hole is dog-sized. A silent beat on his face after "It's just a dog."
 
-## Joke scenes of their own (zaiyh, 2027-01-01; picks proposed, not seen by zaiyh)
+## Joke scenes of their own (zaiyh, 2027-01-01; asked with these six in: "Yep, go ahead")
 | Line | Its own scene |
 |---|---|
 | "They tell people I'm the gardener." | a huge palace garden; he trims a hedge shaped like his parents |

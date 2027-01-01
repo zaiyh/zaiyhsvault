@@ -43,3 +43,9 @@ New wording nobody has read: "You don't look like a Gerald", "if I sat in his go
 
 ## 2027-01-01, version 13, locked
 Coffin joke back where it was, with "The string." in the reveal that pays it off. 578 words.
+
+## Voice take 1 (2027-01-01)
+- Adam - Dominant, Firm (pNInz6obpgDQGcFmaJgB), eleven_v4, 1 take, a delivery tag on every line, 3725 credits. Flow HipZcS3keDINAuWTvhv8. Raw 198.2 s, 578 words, 2 timed by estimate ("a hundred").
+- `VOICE_PITCH_ST=3.5 slow_section.py raw.wav words_v1.json n_1.12.wav n_1.12.json 543 577 1.12 0.35 1.0 0.5` (slow part = "I pulled it off" to the end). 1.15 gave 214 wpm, 1.18 gave 219.
+- Silence added by hand: 0.7 s after "It's just a dog.", 0.35 s before "You are". **Trap:** the word times said "dog" had ended while it was still sounding; the first try cut into it. Cut only in a stretch that is measured as quiet.
+- Voice files stay out of git (`audio/f-class/`).

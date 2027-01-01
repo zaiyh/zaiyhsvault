@@ -1,12 +1,14 @@
 {
   "script_yes": "2027-01-01 zaiyh, on version 12 (script.txt), asked for a yes with the title \"F Class Eats On The Floor\" and whether the coffin joke goes back in: \"Yes, put the coffin joke back in and lock the script\". Version 13 = version 12 plus that joke and its two-word payoff \"The string.\"",
-  "plan_yes": "",
-  "voice_yes": "",
+  "plan_yes": "own check, not seen by zaiyh, 2027-01-01: the 126 cards checked in order, the four lines checked against their shots (first new place moved from 5.4 s to 1.2 s), six short shots re-split and two merged, plan_count PASS on the real voice. zaiyh said yes to starting and to the six joke scenes: \"Yep, go ahead. You can start with that.\"",
+  "voice_yes": "own check, not heard by zaiyh, 2027-01-01: voice_check no problems, 207 words a minute, 167.6 s, all 578 words matched; nobody has listened by ear",
   "roughcut_yes": "",
   "look_stills": "",
   "v1_yes": "",
   "storyboard_sent": "",
   "v2_yes": "",
   "v3_yes": "",
-  "sent": {}
+  "sent": {
+    "F Class voice.mp3": "2027-01-01: the whole narration, 167.6 s, checked by script only. No yes asked; zaiyh may say what sounds wrong"
+  }
 }
