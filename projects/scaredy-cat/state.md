@@ -2,7 +2,7 @@
 
 **FINISHED 2027-01-01.** zaiyh: "Yes, it's final, go with the frozen face thumbnail". 107 shots, 166.6 s, script version 24.
 
-- **Upload:** not done; zaiyh does it. Video `renders/scaredy-cat/Never Call Your Sister Scaredy-Cat (master).mp4`, thumbnail `renders/scaredy-cat/thumbnail A frozen.jpg` (also in the private repo's release `scaredy-cat`, with the place and the voice).
+- **Upload:** done by zaiyh 2027-01-01 (seen on the channel). Video `renders/scaredy-cat/Never Call Your Sister Scaredy-Cat (master).mp4`, thumbnail `renders/scaredy-cat/thumbnail A frozen.jpg` (also in the private repo's release `scaredy-cat`, with the place and the voice).
 - **Title:** Never Call Your Sister Scaredy-Cat 🥶, suggested, not confirmed by zaiyh.
 - **Song:** `audio/one-more-second/music_upbeat_beginning.m4a`. Right to use it: zaiyh, 2026-12-27, "Yes I have the right".
 - **Sound:** measured, never heard by a person before the final was sent.
