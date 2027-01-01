@@ -89,3 +89,4 @@ Add every new sentence here the moment it is said. Never shorten or improve it.
 - Sound: "You can get rid of all the birds chirping in the back of the video."
 - "That's not what I meant by the music looping. I meant by around 2 seconds, the music just stops. That's what I meant by looping. Put the beginning back to normal, then fix that."
 - "Also, add a few more props in some scenes too."
+- "Send me the before and after pictures"

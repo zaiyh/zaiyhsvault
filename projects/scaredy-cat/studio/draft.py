@@ -6,7 +6,7 @@ from pathlib import Path; from concurrent.futures import ThreadPoolExecutor; imp
 sys.path[:0] = ["projects/scaredy-cat/studio", "projects/scaredy-cat"]
 from scenes import LEN
 C = Path("out/scaredy-cat/clip")
-TAKES = ["rec7", "s11_s13", "s14_s18", "s15", "s19_s26", "s19", "s24", "s27_s30", "s31_1", "s31_2", "s31_3", "s32", "s33_s42", "s43_s49", "s50_s56", "s55_s56", "s57_s65", "s66_s72", "bridge/frames", "school/all", "s87_s89", "s90_s95", "s96_s101", "s102_s106", "s57_s58", "s63_s64", "s67_s68", "s87_s88", "s29_s30", "s100_s101"]
+TAKES = ["rec7", "s11_s13", "s14_s18", "s15", "s19_s26", "s19", "s24", "s27_s30", "s31_1", "s31_2", "s31_3", "s32", "s33_s42", "s43_s49", "s50_s56", "s55_s56", "s57_s65", "s66_s72", "bridge/frames", "school/all", "s87_s89", "s90_s95", "s96_s101", "s102_s106", "s57_s58", "s63_s64", "s67_s68", "s87_s88", "s29_s30", "s100_s101", "d3_s11", "d3_s17", "d3_s23", "d3_s34", "d3_s49", "d3_s57", "d3_s61", "d3_s63", "d3_s65", "d3_s89", "d3_s104"]
 SETS = {k: w for f in Path("projects/scaredy-cat/studio").glob("*.luau") for k, w in re.findall(r'^function S\.(s\d+b?)\(\).*?begin\("(\w+)"', f.read_text(encoding="utf-8"), re.M)}
 LUMA = np.array([.114, .587, .299], np.float32)
 def warm(i, a=.7):   # sunlight on the daytime shots: light parts a little warmer, brightness unchanged, blues (sky, sea, jeans, ice) left alone. Ours measured +12 red over blue, daytime Old Souls +29
