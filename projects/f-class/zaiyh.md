@@ -11,3 +11,4 @@
 - "What do you think? Should the dog go in the dungeon earlier or no?" Answered: a little, and plant a threat. Then: "Yeah, I like that. He keeps saying, "I'll feed my dog to the dungeon." Have the reviewers read and see what they say about it."
 - On version 11 (asked: is this script a yes?): "No, I want you to check over and see if the reviews made it worse." Not a yes.
 - **Script yes**, on version 12 and the title: "Yes, put the coffin joke back in and lock the script"
+- After the lock: "Okay, give me an ETA. And one thing I told the other agent going on right now, I said, for some scenes or some lines that don't have any attachment to the story, you can build another scene for it, just to up the comedic relief and to show off that we're pretty good. They did that in Old Souls also."

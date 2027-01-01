@@ -56,5 +56,16 @@ Closed: why he is at the king's (to get help); why the guards come (the king sen
 
 A chair leg sticks out from under the sheet when the guards are there. Bram's "He keeps saying he'll feed my dog to the dungeon" needs the gate in the picture. Ending must show he lives there: three bowls, the chair at the table, a bed with a dog blanket. The mirror and the badge draw !!! the same way, so the eye links them. Badge changes to SSS on "I was triple S". Hole is dog-sized. A silent beat on his face after "It's just a dog."
 
+## Joke scenes of their own (zaiyh, 2027-01-01; picks proposed, not seen by zaiyh)
+| Line | Its own scene |
+|---|---|
+| "They tell people I'm the gardener." | a huge palace garden; he trims a hedge shaped like his parents |
+| "so one of us would have a title" | Baron in robe and crown, sitting for a royal portrait |
+| "I figured it was for a coffin." | his own funeral on a windy hill; the only guest is the dog |
+| "It landed in the next kingdom." | another king at tea on a terrace; the gate drops into the cake |
+| "I'll buy you a hundred dogs" | dogs pour down the palace stairs |
+| "You don't look like a Gerald" | him as a Gerald: tie, moustache, tiny desk |
+Never on a clue that must be seen: mirror, badge, sheet, hole in the wall, chair.
+
 ## Next to our own
 Different shape from the last three: no secretly loving sibling. Still shared: a name on an object (cape, badge, now chair) and the early jokes being the clues.
