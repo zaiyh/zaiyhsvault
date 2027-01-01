@@ -427,3 +427,8 @@ PointLight in front left square edges on skin.
   remove it. Hiding it once was not enough either: it came back in a later frame. `studio_vrec.py` now hides it on every render step and shows it again afterwards. Nine test frames came out clean.
 - Parked people keep the last pose they were given, and it leaks into their next shot. Put them back to a plain stance when they are parked (`R.at` in `projects/monster-dad/studio/Rig.luau`).
 - White stones under a story lamp burn: s20 fell from 28% to 0.2% burnt white with the lamps cut from 1.6 and 3 to 0.3 and 0.7.
+
+## Saved from hidden Graphify notes (2027-01-01)
+- A low lens sees the top edge of built sky walls: put a lid just inside them (`sky.luau`, SkyLid).
+- Night shots: a black point of .218 in the grade turned faces black, .10 worked (Monster Dad, 2026-12-29). Judge night stills in the final grade.
+- A seated person whose root is anchored must be put back in place every frame. A rope or pole close to the lens ruins the shot: hide it or film from the side.

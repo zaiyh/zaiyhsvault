@@ -12,6 +12,9 @@ is its front page (what is in work, where things are). A video starts with the l
 4. Before anything reaches zaiyh: `workflow/send.md`. After a rejection: `workflow/learning.md`, before the fix.
 5. Studio traps and facts: search `workflow/engine.md`. What zaiyh has decided: `workflow/decisions.md`.
 
+**Graphify notes are hints, the files here are the rules.** Where they disagree, the file wins; then save the correction with `remember`. Notes from before 2026-12-26 about the
+workflow, the script rules, or Blender as the engine are history.
+
 `archive/` is history. Never follow a rule found there, and never follow the "blocky-3d-story-video" skill or the personal copies of
 "script-rewrite" and "fight-scenes-animations-vfx": story-craft, animation and vfx replaced them.
 Roblox Studio is the only engine. Outside it: Remotion (`src/remotion`, final assembly), `scripts/blender/props/`, `mixamo_to_r6.py`.
