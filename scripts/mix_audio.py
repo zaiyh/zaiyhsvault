@@ -23,7 +23,7 @@ ap.add_argument("--lead", type=float, default=0.0, help="seconds of cold open be
 ap.add_argument("--music2", help="a second track that takes over from --music at --music2-at seconds (1 s crossfade), from its own start")
 ap.add_argument("--music2-at", type=float, default=0.0)
 ap.add_argument("--tail", type=float, default=0.0, help="seconds after the last word, matching the story's endHoldFrames / 30: the music plays on under the hold and fades out (0 = hard stop)")
-ap.add_argument("--loop", type=float, default=0.0, help="the video's length in seconds: the mix is exactly that long and the music runs from its last sample into its first (give a --music file that loops at that length)")
+ap.add_argument("--length", type=float, default=0.0, help="the video's length in seconds, when words.json ends before the last word has died away")
 ap.add_argument("--stems", help="also write <stems>_voice.wav, _music.wav and _fx.wav as mixed, for scripts/phone_mix_check.py")
 a = ap.parse_args()
 
@@ -36,7 +36,7 @@ def load(path, ch=1):
 C = lambda g: np.asarray(g, np.float32)[:, None]
 
 end = json.load(open(a.words, encoding="utf-8"))["speech_end"] + a.lead + a.tail
-n = round(a.loop * SR) if a.loop else int(end * SR)
+n = round(a.length * SR) if a.length else int(end * SR)
 voice = np.pad(load(a.narration), (int(round(a.lead * SR)), 0))[:n]; voice = np.pad(voice, (0, n - len(voice)))
 if a.music:
     m1 = load(a.music, 2); bed = m1[np.arange(n) % len(m1)]
@@ -65,7 +65,7 @@ if a.bed_tilt:   # smooth shelf: 0 dB in the bass, +tilt above ~350 Hz; loudness
     f = np.fft.rfftfreq(len(bed), 1 / SR); g = 10 ** (a.bed_tilt / 20 * (1 / (1 + (350 / np.maximum(f, 1)) ** 2)))
     bed = np.fft.irfft(np.fft.rfft(bed, axis=0) * g[:, None], len(bed), axis=0).astype(np.float32)
 bed *= (0.25 / rms(bed)) * 10 ** (-a.bed_db / 20)
-if not a.loop: bed[: int(0.05 * SR)] *= C(np.linspace(0, 1, int(0.05 * SR)))   # no click at the start; the END is a hard stop on purpose
+bed[: int(0.05 * SR)] *= C(np.linspace(0, 1, int(0.05 * SR)))   # no click at the start; the END is a hard stop on purpose
 
 def hit():
     d = int(0.45 * SR); t = np.arange(d) / SR
@@ -144,7 +144,7 @@ for i, v in enumerate(act):
 fx *= np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, g_).astype(np.float32)
 # the music dips too (5 dB) and comes back slowly (0.6 s), so the soft end of a word ("Extraordinary.") is not drowned
 gb = np.empty(m_, np.float32); cur = 1.0
-for i, v in [*enumerate(act)] * (2 if a.loop else 1):   # a loop starts with the dip its own end left
+for i, v in enumerate(act):
     tgt = 10 ** (-a.duck_db / 20) if v else 1.0; cur += (tgt - cur) * (0.3 if tgt < cur else 0.008); gb[i] = cur
 bed *= C(np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, gb))
 if a.stems:   # the three parts exactly as mixed (before the last limiter), so one can be measured against another

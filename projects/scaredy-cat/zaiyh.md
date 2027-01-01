@@ -85,3 +85,7 @@ Add every new sentence here the moment it is said. Never shorten or improve it.
 
 ## The draft (2027-01-01)
 - "fix the music so it's a loop, a perfect loop. And tell me what else needs fixing."
+- On my list (day light, mittens s57, dust s106, beach s89 and street s61, camera s11): "Alright, fix them, but however, do not make it worse. I need an ETA too."
+- Sound: "You can get rid of all the birds chirping in the back of the video."
+- "That's not what I meant by the music looping. I meant by around 2 seconds, the music just stops. That's what I meant by looping. Put the beginning back to normal, then fix that."
+- "Also, add a few more props in some scenes too."

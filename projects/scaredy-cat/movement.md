@@ -125,3 +125,8 @@ Slide: s11-s13 at most .05, s14 .41 (in the air on the ladder), s15 and s17 at m
 - s100: both run in on real steps; the camera a little further back; petals fly.
 - s102, s103, s106: flags over the road for the morning after, hopscotch in chalk, a dressed bin, wool fluff when the mittens drop.
 - Sound: a step on every landing (they were silent), a wasp buzz made here, the opening song of Candles and Raffle as a stand-in.
+**Draft 3 (2027-01-01, zaiyh: "fix them, but however, do not make it worse", "add a few more props in some scenes too"):**
+- s11: the camera climbs him, boots to chin. s57: the old mittens stand on their cuffs in the open drawer. s106: no dust close to the lens.
+- Props: s17 her bag and books dropped at her feet; s23 and s65 balloons and confetti on the floor (they hop when she stamps); s34 a man rowing under the bridge; s49 letter blocks (BAA) and a ball; s61 chalk, leaves, a drain, a ball on the road, he sits lower in the picture; s63 and s89 a sandcastle with a bucket; s104 leaves, drains, a ball going by.
+- Every daytime shot, s1-s10 too: light parts a little warmer, brightness the same, blues untouched (`warm()` in `studio/draft.py`).
+- Sound: no birdsong; the song never stops (it went silent at 2:01); the opening as in draft 1; the last word whole.

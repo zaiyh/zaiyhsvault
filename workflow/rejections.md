@@ -2,13 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
-## 2027-01-01, Scaredy-Cat, draft: the music does not loop
-**zaiyh:** "fix the music so it's a loop, a perfect loop. And tell me what else needs fixing."
-**Wrong:** on a replay the song jumped from the middle of a phrase to its opening, and the sound stopped 0.35 s before the picture.
-**Cause:** the mixer cuts the song wherever the speech ends; nobody listened to or measured the join of the last second to the first.
-**Change:** `mix_audio.py --loop <video seconds>` and `projects/scaredy-cat/loop_song.py`: the cut is hidden where the music is off ("Nothing."), the end runs into the opening. Measured: see "Tested".
-**Tested:** the 7 s round the replay match the unbroken song .94 to 1.0, no gap, no click; length = the picture, 166.633 s. Not heard by anybody yet.
-**Also found:** `speech_end` in words.json was .2 s early, so the old draft clipped the last word ("say."). Compare it with the narration's own level before cutting there.
+## 2027-01-01, Scaredy-Cat, draft: the music stops at 2:01
+**zaiyh:** "fix the music so it's a loop, a perfect loop." then "That's not what I meant by the music looping. I meant by around 2 seconds, the music just stops. That's what I meant by looping. Put the beginning back to normal, then fix that." Also: "You can get rid of all the birds chirping in the back of the video."
+**Wrong:** the song was cut to silence for 2.5 s on "Nothing." (measured: the only stop in the video). Then I misread "loop" as the replay and changed the opening.
+**Cause:** a planned silence was never named in the send; and I did not measure where the music stops before deciding what "loop" meant.
+**Change:** the song plays straight through the whole video, the opening as it was. No birdsong under anything. When zaiyh says the music breaks: measure every stop first.
+**Trap:** `speech_end` in words.json was .2 s early and clipped the last word ("say."): `mix_audio.py --length <video seconds>`.
+**Tested:** see `state.md`; not heard by anybody but zaiyh.
 
 ## 2027-01-01, Scaredy-Cat, bridge version 3, s81: the school shot is flat
 **zaiyh:** "Yeah, the school shot is pretty flat. It needs more detail, more props and stuff added around to kind of make it a bit better. That's 100% sure. ... we just need to work on props, set layout, effects. Like we can add more effects to shots and just maybe something that he's doing that we're not."
