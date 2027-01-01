@@ -4,7 +4,7 @@ import json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); FPS = 30; N = int(sys.argv[1]) if len(sys.argv) > 1 else 386
 words = [w for w in json.load(open(os.path.join(H, "words.json"), encoding="utf-8-sig"))["words"] if round(w["t"] * FPS) < N]
 NAMES = {"June", "Mum", "Dad", "Gran"}
-def text(w): b = re.sub(r"[^\w'’-]", "", w).replace("’", "'").strip("'"); return b if b in NAMES or b == "I" or b.startswith("I'") else b.lower()
+def text(w): b = re.sub(r"[^\w'’-]", "", w).replace("’", "'").strip("'"); return b if re.sub(r"'s$", "", b) in NAMES or b == "I" or b.startswith("I'") else b.lower()
 caps = [{"w": text(w["w"]), "f": round(w["t"] * FPS)} for w in words]; caps[0]["f"] = 2
 assert all(c["w"] for c in caps) and all(b["f"] - a["f"] >= 2 for a, b in zip(caps, caps[1:]))
 J = lambda n, o: json.dump(o, open(os.path.join(H, n), "w", encoding="utf8"), indent=0)

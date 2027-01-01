@@ -30,3 +30,4 @@ Add every new sentence here the moment it is said.
 - "Listen, our idea doesn't have to be entirely new"; "But I'm not saying be a copycat."; "as long as our story differentiates"
 - "leave some sort of holes in the plot to get comments"
 - On readers and scores: "I feel like the reviewer might be making it worst"; "I think we are on a wild goose chase tbh"
+- 2027-01-01, draft and song: "just send the draft with the upbeat song we have in the vault." (told before: the motion check is red, what it flags, and that it would be left as is)

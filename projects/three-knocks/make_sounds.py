@@ -1,10 +1,10 @@
 """Sound cues for Three Knocks -> sounds.json (read by scripts/mix_audio.py --sounds). Shot starts come from scenes.py, so a changed length moves its sounds.
-Only things that are seen; the knocks sit on the frames where the door moves (times from movement.md; they count from the start of each shot). No song yet: the bed is off."""
+Only things that are seen; the knocks sit on the frames where the door moves (times from movement.md; they count from the start of each shot). Song: the upbeat One More Second song (zaiyh, 2027-01-01), put in by mix_audio.py --music, see song.md."""
 import json, sys; from pathlib import Path
 H = Path(__file__).resolve().parent; sys.path.insert(0, str(H / "studio")); from scenes import LEN
 AT, n = {}, 0
 for k, v in LEN.items(): AT[k] = n / 30; n += v
-S = [{"type": "bed", "t": 0, "level": -99}]
+S = []
 def hit(k, s, t, g, **kw): S.append({"type": k, "t": round(max(0, AT[s] + t), 3), "gain": g + 8, **kw})
 def layer(k, a, b, g): S.append({"type": k, "t": round(AT[a], 3), "gain": g + 8, "dur": round(AT[b] - AT[a], 3)})
 layer("rain_light", "s1", "s3", -16); layer("rain_light", "s3", "s5", -26); layer("rain_light", "s5", "s6", -18); layer("rain_light", "s10", "s11", -26)
@@ -77,4 +77,10 @@ hit("bell_pop", "s67", .667, -20, len=.6, fade=.3)
 knocks("s68", (.95, 1.4), -7); knocks("s69", (.367, .733), -7)
 for t, g in ((.367, 1), (.833, 2.5), (1.3, 4)): hit("door_knock", "s70", t, g); hit("chain_rattle", "s70", t + .03, g - 14)
 hit("lantern_creak", "s71", .067, -10, len=.45, fade=.2)
+# With a song (2027-01-01): on a phone the knocks were as quiet as the music, and louder is not possible (the mixer holds effects under the voice). So the music goes down a
+# tenth of a second before each knock, by a silent cue: 10 dB for the knocks the story counts, 5 for the small ones.
+KEY = {"s2", "s3", "s10", "s23", "s30", "s43", "s46", "s47", "s48", "s68", "s70"}; ORDER = list(AT.items()); seen = -9
+for c in sorted([c for c in S if c["type"] == "door_knock"], key=lambda c: c["t"]):
+    k = [n for n, t in ORDER if t <= c["t"] + 1e-6][-1]; c["gain"] += 3
+    if c["t"] - seen > .1: seen = c["t"]; S.append({"type": "door_knock", "t": round(max(0, c["t"] - .1), 3), "gain": -99, "len": .36, "duck": 10 if k in KEY else 5})
 if __name__ == "__main__": json.dump(sorted(S, key=lambda s: s["t"]), open(H / "sounds.json", "w"), indent=1); print(len(S), "cues", {k: round(AT[k], 2) for k in list(AT)[:11]})
