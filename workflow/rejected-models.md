@@ -25,6 +25,7 @@ Read before choosing, building or buying a model, prop, face, hair or set. The o
 | Props with no reason to be there (acting test) | "you just place random props, well, in a random area" | the reasons table, `set-building` step 0 |
 | Blankets that do not fit the bed (Three Words) | "the blankets aren't the same as the bed" | measure the real top and turn of a store model before dressing it |
 | Hair in two colours; the acting-test boy's hair; hair floating over the head | "why is her hair multicolored?"; "I don't like his hair" | one colour, catalog hair as Studio wears it, seen from front, back, side and above |
+| Smooth grey cap with flat fringe and bun (catalog 134988931540034, Three Knocks Teacher) | "I don't like the hair on the teacher" | hair with visible strands and a shape of its own; choices shown to zaiyh in her closest shot |
 | Heads too big (Back Row) | "What's wrong with the characters heads they are so big" | the approved body |
 | Scared faces with pupils and dark rings; mouths too small (acting test, Candles) | "Those don't look good"; "their mouths are so small you can't even see them" | `library/faces/Strong.luau`, judged at the size of the shot |
 | Boring, still faces (Back Row) | "the faces are boring" | a feeling per shot, thick mouth and brows |
