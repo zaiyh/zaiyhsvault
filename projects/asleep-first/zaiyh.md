@@ -1,0 +1,6 @@
+# What zaiyh said about this video, word for word
+
+**2027-01-01**
+- "Using zaiyhs vault lets get started on a new video"
+- (offered three ideas; 3 was "Never Fall Asleep First": every time you sleep you forget someone you love, the tired sister, a name badge) "Let's do 3 make sure we have a good use of props through out the story"
+- Length: asked, not answered. Working to the standing 1:30.
