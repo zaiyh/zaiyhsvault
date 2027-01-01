@@ -117,7 +117,7 @@ Different from the card, or weak:
 More facts: a head or leg inside a set part fails the people check (hide the part, put a prop there). Many round parts of the same height fail the flicker check: tilt each one. An arc round a near person hardly measures: add `sl`.
 
 ## s74 to s91 and the six moved shots: where they stand (2027-01-01)
-`record.py --check-only` on the whole film in parts (0-258, 258-607, 607-955, 955-1337, 1337-1710, 1710-2112, 2112-2374, 2374-2625, 2625-2906, 2906-3253, 3253-3675): size, flicker, camera, people and rigs all PASS.
+`record.py --check-only` on the whole film in parts (0-258, 258-607, 607-955, 955-1337, 1337-1710, 1710-2112, 2112-2374, 2374-2625, 2625-2906, 2906-3253, 3253-3675) and then once in one go, 0-3675 (10 minutes): size, flicker, camera, people and rigs all PASS. Whole film measured: wide 26%, full 46%, waist 9%, close 10%, insert 9%. Called hard to read by the camera check: s2, s5, s55, s65.
 Different from the card, or weak:
 - s84: weakest. Gus's head hides Max's mouth; only the squeezed eyes show that he laughs.
 - s91: Mom is small in the door (25%), her ponytail shows only while she turns; the living room is grey and empty above the boys.
@@ -127,4 +127,4 @@ Different from the card, or weak:
 - s79: the newspaper is small; one townsperson is cut at the left. s80: badge dark, as the card wants.
 - s83: a long finger stick turns the badge; it lies on the M of MAX at the end.
 - s87: the chalk 1 is drawn from four straight strokes.
-- s10: the camera check calls it hard to read. s17: pink sky, the friend at the right is cut. s53: Gus 5%, the tree is hidden for this shot. s58: the tree stands 18 studs behind him, so he is beside it, not under it: the library trees are one big box for the people check (18 x 20 x 20). s67: the sheep is behind the bed's head end.
+- s17: pink sky, the friend at the right is cut. s53: Gus 5%, the tree is hidden for this shot. s58: the tree stands 18 studs behind him, so he is beside it, not under it: the library trees are one big box for the people check (18 x 20 x 20). s67: the sheep is behind the bed's head end.
