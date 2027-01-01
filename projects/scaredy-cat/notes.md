@@ -28,6 +28,7 @@ Hours by the clock: about 37 from start to draft 3, nights included. Worked hour
 **What is still behind:** props, set layout, effects, sunny shots that look clean and flat, cameras ("it still looks like Old Souls has better").
 
 ## For the next video, in this order
+(By stage, with the tools and traps: `workflow/start-kit.md`.)
 1. **One finished shot per place before that place is used again.** Real props, side light, one effect with a cause, real acting, filmed, beside a reference of the same kind. Only then the other shots there. My proposal; not tried yet.
 2. **Daylight is planned like night:** sun from the side, one bright patch, darker edges, something overhead, something near the lens (`set-building` step 8). Our sunny shots were the weakest.
 3. **Footprints from the first stage on** (`plant`, `tread`, `walk` in `studio/acting.luau`), never `at()` alone for a standing person.

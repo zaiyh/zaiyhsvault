@@ -5,7 +5,7 @@ reusable models and code (`library/`), sound (`sfx/`, "short Roblox story soundb
 `00 Start Here.md`, then follow only the links the task needs.
 
 ## Making a video
-1. `workflow/RULES.md` (one short page), then `workflow/MASTER.md`, the one workflow, then only the file for the stage you are in (`workflow/stages/`). Started with a brief from `projects/<video>/briefs/`: that brief is enough.
+1. `workflow/RULES.md` (one short page), then `workflow/MASTER.md`, the one workflow, `workflow/start-kit.md` when the video is new (lessons, tools to copy, traps), then only the file for the stage you are in (`workflow/stages/`). Started with a brief from `projects/<video>/briefs/`: that brief is enough.
    Rejected models: `workflow/rejected-models.md`. Camera: the `camera` skill. Record only with `scripts/roblox/record.py`.
 2. Resuming: `projects/<video>/state.md` first, then `zaiyh.md` (what was said about it) and `gates.json` (zaiyh's approvals, word for word). `notes.md` is history: search it.
 3. Animating, building or lighting anything: the `scene-match` skill first, it is the norm. Load the skill for the job before doing the job, and open 2-4 matching entries in `library/references/index.md`.

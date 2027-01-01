@@ -4,6 +4,14 @@ Carried over from the full history on 2026-12-26. These stand until zaiyh change
 Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = old-souls-numbers, RM = recurring-mistakes, all under
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
+**2027-01-01**
+- **The song never stops, and no birdsong or background beds:** "around 2 seconds, the music just stops"; "You can get rid of all the birds chirping in the back of the video."; on Three Knocks: "Only keep the sound effects that correlate with the story."
+- **More props, set layout and effects, on ordinary shots too:** "we just need to work on props, set layout, effects"; "add a few more props in some scenes too". How: `set-building` step 8, `vfx`.
+- **People never slide and a crowd never stands still:** "Still the animation shows the character sliding around"; "there's no animation or anything going on". How: the `animation` skill.
+- **Old Souls is a bar for quality, never work to copy** (2026-12-31): "Not a copy, but a copy of quality, not a copy of work entirely."
+- **Every video is logged at its end** in its `notes.md`: "Please log everything done in here. Obviously at the end". What the next one needs goes in `start-kit.md`.
+- **Scaredy-Cat is final:** "it's an improvement for the better, but we're not there or close yet."
+
 **2026-12-31**
 - **A scene that does not need the built set goes somewhere else** (zaiyh, 2026-12-31, Three Knocks rough cut, like Gneef): "for some certain scenes that don't need an exact set, you can put those in like a random area to make it look different [...] to kind of change variety for the video." Step in `stages/03-preproduction.md`.
 - **Bare characters are fine in a rough cut, never in the final:** "if you're doing a rough draft, you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything." Hair, clothes and drawn faces from the first clip on.
