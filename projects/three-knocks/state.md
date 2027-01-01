@@ -1,5 +1,7 @@
 # Three Knocks: state
 
+**NOW (2027-01-01, about 07:10):** STOP 4, the DRAFT, is sent: `renders/three-knocks/Three Knocks DRAFT - phone.mp4` (720p, 28.5 MB; master beside it), with the upbeat song (`song.md`). Waiting for zaiyh: the yes goes into `v2_yes`, word for word. Red and told: video_check (44 fast jumps, middle shot 1.37 s). approved_check: take both sides with cv2 (ffmpeg JPEGs shift dark tones and fail it wrongly). Where anything below says "not sent" or "no song", this line wins.
+
 **Rough cut: APPROVED (2026-12-31, 14:26):** "Yep, continue, go." It locks order, angles, sizes and places. Told with it: s13 s48 s30 get fixed; the brother is Eli.
 **First clip: APPROVED (2026-12-31, 23:33):** "Yep, continue, go." Locks the look of sets and cast, the light and the way of moving. s1-s10 are locked shots; files `renders/three-knocks/Three Knocks V1 *`.
 **Hard samples passed the main chat (2027-01-01 00:36):** s34, s43-s46, s60 in `studio/rough7.luau`. **s60, decided by zaiyh 2027-01-01: start at A (wide, 20%), cut to B (closer, 30%).** Cut on "right" (1.24 s, frame 37): s60 = "and walked out," wide, W, 37 frames; new s60b = "right past my sister." closer, F, 55 frames, one unbroken walk across the cut. Made, filmed (`out/three-knocks/clip/rec_s60`, s59-s61) and sent as `out/three-knocks-test/Doorway A then B.mp4` at 01:20. To fix before the draft: the road is dark blue in s60 and brown in s60b, make them the same.
