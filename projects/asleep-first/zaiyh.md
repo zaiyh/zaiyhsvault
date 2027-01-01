@@ -22,3 +22,4 @@
 - "along with the background. Obviously, it looks like Blocky Studio instead of the new one. Did you use the Blocky Studio skill for this?" (no; no chat or helper loaded it)
 - "And it's not about what the helper's loaded. I thought you were supposed to put the information in front of them [...] tools they need to get it done."
 - Is it rough? "if we don't have to rebuild all of this, and you're just doing this to build my 15-second thing, then no, it needs to be built exactly the way I like it." Then: "Okay, if it's rough and every single thing gets rebuilt in the quality that I accept, then that's fine. But please hurry up."
+- On the rough cut (asked: a yes, or what to change? I had named s84, s91, s57, s77 as weak): "FIX IT THEN  CONTTINUE"

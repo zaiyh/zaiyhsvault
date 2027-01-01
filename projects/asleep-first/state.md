@@ -9,4 +9,6 @@
 **Look:** violet night, mint-white windows, one gold bed; orange = the badge only (`look.md`).
 **Song:** Fallen Down (zaiyh, 2027-01-01: "Let's go fallen down"). On this PC: only `short Roblox story soundboard/knights_background.wav`, 72 s of a cover. Needed from zaiyh before the draft: the full file, and the rights before it is public (known claim risk).
 **How it is built (zaiyh, 2027-01-01):** props and models in Blender; people are real Roblox bodies with catalog hair and clothes; backgrounds in Roblox Studio with real materials and light. The rough stills are stand-ins zaiyh allows for the rough cut ONLY: every person, hair and background is rebuilt for the first clip (cast recipe: `projects/three-knocks/studio/cast.luau`). "But please hurry up."
-**Rough cut sent 2027-01-01, waiting for zaiyh's yes (STOP 2).** All 91 stills made. Weak: s84, s91, s57, s77, s83. After the yes: first clip, 15 s, with the real cast, sets, light and Blender props. After a Studio restart run `build_world.py HILL SQUARE LAKE` first.
+**STOP 2 passed, 2027-01-01:** "FIX IT THEN  CONTTINUE" (four named shots: s84 s91 s57 s77).
+**Now, toward STOP 3 (first clip = s1 to s14, 0 to 15.6 s):** (a) the four shots repaired in Studio; (b) at the same time, Blender props for s1-s14; then (c) the real cast, (d) the clip's sets with real materials and light (STREET, OTHER sofa and breakfast, HALL, HILL, LIVING, STAIRS wall), (e) acting, recording. One chat in Studio at a time.
+After a Studio restart run `build_world.py HILL SQUARE LAKE` first.
