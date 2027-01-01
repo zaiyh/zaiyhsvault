@@ -8,4 +8,5 @@
 **Unchecked:** the Graphify website clean-up in `workflow/notes-review.md` was not done; only the script notes were recalled, none was wrong.
 **Look:** violet night, mint-white windows, one gold bed; orange = the badge only (`look.md`).
 **Song:** Fallen Down (zaiyh, 2027-01-01: "Let's go fallen down"). On this PC: only `short Roblox story soundboard/knights_background.wav`, 72 s of a cover. Needed from zaiyh before the draft: the full file, and the rights before it is public (known claim risk).
-**How it is built (zaiyh, 2027-01-01):** in Roblox Studio, not Blender. The rough stills hold no Blender model. Every still is rebuilt at finished quality after the rough cut yes. Asked: may the fur dog from Pie (made in Blender) be used?
+**How it is built (zaiyh, 2027-01-01):** props and models in Blender; people are real Roblox bodies with catalog hair and clothes; backgrounds in Roblox Studio with real materials and light. The rough stills are stand-ins zaiyh allows for the rough cut ONLY: every person, hair and background is rebuilt for the first clip (cast recipe: `projects/three-knocks/studio/cast.luau`). "But please hurry up."
+**Left for the rough cut:** s74-s91, the six scenery stills (s10 s17 s30 s53 s58 s67), checks, `roughcut.py`, send.

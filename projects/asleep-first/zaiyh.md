@@ -18,3 +18,7 @@
 - "Let me see a picture of him." (sent: rough Max, Gus, both)
 - On the size of the badge and where it goes: "Okay, that's fine." Then: "Show me everything you have right now." (sent: 73 stills and the voice)
 - On the 73 rough stills: "Like, obviously, you're gonna rebuild all these with the studio quality I want. No, because they're supposed to be built in Roblox Studio, not Blender. I thought we kind of went over that."
+- Correcting me: "No, you can build props in Roblox Studio and models. I mean, Blender. You can do props and models in Blender. That's where they're supposed to be built. But it looks like the hair and the bodies were built in Blender, not Roblox Studio."
+- "along with the background. Obviously, it looks like Blocky Studio instead of the new one. Did you use the Blocky Studio skill for this?" (no; no chat or helper loaded it)
+- "And it's not about what the helper's loaded. I thought you were supposed to put the information in front of them [...] tools they need to get it done."
+- Is it rough? "if we don't have to rebuild all of this, and you're just doing this to build my 15-second thing, then no, it needs to be built exactly the way I like it." Then: "Okay, if it's rough and every single thing gets rebuilt in the quality that I accept, then that's fine. But please hurry up."

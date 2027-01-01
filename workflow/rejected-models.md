@@ -11,6 +11,7 @@ Read before choosing, building or buying a model, prop, face, hair or set. The o
 | Pie with fat strips and loose cherry balls (Pie) | "That's not how pie should look" | food is copied from a picture, never from memory |
 | Plain store dog as Biscuit (Pie) | "a highly detailed dog model instead of using the Roblox one" | `library/props/biscuit_fur`: fur, joints, a tail that moves |
 | Sets of plain SmoothPlastic, everything from Blender in flat colour (Pie) | "a bunch of untextured, undetailed mess" | store models and catalog clothes with wood, brick, stone and cloth grain |
+| Hair of loose blocks or balls, home-made part bodies, flat plain rooms (Asleep First rough stills) | "it looks like the hair and the bodies were built in Blender, not Roblox Studio"; the background "looks like Blocky Studio" | rough cut only; from the first clip on real R6 bodies, catalog hair and clothes, Studio materials |
 | Bare block people, no hair, printed faces (Three Words) | "it doesn't look good at all" | catalog hair, shirt, trousers and drawn faces from the first test on |
 | Blank clothes, flat-box town hall, plain hero suit (Monster Dad) | "the clothing on some of the characters is all just blank"; "not detailed enough" | catalog clothes on everyone; frames, stone and trim on buildings |
 | Round puppet monster with huge shiny eyes (Monster Dad) | "too goofy and the model is like super undetailed" | a detailed design picture zaiyh picks first, then the model beside it |

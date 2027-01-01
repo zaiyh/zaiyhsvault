@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-01, Asleep First, 73 rough stills: home-made block people and plain backgrounds
+**zaiyh:** "it looks like the hair and the bodies were built in Blender, not Roblox Studio"; "along with the background. Obviously, it looks like Blocky Studio instead of the new one."; "And it's not about what the helper's loaded. I thought you were supposed to put the information in front of them [...] tools they need to get it done."
+**Wrong:** bodies, hair and sets were put together by hand from Studio parts in one flat material: hair of loose blocks and balls, blank clothes, bare walls.
+**Cause:** my brief said "grey blocks, library sets and plain figures are fine" and named only the `camera` skill. The finished recipe (catalog hair and clothes, `projects/three-knocks/studio/cast.luau`) existed and was not handed over. The same look was rejected on Three Words ("it doesn't look good at all").
+**Change:** zaiyh then allowed stand-ins for the rough cut, if all of it is rebuilt: "Okay, if it's rough and every single thing gets rebuilt in the quality that I accept, then that's fine. But please hurry up." Say it is rough before the first still. `brief.py` names the character, set, material and light skills for the clip job, and the clip brief names the cast recipe.
+**Tested:** not yet; the first clip will show it.
+
 ## 2027-01-01, Three Knocks, draft 2: music drops under the knocks, the copy stands on air (s52)
 **zaiyh:** "So in the beginning, some of the background, like some of the sounds in general, are just kind of like when the knock happens, sometimes it cuts off the music and turns it down. And there's one scene where the sister, it gets out the chair, the fake sister gets the chair, and she's just standing on thin air. Fix that."
 **Wrong:** 46 dips of up to 10 dB and more in the song, one under each knock. In s52 the copy rises from her chair and her feet stay at seat height with nothing under them.

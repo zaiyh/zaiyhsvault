@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "scripts"))
 import cards as C
 JOBS = {"rough": ("03-preproduction", ["camera"]), "stills": ("06-shots", ["scene-match", "camera", "lighting", "physical-contact", "vfx"]), "acting": ("06-shots", ["scene-match", "animation", "physical-contact", "characters"]),
-        "set": ("04-environment", ["scene-match", "set-building", "materials", "lighting"]), "cast": ("05-characters", ["characters", "animation"]),
-        "clip": ("06-shots", ["camera"]), "edit": ("09-post", ["edit-and-sound"])}
+        "set": ("04-environment", ["scene-match", "set-building", "materials", "lighting"]), "cast": ("05-characters", ["characters", "animation", "materials", "lighting"]),
+        "clip": ("06-shots", ["scene-match", "camera", "characters", "set-building", "materials", "lighting", "animation"]), "edit": ("09-post", ["edit-and-sound"])}
 FILES = {"ghost": "os-ghost-1080.mp4", "hexed": "os-hexed-1080.mp4", "skins": "os-skins-1080.mp4", "old-souls": "old-souls.mp4", "stitched": "os-stitched-360.mp4"}
 read = lambda p: p.read_text(encoding="utf-8-sig") if p.exists() else ""
 
