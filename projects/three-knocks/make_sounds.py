@@ -79,7 +79,7 @@ for t, g in ((.367, 1), (.833, 2.5), (1.3, 4)): hit("door_knock", "s70", t, g); 
 hit("lantern_creak", "s71", .067, -10, len=.45, fade=.2)
 # With a song (2027-01-01): on a phone the knocks were as quiet as the music, and louder is not possible (the mixer holds effects under the voice). So the music goes down a
 # tenth of a second before each knock, by a silent cue: 10 dB for the knocks the story counts, 5 for the small ones.
-KEY = {"s2", "s3", "s10", "s23", "s30", "s43", "s46", "s47", "s48", "s68", "s70"}; ORDER = list(AT.items()); seen = -9
+KEY = {"s2", "s3", "s10", "s23", "s30", "s43", "s46", "s47", "s48", "s68", "s70", "s12", "s39", "s65"}; ORDER = list(AT.items()); seen = -9
 for c in sorted([c for c in S if c["type"] == "door_knock"], key=lambda c: c["t"]):
     k = [n for n, t in ORDER if t <= c["t"] + 1e-6][-1]; c["gain"] += 3
     if c["t"] - seen > .1: seen = c["t"]; S.append({"type": "door_knock", "t": round(max(0, c["t"] - .1), 3), "gain": -99, "len": .36, "duck": 10 if k in KEY else 5})

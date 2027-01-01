@@ -195,7 +195,7 @@
   "t": 15.1,
   "gain": -99,
   "len": 0.36,
-  "duck": 5
+  "duck": 10
  },
  {
   "type": "rain_light",
@@ -220,7 +220,7 @@
   "t": 15.3,
   "gain": -99,
   "len": 0.36,
-  "duck": 5
+  "duck": 10
  },
  {
   "type": "lantern_creak",
@@ -239,7 +239,7 @@
   "t": 15.634,
   "gain": -99,
   "len": 0.36,
-  "duck": 5
+  "duck": 10
  },
  {
   "type": "lantern_creak",
@@ -647,7 +647,7 @@
   "t": 50.333,
   "gain": -99,
   "len": 0.36,
-  "duck": 5
+  "duck": 10
  },
  {
   "type": "door_knock",
@@ -659,7 +659,7 @@
   "t": 50.7,
   "gain": -99,
   "len": 0.36,
-  "duck": 5
+  "duck": 10
  },
  {
   "type": "door_knock",
@@ -1070,7 +1070,7 @@
   "t": 91.234,
   "gain": -99,
   "len": 0.36,
-  "duck": 5
+  "duck": 10
  },
  {
   "type": "door_knock",
@@ -1082,7 +1082,7 @@
   "t": 91.5,
   "gain": -99,
   "len": 0.36,
-  "duck": 5
+  "duck": 10
  },
  {
   "type": "door_knock",
