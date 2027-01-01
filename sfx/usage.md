@@ -163,3 +163,5 @@ level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!
 | `door_knock` | 0.5 s | single event | made here (`scripts/sfx_synth.py`), 2026-12-31, measured, not yet heard by zaiyh. three-knocks: one knuckle knock on a wooden door; place one for each knock |
 | `chain_rattle` | 0.7 s | single event | made here (`scripts/sfx_synth.py`), 2026-12-31, measured, not yet heard by zaiyh. three-knocks: the door chain jumps after a knock |
 | `soft_thud` | 0.5 s | single event | made here (`scripts/sfx_synth.py`). three-knocks: a child runs into her legs |
+| `steam_train` | 10 s | single event | made here (`scripts/sfx_synth.py`), 2027-01-01, measured, not yet heard by zaiyh. scaredy-cat: the train coming at them on the bridge; it grows louder all the way |
+| `steam_whistle` | 1.5 s | single event | made here (`scripts/sfx_synth.py`), 2027-01-01, measured, not yet heard by zaiyh. scaredy-cat: far off in s78, full in s83 |

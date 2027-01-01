@@ -1651,5 +1651,21 @@
   "kind": "oneshot",
   "seconds": 0.5,
   "what": "a soft body thump, a child running into someone"
+ },
+ "steam_train": {
+  "title": "a steam engine coming closer: chuffs, rumble, wheels on the joints, synthesised in the studio (scaredy-cat)",
+  "creator": "made in the studio",
+  "licence": "own work",
+  "kind": "oneshot",
+  "seconds": 10,
+  "what": "a steam engine coming closer: chuffs, rumble, wheels on the joints"
+ },
+ "steam_whistle": {
+  "title": "one long blast of a steam whistle, synthesised in the studio (scaredy-cat)",
+  "creator": "made in the studio",
+  "licence": "own work",
+  "kind": "oneshot",
+  "seconds": 1.5,
+  "what": "one long blast of a steam whistle"
  }
 }

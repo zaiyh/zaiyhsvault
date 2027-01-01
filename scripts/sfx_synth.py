@@ -260,10 +260,25 @@ def save(path, st):
     with wave.open(path, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
+def steam_train():
+    """a steam engine coming closer, 10 s: four-beat chuffs getting faster and louder over a low rumble, wheels clicking on the joints"""
+    L = 10; t = np.arange(L * SR) / SR; near = 0.25 + 0.75 * (t / L) ** 1.5; rate = 3.6 + 2.6 * t / L; ph = np.cumsum(rate) / SR
+    beat = ph % 1; acc = np.where(np.floor(ph) % 4 == 0, 1.0, 0.68); puff = np.exp(-beat / 0.2) * np.minimum(1, beat / 0.05) * acc
+    n = lambda lo, hi: (lambda x: x / x.std())(band(rng.standard_normal(len(t)), lo, hi))
+    click = np.exp(-((ph * 0.5) % 1) / 0.02) + 0.7 * np.exp(-((ph * 0.5 - 0.16) % 1) / 0.02)
+    return mono_out((n(180, 1900) * puff + 0.28 * n(45, 220) * (0.7 + 0.3 * puff) + 0.3 * n(1400, 4200) * click) * near * np.minimum(1, np.minimum(t, L - t) / 0.2), 0.8)
+def steam_whistle():
+    """one long blast of a steam whistle, 1.5 s: a four-note chime that scoops up to pitch, with breath in it, and sags as the steam goes"""
+    L = 1.5; t = np.arange(int(L * SR)) / SR; f = 1 - 0.16 * np.exp(-t / 0.035) - 0.07 * np.clip((t - 1.1) / 0.4, 0, 1) ** 2; ph = 2 * np.pi * np.cumsum(f) / SR
+    y = sum(a * (np.sin(k * ph + i) + 0.3 * np.sin(2 * k * ph) + 0.12 * np.sin(3 * k * ph)) for i, (k, a) in enumerate(((311, 1), (370, .9), (466, .85), (622, .6))))
+    air = band(rng.standard_normal(len(t)), 700, 5200); env = np.minimum(1, t / 0.05) * np.clip((L - t) / 0.35, 0, 1) ** 1.5
+    return mono_out((y + 0.9 * air / air.std()) * env, 0.8)
+
 MAKERS = {"city_traffic": city_traffic, "lunch_room": lunch_room, "slip_squeak": slip_squeak, "soft_thud": soft_thud, "oof_kid": oof_kid,
           "yeah_kid": yeah_kid, "whisper_hi": whisper_hi, "glass_shimmer": glass_shimmer,
           "riser_whoosh": riser_whoosh, "riser_hook": riser_hook, "riser_tone": riser_tone, "riser_hit": riser_hit, "riser_soft": riser_soft,
-          "wasp_buzz": wasp_buzz, "wasp_land": wasp_land, "door_knock": door_knock, "chain_rattle": chain_rattle}
+          "wasp_buzz": wasp_buzz, "wasp_land": wasp_land, "door_knock": door_knock, "chain_rattle": chain_rattle,
+          "steam_train": steam_train, "steam_whistle": steam_whistle}
 # yeah_kid and whisper_hi in sfx/ are now real CC0 recordings (see sfx/credits.json); name them explicitly to remake the synthesized ones
 if __name__ == "__main__":
     os.makedirs("sfx", exist_ok=True)
