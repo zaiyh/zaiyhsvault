@@ -30,3 +30,53 @@
 2027-01-01 14:36:16 camera_move PASS projects/asleep-first/studio | 10 shots, part
 2027-01-01 14:36:19 overlap_check PASS projects/asleep-first/studio | frames 258-607, part
 2027-01-01 14:36:21 tech_check PASS projects/asleep-first | tech_check: 18 shots, 25 actors, 0 images (0 warned), 0 faults
+2027-01-01 14:54:13 shot_mix FAIL D:\zaiyhsvault\projects\asleep-first\shots.md | W25 F50 M12 C12 I0, 1 closer, part
+2027-01-01 14:54:14 zfight PASS projects/asleep-first/studio | sets SET_STREET, SET_OTHER
+2027-01-01 14:55:15 camera_move PASS projects/asleep-first/studio | 8 shots, part
+2027-01-01 14:55:18 overlap_check FAIL projects/asleep-first/studio | FIX s1   W-26_2  in set:Front                Right Leg                    frames 0-36 (x7) dist 21 depth 4/27; FIX s1   W-26_5  in set:Front                Right Leg                    frames 0-36 (x7) dist 23 depth 3/27
+2027-01-01 14:55:21 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
+2027-01-01 14:55:29 shot_mix PASS D:\zaiyhsvault\projects\asleep-first\shots.md | W10 F50 M20 C0 I20, 0 closer, part
+2027-01-01 14:55:30 zfight FAIL projects/asleep-first/studio | SET_HOUSE: zfight_scan: 493 block parts under SET_HOUSE, 1 same-plane overlapping pairs that look different and lie open (+ 2 covered and 3 buried or small undersides, not listed); SET_HOUSE: 2.0 sq  at (1187.5, 11.2, -7.4) facing (1, 0, 0) open 5/5  HallCeil  |  StairLeft; SET_H
+2027-01-01 14:56:44 camera_move PASS projects/asleep-first/studio | 10 shots, part
+2027-01-01 14:56:46 overlap_check PASS projects/asleep-first/studio | frames 258-607, part
+2027-01-01 14:56:49 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
+2027-01-01 14:56:57 shot_mix PASS D:\zaiyhsvault\projects\asleep-first\shots.md | W33 F33 M22 C11 I0, 0 closer, part
+2027-01-01 14:56:59 zfight FAIL projects/asleep-first/studio | SET_HOUSE: zfight_scan: 493 block parts under SET_HOUSE, 1 same-plane overlapping pairs that look different and lie open (+ 2 covered and 3 buried or small undersides, not listed); SET_HOUSE: 2.0 sq  at (1187.5, 11.2, -7.4) facing (1, 0, 0) open 5/5  HallCeil  |  StairLeft; SET_H
+2027-01-01 14:58:11 camera_move FAIL projects/asleep-first/studio | s20 card says push, the camera does zoom +2% side +3% up +2%; s20 card says arc, the camera does zoom +2% side +3% up +2%; s22 card says arc, the camera does zoom -12% side -2% up -0%; s25 card says arc, the camera does zoom +2% side +2% up +0%
+2027-01-01 14:58:13 overlap_check FAIL projects/asleep-first/studio | FIX s22  Friend  in set:GATE_Slat            Right Leg,Torso              frames 691-709 (x3) dist 7 depth 4/27; FIX s26  Gus     in set:Mat                  Left Leg,Right Leg           frames 865-889 (x10) dist 13 depth 3/27
+2027-01-01 14:58:16 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
+2027-01-01 14:58:24 shot_mix FAIL D:\zaiyhsvault\projects\asleep-first\shots.md | W20 F50 M20 C10 I0, 1 closer, part
+2027-01-01 14:58:26 zfight FAIL projects/asleep-first/studio | SET_HOUSE: zfight_scan: 493 block parts under SET_HOUSE, 1 same-plane overlapping pairs that look different and lie open (+ 2 covered and 3 buried or small undersides, not listed); SET_HOUSE: 2.0 sq  at (1187.5, 11.2, -7.4) facing (1, 0, 0) open 5/5  HallCeil  |  StairLeft; SET_H
+2027-01-01 14:59:39 camera_move PASS projects/asleep-first/studio | 10 shots, part
+2027-01-01 14:59:42 overlap_check FAIL projects/asleep-first/studio | FIX s37  Gus     in set:Step                 Left Leg,Right Leg           frames 1309-1333 (x5) dist 18 depth 7/27
+2027-01-01 14:59:45 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
+2027-01-01 15:01:31 shot_mix PASS D:\zaiyhsvault\projects\asleep-first\shots.md | W38 F38 M12 C12 I0, 0 closer, part
+2027-01-01 15:01:32 zfight PASS projects/asleep-first/studio | sets SET_STREET, SET_OTHER
+2027-01-01 15:02:33 camera_move PASS projects/asleep-first/studio | 8 shots, part
+2027-01-01 15:02:35 overlap_check PASS projects/asleep-first/studio | frames 0-258, part
+2027-01-01 15:02:38 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
+2027-01-01 15:02:46 shot_mix PASS D:\zaiyhsvault\projects\asleep-first\shots.md | W10 F50 M20 C0 I20, 0 closer, part
+2027-01-01 15:02:47 zfight PASS projects/asleep-first/studio | sets SET_HOUSE
+2027-01-01 15:04:05 camera_move FAIL projects/asleep-first/studio | s10 card says arc, the camera does zoom +12% side -2% up +1%
+2027-01-01 15:04:07 overlap_check PASS projects/asleep-first/studio | frames 258-607, part
+2027-01-01 15:04:10 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
+2027-01-01 15:04:18 shot_mix PASS D:\zaiyhsvault\projects\asleep-first\shots.md | W33 F33 M22 C11 I0, 0 closer, part
+2027-01-01 15:04:20 zfight PASS projects/asleep-first/studio | sets SET_HOUSE, SET_LOST, SET_BATH, SET_SCHOOL
+2027-01-01 15:05:31 camera_move PASS projects/asleep-first/studio | 9 shots, part
+2027-01-01 15:05:33 overlap_check PASS projects/asleep-first/studio | frames 607-955, part
+2027-01-01 15:05:36 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
+2027-01-01 15:05:44 shot_mix FAIL D:\zaiyhsvault\projects\asleep-first\shots.md | W20 F50 M20 C10 I0, 1 closer, part
+2027-01-01 15:05:46 zfight PASS projects/asleep-first/studio | sets SET_SCHOOL, SET_STREET, SET_HOUSE
+2027-01-01 15:06:59 camera_move PASS projects/asleep-first/studio | 10 shots, part
+2027-01-01 15:07:02 overlap_check PASS projects/asleep-first/studio | frames 955-1337, part
+2027-01-01 15:07:05 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
+2027-01-01 15:08:50 shot_mix PASS D:\zaiyhsvault\projects\asleep-first\shots.md | W10 F50 M20 C0 I20, 0 closer, part
+2027-01-01 15:08:52 zfight PASS projects/asleep-first/studio | sets SET_HOUSE
+2027-01-01 15:10:05 camera_move PASS projects/asleep-first/studio | 10 shots, part
+2027-01-01 15:10:08 overlap_check PASS projects/asleep-first/studio | frames 258-607, part
+2027-01-01 15:10:11 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
+2027-01-01 15:10:19 shot_mix PASS D:\zaiyhsvault\projects\asleep-first\shots.md | W30 F40 M20 C10 I0, 0 closer, part
+2027-01-01 15:10:20 zfight PASS projects/asleep-first/studio | sets SET_SCHOOL, SET_STREET, SET_HOUSE
+2027-01-01 15:11:34 camera_move PASS projects/asleep-first/studio | 10 shots, part
+2027-01-01 15:11:36 overlap_check PASS projects/asleep-first/studio | frames 955-1337, part
+2027-01-01 15:11:39 tech_check PASS projects/asleep-first | tech_check: 37 shots, 40 actors, 0 images (0 warned), 0 faults
