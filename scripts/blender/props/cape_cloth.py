@@ -18,8 +18,8 @@ y = -1.75 * knee - .22 * np.sin(drop * np.pi * .5) - f * .75 * drop; z = .28 * n
 v = np.c_[x, y, z]; n = S.normals(v.astype("f4"), q); k = np.clip(.5 + f * 4, 0, 1)[:, None]; cl = two(v, q, DEEP + (RED - DEEP) * (.35 + .65 * k))
 a, b, tq = grid(12, 8); tx, ty = (a - .5) * .62, -.30 - b * .34; tz = .56 - .1 * (b - .5) ** 2; cl += two(np.c_[tx, ty, tz], tq[:, ::-1], CREAM, .03); save(lap, "cape_lap", cl)
 # tag close-up: lies flat, seen from above (z up), top of the picture = +Y
-u, w, q = grid(150, 170); x, y = (u - .5) * 8, (w - .5) * 9; h = .16 * np.sin(x * 1.1 + .5 * np.sin(y * .9)) + .22 * np.exp(-((y - 2.5 - .12 * np.sin(x * 2)) / .22) ** 2) + .12 * np.sin(y * 1.6 + x * .5) + .05 * S.noise(np.c_[x, y, 0 * x], 2.2); flat = np.exp(-(np.clip(np.abs(x) - 1.9, 0, 9) ** 2 + np.clip(np.abs(y + .1) - 1.1, 0, 9) ** 2) * 1.2); h = h * (1 - .8 * flat); weave = .5 + .5 * np.sin(x * 46) * np.sin(y * 46)
-cl = [(np.c_[x, y, h], q, DEEP + (RED - DEEP) * (np.clip(.62 + 1.1 * h, .2, 1) * (.9 + .1 * weave))[:, None])]
+u, w, q = grid(240, 320); x, y = (u - .5) * 8, (w - .5) * 10.6; h = .16 * np.sin(x * 1.1 + .5 * np.sin(y * .9)) + .22 * np.exp(-((y - 2.5 - .12 * np.sin(x * 2)) / .22) ** 2) + .12 * np.sin(y * 1.6 + x * .5); flat = np.exp(-(np.clip(np.abs(x) - 1.9, 0, 9) ** 2 + np.clip(np.abs(y + .1) - 1.1, 0, 9) ** 2) * 1.2); h = h * (1 - .8 * flat); weave = .5 + .5 * np.sin(x * 21 + .25 * np.sin(y * 1.3)) * np.sin(y * 21 + .25 * np.sin(x * 1.1)); h = h + .008 * weave   # threads .3 apart: nine points each. Finer than the points can hold, it smeared into blotches (2027-01-01)
+cl = [(np.c_[x, y, h], q, DEEP + (RED - DEEP) * (np.clip(.62 + 1.1 * h, .2, 1) * (.8 + .2 * weave))[:, None])]
 def top(px, py): return .10 + .05 * np.sin(px * 1.3) + .03 * np.sin(py * 2 + px) + .05 * (np.abs(px) / 1.9) ** 4
 a, b, tq = grid(110, 64); tx, ty = (a - .5) * 3.8 + .03 * np.sin(b * 19), (b - .5) * 2.1 - .1 + .03 * np.sin(a * 23); edge = np.minimum(np.minimum(a, 1 - a) * 3.8, np.minimum(b, 1 - b) * 2.1); th = top(tx, ty) + .06 * np.clip(edge / .08, 0, 1) - .05 * np.exp(-((edge - .2) / .04) ** 2); lines = .97 + .03 * np.sin(ty * 90); cl.append((np.c_[tx, ty, th], tq, (SHADE + (CREAM - SHADE) * np.clip(edge / .25, 0, 1)[:, None]) * lines[:, None]))
 def tube(p, r, c, m=9, wax=0.):
@@ -30,6 +30,7 @@ for s in np.arange(-1.62, 1.63, .27):
     for yy in (.75, -.95): tube([(s - .08, yy, top(s, yy) + .07), (s, yy, top(s, yy) + .1), (s + .08, yy, top(s, yy) + .07)], .035, STITCH)
 for s in np.arange(-.7, .6, .27):
     for xx in (-1.72, 1.72): tube([(xx, s - .08, top(xx, s) + .07), (xx, s, top(xx, s) + .1), (xx, s + .08, top(xx, s) + .07)], .035, STITCH)
+t_ = np.linspace(0, 1, 40); tube(np.c_[1.66 + .5 * t_ + .16 * np.sin(t_ * 7), -.93 - .75 * t_ + .2 * np.sin(t_ * 9 + 1) * t_, .2 + .16 * np.sin(t_ * np.pi) + .05 * t_], .032, STITCH)   # one loose thread
 CR = [lin(44, 96, 190), lin(34, 140, 92), lin(226, 128, 30), lin(130, 70, 176)]      # a child's four crayons, one a letter
 L = {"W": [[(0, 1), (.2, .02), (.46, .72), (.7, 0), (.98, 1.05)]], "R": [[(.08, 0), (.1, 1)], [(.0, .98), (.55, 1.0), (.72, .76), (.5, .5), (.1, .46)], [(.3, .48), (.78, -.04)]], "E": [[(.72, 1.02), (.08, .97), (.1, .02), (.76, .06)], [(.1, .5), (.6, .56)]], "N": [[(.05, -.02), (.1, 1.0), (.72, .02), (.8, 1.06)]]}
 for i, (ch, px, py, sz, rot) in enumerate((("W", -1.5, -.62, .92, 4), ("R", -.5, -.5, .82, -7), ("E", .28, -.66, .8, 6), ("N", .92, -.5, .72, -4))):

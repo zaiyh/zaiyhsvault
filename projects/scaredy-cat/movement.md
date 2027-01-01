@@ -103,3 +103,9 @@ Slide: s11-s13 at most .05, s14 .41 (in the air on the ladder), s15 and s17 at m
 - s33: the camera stays with him when he stumbles; he shows his smirk to the lens.
 - s35: seen from his other side, the near hand on the strap, the drop under the bag.
 - s40: he walks between the rails, nearer, not behind the sign; the low sun is in the picture.
+- s19: her teeth only show when she bites.
+- s30, s39: the camera circles a fixed him, so the background really moves.
+- s43, s49-s51: a patchwork quilt instead of a plain blanket, the same one when he was four.
+- s51: the camera stands further back so Wren is whole in the picture as she climbs up.
+- s57, s60: her house has painted boards, shutters and a flower box outside the window.
+- s64: a LION board, a balloon, spilled popcorn and paving at the zoo.
