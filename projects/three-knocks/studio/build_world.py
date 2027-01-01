@@ -18,7 +18,11 @@ if {"HOME", "PORCH", "CAST"} & set(want):
     for i, n in HOUSE.items(): store(i, n)
     print("store trash bag", s.luau(rd("bag.luau")), flush=True)
     s.timeout = 120
+PLACE = {"CLASS": {"11312820132": "bookshelf", "17633595556": "globe"}, "OTHER": {"11443693510": "coat stand", "J94716746126775": "coat", "113368060863372": "boot"}, "PARK": {"14886003734": "pine", "128707014921507": "oak", "8174229353": "bush"}}
+for w in set(PLACE) & set(want):
+    s.timeout = 170
+    for i, n in PLACE[w].items(): store(i, n)
 for n in want:
     if n == "CAST": continue
-    print(n, s.luau(f'_G.SET="{n}"\n' + rd("setkit.luau") + "\n" + (rd("housekit.luau") + "\n" if n in ("HOME", "PORCH") else "") + rd(n.lower() + "_ref.luau") + f'\nfor _,p in {{SS.Worlds,workspace}} do local o=p:FindFirstChild("SET_{n}") if o then o:Destroy() end end W.save(K) K.Parent=SS.Worlds return #K:GetChildren().." parts"'), flush=True)
+    print(n, s.luau(f'_G.SET="{n}"\n' + rd("setkit.luau") + "\n" + (rd("housekit.luau") + "\n" if n in ("HOME", "PORCH") else rd("housekit.luau").split("-- HELPERS END")[0] + "\n" + rd("placekit.luau") + "\n" if n in ("CLASS", "OTHER", "PARK") else "") + rd(n.lower() + "_ref.luau") + f'\nfor _,p in {{SS.Worlds,workspace}} do local o=p:FindFirstChild("SET_{n}") if o then o:Destroy() end end W.save(K) K.Parent=SS.Worlds return #K:GetChildren().." parts"'), flush=True)
 s.close()
