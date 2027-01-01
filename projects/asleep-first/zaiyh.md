@@ -14,3 +14,4 @@
 - **Script yes:** "Alright let's lock in the script before you build anything make sure to go over the instructions in the vault for the video"
 - Asked for a song, or "go" for the shot cards: "Let's go fallen down"
 - "Then go ahead and go shots"
+- During the rough cut stills (2027-01-01): "Remember, when the story doesn't call for it, add some shots in a random area just for like a scenery change and to make it look nice."

@@ -58,3 +58,11 @@ No reason, no object. The middle stays free. Bright orange is only the badge. No
 | SCHOOL hall | s27 s28 s29 | long corridor, sun in stripes |
 | LOST porch, gate, dark | s21 s22 s42 | one rose hue each |
 | DREAM | s66 | a violet field of sheep to the horizon |
+
+## Scenery places (zaiyh, 2027-01-01): beautiful on purpose, each with a far view
+| Set | Shots | Big shape and light |
+|---|---|---|
+| HILL night | s10 s53 s58 | a grassy hilltop with one old tree, a big moon, the whole lit town below |
+| SQUARE sunset | s17 | the town clock against a pink sky, a fountain, children playing |
+| LAKE day | s30 | a wooden bridge, red autumn trees, sun glitter on the water |
+| DREAM clouds | s67 | his bed over a sea of violet clouds (after the sheep of s66) |

@@ -5,6 +5,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
 **2027-01-01**
+- **Scenery changes.** "Remember, when the story doesn't call for it, add some shots in a random area just for like a scenery change and to make it look nice." Every plan moves some lines that do not need their room to a beautiful place with a far view (hilltop, lake, square). Never a clue, and never in the middle of a tense scene if it gets confusing.
 - **Something always goes wrong, and what goes right comes at the very end:** "there needs to be something always going wrong. Not everything can go right, because people always swipe away when stuff goes right"; "when stuff goes right, it needs to be at the very end." Said on the F Class script. How: `stages/01-story.md`.
 - **A video may be longer than 1:30 when the script is better for it:** "as long as if the script's better, it could be longer"; the longer one just uploaded is "performing extremely good". Replaces the fixed 1:30 of 2026-12-30.
 - **The redone s11 and s105 (big BRAVE badge, darker wall behind the face, a lit lantern in frame, leaves near the lens):** "I think it looks nice". Asked with it: use the badge idea and the darker wall in the next video.
