@@ -116,6 +116,10 @@ Slide: s11-s13 at most .05, s14 .41 (in the air on the ladder), s15 and s17 at m
 - s59: a little further back, so she is as big as the card says.
 - s68, s87, s88: two coats and a scarf on the empty hall hooks.
 - s89: the front door wider, both whole; flags and gulls behind them on the beach.
+- s30: a longer sweep round him, and less light (his jeans were burnt white). s101: a little less light on the white shirt.
+- Captions: at the top in s95, s96 (they sat on his face) and s102 (they sat on the WREN + ME tag).
+- s57: the lit hall is seen through the door, its light falls on her floor (the plain bright door ate his hair).
+- s63: light on her face. s67: a dressed green bin instead of a black box. s87, s88: both heads whole from the first frame.
 - s56: he gains on the lens. s66: a wider arc round him.
 - s96: his whole face in the picture. s97: the camera rises with the jump, still a wide.
 - s100: both run in on real steps; the camera a little further back; petals fly.

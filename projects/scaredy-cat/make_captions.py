@@ -10,5 +10,9 @@ caps = [{"w": text(w["w"]), "f": round(w["t"] * FPS)} for w in words]; caps[0]["
 
 assert all(c["w"] for c in caps) and all(b["f"] - a["f"] >= 2 for a, b in zip(caps, caps[1:]))
 json.dump(caps, open(os.path.join(HERE, "captions.json"), "w", encoding="utf8"), indent=0)
-json.dump({"frames": "blender/scaredy-cat", "count": N, "captions": caps, "audio": "audio/scaredy-cat.wav", "captionStyle": "oldsouls", "raised": []}, open(os.path.join(HERE, "blender_final.json"), "w", encoding="utf8"))
+# the word moves to the top where the usual spot covers his face (s95, s96: he is carried low) or the WREN + ME tag (s102)
+sys.path.insert(0, os.path.join(HERE, "studio")); from scenes import LEN
+AT, n = {}, 0
+for k, v in LEN.items(): AT[k] = [n, n + v - 1]; n += v
+json.dump({"frames": "blender/scaredy-cat", "count": N, "captions": caps, "audio": "audio/scaredy-cat.wav", "captionStyle": "oldsouls", "raised": [AT[k] for k in ("s95", "s96", "s102") if AT[k][1] < N]}, open(os.path.join(HERE, "blender_final.json"), "w", encoding="utf8"))
 print(len(caps), "captions,", N, "frames; capitals:", ", ".join(sorted({c["w"] for c in caps if c["w"] != c["w"].lower()})))
