@@ -12,3 +12,5 @@
 - On version 3 (asked: is this script a yes?): "have the reviewers review it."
 - On the edits made after the reviewers: "Now make sure the reviewers aren't making it worse now."
 - **Script yes:** "Alright let's lock in the script before you build anything make sure to go over the instructions in the vault for the video"
+- Asked for a song, or "go" for the shot cards: "Let's go fallen down"
+- "Then go ahead and go shots"
