@@ -36,3 +36,7 @@ V10 (562 words): zaiyh's yes to the early threat; four cuts (burned door, "they 
 - Viewer: STAY on all six; worried about the dog from the threat line on; understood everything. Weak: "Kevin! Gerald!", the calm Poppy stretch, king and Bram fast, why he stops looking for Baron.
 - Editor: would animate it. Sheet unclear at first sight; rule said "sits" but the guard arrests for building; "I can fix that" unclear; doors locked before people run in; nothing said Baron knows the house; "home to Poppy" too early.
 V11 (555 words): all of those fixed, mostly in the editor's words; "Where's my dog?" is ours. Lines marked do-not-touch are untouched. V11 not read cold.
+
+## 2027-01-01, version 12: did the reviews make it worse?
+Version 10 against 11, each change judged by me alone. Worse, undone or redone: names joke explained; the king's promise left the hero passive; "Or I will" lost; "going home to Poppy" lost; guard no longer said they BUILT it. Better, kept: reached under a sheet; "give an F a chair"; jail rule before "Get out!"; doors locked later; "Not if she's in jail"; "with us".
+New wording nobody has read: "You don't look like a Gerald", "if I sat in his gold chair". 563 words.

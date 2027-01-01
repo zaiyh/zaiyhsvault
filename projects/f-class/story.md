@@ -1,6 +1,6 @@
 # F Class: story sheet (stop 1, 2027-01-01)
 
-Script: `script.txt`, version 11. **555 words = 2:42** at 205 a minute. No `script_yes` yet.
+Script: `script.txt`, version 12. **563 words = 2:45** at 205 a minute. No `script_yes` yet.
 
 ## Three plain sentences
 1. An F class boy has no chair and no name, and only his dog, Poppy and her grandma are good to him, until Grandma throws him out and the bully sends the dog into the dungeon.
@@ -41,7 +41,7 @@ Kept: this world, classes, F "or so everyone thought", bad life, parents, dog, b
 Changed or added: no name and no chair for an F; Bram throws the dog's stick in the dungeon; **the dog lives**; "better than them" = he gives Bram his chair instead of burning him.
 
 ## Love interest (zaiyh: "you don't have to go too in depth in it")
-Poppy. Viewers know at once; he never says it to her. Three touches: he forgets how to chew; "I'm going to Poppy's"; a little heart beside the name on the chair. Shy and sweet only: looks, a blush on the last line. Her trying names on him, and him staring, now read as a crush too.
+Poppy. Viewers know at once; he never says it to her. Three touches: he forgets how to chew; "I'm going home to Poppy"; a little heart beside the name on the chair. Shy and sweet only: looks, a blush on the last line. Her trying names on him, and him staring, now read as a crush too.
 
 ## Something always wrong (zaiyh, 2027-01-01)
 Each good thing and what it costs: he has a dog > Bram keeps threatening it · they are kind > it could mean jail, then "Get out!" · he breaks the gate > no Baron · triple S > "I'd lost my dog" · the king promises to find Baron > he never looks · gold chair > locked in · everyone loves him > no one knows his name · spares Bram > the king sends the guards. First thing that goes right and stays right: the guard runs, near the very end.

@@ -9,3 +9,4 @@
 - On version 6 (asked: is this script a yes, and cut "Hey, F."?): "will then have the mirror go 3 exclamation marks, then crack and break, basically, with a cool VFX." Neither question answered: no yes yet, the line stays.
 - On version 7: "And remember, there needs to be something always going wrong. Not everything can go right, because people always swipe away when stuff goes right." Then: "when stuff goes right, it needs to be at the very end."
 - "What do you think? Should the dog go in the dungeon earlier or no?" Answered: a little, and plant a threat. Then: "Yeah, I like that. He keeps saying, "I'll feed my dog to the dungeon." Have the reviewers read and see what they say about it."
+- On version 11 (asked: is this script a yes?): "No, I want you to check over and see if the reviews made it worse." Not a yes.
