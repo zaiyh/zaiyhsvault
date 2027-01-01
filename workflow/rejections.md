@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2026-12-31, Scaredy-Cat, bridge clip s81: the school stands still
+**zaiyh:** "In the clip where it shows the whole school laughing at her, there's no animation or anything going on. Can we do something about that the correct way?"
+**Wrong:** shot 81 was one still held for 2 seconds (said in the message). Under it, the acting was weak too: 32 kids with the same goat horns, arms over their faces, nobody seen laughing, a third of the picture empty floor.
+**Cause:** the recorder's reply was too long with 32 rigs, and a still went out in its place. The crowd was judged as "the horns move", not as "do I see a school laughing at her".
+**Change:** the 8 kids nearest the lens each laugh in their own way, one after another, faces to the lens; the rows behind keep the horns. Crowd shots are recorded in short ranges. No held stills in a clip of moving shots.
+**Tested:** filmed the same night in three pieces (21, 20, 20 frames), all checks before recording pass, joins not visible in the numbers; seen as 14 real frames. zaiyh has not judged it yet.
+
 ## 2026-12-31, Three Knocks, the cast: the Teacher's hair
 **zaiyh:** "I don't like the hair on the teacher"
 **Wrong:** zaiyh did not say what. Our reading: one smooth grey cap with a flat fringe and a bun; close up in s7 and s8 it looks like a hard helmet and makes her a plain grandmother.
