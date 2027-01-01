@@ -5,3 +5,4 @@
 - During the YouTube search: "You can use the browser if needed to find new stuff and to search the web better."
 - On version 3 (asked: is this script a yes?): "Instead of the stone cracking in half, let's do something else, because I have a video that has like another stone cracking in half." Not a yes yet.
 - Right after: "Maybe it's something that reads the class, and instead of it cracking, it just has 3 exclamation marks. That was .f class."
+- On version 5 (asked: is this script a yes?): "And during the story, I want you to add a love interest for the main character too. And that's what people know, but you don't have to go too in depth in it." Not a yes yet.

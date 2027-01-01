@@ -1,6 +1,6 @@
 # F Class: story sheet (stop 1, 2027-01-01)
 
-Script: `script.txt`, version 5. **512 words = 2:30** at 205 a minute. No `script_yes` yet.
+Script: `script.txt`, version 6. **539 words = 2:38** at 205 a minute. No `script_yes` yet.
 
 ## Three plain sentences
 1. In a world where everyone is born with a class, an F class boy has no chair and no name, and only his dog Baron, Poppy and her grandma are good to him.
@@ -40,6 +40,9 @@ Others: bowl on the floor (with Bram at the palace), Baron's stick (last trace i
 ## zaiyh's idea: kept and changed
 Kept: this world, classes, F "or so everyone thought", bad life, parents, dog, bullies, rage, triple S, false friends, better than them, the few kind ones, living with them.
 Changed or added: no name and no chair for an F; Bram throws the dog's stick in the dungeon; **the dog lives**; "better than them" = he gives Bram his chair instead of burning him.
+
+## Love interest (zaiyh: "you don't have to go too in depth in it")
+Poppy. Viewers know at once; he never says it to her. Three touches: he forgets how to chew; he turns the princess down; a little heart beside the name on the chair. Shy and sweet only: looks, a blush on the last line. Her trying names on him, and him staring, now read as a crush too.
 
 ## Holes
 Open for comments: should he have let Bram off? Do his parents get a second chance? Nobody asked what !!! meant? King's table or Grandma's?

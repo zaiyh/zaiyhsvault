@@ -20,3 +20,6 @@ Crowded: "F is secretly SSS" is on dozens of Shorts from the last two weeks. Non
 
 ## 2027-01-01, versions 4 and 5
 The class stone that cracks is gone (zaiyh has it in another video). V4, a lamp that goes out, was never sent: Streetlight opens on a light going out. V5 is zaiyh's idea: a reader that shows three exclamation marks, taken for an F. Ours: it is a magic mirror, and the marks stand for the three S's. 512 words.
+
+## 2027-01-01, version 6
+Poppy is the love interest: two lines added, one line longer, nothing else changed. 539 words. Setup before the dungeon is now about a minute: first place to trim.
