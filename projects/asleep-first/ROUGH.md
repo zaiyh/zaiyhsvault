@@ -1,6 +1,6 @@
 # Rough cut: how to carry on (STOP 2)
 
-One still per shot card, 91 in all. Five chats, one after another: s1-s18, s19-s37 and s38-s54 are done, s55 is next. Only zaiyh approves looks; only the main chat sends.
+One still per shot card, 91 in all. Five chats, one after another: s1-s18, s19-s37, s38-s54 and s55-s73 are done, s74 is next, and six cards moved to new places. Only zaiyh approves looks; only the main chat sends.
 
 ## Open
 - Our place: `studio/place/asleep-first.rbxlx` (not in git). Open only this one. `scaredy-cat.rbxlx` belongs to another chat: never change, save or close it.
@@ -10,14 +10,14 @@ One still per shot card, 91 in all. Five chats, one after another: s1-s18, s19-s
 ## Commands (from the vault folder, with `.venv\Scripts\python.exe`)
 | Job | Command |
 |---|---|
-| Build | `projects/asleep-first/studio/build_world.py [CAST STREET HOUSE OTHER BATH SCHOOL LOST]` |
+| Build | `projects/asleep-first/studio/build_world.py [CAST STREET HOUSE OTHER BATH SCHOOL LOST DREAM]` |
 | Try shots | `projects/asleep-first/studio/rough_stills.py --test s19:.5 s20:.3` (shot : seconds in), pictures in `out/asleep-first/look/`, all in `_sheet.jpg` |
 | Real stills | the same without `--test`, pictures in `out/asleep-first/rough_stills/` |
 | Frame numbers | `projects/asleep-first/studio/scenes.py` |
 | Checks | `projects/asleep-first/studio/sync.py scripts/roblox/record.py projects/asleep-first/studio/Shots.lua out/asleep-first/rough --from A --to B --check-only` |
 | Save the place | `powershell -NoProfile -ExecutionPolicy Bypass -File projects\asleep-first\studio\save_place.ps1` |
 
-`--from` and `--to` are FRAMES, not shots (s1-s18 = 0 to 607, s19-s37 = 607 to 1337, s38-s54 = 1337 to 2112, s55 starts at 2112). Run the checks in the background, in parts, one after another.
+`--from` and `--to` are FRAMES, not shots (s1-s18 = 0 to 607, s19-s37 = 607 to 1337, s38-s54 = 1337 to 2112, s55-s73 = 2112 to 2906, s74 starts at 2906). Run the checks in the background, in parts, one after another.
 
 ## Files (`studio/`)
 - `cast.luau`: everybody. Max slate blue and tall, Gus half his size in cream star pyjamas, Mom clear blue with a ponytail, neighbor, wife, dad and children, eight townspeople.
@@ -30,10 +30,14 @@ One still per shot card, 91 in all. Five chats, one after another: s1-s18, s19-s
 - `rough2.luau`: s19 to s37.
 
 - `rough3.luau`: s38 to s54, the list among them.
+- `rough4.luau`: s55 to s73. `dream_ref.luau`: DREAM, the violet meadow full of sheep (s66).
 
-## s55 and on
-Write `studio/rough4.luau` (rough3's shape: `function S.s55() local f = begin("HOUSE") ... return function(t) ... shot("s55", t, {...}) end end`). It is picked up by itself. A set of its own needs a `<name>_ref.luau` and a line in `World.luau`, `scenes.py` and `build_world.py`.
-Still to build: DREAM (s66). s42's dark place is made inside its own shot, on LOST's empty ground at x 29. BEDROOM and KITCHEN stand as simple rooms.
+## s74 and on
+**First: `sync.py` stops with "s10 plays in HOUSE, its card says HILL night".** On 2027-01-01 the cards of s10 s17 s30 s53 s58 s67 were moved to HILL night, SQUARE sunset, LAKE day and DREAM clouds (`PLACES.md`). Their stills still play in the old places. The checks run again when those six shots are rebuilt in their new sets.
+Write `studio/rough5.luau` (rough4's shape: `function S.s74() local f = begin("HOUSE") ... return function(t) ... lens("s74", t, {...}) end end`). It is picked up by itself. A new set needs a `<name>_ref.luau` and a line in `World.luau`, `scenes.py` and `build_world.py`.
+Carry on from s73: the badge reads MAX crossed out, GUS under it (`gusbadge`), the window is open, Gus's mask sits on Max's head (`tinymask` in rough4).
+New in `roughkit.luau`: `lens(s, t, q)` = `shot` plus `c` (point looked at), `sl` (studs sideways), `up`; `goldroom(f, k)`; `turned(f, gz, gy)` photo frames turned round; `window(f)` gives `move(open, blow, t)`, with the town behind it; `party(f, k)` drum light; `beat(t)`; `pail()`; `bare(g)` bare feet, call it after posing; `edge(...)` sitting on Gus's bed; `headrest(f, pillow, p)` a soft pillow under a lying head; `gusbadge(k)`.
+Local in `rough4.luau`: `tinymask`, `inbed`, `cover` (blanket), `woolly` (near sheep), faces `huge yawn empty nod milk set`.
 Ready to use in `roughkit.luau`: `badge(word, k)` with `onchest(r)` (orange name badge, MAX is drawn from strokes), `dogsit(k)`, `kneel`, `bow`, `portrait(hair, dress, bun, k)`, `paint(f, name, color)`, `day(f)` (the street in afternoon sun).
 Local in `rough2.luau` and `rough3.luau`, copy them or move them to the kit:
 - rough2: `dawn`, `morning`, `mombag`, `keys`, `pack`, `crowd`, `hoodup`, `dogbed`.
@@ -88,10 +92,25 @@ Different from the card, or weak:
 - s44: the lamp glows right above his head, a small bright spot on his chest.
 - s46: seen from behind; the stair rail and its posts are hidden for this shot, the M of MAX is cut.
 - s47: plays in the kitchen (the card says STAIRS, same house). The milk is a plain pale bar.
-- s48: two stair posts frame Gus; the mask is small and partly behind his hand or a post.
+- s48: repaired later, see s55 to s73.
 - s49: Max walks toward the lens so that his face shows while the camera follows.
 - s50: a chalk mark sits beside his mouth like a plaster.
 - s51: the photo wall is not in view from left 30, so a portrait stands on the night table. The blanket is a flat plain slab.
 - s52: small people, Max darker than Gus; colour nearly gone so that the gold door frame stays warm.
 - s53: Gus is tiny in the gold window (8%), the other windows are lit pale mint. The drums stand on the next lawn and are cut at the right; the mailbox is moved.
 - s54: the photo wall is moved about 2 studs for this shot; the blue of Max's jacket in the photo is only a strip.
+
+## s55 to s73: where they stand (2027-01-01)
+`record.py --check-only` on frames 1710-2112 (s48), 2112-2374, 2374-2625 and 2625-2906: size, flicker, camera, people and rigs all PASS. They were run with the SET column of the six moved cards as it was before the move, because `sync.py` stops on it. s58 and s67 play in the BEDROOM and wait for their new places.
+Different from the card, or weak:
+- s48 (repaired, 4 versions): the stair posts in front of Gus are hidden; one eye and the smile are clear, the mask is over the other eye.
+- s55: Max from behind; the last name on the list is cut by his sleeve.
+- s56: lens on the other side than the card, so that lamp and mug show; the mug is cut at the right edge.
+- s57: weakest. Max's hands are at the edge and hard to read, his hair is large, the blanket is a plain bump.
+- s59: Gus is tiny and hard to find; one shoe flies.
+- s63: the second window person is cut at the right edge.
+- s64: the mug hides his eyes; the milk hangs under the mug, not on his chin.
+- s68: Max's legs are out of the frame. s69: a dark bed end fills the bottom.
+- s72: the dog's mouth is a simple red egg. s73: only part of the hand is in the frame.
+
+More facts: a head or leg inside a set part fails the people check (hide the part, put a prop there). Many round parts of the same height fail the flicker check: tilt each one. An arc round a near person hardly measures: add `sl`.
