@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path[:0] = ["projects/scaredy-cat/studio", "projects/scaredy-cat"]
 from scenes import LEN
 C = Path("out/scaredy-cat/clip")
-TAKES = ["rec7", "s11_s13", "s14_s18", "s15", "s19_s26", "s27_s32", "s29_1", "s29_2", "s31_1", "s31_2", "s33_s42", "s43_s56", "s57_s72", "bridge/frames", "school/all", "s87_s106"]
+TAKES = ["rec7", "s11_s13", "s14_s18", "s15", "s19_s26", "s19", "s24", "s27_s30", "s31_1", "s31_2", "s31_3", "s32", "s33_s42", "s43_s56", "s57_s72", "bridge/frames", "school/all", "s87_s106"]
 AT, n = {}, 0
 for k, v in LEN.items(): AT[k] = (n, v); n += v
 N, F = n, {}
