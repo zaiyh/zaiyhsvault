@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## The bridge clip (2026-12-31, after watching it)
+- "In the clip where it shows the whole school laughing at her, there's no animation or anything going on. Can we do something about that the correct way?"
+  (Shot 81. Nothing said yet about the other shots, the light or the sound: no yes and no no.)
+
 ## The bridge scene (2026-12-31, while it was being made)
 - "Nice" (to the plan for filming the rest)
 - "Send me the bridge scene when it's done"

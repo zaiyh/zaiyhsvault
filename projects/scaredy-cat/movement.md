@@ -47,7 +47,7 @@ Slide is the worst shoe in the shot, from `studio/feet.py`. Sheets: `out/scaredy
 | s78 | head hangs, snaps to the train, feet step round, one step back, arm up against the light | | .18 |
 | s79 | hen: four steps, elbow flaps, pecking head, holds the last pose shaking, arms sink | an arm cuts across his mouth at the start | .01 |
 | s80 | the tear runs and stops, cape | .6 s, nothing else can move | 0 |
-| s81 | 32 kids butt their horns, the butt travels down the rows; he butts back, then folds up laughing | small in frame | .03 |
+| s81 | the 8 nearest kids laugh at her, each its own way (fold, point, belly, slap), one after another, faces to the lens; 24 behind keep the goat horns; he butts back, then folds up laughing. Lens lower and aimed higher: less floor, slides 10 studs | still a good strip of floor; the pointing arm is foreshortened | .03 |
 | s82 | knees give, hands catch him, three uneven sobs, the wet face comes up | his face is hidden until 1.3 s | .01 |
 | s83 | eyes shut, head ducks, hands over his ears, the sound costs him a step | tiny, his hair shades his face | .17 |
 | s84 | head up, arms dip then fly open, he steps in, the other foot catches up | his face is never seen; his face and arm glow white for about .2 s near the start, and he is cut by the left edge there | .15 |
