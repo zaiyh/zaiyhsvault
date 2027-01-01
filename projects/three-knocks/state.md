@@ -1,7 +1,7 @@
 # Three Knocks: state
 
 **Rough cut: APPROVED (2026-12-31, 14:26):** "Yep, continue, go." It locks order, angles, sizes and places. Told with it: s13 s48 s30 get fixed; the brother is Eli.
-**Now (2026-12-31, 21:15):** step 4, first clip. Cast and all eight sets finished (ROOMS, SHOP, PHOTO new); zaiyh has not seen the last three. The opening s1-s10 passes the record check except s7 (arc 2%, needs 3). **Studio is low on memory (8.1 GB, 750 MB free on the computer): needs a restart with zaiyh's yes before the next checks or filming;** afterwards `build_world.py`, then `zfight_fix.py` on every set.
+**Now (2026-12-31, 20:55):** step 4, first clip. All eight sets built and looked at by the main chat. zaiyh rejected the Teacher's hair (20:15); tk-rough-1 makes three choices in s7 and s8 (`renders/three-knocks/Teacher hair A B C.jpg`), then `zfight_fix` on all sets and the checks of s1-s10. Studio restarted at 20:52, rebuilt, two stills match.
 **Next, one chat at a time in Studio:** 1 hard samples (s60, s43-s46, s34), big acting in Moon Animator; 2 the opening s1-s10 (12.9 s) recorded with a still of every set and main character: STOP 3.
 **Moon Animator:** works here (tested 2026-12-31 with `moon_status` on our place): Moon Animator 2 plus moon-animator-mcp 0.1.4 in `out/tools/`, helper `lab/anim-tools-test/moon.py`. For the big acting moments from the first clip on.
 **Approved (quoted, dated):** story: "That script is approved" (2026-12-31) | look: | finished:
