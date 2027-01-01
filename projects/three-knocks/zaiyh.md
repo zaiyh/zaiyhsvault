@@ -37,3 +37,4 @@ Add every new sentence here the moment it is said.
 - 2027-01-01 about 07:43: "Only thing I had to say about this video too is like the family room where he says, \"Go away, I like the sister better\" or more. It's super undetailed in that room. Add some stuff to kind of detail the room better, then that's pretty much it."
 - 2027-01-01 about 07:50: "And also look around the story and add a bunch more props too."
 - 2027-01-01 about 10:12, on draft 2: "So in the beginning, some of the background, like some of the sounds in general, are just kind of like when the knock happens, sometimes it cuts off the music and turns it down. And there's one scene where the sister, it gets out the chair, the fake sister gets the chair, and she's just standing on thin air. Fix that."
+- 2027-01-01 11:28, to "Is draft 3 a yes?": "Yes let's see a final"
