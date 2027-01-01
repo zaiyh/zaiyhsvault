@@ -5,6 +5,7 @@ Add every new sentence here the moment it is said. Never shorten or improve it.
 ## The bridge scene (2026-12-31, while it was being made)
 - "Nice" (to the plan for filming the rest)
 - "Send me the bridge scene when it's done"
+- "Send it" (the bridge clip, with shot 81 still a picture; the recorder change was asked in the same message and not answered)
 
 ## First clip approved (2026-12-31)
 - "Yes, film the rest"
