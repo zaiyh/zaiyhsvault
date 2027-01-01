@@ -2,6 +2,7 @@
 
 Add every new sentence here the moment it is said.
 
+- 2026-12-31, 23:33, to "Do you approve this first clip?" (s1-s10 moving, every set, the cast; told: s10 dark with small faces and little camera, s9 quiet, s6 teacher from the side, no music yet, nobody has heard the sound): "Yep, continue, go."
 - 2026-12-31, 21:15, to "Which one do you want: A, B or C?" (three hairs for the Teacher; A = messy high grey bun with loose strands): "A"
 - 2026-12-31, 20:15, after the pictures of the cast and the sets: "I don't like the hair on the teacher". Nothing was said about the rest; that is no yes.
 - 2026-12-31, to "Do you approve this rough cut?" (second version; told that s13, s48 and s30 get fixed, the cast is dressed with the usual main character as the brother, then the first clip): "Yep, continue, go."
