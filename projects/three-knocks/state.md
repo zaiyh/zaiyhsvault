@@ -1,5 +1,7 @@
 # Three Knocks: state
 
+**IN WORK (2027-01-01, about 08:15): zaiyh's notes on the draft** (`zaiyh.md`, newest): no background sounds (done: `make_sounds.py`, mix checked, file "story sounds only"), a detailed family room, more props everywhere. Props and reasons: `props.md`. Code: `studio/dress.luau` (run by `build_world.py` after each set), library models: `studio/push_kit.py` FIRST after every Studio restart. `HIDE` in `acting.luau` takes props out of a lens. After building: stills, `zfight_fix.py` per set, `record_all.py` (all shots), `make_clip.py`, checks, render, `put_song.sh`, a NEW phone encode, send as the new STOP 4 draft.
+
 **NEWEST (2027-01-01, 07:42):** zaiyh gave another song, "It's just a burning memory" (`song.md`). Draft with it: `renders/three-knocks/Three Knocks DRAFT - phone, burning memory.mp4`, same picture, sent for STOP 4. The final is made with this song unless zaiyh says otherwise. Claim risk told to zaiyh; settle it before the video is public.
 
 **NOW (2027-01-01, about 07:10):** STOP 4, the DRAFT, is sent: `renders/three-knocks/Three Knocks DRAFT - phone.mp4` (720p, 28.5 MB; master beside it), with the upbeat song (`song.md`). Waiting for zaiyh: the yes goes into `v2_yes`, word for word. Red and told: video_check (44 fast jumps, middle shot 1.37 s). approved_check: take both sides with cv2 (ffmpeg JPEGs shift dark tones and fail it wrongly). Where anything below says "not sent" or "no song", this line wins.

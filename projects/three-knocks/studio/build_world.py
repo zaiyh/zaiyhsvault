@@ -20,6 +20,7 @@ if {"HOME", "PORCH", "CAST"} & set(want):
     print("store trash bag", s.luau(rd("bag.luau")), flush=True); print("store wet crown", s.luau(rd("crown.luau")), flush=True); print("store shadow hair", s.luau(rd("shadowhair.luau")), flush=True); print("store mat wrap", s.luau(rd("matwrap.luau")), flush=True)
     s.timeout = 120
 PLACE = {"ROOMS": {"11312820132": "bookshelf"}, "SHOP": {}, "PHOTO": {}, "CLASS": {"11312820132": "bookshelf", "17633595556": "globe"}, "OTHER": {"11443693510": "coat stand", "J94716746126775": "coat", "113368060863372": "boot"}, "PARK": {"14886003734": "pine", "128707014921507": "oak", "8174229353": "bush"}}
+for i, n in {"11312820132": "bookshelf", "8174229353": "bush"}.items(): store(i, n)   # used by dress.luau in every place
 for w in set(PLACE) & set(want):
     s.timeout = 170
     for i, n in PLACE[w].items(): store(i, n)
@@ -27,5 +28,5 @@ for w in set(PLACE) & set(want):
     if w == "PARK": print("store grass", s.luau(rd("grass.luau")), flush=True)
 for n in want:
     if n == "CAST": continue
-    print(n, s.luau(f'_G.SET="{n}"\n' + rd("setkit.luau") + "\n" + (rd("housekit.luau") + "\n" if n in ("HOME", "PORCH") else rd("housekit.luau").split("-- HELPERS END")[0] + "\n" + rd("placekit.luau") + "\n" if n in PLACE else "") + rd(n.lower() + "_ref.luau") + f'\nfor _,p in {{SS.Worlds,workspace}} do local o=p:FindFirstChild("SET_{n}") if o then o:Destroy() end end W.save(K) K.Parent=SS.Worlds return #K:GetChildren().." parts"'), flush=True)
+    print(n, s.luau(f'_G.SET="{n}"\n' + rd("setkit.luau") + "\n" + (rd("housekit.luau") + "\n" if n in ("HOME", "PORCH") else rd("housekit.luau").split("-- HELPERS END")[0] + "\n" + rd("placekit.luau") + "\n" if n in PLACE else "") + rd(n.lower() + "_ref.luau") + "\n" + rd("dress.luau") + f'\nfor _,p in {{SS.Worlds,workspace}} do local o=p:FindFirstChild("SET_{n}") if o then o:Destroy() end end W.save(K) K.Parent=SS.Worlds return #K:GetChildren().." parts"'), flush=True)
 s.close()
