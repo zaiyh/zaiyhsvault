@@ -25,6 +25,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - [[workflow/MASTER|The workflow]]: the one way a video is made. Old workflow: `archive/v1/`, history only.
 
 ## Right now
+- **Scaredy-Cat** (`projects/scaredy-cat`): final and thumbnail A approved 2027-01-01, not uploaded. Before the next video: "For the next video" in [[projects/scaredy-cat/notes|its notes]]. [[projects/scaredy-cat/state|State]].
 - **My Dad Is The Monster** (`projects/monster-dad`): first clip passed 2026-12-29; the other 32 shots are being made; next stop is the draft. [[projects/monster-dad/state|State]].
 - **New animations (2026-12-28): [[library/actions/index|Moves]]**, how everyone walks, runs, stops, stands and talks.
 - **New norm (2026-12-28): [[library/scene-match/README|scene match]]**, the way every new set, first clip and hard shot is animated, built and lit.
