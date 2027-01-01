@@ -195,7 +195,7 @@ Extra reference moments, frame by frame (`out/three-knocks/motion/refE.jpg`, thi
 | s21 | crown leaves his hand | .400 | 12 |
 | s22 | she falls; crown lands | .600; .267 .600 .900 1.167 | 18; 8 18 27 35 |
 | s23 | three knocks | .133, .500, .867 | 4, 15, 26 |
-| s24 | door starts, stands open | .000, .267 | 0, 8 |
+| s24 | door starts, stands open | .000, .200 | 0, 6 |
 
 - **s11, he listens:** fork still in the air from s10. On "voice" only the eyes go (.50), the head a little (.58). He puts the fork down without looking and it clinks. On "little sister's" the head comes round to the dark hall, eyes first, and the face goes from worried to dread. Measured against skins 125.10.
 - **s12, the shadow beats the door:** the fist comes down on each of the three words, the flap bangs with it. On "peasant" the whole shape swells and the second arm flies up. Hair: forty thin locks, each moving by itself, lagging behind the head.
@@ -211,3 +211,12 @@ Extra reference moments, frame by frame (`out/three-knocks/motion/refE.jpg`, thi
 - **s22, after it:** the crown bounces and rolls ahead; she runs, both boots shoot out from under her, splash, on hands, up, on. At the end her hand is almost on it.
 - **s23, three knocks:** each one throws him off the door, head last; harder every time. After the second he looks up at the door behind him. After the third he does not move at all.
 - **s24, let in:** he pulls with his whole weight, door swings wide and back a little; his hand lets go when he sees her. She lifts her head until it is level, and stops.
+
+**What came out, and what differs from the rough cut (2027-01-01)**
+- **s13, lens moved .2 stud sideways** to the left, the same at start and end, and he sits .7 stud nearer to her: his head stood half outside the picture. Size, angle and the pull are the same.
+- **s11, the lens ends .07 stud further** to one side: the arc was measured just under the 3% it needs. Nothing to see.
+- **s19 has six knocks, two groups of three.** The rough cut had one every .56 s. The sound has to follow the table.
+- **s20:** the sky was two pieces with an edge across the picture. It is one card now, and it lights up with the lightning. The first lightning is bigger and forks.
+- **s23:** he sits .2 stud nearer to the door. Thrown forward he filled more of the picture than the card allows. His soles are darker in this shot only, and the lamp hangs more to the middle: soles and sleeve were brighter than his face.
+- **s16, the lens ends 3% closer:** the push was measured at 2.6% in one run and 4.3% in another, it needs 3%. The crown is now really made in the shot, from a flat strip off the same box as in the shop.
+- **Shoes.** Standing and sitting people slide less than .3 stud. Three shots cannot be judged by that number: s15 (both ride on the cart), s18 (he crawls, knees and toes drag through the grass, 2.5 studs) and s22 (the run zaiyh approved on 2026-12-29 rolls about 1 stud a step under the body, seen from 18 studs up). In s24 his shoes are outside the picture.
