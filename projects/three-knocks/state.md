@@ -1,11 +1,12 @@
 # Three Knocks: state
 
 **Rough cut: APPROVED (2026-12-31, 14:26):** "Yep, continue, go." It locks order, angles, sizes and places. Told with it: s13 s48 s30 get fixed; the brother is Eli.
-**Now (2026-12-31, 23:10): STOP 3, FIRST CLIP, sent to zaiyh; waiting for the yes (`v1_yes` empty).** s1-s10, 12.9 s, voice, captions, own knock sounds, no song. All checks pass on it. Files: `renders/three-knocks/Three Knocks V1 *`. Studio is process 9520, started by the main chat 22:16.
-**Next:** after the yes: hard samples (s60, s43-s46, s34), then the acting of s11-s71 in the same way, scene by scene.
+**First clip: APPROVED (2026-12-31, 23:33):** "Yep, continue, go." Locks the look of sets and cast, the light and the way of moving. s1-s10 are locked shots; files `renders/three-knocks/Three Knocks V1 *`.
+**Now:** hard samples s34, s43-s46, s60 in their own chat (`briefs/acting_hard.md`). Studio is process 9520, started by the main chat 22:16.
+**Next, one chat at a time in Studio:** the acting of s11-s24, s25-s42, s47-s59, s61-s71 in the same way; then the whole recording, one song, mix, STOP 4 DRAFT.
 **How the clip is made:** record with `sync.py scripts/roblox/record.py ... --from A --to B` (`REC_POLISH=0`; a calm shot such as s2 fails the speed check alone, record it with its neighbours), `studio/make_clip.py <rec> [<re-recorded>:<first frame>]` (softens .7 px, or look_check fails on sharpness), `make_captions.py <frames>` (`raised` = word at the top where the usual spot is on a face), `make_sounds.py`, `scripts/mix_audio.py`, Remotion `BlenderFinal`, sound put on with libfdk_aac.
 **Moon Animator:** works here (tested 2026-12-31 with `moon_status` on our place): Moon Animator 2 plus moon-animator-mcp 0.1.4 in `out/tools/`, helper `lab/anim-tools-test/moon.py`. For the big acting moments from the first clip on.
-**Approved (quoted, dated):** story: "That script is approved" (2026-12-31) | look: | finished:
+**Approved (quoted, dated):** story: "That script is approved" (2026-12-31) | look: "Yep, continue, go." (first clip, 2026-12-31) | finished:
 **Locked by it:** every word of `script.txt`, the title Family Always Knocks Three Times, the crown as story prop.
 **Hard shots, make first:** the two Junes passing in the doorway (s60); the table test (s43 to s46); the wet crown through the mail slot (s34).
 **Look out for:** the copy leaves easily, so the picture carries the fear (s57); s15 to s22 is backstory and must move; real June has mud and no crown until the end, the copy is spotless; a solid front door with no window beside it.
