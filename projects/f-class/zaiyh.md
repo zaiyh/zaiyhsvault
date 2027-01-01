@@ -15,3 +15,4 @@
 - On the look, shot cards and voice, with the six joke scenes in (asked: start now?): "Yep, go ahead. You can start with that. Remember, this is built in Roblox Studio using Blender for props and everything else. Make sure you check your instructions and reread through everything you need to build these. There's plenty of references and everything in the vault, so check those if needed. But the quality I like and the quality I don't like."
 - Asked for pictures of what was built (answer: nothing built yet), then: "And you can open up your own studio tab. Just make sure any tabs that aren't being already used on studio can be closed."
 - On the first mirror and chair pictures (asked: anything about the shape to change?): "GIVE IT MORE DETAIL ON THE BOTTOM THEN CONTINUE" (taken as the mirror's base first, the chair legs too)
+- On the carved base, the chair and the cast of six, with the weak spots named (asked: anyone to change?): "Fix what's needed."

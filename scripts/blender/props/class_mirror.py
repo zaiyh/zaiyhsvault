@@ -44,7 +44,7 @@ def spl(P_, n=9):
     return np.array(o + [P_[-1]])
 g = S.Field((-4.75, -1.5, -2.0), (4.75, 1.45, 3.75), .04); T = lambda a: [tuple(p) for p in a]
 def leaf(x, z, ang, L_, w, y=-.3, lift=.2, vein=True):                                # a curling leaf: fat middle, thin tip turned out, a cut vein
-    d = np.array([math.cos(ang), 0, math.sin(ang)]); s_ = np.array([-d[2], 0, d[0]]); o = np.array([x, y, z]); pts = [o + d * L_ * u_ + s_ * .16 * L_ * u_ ** 2 - np.array([0, lift * math.sin(u_ * 2.6), 0]) for u_ in np.linspace(0, 1, 7)]
+    d = np.array([math.cos(ang), 0, math.sin(ang)]); s_ = np.array([-d[2], 0, d[0]]); o = np.array([x, y, z]); pts = [o + d * L_ * u_ + s_ * (.16 if abs(x) > .01 else 0) * L_ * u_ ** 2 - np.array([0, lift * math.sin(u_ * 2.6), 0]) for u_ in np.linspace(0, 1, 7)]
     g.path(T(pts), [w * a for a in (.5, .85, 1, .95, .75, .5, .2)], .03)
     if vein: g.path(T([p - np.array([0, w * .95, 0]) for p in pts[:-1]]), [.032] * 6, .02, cut=True)
 def volute(x, z, r0, a0, turns, w, y=-.25, n=40): g.path([(x + r0 * (1 - .84 * i / n) * math.cos(a0 + turns * 2 * math.pi * i / n), y - .12 * i / n, z + r0 * (1 - .84 * i / n) * math.sin(a0 + turns * 2 * math.pi * i / n)) for i in range(n + 1)], [w * (1 - .5 * i / n) for i in range(n + 1)], .025); g.ell((x, y - .2, z), (w * .95, w * .8, w * .95), .03)
@@ -70,7 +70,23 @@ g.ell((0, -.66, -1.12), (.3, .22, .24), .04, mirror=False); g.path(T(spl([(.25, 
 for x_, a_ in ((1.55, 1.9), (1.85, 1.3), (1.7, -1.1)): leaf(x_, -.85, a_, .5, .1, -.5, .1)
 for z_, hx_, hy_, hz_ in ((-1.83, 4.45, 1.32, .13), (-1.62, 4.2, 1.12, .1), (-1.48, 3.95, .95, .07)): rbox(g, (0, -.1, z_), (hx_, hy_, hz_), .05, .02)
 for x_ in np.arange(0, 4.15, .24): g.ell((x_, -1.24, -1.63), (.085, .085, .085), .015)
+for a_, L_, w_ in ((2.9, .85, .16), (2.3, 1.0, .18), (1.7, .95, .17), (-2.9, .6, .13), (.9, .7, .14)): leaf(2.62, 2.95, a_, L_, w_, -.52, .16)
+for i in range(8): a_ = i * math.pi / 4; g.ell((2.62 + .2 * math.cos(a_), -.66, 2.95 + .2 * math.sin(a_)), (.13, .1, .13), .02)
+g.ell((2.62, -.78, 2.95), (.12, .1, .12), .02)
 v, q = g.mesh(); v = S.smooth(q, v.astype("f8"), 1); P.add("mirror_base", [(v, q, silver(v, q, 6))], "silver")
+# THE CROWN, made as rich as the base: a leaf fan behind the S, two pairs of rolls, leaves and pearls running down the shoulders
+g = S.Field((-4.1, -1.1, 11.6), (4.1, .75, 17.75), .04)
+for i in range(6):
+    a_ = math.radians(90 - i * 19); leaf(.0001 if i == 0 else .82 * math.cos(a_), 15.05 + .82 * math.sin(a_), a_, 1.5 - .1 * i, .2, -.12, .3)
+for i in range(5): a_ = math.radians(80 - i * 19); leaf(.8 * math.cos(a_), 15.05 + .8 * math.sin(a_), a_, .95 - .05 * i, .13, -.36, .16)
+g.ell((0, -.3, 16.95), (.2, .2, .26), .04, mirror=False)
+volute(1.5, 14.35, .68, 2.5, -1.45, .2, -.3); volute(2.55, 13.3, .5, 2.2, -1.35, .16, -.35)
+SH = spl([(1.15, -.45, 13.72), (1.75, -.5, 13.5), (2.3, -.5, 12.95), (2.72, -.45, 12.2)]); g.path(T(SH), list(np.interp(np.linspace(0, 1, len(SH)), [0, .5, 1], [.17, .15, .07])), .04)
+for i, (j, s_) in enumerate(((4, 1), (9, -1), (13, 1), (17, -1), (21, 1), (25, -1))): d_ = SH[min(j + 1, len(SH) - 1)] - SH[j - 1]; leaf(SH[j][0], SH[j][2], math.atan2(d_[2], d_[0]) + s_ * .75, .62 - .03 * i, .125, -.52, .15)
+for i in range(3): g.ell((.34 * i + .0001 * (i == 0), -.62 + .03 * i, 13.86 - .03 * i * i), (.17 - .03 * i, .15, .17 - .03 * i), .03)
+leaf(.28, 13.7, -1.2, .6, .13, -.5, .12); leaf(.0001, 13.7, -math.pi / 2, .72, .15, -.52, .14)
+X, Y, Z = np.meshgrid(*g.ax, indexing="ij"); g.d = np.maximum(g.d, -(np.maximum(np.sqrt(X ** 2 + (Z - 15.05) ** 2) - .9, Y + .02)).astype("f4"))     # the S plate stays clear
+v, q = g.mesh(); v = S.smooth(q, v.astype("f8"), 1); P.add("mirror_crown", [(v, q, silver(v, q, 6))], "silver")
 # the glass: nearly black blue, slow silver swirls, lighter toward the rim
 m, kx = 120, 46; a = np.arange(m) / m; rows = [np.array([rim(t, 1.0) for t in a]) * (1, 1, 1)]; C = np.array([0, 0, CZ]); V = np.concatenate([C + (rows[0] - C) * u for u in np.linspace(.002, 1, kx)]); i, j = [x.ravel() for x in np.meshgrid(np.arange(kx - 1), np.arange(m), indexing="ij")]; Q = np.c_[i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j]
 if S.normals(V, Q)[:, 1].mean() > 0: Q = Q[:, ::-1]
@@ -81,6 +97,6 @@ for x, z, h, tilt in ((-1.55, 8.0, 3.3, .03), (0, 8.5, 4.0, 0), (1.55, 8.0, 3.3,
     g = S.Field((x - .7, -.55, z - h / 2 - .3), (x + .7, .2, z + h / 2 + .4), .04); g.path([(x + tilt * h, -.2, z + h * .46), (x, -.2, z - h * .16)], [.36, .13], .04, mirror=False); g.ell((x, -.2, z - h * .42), (.26, .2, .26), .03, mirror=False); a, b = g.mesh(); d = S.normals(a, b); M.append((a, b, np.where(np.abs(d[:, 1:2]) < .62, lin(150, 92, 255), lin(255, 250, 255))))
 P.add("mirror_marks", M, "glow")
 for o in bpy.data.objects: o.data.transform(__import__("mathutils").Matrix.Scale(SC, 4) @ __import__("mathutils").Matrix.Translation((0, 0, UP)))
-for n_o, ra in (("mirror_base", .5), ("mirror_frame", .7)): md = bpy.data.objects[n_o].modifiers.new("d", "DECIMATE"); md.ratio = ra      # Studio keeps every mesh in memory
+for n_o, ra in (("mirror_base", .5), ("mirror_crown", .5), ("mirror_frame", .7)): md = bpy.data.objects[n_o].modifiers.new("d", "DECIMATE"); md.ratio = ra      # Studio keeps every mesh in memory
 P.save(A[0])
-if len(A) > 1: look(A[1], (0, 0, 2.6), 15, yaw=-14, pitch=4, lens=50, size=(900, 700), sun=.55)
+if len(A) > 1: look(A[1], (0, 0, 14.6), 15, yaw=-14, pitch=-4, lens=50, size=(900, 700), sun=.55)
