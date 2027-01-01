@@ -113,3 +113,11 @@ Slide: s11-s13 at most .05, s14 .41 (in the air on the ladder), s15 and s17 at m
 - s56, s61, s62, s66, s72, s94-s96, s104: a new run, each shoe lands and grips; grit flies up behind him.
 - s70: he stops on a planted heel and leans back, instead of gliding to a stop.
 - s48: the camera rises more.
+- s59: a little further back, so she is as big as the card says.
+- s68, s87, s88: two coats and a scarf on the empty hall hooks.
+- s89: the front door wider, both whole; flags and gulls behind them on the beach.
+- s56: he gains on the lens. s66: a wider arc round him.
+- s96: his whole face in the picture. s97: the camera rises with the jump, still a wide.
+- s100: both run in on real steps; the camera a little further back; petals fly.
+- s102, s103, s106: flags over the road for the morning after, hopscotch in chalk, a dressed bin, wool fluff when the mittens drop.
+- Sound: a step on every landing (they were silent), a wasp buzz made here, the opening song of Candles and Raffle as a stand-in.

@@ -1,4 +1,4 @@
-"""What hangs on the hall hooks (Scaredy-Cat s68, s87, s88): a navy duffel coat, a knitted scarf, a small plum raincoat.   blender -b -P scripts/blender/props/hall_coats.py -- <duffel.blend> <scarf.blend> <rain.blend>
+"""What hangs on the hall hooks (Scaredy-Cat s68, s87, s88): a camel duffel coat, a knitted scarf, a small light blue raincoat. Light ones: black hair stands in front of them.   blender -b -P scripts/blender/props/hall_coats.py -- <duffel.blend> <scarf.blend> <rain.blend>
 Each hangs from the origin (the hook's tip), down -z, its front +y. In Studio y up, +y = +z, x mirrored."""
 import sys, bpy, numpy as np; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); import sculpt as S
@@ -22,7 +22,7 @@ def coat(C, L, toggles, lining, seed):
         k = np.linspace(0, 1, 46); p = np.c_[s * (.36 + .17 * np.sin(k * 1.7)), .2 + .09 * k + .05 * np.sin(k * 5), -.2 * L - k * L * .58]; r = .135 - .02 * k + .012 * np.sin(k * 24) * bell(k, .5, .2) + .022 * (k > .86); cc = C * (.72 + .28 * (.5 + .5 * np.sin(k * 24 + s)))[:, None]; cc = np.where(((k > .84) & (k < .88))[:, None], C * .5, cc); parts.append(tube(p, r, cc, 20)); parts.append(tube(p[-3:] + (0, 0, .03), r[-3:] * .86, lining * .5, 20))
     u, w, q = grid(60, 40); a, b = (u - .5) * np.pi * 1.1, w; hood = np.c_[.3 * np.sin(a) * np.sin(b * np.pi * .8 + .3), .29 + .17 * np.cos(a) * np.sin(b * np.pi * .9 + .1), -.02 - .44 * b + .05 * np.cos(a * 3)]; hq = out(hood, q, np.array((0, .15, -.2))); parts += [(hood, hq, C * (.8 + .2 * np.cos(a * 4))[:, None]), (hood * (.94, 1, 1) - (0, .03, 0), hq[:, ::-1], lining)]
     for i in range(toggles):
-        zz = -L * (.3 + i * .16); wy = .2 + (.19 + .1 * (.3 + i * .16)) * 1.0 + .07; parts.append(tube(np.c_[np.linspace(-.13, .13, 7), np.full(7, wy), np.full(7, zz)], .008 + 0 * np.arange(7), lin(214, 190, 150), 6)); parts.append(tube(np.c_[np.linspace(-.07, .07, 9), np.full(9, wy + .03), np.full(9, zz)], .03 * np.sin(np.linspace(.35, np.pi - .35, 9)), lin(150, 100, 60), 10))
+        zz = -L * (.3 + i * .16); wy = .2 + (.19 + .1 * (.3 + i * .16)) * 1.0 + .07; parts.append(tube(np.c_[np.linspace(-.13, .13, 7), np.full(7, wy), np.full(7, zz)], .008 + 0 * np.arange(7), lin(90, 66, 48), 6)); parts.append(tube(np.c_[np.linspace(-.07, .07, 9), np.full(9, wy + .03), np.full(9, zz)], .03 * np.sin(np.linspace(.35, np.pi - .35, 9)), lin(84, 54, 36), 10))
     parts.append(tube(np.c_[.05 * np.cos(np.linspace(0, np.pi, 12)), np.full(12, .1), .05 * np.sin(np.linspace(0, np.pi, 12)) - .05], np.full(12, .012), C * .5, 8)); return parts
 def scarf():
     parts = []
@@ -31,4 +31,4 @@ def scarf():
         k = np.floor(w * L / .24).astype(int); B = np.array([lin(232, 222, 200), lin(74, 142, 140), lin(232, 222, 200), lin(206, 138, 84)])[k % 4]; v = np.c_[x, y, z]; n = S.normals(v.astype("f4"), q); q = q if n[:, 1].mean() > 0 else q[:, ::-1]; c = B * (.74 + .16 * rib + .1 * st)[:, None]; parts += [(v, q, c), (v - (0, .05, 0), q[:, ::-1], c * .6)]
         for i in range(11): xx = s * .18 + (i / 10 - .5) * .29 + .03 * np.sin(5 + seed); parts.append(tube(np.c_[xx + .012 * np.sin(np.linspace(0, 5, 6) + i), np.full(6, .13 + .04 * np.sin(7 + seed)), .04 - L - np.linspace(0, .16, 6)], np.linspace(.013, .006, 6), lin(232, 222, 200) * .9, 6))
     return parts
-a, b, c = sys.argv[-3:]; save(a, "coat_duffel", coat(lin(56, 74, 116), 2.35, 4, lin(196, 160, 110), .4)); save(b, "scarf_hang", scarf()); save(c, "coat_rain", coat(lin(138, 104, 160), 1.8, 0, lin(222, 214, 226), 2.1))
+a, b, c = sys.argv[-3:]; save(a, "coat_duffel", coat(lin(198, 156, 104), 2.35, 4, lin(62, 74, 110), .4)); save(b, "scarf_hang", scarf()); save(c, "coat_rain", coat(lin(118, 172, 190), 1.8, 0, lin(226, 226, 220), 2.1))
