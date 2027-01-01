@@ -1,8 +1,8 @@
 # Three Knocks: state
 
 **Rough cut: APPROVED (2026-12-31, 14:26):** "Yep, continue, go." It locks order, angles, sizes and places. Told with it: s13 s48 s30 get fixed; the brother is Eli.
-**Now (2026-12-31, 20:55):** step 4, first clip. All eight sets built and looked at by the main chat. zaiyh rejected the Teacher's hair (20:15); three choices made in s7 and s8 (`renders/three-knocks/Teacher hair A B C.jpg`), A is on her until zaiyh picks. After the restart: `zfight_fix` passes on all eight sets, s1-s12, s39 and s68 pass every check. Studio restarted at 20:52, rebuilt, two stills match.
-**Next, one chat at a time in Studio:** 1 hard samples (s60, s43-s46, s34), big acting in Moon Animator; 2 the opening s1-s10 (12.9 s) recorded with a still of every set and main character: STOP 3.
+**Now (2026-12-31, 21:35):** step 4, first clip. Sets and cast finished, Teacher hair A picked by zaiyh, s1-s12 pass the record check. tk-acting remakes the movement of s1-s10 (`movement.md`, `briefs/acting_opening.md`, new file `studio/rough6.luau`), s5 first. Studio restarted 21:30 (process 7912).
+**Next, one chat at a time in Studio:** 1 main chat judges the acted shots, records s1-s10 (frames 0-400) with `record.py`, puts voice and captions on it, a still of every set and main character: STOP 3; 2 then the hard samples (s60, s43-s46, s34) and the acting of s11-s71 the same way.
 **Moon Animator:** works here (tested 2026-12-31 with `moon_status` on our place): Moon Animator 2 plus moon-animator-mcp 0.1.4 in `out/tools/`, helper `lab/anim-tools-test/moon.py`. For the big acting moments from the first clip on.
 **Approved (quoted, dated):** story: "That script is approved" (2026-12-31) | look: | finished:
 **Locked by it:** every word of `script.txt`, the title Family Always Knocks Three Times, the crown as story prop.
