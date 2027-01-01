@@ -1,5 +1,7 @@
 # Scaredy-Cat: state
 
+**NOW (2027-01-01 08:51): STOP 5, the final is SENT, waiting for zaiyh** (`v3_yes` empty). Master: `renders/scaredy-cat/` (929 MB, only on this PC); phone copy `out/scaredy-cat/final/`; thumbnails A frozen, B train, C shark (A is my pick). Trap: the phone copy's sound failed at 160k, passes at 256k. After the yes: `v3_yes`, `Vault/Videos.md`, `00 Start Here.md`. Uploading is a separate yes.
+
 **NOW (2027-01-01 08:45): STOP 4 PASSED** (`v2_yes`). Making the final: the 1080p master `renders/scaredy-cat/Never Call Your Sister Scaredy-Cat (master).mp4` from the same frames as draft 3 (they were filmed at 1080x1920, so nothing is filmed again), a phone copy and three thumbnails without text. Then STOP 5. The whole story of the video, its known faults and the list for the next one: `notes.md`.
 **Song:** `audio/one-more-second/music_upbeat_beginning.m4a`, the same one as Candles and Class Photo. Right to use it: zaiyh, 2026-12-27, "Yes I have the right".
 
