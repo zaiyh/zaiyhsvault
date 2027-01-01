@@ -94,3 +94,12 @@ Slide: s11-s13 at most .05, s14 .41 (in the air on the ladder), s15 and s17 at m
 | s87-s89 | he waits with open arms, she tries one and it will not come | light specks |
 | s90-s98 | he tips forward on his own feet till the heads meet; a tiny rub; she steps back as the ice goes; both runs at 15.4 studs a second | sparks, breath, ice |
 | s99-s106 | fireflies; petals on the double bump; a wind-up before the mittens fly; small shaking feet | fireflies, petals, birds, leaves |
+
+## Small shot changes, to list when the draft is sent (2027-01-01)
+- s22: the camera only drops to her feet; the card's rise afterwards cancelled the drop out in 1.45 s.
+- s24: he sits down behind his heels, and the camera goes with him.
+- s25: two wires with birds over the street, a newspaper and a cup on the bin.
+- s29: the near row of flags is out of the picture from above.
+- s33: the camera stays with him when he stumbles; he shows his smirk to the lens.
+- s35: seen from his other side, the near hand on the strap, the drop under the bag.
+- s40: he walks between the rails, nearer, not behind the sign; the low sun is in the picture.

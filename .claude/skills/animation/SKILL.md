@@ -49,6 +49,10 @@ Tools: `plant`, `tread`, `flow`, `trail` in `projects/scaredy-cat/studio/acting.
 - One clear action per shot, something answers it. In a group, people react one after another, never together.
 - A solid animal moves its paws only in a hop. Before recording, measure the slide: `studio/feet.py`, about .3 stud a shoe at most. 0.00 for everybody can also mean nobody is acting.
 - After any edit to a scene file run `studio/poses.py` (about a minute): every shot built and posed at its first, middle and last frame. One broken shot stops the filming of all the others (2027-01-01).
+- **`walk(r, x, z, yaw, t, v)` moves the body by itself.** Give it the START place only. s15 gave it a start that also moved, so she ran at double speed and snapped back 4 studs; the slide test hardly saw it because a tilted leg lifts the middle of the sole. Look at stills half a second apart too.
+- **A swinging shoe leaves and lands with no speed of its own, in the world, not beside the body.** A stamp: the leg goes up in its socket first, then swings. Somebody who falls back sits down behind planted heels: move the body back as far as the legs come forward.
+- **A hand that puts something somewhere is on the lens side**, and the thing stays in the hand until it is let go (`hold`). If a post hides it from two sides, change the arm, not only the camera (s35).
+- `take.py s33:.9` is .9 SECONDS into the shot, not nine tenths of it.
 
 ## Examples
 | | Entry | Why |
