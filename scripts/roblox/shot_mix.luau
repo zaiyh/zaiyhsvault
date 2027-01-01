@@ -25,13 +25,14 @@ for k, c in cuts do
   for _, r in AF and AF:GetChildren() or {} do
     local h, hrp = r:FindFirstChild("Head"), r:FindFirstChild("HumanoidRootPart")
     if h and hrp and hrp.Position.Y > -500 then
-      local top, foot = h.Position + Vector3.new(0, 0.6, 0), hrp.Position - Vector3.new(0, 3, 0)
+      local k = r:IsA("Model") and r:GetScale() or 1   -- a child is measured by its own height, not as a grown-up (2027-01-01: Gus at .52 read twice too close)
+      local top, foot = h.Position + Vector3.new(0, 0.6 * k, 0), hrp.Position - Vector3.new(0, 3 * k, 0)
       local lt, lf = cf:PointToObjectSpace(top), cf:PointToObjectSpace(foot)
       local z = -(lt.Z + lf.Z) / 2
       if z > 0.5 then
         local hx = math.abs(((lt.X + lf.X) / 2) / z) / (math.tan(vf / 2) * 9 / 16)   -- horizontal, portrait frame is 9 wide
         local inView = hx < 1 and (lt.Y / -lt.Z) > -math.tan(vf / 2) and (lf.Y / -lf.Z) < math.tan(vf / 2)
-        if inView then best = math.max(best, (6.2 / z) / (2 * math.tan(vf / 2))) end   -- R6 ~6.2 studs tall
+        if inView then best = math.max(best, (6.2 * k / z) / (2 * math.tan(vf / 2))) end   -- R6 ~6.2 studs tall
       end
     end
   end
