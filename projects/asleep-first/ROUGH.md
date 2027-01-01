@@ -107,7 +107,7 @@ Different from the card, or weak:
 - s48 (repaired, 4 versions): the stair posts in front of Gus are hidden; one eye and the smile are clear, the mask is over the other eye.
 - s55: Max from behind; the last name on the list is cut by his sleeve.
 - s56: lens on the other side than the card, so that lamp and mug show; the mug is cut at the right edge.
-- s57: weakest. One more try (2027-01-01) was worse and was taken back. Max's hands are at the edge and hard to read, his hair is large, the blanket is a plain bump.
+- s57: rebuilt after the rough cut, see the last section.
 - s59: Gus is tiny and hard to find; one shoe flies.
 - s63: the second window person is cut at the right edge.
 - s64 (repaired): eyes clear, two white drips on his chin once the mug is down; while he drinks the mug still covers one eye.
@@ -119,12 +119,21 @@ More facts: a head or leg inside a set part fails the people check (hide the par
 ## s74 to s91 and the six moved shots: where they stand (2027-01-01)
 `record.py --check-only` on the whole film in parts (0-258, 258-607, 607-955, 955-1337, 1337-1710, 1710-2112, 2112-2374, 2374-2625, 2625-2906, 2906-3253, 3253-3675) and then once in one go, 0-3675 (10 minutes): size, flicker, camera, people and rigs all PASS. Whole film measured: wide 26%, full 46%, waist 9%, close 10%, insert 9%. Called hard to read by the camera check: s2, s5, s55, s65.
 Different from the card, or weak:
-- s84: weakest. Gus's head hides Max's mouth; only the squeezed eyes show that he laughs.
-- s91: Mom is small in the door (25%), her ponytail shows only while she turns; the living room is grey and empty above the boys.
+- s84: rebuilt after the rough cut, see the last section.
+- s91: rebuilt after the rough cut, see the last section.
 - s88: Mom from behind (ponytail, clear blue); her face only from the side at the end. The stool is hidden, the table moved 4.4 studs.
-- s77: dark; the bed post hardly shows, the night table and lamp are hidden. Gus's feet stand on the ice, not in it.
+- s77: rebuilt after the rough cut, see the last section.
 - s74: Max's arms are big and dark at the left, his hands on the badge cannot be seen.
 - s79: the newspaper is small; one townsperson is cut at the left. s80: badge dark, as the card wants.
 - s83: a long finger stick turns the badge; it lies on the M of MAX at the end.
 - s87: the chalk 1 is drawn from four straight strokes.
 - s17: pink sky, the friend at the right is cut. s53: Gus 5%, the tree is hidden for this shot. s58: the tree stands 18 studs behind him, so he is beside it, not under it: the library trees are one big box for the people check (18 x 20 x 20). s67: the sheep is behind the bed's head end.
+
+## The four repairs after the rough cut (2027-01-01, "FIX IT THEN CONTTINUE")
+Code in place: s57 in `rough4.luau`, s77 s84 s91 in `rough5.luau`. Stills taken at s57:.55 s77:.9 s84:.55 s91:.9. Cards changed to match.
+`record.py --check-only` PASS on 2112-2374 (s57), 2906-3253 (s77) and 3253-3675 (s84, s91): size, flicker, camera, people, rigs. Not run again on the whole film.
+- s57: lens on the other side of the bed (angle -91 to -77, bed wall hidden), Gus low in front, Max facing us behind the hands. The mouth is small; the smile shows between the words. Mug not in the picture.
+- s77: Gus beside Max's head, close, straight to the lens; Max's raised hand with Gus's on top. The lamp stands behind Gus, only its glow shows. The bed post of the old card is outside the frame. Gus does not tuck the blanket. Max's face lies sideways at the right edge.
+- s84: both on the bed's edge, heads side by side; Gus lands on Max's side, feet in the air. They rock back, they do not fall flat. Max's outer arm is cut at the left edge.
+- s91: lens in the living room, looking through the real door (fov 63); Mom 29%, Max 29%. 30% is the ruler's limit for a wide, so she cannot be 35%. Max is half cut by the door frame. New: a child's drawing of Max, Mom and Gus over the door, a school bag on a hook (seen only at the start), window, hanging lamp and pan.
+Learned: to show two faces at a bed, stand the lens across the bed from the one who leans over it. A hand that points at the lens is only a block: turn the arm sideways. For a door wide, put the lens close with a wide angle and the people deep in the room, then the door frames the picture and no empty wall is left.
