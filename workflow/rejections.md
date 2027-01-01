@@ -2,6 +2,14 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-01, Scaredy-Cat, bridge version 3, s81: the school shot is flat
+**zaiyh:** "Yeah, the school shot is pretty flat. It needs more detail, more props and stuff added around to kind of make it a bit better. That's 100% sure. ... we just need to work on props, set layout, effects. Like we can add more effects to shots and just maybe something that he's doing that we're not."
+**Wrong:** even daylight on a flat wall, a third of the picture empty paving, nothing lying about, nothing in the air.
+**Cause:** the light and the props of this yard were never done for this lens; I named it as a weakness in the send and sent it anyway. Effects are planned only for magic, never for ordinary shots.
+**Change:** counted eight of his outdoor wides: something strung overhead 6, glowing windows or lamps 7, one bright patch on the ground with darker edges 7, the place's name on a board 5, something close to the lens 4. Ours had none of them. Now a checklist in the `set-building` skill (step 8) and "Ordinary shots too" in `vfx`. The yard: flags, lit windows with two heads, name board, clock, lanterns, ivy, old tree, dropped toys and books, sun from the side, every child in different clothes; the crowd's roar sends birds up and a gust through the flags.
+**Trap:** rebuilding a set throws away its flicker fixes (the store school has its own): run `zfight_fix.py` after every `build_world.py`.
+**Tested:** stills looked at beside his; zaiyh has not seen it yet.
+
 ## 2026-12-31, Scaredy-Cat, bridge clip s81: the school stands still
 **zaiyh:** "In the clip where it shows the whole school laughing at her, there's no animation or anything going on. Can we do something about that the correct way?"
 **Wrong:** shot 81 was one still held for 2 seconds (said in the message). Under it, the acting was weak too: 32 kids with the same goat horns, arms over their faces, nobody seen laughing, a third of the picture empty floor.

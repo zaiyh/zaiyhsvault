@@ -64,3 +64,19 @@ zaiyh said yes to fixing "the bridge's light and the brother's face". Side by si
 - **Staging:** two people who face each other are both cheated about 25-30 degrees toward the lens, and the head adds the rest (s77, s82, s84, s85). s82 is seen from her other side.
 - **Feet:** sleepers are 1.1 deep, centres at z 0, 2.3, 4.6. The recorder's "feet 99 studs above the ground" means a shoe over a gap: stand people on those centres. s77, s82, s83, s84, s85 moved for it.
 - The first take of s77 and s82 was filmed with his shoes over a gap and was filmed again.
+
+## s11-s24 and the school (2027-01-01)
+Slide: s11-s13 at most .05, s14 .41 (in the air on the ladder), s15 and s17 at most .36, the rest under that. Filmed and through the checks: s11-s13, s14-s18 (filmed again once the effects below are in).
+| Shot | What happens | The place answers |
+|---|---|---|
+| s14 | swings out from the ladder, goes up one rung | dust in the sun |
+| s15 | runs along the roof, pulls up, throws her arms out; he follows with his head and hops | birds on the roof go up as she comes |
+| s16 | flinches as the bus goes, one step back, holds her own arm | the bus pulls leaves off the road |
+| s17 | two children walk in and stop; she meets their stares and hides the mittens | ice cream drips |
+| s18 | lifts the arm to see, it shakes, she pulls it in | cold glints off the cuff |
+| s20 | each laughs on a beat of their own, she glances once | popcorn goes up, the telly flickers on them |
+| s21 | claps at different speeds; she lifts her mittens and lets them sink | two party poppers |
+| s22 | four stamps, the crowd falls silent one after another | mugs and confetti jump with each stamp |
+| s23 | he runs in and stops short, she hides the mittens and steps back | |
+| s24 | she charges on footprints, he sits down hard | |
+| s81 | as before, every child now in different clothes | birds, a gust through flags and leaves, laughing tears |
