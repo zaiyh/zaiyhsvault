@@ -26,3 +26,7 @@ Poppy is the love interest: two lines added, one line longer, nothing else chang
 
 ## 2027-01-01, version 7
 The mirror shatters after the three marks (zaiyh); "sent my parents the bill" is back because something is broken again. 543 words.
+
+## 2027-01-01, versions 8 and 9
+zaiyh: something always wrong, good things at the very end. V8 (601 words) rebuilt the Poppy stretch and everything after triple S. A fresh viewer on V8: STAY on all six pieces; understood twist, guards, crush and last line. Too fast: Poppy to jail rule, and king to princess to guards. Generic: the princess. Felt: "Triple S?", the dog going in, the name.
+V9 (583 words): princess cut, "Or I will" gives Bram's scene a threat, guards sent "to her house". Nobody has read V9 cold.

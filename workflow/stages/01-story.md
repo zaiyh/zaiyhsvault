@@ -39,7 +39,8 @@ A parent or grandparent secretly paying for the child was common in the slower v
 
 - **One-sentence test.** Write the whole idea as one sentence. A listener who asks "who?" or "what do you mean?" means fix it before drafting. Call each person and thing by the same name every time; no loose "they" or "it".
 - **Nothing before the rule.** No joke or spoken line first. The whole idea is clear by about 4 seconds.
-- **No 20 seconds where nothing goes wrong.** A sweet getting-to-know-you stretch lost him 12 of every 100 viewers. Mark each line "wrong", "worse", "clue" or "calm"; two calm lines together is the limit.
+- **Something is always going wrong; what goes right waits for the very end** (zaiyh, 2027-01-01: "people always swipe away when stuff goes right"). A win or a kindness in the middle costs something in the same breath. Check the scene after the big win and any cosy scene first: that is where F Class broke it.
+  **No 20 seconds where nothing goes wrong.** A sweet getting-to-know-you stretch lost him 12 of every 100 viewers. Mark each line "wrong", "worse", "clue" or "calm"; two calm lines together is the limit.
 - **Say the twist once, then move.** Explaining it again with examples lost him 4 of every 100. The way his 6.5M Float does it: the hero finds an object and works it out himself, never a speech;
   each short line changes the meaning of something we already saw; danger hits straight after. So plant two or three odd habits early that look mean or cowardly.
   **The viewer is ahead of the hero** (zaiyh, 2026-12-30: a twist "obvious to everybody" watching but hidden from "the main character"). They stay to see how the hero finds out and handles it. The hero puts it together, then goes to save them.
