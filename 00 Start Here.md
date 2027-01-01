@@ -40,6 +40,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 - **My Dad Is The Monster** (`projects/monster-dad`): finished and posted 2026-12-29. [[projects/monster-dad/state|State]].
 - Waiting for zaiyh: the right to use the songs in Streetlight and One More Second.
 - **Channel growth study (2026-12-30), findings, not rules:** [[lab/reports/fast-channels-study-2026-12-30|what fast-growing story channels do]]. All the notes behind it: [[lab/research/README|Shorts research]].
+- **Craft teardown (2027-01-01), findings, not rules:** [[lab/reports/story-videos-craft-teardown-2027-01-01|how Roblox story Shorts are built]]: props, backgrounds, lighting, motion, scripts, story types, channels, AI-built against hand-made.
 - **Games:** Monster Lab, [[game-design/steal-tycoon/HANDOFF|its handoff]]. Beast train is paused, [[game-design/beast-game/HANDOFF|its handoff]].
 - Finished videos: [[Vault/Videos|Videos]].
 

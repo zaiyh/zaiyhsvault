@@ -18,6 +18,7 @@ ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
 ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
 ap.add_argument("--bed-tilt", type=float, default=0.0, help="dB lift for the music above ~350 Hz, so phone speakers (no bass) still play it (zaiyh, 2026-12-12)")
 ap.add_argument("--music2-db", type=float, default=0.0, help="extra dB for the second track (its soft intro reads quieter than its average)")
+ap.add_argument("--steady-bed", action="store_true", help="the music keeps one level from start to end: no dips under voice or sounds, and loud peaks turn down the sound or the voice, never the music (zaiyh, 2027-01-01: the knock 'cuts off the music and turns it down')")
 ap.add_argument("--duck-db", type=float, default=5.0, help="dB the music dips while the voice speaks")
 ap.add_argument("--lead", type=float, default=0.0, help="seconds of cold open before the voice (story coldOpen frames / 30)")
 ap.add_argument("--music2", help="a second track that takes over from --music at --music2-at seconds (1 s crossfade), from its own start")
@@ -82,7 +83,7 @@ def whoosh():
     sweep = np.sin(np.pi * t / 0.8) ** 2                             # opens up, then closes
     return (dark * (1 - sweep) + bright * sweep) * np.sin(np.pi * t / 0.8) ** 1.5 * 0.30
 
-fx = np.zeros(n, np.float32); count = 0
+fx = np.zeros(n, np.float32); front = np.zeros(n, np.float32); count = 0   # front: cues with "front": true, story sounds that are not turned down under the voice
 if a.sounds:   # "bed" events: from t the music goes to `level` dB (-99 = off) over `fade` seconds and stays there
     env = np.ones(n, np.float32); cur = 1.0
     for s in sorted((s for s in json.load(open(a.sounds, encoding="utf-8")) if s["type"] == "bed"), key=lambda s: s["t"]):
@@ -115,16 +116,17 @@ if a.sounds:
             w = c * (ONE_SHOT_PEAK / max(1e-6, np.abs(c).max())) * g
             fi, fo = min(len(w) // 4, int(0.003 * SR)), min(len(w) // 2, int(s.get("fade", 0.025) * SR))   # no click where a clip starts or is cut off; "fade" = a longer fade-out, in seconds
             w = w.copy(); w[:fi] *= np.linspace(0, 1, fi); w[len(w) - fo:] *= np.linspace(1, 0, fo)
-        w = w[: n - i0]; fx[i0:i0 + len(w)] += w; count += 1
-        if s.get("duck"):                                            # "duck": dB to dip the bed under this sound (soft sounds like a whisper)
+        w = w[: n - i0]; (front if s.get("front") else fx)[i0:i0 + len(w)] += w; count += 1
+        if s.get("duck") and not a.steady_bed:                                            # "duck": dB to dip the bed under this sound (soft sounds like a whisper)
             d = len(w); r = min(d // 2, int(0.08 * SR)); dip = np.full(d, 10 ** (-abs(s["duck"]) / 20), np.float32)
             dip[:r] = np.linspace(1, dip[0], r); dip[-r:] = np.linspace(dip[0], 1, r); bed[i0:i0 + d] *= C(dip[: len(bed) - i0])
-def limit(x, ceiling, smooth=0.03):
+def limit(x, ceiling, smooth=0.03, under=None):
     """Smooth look-ahead limiter: turns the level down around a peak instead of bending the wave (which crackles).
     Gain is worked out per 1 ms block: hold the lowest needed gain over 2*smooth, then average over smooth, so the dip
-    is already complete when the peak arrives and eases back up over ~smooth seconds."""
+    is already complete when the peak arrives and eases back up over ~smooth seconds. under: a sound that keeps its level; x gets the room it leaves."""
     B = SR // 1000; m = -(-len(x) // B)
     pk = np.pad(np.abs(x) if x.ndim == 1 else np.abs(x).max(1), (0, m * B - len(x))).reshape(m, B).max(1)   # stereo: the louder channel
+    if under is not None: ceiling = np.maximum(0.05, ceiling - np.pad(np.abs(under).max(1), (0, m * B - len(x))).reshape(m, B).max(1))
     need = np.minimum(1.0, ceiling / np.maximum(pk, 1e-9))
     W = max(1, int(smooth * 1000)); held = np.lib.stride_tricks.sliding_window_view(np.pad(need, (W, W), constant_values=1.0), 2 * W + 1).min(1)
     cs = np.cumsum(np.pad(held, (W // 2 + 1, W // 2), constant_values=1.0)); avg = (cs[W:] - cs[:-W]) / W
@@ -145,14 +147,17 @@ fx *= np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, g_).astype(np.float32)
 # the music dips too (5 dB) and comes back slowly (0.6 s), so the soft end of a word ("Extraordinary.") is not drowned
 gb = np.empty(m_, np.float32); cur = 1.0
 for i, v in enumerate(act):
-    tgt = 10 ** (-a.duck_db / 20) if v else 1.0; cur += (tgt - cur) * (0.3 if tgt < cur else 0.008); gb[i] = cur
+    tgt = 10 ** (-a.duck_db / 20) if v and not a.steady_bed else 1.0; cur += (tgt - cur) * (0.3 if tgt < cur else 0.008); gb[i] = cur
 bed *= C(np.interp(np.arange(n) / B_, np.arange(m_) + 0.5, gb))
+fx += limit(front, 0.6)
+if a.steady_bed:                                      # the music is laid down first and never touched; voice and sounds together fit in the room above it
+    both = voice + fx; g = limit(both, 0.80, 0.05, bed) / np.where(np.abs(both) < 1e-6, 1e-6, both); g = np.where(np.abs(both) < 1e-6, 1, g); voice, fx = voice * g, fx * g
 if a.stems:   # the three parts exactly as mixed (before the last limiter), so one can be measured against another
     for name, part in (("voice", C(voice) + 0 * bed), ("music", bed), ("fx", C(fx) + 0 * bed)):
         with wave.open(f"{a.stems}_{name}.wav", "wb") as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(part, -1, 1) * 32767).astype(np.int16).tobytes())
 mix = C(voice) + bed + C(fx)
-mix = limit(mix, 0.84, smooth=0.05)                   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
+if not a.steady_bed: mix = limit(mix, 0.84, smooth=0.05)                   # ceiling 0.84 (-1.5 dBFS; AAC adds ~0.6 dB): 0.97 hit 0 dBFS (ChatGPT, v7)
 assert np.abs(mix).max() <= 0.86, np.abs(mix).max()   # self-check: the limiter held the ceiling
 with wave.open(a.out, "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
