@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path[:0] = ["projects/scaredy-cat/studio", "projects/scaredy-cat"]
 from scenes import LEN
 C = Path("out/scaredy-cat/clip")
-TAKES = ["rec7", "s11_s13", "s14_s18", "s15", "s19_s26", "s19", "s24", "s27_s30", "s31_1", "s31_2", "s31_3", "s32", "s33_s42", "s43_s49", "s50_s56", "s57_s65", "s66_s72", "bridge/frames", "school/all", "s87_s106"]
+TAKES = ["rec7", "s11_s13", "s14_s18", "s15", "s19_s26", "s19", "s24", "s27_s30", "s31_1", "s31_2", "s31_3", "s32", "s33_s42", "s43_s49", "s50_s56", "s56", "s57_s65", "s66_s72", "bridge/frames", "school/all", "s87_s89", "s90_s95", "s96_s101", "s102_s106"]
 AT, n = {}, 0
 for k, v in LEN.items(): AT[k] = (n, v); n += v
 N, F = n, {}
@@ -23,10 +23,11 @@ assert not bad, "film these first"
 D = Path("public/blender/scaredy-cat-draft"); shutil.rmtree(D, ignore_errors=True); D.mkdir(parents=True)   # only ever holds copies made here
 for i in range(N): shutil.copy(F[i], D / f"{i:04d}.jpg")
 py = sys.executable; run = lambda *a: subprocess.run([py, *a], check=True)
-run("projects/scaredy-cat/make_sounds.py"); run("projects/scaredy-cat/make_captions.py", str(N))
+run("projects/scaredy-cat/make_captions.py", str(N))
 song = sys.argv[sys.argv.index("--music") + 1] if "--music" in sys.argv else None
+run("projects/scaredy-cat/make_sounds.py", *(["--song"] if song else []))
 wav = "public/audio/scaredy-cat-draft.wav"
-run("scripts/mix_audio.py", "audio/scaredy-cat/narration.wav", "projects/scaredy-cat/words.json", wav, "--sounds", "projects/scaredy-cat/sounds.json", *(["--music", song] if song else []))
+run("scripts/mix_audio.py", "audio/scaredy-cat/narration.wav", "projects/scaredy-cat/words.json", wav, "--sounds", "projects/scaredy-cat/sounds.json", "--stems", "out/scaredy-cat/mix/stem", *(["--music", song, "--bed-db", "5"] if song else []))
 P = json.load(open("projects/scaredy-cat/blender_final.json", encoding="utf-8")); P.update(frames="blender/scaredy-cat-draft", audio="audio/scaredy-cat-draft.wav", count=N)
 json.dump(P, open("out/scaredy-cat/draft_props.json", "w", encoding="utf-8"))
 print("npx remotion render src/index.ts BlenderFinal 'renders/scaredy-cat/DRAFT.mp4' --props=out/scaredy-cat/draft_props.json --scale=0.6666666666666666 --crf=22")
