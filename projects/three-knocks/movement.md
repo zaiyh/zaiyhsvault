@@ -113,3 +113,18 @@ Read frame by frame at 30 frames a second. Pictures stay on this computer: `out/
 3. s5 first, judged beside the old one and the reference. Then s2, s4, s8, s6, s10, s1, s7, s3, s9.
 4. s5 and s4 are tried in code first. If s5 is still stiff after two rounds: Moon Animator, and the better one stays.
 5. Each shot: 8 frames in a row looked at, every shoe on the ground under .3 stud of slide, seated people's shoes too. 0.00 for everybody can also mean nobody acts.
+
+## How it came out (2026-12-31, `studio/rough6.luau`)
+Widest slide of a shoe while it stands on the ground, in studs (limit .3). Judged from frames in a row and at the size of a phone thumbnail; nobody has seen them in motion yet.
+| Shot | Slide | What was changed on the way |
+|---|---|---|
+| s1 | .11 | the window upstairs now really goes dark |
+| s2 | .02 (mother) | child: the approved run at 10 studs a second, his shoes are not planted while he runs; lens ends .25 further left so the arc reads |
+| s3 | no people | letter flap opens wide at each knock |
+| s4 | .10 | he only leans back a little, or the lens loses his face |
+| s5 | .03 | mother screams (white eyes, wide red mouth) instead of the small shock; head jerk a third stronger |
+| s6 | .22 | teacher in profile toward the dark; pupils lean further |
+| s7 | under .1 | lens ends .2 further right, same reason as s2 |
+| s8 | 0 | hands stay low, off her smile |
+| s9 | under .1 | eyes move, heads almost not |
+| s10 | under .1 | one pea falls; a bigger lean and head jerk for small screens (hips stay low: the table is just above his thighs) |

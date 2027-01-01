@@ -31,6 +31,16 @@ function S.s19() local f = begin("ROOMS") local h = who("Brother", "sad")   -- o
 **From card to lens:** `a` = the way the person faces + the card's side (right plus, left minus). Facing +z (from the table to us) base 0; facing the door base 180: "right 35" = 215; facing +x base 90. Lens position = c + distance x (sin a, cos a), distance = 5.4 / (2 tan(fov/2)) / v. The hall is narrow: a bigger `fov` (65 to 80) brings the lens inside the walls at the same size.
 Directions: x right, y up, z toward the lens in HOME, PORCH, ROOMS and CLASS. Yaw 180 looks at +z, 0 at -z, 90 at -x, 270 at +x.
 
+## Acted in the new way: s1 to s10 (2026-12-31)
+`studio/rough6.luau` holds the acted s1 to s10. It loads after `rough1` and `rough5`, so it wins over the old versions there, which stay for comparing. Plan and reference moments: `movement.md`. Cameras, sizes, order, sets, cast and knock times are the old ones.
+- **Tools** in `studio/acting.luau`: `flow` (a value that goes to marks, with a small dip before and a small overshoot after), `plant` (shoes stay on footprints, hips move over them), `tread`, `stance` (a turned stand with one shoe ahead), `hair` (one piece, lags behind the head). At the top of `rough6`: `aim` (the arm angles that hit a point, so a hand can swing to it), `ring` (what shakes on after a knock), `chain`, `gaze` (slides the drawn eyes; more than about 11 degrees puts them in the hair, more than 5 down puts them on the mouth).
+- **Look at it:** `studio/strip.py s4 --frames 0,3,6,12 --old --feet --ref hexed:149.83:1` puts Old Souls, the old version and the new one in three rows and prints how far each shoe slides. About 2 s a picture. Sheets: `out/three-knocks/motion/<shot>_before_after.jpg` (this computer only).
+- **Bare set for the flicker fix:** put the borrowed parts home first, otherwise the next shot undoes the fix.
+- s1: the window upstairs now really goes dark at .60. The card always asked for it, but the code only moved the pane, not the lamps behind it.
+- **Camera check is noisy on s7:** the same camera measured 4.1, 3.0 and 0.1% sideways. s2 and s7 got a last look-at point .25 and .2 stud further along; nothing else in any camera changed. Measure one shot alone: run `record.measure` through `sync.py` (45 s for two shots).
+- Shrink a strip to thumbnail size: what is not clear there is too small (main chat, 2026-12-31).
+- Arms in front of a face come from `reach` at chest height with a high lens: keep hands under y 3.9 (s8, s10).
+
 ## The cast, dressed (2026-12-31)
 All of it is the table `CAST` in `studio/cast.luau`, one line per person: hair, shirt, trousers, shoes, skin, height. Same names in `ServerStorage.Outfits` and same heights as the rough figures. After a change: `build_world.py CAST` (4 s; it also puts the two free shoe models back into `ServerStorage.Store` when they are missing).
 | Who | Look | Keep |
