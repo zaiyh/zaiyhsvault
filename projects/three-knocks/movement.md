@@ -276,3 +276,44 @@ Measured against: R20 (s25, s37), R26 (s26), R05 (s27, s39), R28 (s28, s33, s36)
 - **s35:** the puddle is one dark wet stain with an uneven edge (`pool9`).
 - **s60 and s60b have the same night-blue ground.** The lantern by the door lit it brown in s60b only. In these two shots that lamp reaches 9 stud instead of 18, the door lamp 8 instead of 18, the lamp on the road is gone and one blue one hangs over it. Faces kept their lamps.
 - **Shoes:** everybody who stands or sits slides less than .3 stud (s26 .01, s28 .28, s32 s33 s36 s37 s38 0, s39 .03, s40 .09). s29 is a walk; the one shoe the tool counts there slides .29.
+
+# The sister outside and the thing in the chair: s47 to s59 (plan, 2027-01-01)
+Same rules: cameras, sizes, places, order and voice stay those of the rough cut. Code: `studio/rough10.luau` (wins over `rough3`, `rough4`, `rough5`).
+**Three ways of moving.** The copy: one speed, starts and stops dead, never blinks. He: breath, swings past, trembles. Real June: small, slow, shivers in bursts, everything a little late.
+
+**Times for the sound (seconds from the start of the shot, each on its own frame; `T10` at the top of `rough10`)**
+| Shot | What | Seconds | Frames |
+|---|---|---|---|
+| s47 | every fist at once, three knocks (same rhythm as hers in s46); all heads tip over together | .500, .967, 1.433; 1.700 | 15, 29, 43; 51 |
+| s48 | his two knocks; her two back; her shoulder bumps his | .233, .533; .933, 1.233; 1.467 | 7, 16; 28, 37; 44 |
+| s49 | rain only. She stops listening at the door and turns away | from .700 | 21 |
+| s50 | she pulls the mat tighter, twice; teeth chatter between | .267, 1.067; .400 to 1.000 | 8, 32; 12-30 |
+| s51 | the light on her face goes out; her first tear | .533; 1.167 | 16; 35 |
+| s52 | chair scrapes back by itself; she rises; she stops dead | .100 to 1.000; .300 to 1.900; 1.900 | 3-30; 9-57; 57 |
+| s53 | one shoe | .333 | 10 |
+| s54 | a floorboard under his back foot; her head tips | .467; .867 to 1.100 | 14; 26-33 |
+| s55 | wet card taps his back; he swallows | .367; .600 to .833 | 11; 18-25 |
+| s56 | bag swings out, stops | .100 to .267 | 3-8 |
+| s57 | nothing. A clock, a hum | | |
+| s58 | the smile, in one frame; she grips the bag; he lets go, the bag drops a little in her hand | .500; .833; .933 | 15; 25; 28 |
+| s59 | door already moving; it hits its stop; her shoes, a tick every 4 frames | .000; .567; .267 .400 .533 .667 | 0; 17; 8 12 16 20 |
+
+- **s47, even a monster can learn.** Wants: to be like us. 21 people, one arm. All fists lift on one frame, hang, fall on one frame: three times. Nothing else moves, not a hair. After the third all heads tip to the same side on the same three frames and stay. Answer: every pencil hops to the same height. Risk: 21 arms in the tables; the tip must not be seen as a shake.
+- **s48, only my sister.** The one warm picture. He knocks twice and looks at her, lips pressed together, waiting. She looks at his fist, then up at him, knocks twice back, and bursts out laughing; he with her. She bumps her shoulder into his, the crown slips, legs dangle out of step. Risk: two fists in front; they stay low, half behind the plank, in shadow.
+- **s49, the real June.** A very small bundle on the step, wrapped in the doormat. Her face is turned to the line of light under the door: she is listening. Nobody comes. The head comes round slowly and sinks. Answer: none, and that is the point. Rain goes on.
+- **s50, since the storm.** Two pulls at the mat: shoulders up to the ears, chin in. Between them she shakes in bursts and lips tremble. Her boots turn in a little. Risk: shaking all the time is noise, so it stops twice.
+- **s51, go away.** Her face in warm light from the door side, a small hope in it: mouth not sad yet. The light goes out. She jerks, then goes quite still. Only then the face falls, the head sinks, and the tears come on "away". She does not look away from us until the end.
+- **s52, the thing got up.** The chair slides back before she has moved. Then she unfolds, at one speed, like something on a lift, her face turned to him from the first frame to the last. Stops dead on "up". His shoulder, in the dark in front of us, sinks.
+- **s53, still smiling.** One step out of the black. The edge of the light climbs her face: first the smile, last the eyes. One half stays dark. She stops dead.
+- **s54, can I help.** She is too near and leans in, straight as a board. His head, shoulder and hoodie fill the left edge; he flinches, goes back with one foot, the floor creaks, then he leans further and further away. The crown shakes in his hand. When she has spoken her head tips over, slowly, and stops. The smile does not change.
+- **s55, June.** The crown goes behind his back while he says her name. A tap when it meets his jacket. His eyes go once to the side of the crown and back. He swallows: chin down, shoulders up, down. Then he makes a smile with frightened eyes. The crown behind him goes on shaking.
+- **s56, the trash.** The bag shoots out between them and stops; it swings on, he does not get nearer behind it. Arm trembles. Behind his back, for us, the crown. She does not move; only her eyes go down to the bag.
+- **s57, the long look.** Nothing moves. He breathes, once. In the middle her smile goes out. The lens does all the rest. Brighter than before.
+- **s58, okay.** A flat face, one word, then the smile is there, whole, in one frame, with a tick of the head. Her arm comes up like a barrier and takes the bag. His hand lets go and is gone.
+- **s59, it opened the door.** Her hand is still on the knob, the door is half open, blue light runs over the floor and over her. She lets go and walks: a tick every four frames, as in s29, into the doorway. The door swings on to its stop. It runs on into s60: bag in her right hand, left arm still.
+
+**Changed props.** June's doormat was a ring of planks and read as a barrel: now one sheet of ribbed mat (`studio/matwrap.luau`), round her in all three pictures; it also hides her straight R6 legs, so no soles look at the lens. The loose white balls on the puddles of s49 are rings now.
+**Small cheats.** s52: a sitting R6 child is taller than a standing one, so her shoes are off the floor, in the black under the table. s58: he stands beside the lens, not in front of her, else he would hide her.
+**Measured against:** R37 (s47, s52), R19 (s51), R17 (s49, s50), R20 (s53, s55, s58), R27 (s54, s56), R32 (s57), R24 (s59).
+
+**How it came out (`studio/rough10.luau`).** As planned, but: s50 has no smoking breath (it lay over her face like a white smear) and the rain falls beside her, not in front of her eyes. s52: she sits bent a little forward and her head is turned to him so far that it is wrong for a person; the body catches up with it. s54: his chest is turned away from her and only his head looks at her, else his near arm covers her face; the crown is whole at the lower left. s55: the crown stands upright beside his back, points up, with its own small light. s56 to s59: her white shoes are a little darker than in other shots, or they are the brightest thing on the floor.
