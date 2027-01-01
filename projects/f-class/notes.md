@@ -17,3 +17,6 @@ One transcript read (the first). The rest by title and description only: caption
 | youtu.be/xsRyQjHZZe8 My F-Rank Puppy Had ONE Skill | 1.2K | the dog has the power |
 | youtu.be/sq0xzdTfIkw Your NAME Decides Your RANK | 18K | name gives the power |
 Crowded: "F is secretly SSS" is on dozens of Shorts from the last two weeks. None found with the chair or the missing name.
+
+## 2027-01-01, versions 4 and 5
+The class stone that cracks is gone (zaiyh has it in another video). V4, a lamp that goes out, was never sent: Streetlight opens on a light going out. V5 is zaiyh's idea: a reader that shows three exclamation marks, taken for an F. Ours: it is a magic mirror, and the marks stand for the three S's. 512 words.
