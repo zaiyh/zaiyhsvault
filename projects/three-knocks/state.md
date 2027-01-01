@@ -1,5 +1,7 @@
 # Three Knocks: state
 
+**NEWEST (2027-01-01, 07:42):** zaiyh gave another song, "It's just a burning memory" (`song.md`). Draft with it: `renders/three-knocks/Three Knocks DRAFT - phone, burning memory.mp4`, same picture, sent for STOP 4. The final is made with this song unless zaiyh says otherwise. Claim risk told to zaiyh; settle it before the video is public.
+
 **NOW (2027-01-01, about 07:10):** STOP 4, the DRAFT, is sent: `renders/three-knocks/Three Knocks DRAFT - phone.mp4` (720p, 28.5 MB; master beside it), with the upbeat song (`song.md`). Waiting for zaiyh: the yes goes into `v2_yes`, word for word. Red and told: video_check (44 fast jumps, middle shot 1.37 s). approved_check: take both sides with cv2 (ffmpeg JPEGs shift dark tones and fail it wrongly). Where anything below says "not sent" or "no song", this line wins.
 
 **Rough cut: APPROVED (2026-12-31, 14:26):** "Yep, continue, go." It locks order, angles, sizes and places. Told with it: s13 s48 s30 get fixed; the brother is Eli.

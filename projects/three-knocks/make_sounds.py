@@ -5,8 +5,14 @@ H = Path(__file__).resolve().parent; sys.path.insert(0, str(H / "studio")); from
 AT, n = {}, 0
 for k, v in LEN.items(): AT[k] = n / 30; n += v
 S = []
-def hit(k, s, t, g, **kw): S.append({"type": k, "t": round(max(0, AT[s] + t), 3), "gain": g + 8, **kw})
-def layer(k, a, b, g): S.append({"type": k, "t": round(AT[a], 3), "gain": g + 8, "dur": round(AT[b] - AT[a], 3)})
+# zaiyh, 2027-01-01, on the draft: "get rid of the background sounds that you added for the video. No need. Only keep the sound effects that correlate with the story."
+# So: no layers at all (rain, clock), no wind, steps, drips, lamp clicks, floor creaks or small body noises. Kept: knocks, doors, mail slot, lock, and what the narrator says happens.
+OUT = {"s2": "soft_thud", "s4": "chain_rattle", "s7": "lantern_creak", "s9": "pop_soft", "s11": "spoon_mug", "s12": "lantern_creak", "s17": "book_thud", "s18": "soft_thud", "s25": "camera_shutter", "s26": "till_beep",
+       "s28": "lantern_creak", "s31": "wind_gust", "s32": "soft_thud", "s33": "soft_thud", "s39": "click", "s42": "click", "s48": "soft_thud", "s51": "click", "s54": "lantern_creak", "s55": "page_turn gulp",
+       "s59": "soft_thud", "s61": "book_thud", "s63": "splat", "s65": "soft_thud"}
+def out(k, s, t): return k.startswith("step_") or k == "drip" or k in OUT.get(s, "").split() or (s == "s64" and t > .5)
+def hit(k, s, t, g, **kw): None if out(k, s, t) else S.append({"type": k, "t": round(max(0, AT[s] + t), 3), "gain": g + 8, **kw})
+def layer(k, a, b, g): pass
 layer("rain_light", "s1", "s3", -16); layer("rain_light", "s3", "s5", -26); layer("rain_light", "s5", "s6", -18); layer("rain_light", "s10", "s11", -26)
 for t, g in ((.22, -3), (.52, -2), (.82, 1)): hit("door_knock", "s2", t, g)                       # exactly three
 hit("door_creak", "s2", 1.15, -22, len=.4, fade=.15); hit("soft_thud", "s2", 1.72, -5)               # the child hits her legs
@@ -79,7 +85,7 @@ for t, g in ((.367, 1), (.833, 2.5), (1.3, 4)): hit("door_knock", "s70", t, g); 
 hit("lantern_creak", "s71", .067, -10, len=.45, fade=.2)
 # With a song (2027-01-01): on a phone the knocks were as quiet as the music, and louder is not possible (the mixer holds effects under the voice). So the music goes down a
 # tenth of a second before each knock, by a silent cue: 10 dB for the knocks the story counts, 5 for the small ones.
-KEY = {"s2", "s3", "s10", "s23", "s30", "s43", "s46", "s47", "s48", "s68", "s70"}; ORDER = list(AT.items()); seen = -9
+KEY = {"s2", "s3", "s10", "s23", "s30", "s43", "s46", "s47", "s48", "s68", "s70", "s12", "s39", "s65"}; ORDER = list(AT.items()); seen = -9
 for c in sorted([c for c in S if c["type"] == "door_knock"], key=lambda c: c["t"]):
     k = [n for n, t in ORDER if t <= c["t"] + 1e-6][-1]; c["gain"] += 3
     if c["t"] - seen > .1: seen = c["t"]; S.append({"type": "door_knock", "t": round(max(0, c["t"] - .1), 3), "gain": -99, "len": .36, "duck": 10 if k in KEY else 5})

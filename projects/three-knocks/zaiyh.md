@@ -32,3 +32,6 @@ Add every new sentence here the moment it is said.
 - On readers and scores: "I feel like the reviewer might be making it worst"; "I think we are on a wild goose chase tbh"
 - 2027-01-01, draft and song: "just send the draft with the upbeat song we have in the vault." (told before: the motion check is red, what it flags, and that it would be left as is)
 - 2027-01-01 about 07:34, after the draft, with a Drive link: "Download the song from this link and put it in my video." = "It's just a burning memory" (The Caretaker, 2016), replaces the upbeat song. Private 40 MB WAV, the Drive connector stops at 10 MB.
+- 2027-01-01 about 07:41, on the draft: "And get rid of the background sounds that you added for the video. No need. Only keep the sound effects that correlate with the story."
+- 2027-01-01 about 07:43: "Only thing I had to say about this video too is like the family room where he says, \"Go away, I like the sister better\" or more. It's super undetailed in that room. Add some stuff to kind of detail the room better, then that's pretty much it."
+- 2027-01-01 about 07:50: "And also look around the story and add a bunch more props too."

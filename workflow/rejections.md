@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-01, Three Knocks, draft: bare family room, too few props, background sounds
+**zaiyh:** "the family room where he says, \"Go away, I like the sister better\" or more. It's super undetailed in that room. Add some stuff to kind of detail the room better"; "And also look around the story and add a bunch more props too."; "get rid of the background sounds that you added for the video. No need. Only keep the sound effects that correlate with the story."
+**Wrong:** the house was dressed for the lenses that look at the front door. Every lens that looks the other way (s32, s33, s36, s37, s61, s65) saw bare boards and blank walls 30 studs deep. Rain, a clock and wind ran under the voice.
+**Cause:** the dressing list was made per set, not per direction of view; the wide check was held against one wide per set. I saw s33 in the one-a-second sheet and did not name the empty room.
+**Change:** before a set is called done: one still for every DIRECTION a planned lens looks, each held against the wide list. No looping background sounds unless zaiyh asks.
+**Tested:** in work, see `projects/three-knocks/state.md`.
+
 ## 2027-01-01, Scaredy-Cat, draft: the music stops at 2:01
 **zaiyh:** "fix the music so it's a loop, a perfect loop." then "That's not what I meant by the music looping. I meant by around 2 seconds, the music just stops. That's what I meant by looping. Put the beginning back to normal, then fix that." Also: "You can get rid of all the birds chirping in the back of the video."
 **Wrong:** the song was cut to silence for 2.5 s on "Nothing." (measured: the only stop in the video). Then I misread "loop" as the replay and changed the opening.
