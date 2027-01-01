@@ -1,6 +1,6 @@
 # F Class: story sheet (stop 1, 2027-01-01)
 
-Script: `script.txt`, version 12. **563 words = 2:45** at 205 a minute. No `script_yes` yet.
+Script: `script.txt`, version 13, LOCKED. **578 words = 2:49** at 205 a minute. zaiyh, 2027-01-01: "Yes, put the coffin joke back in and lock the script".
 
 ## Three plain sentences
 1. An F class boy has no chair and no name, and only his dog, Poppy and her grandma are good to him, until Grandma throws him out and the bully sends the dog into the dungeon.
@@ -33,6 +33,7 @@ Others: bowl on the floor (with Bram at the palace), Baron's stick (last trace i
 |---|---|---|
 | Mirror shows !!!, then shatters | broken, so F | one mark for every S |
 | "Kevin! Gerald!" | Poppy is odd | she was finding him a name |
+| String on his legs | coffin joke | the chair is for him |
 | Sheet, "Get out!" | a secret; they are done with him | the chair; they were hiding it to surprise him, and it is a crime |
 | Little hole in the wall | Baron got out | he is at Grandma's |
 

@@ -40,3 +40,6 @@ V11 (555 words): all of those fixed, mostly in the editor's words; "Where's my d
 ## 2027-01-01, version 12: did the reviews make it worse?
 Version 10 against 11, each change judged by me alone. Worse, undone or redone: names joke explained; the king's promise left the hero passive; "Or I will" lost; "going home to Poppy" lost; guard no longer said they BUILT it. Better, kept: reached under a sheet; "give an F a chair"; jail rule before "Get out!"; doors locked later; "Not if she's in jail"; "with us".
 New wording nobody has read: "You don't look like a Gerald", "if I sat in his gold chair". 563 words.
+
+## 2027-01-01, version 13, locked
+Coffin joke back where it was, with "The string." in the reveal that pays it off. 578 words.
