@@ -54,6 +54,12 @@ Learned: a store hair can be coloured with `tint` (it multiplies, so start from 
 The sneaker model has its laces at the back, so `shoes` turns it round; the soles have a painted tread because s23, s25 and s28 look right at them. Never cut the output of `build_world.py` short (`| head`): it stops half way and sets are missing.
 `Moves.lua` places arms for a full-width body: if the Teacher ever walks with it, look at her shoulders.
 Moved a hair for the new, bigger heads and shoes, nothing else in the staging: s7 (the lens drifts .2 further right, or her hair hides the arc from the check), s52 (the Copy's head started inside a plate), s64 (his kick touched her leg), crowns 18% wider and higher to sit on real hair.
+**The Teacher's hair** (zaiyh, 2026-12-31: "I don't like the hair on the teacher", about 134988931540034). Three choices, A is on her until zaiyh picks. To swap, put the line in the `wear` of `Teacher` in `cast.luau`, then `build_world.py CAST`:
+- A, high loose bun with sharp ends: `{ 13515117177, size = 1.05, up = .04, tint = { .66, .66, .69 } }`
+- B, wavy bob with a side parting: `{ 13712196804, size = 1.12, up = .05, yaw = 12, tint = { .64, .64, .67 } }`
+- C, long hair pulled back, no fringe: `{ 14901728261, size = 1.03, up = .04, tint = { .62, .62, .65 } }`
+
+s7's arc passes with each (3.9%, 4.2%, 3.6% sideways). Tried and dropped: 13515114849 (brown roots), 16189214351 (reads as a man from the front), 72156772981063 (fringe over an eye).
 Pictures of the cast: `renders/three-knocks/Cast *.jpg` (on this computer only).
 
 ## The two Junes
