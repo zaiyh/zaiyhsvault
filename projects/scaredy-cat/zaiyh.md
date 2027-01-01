@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## First clip version 4 (2026-12-31, after 19:32)
+- "Fix what's needed but don't make it worse"
+  (Not a yes. Fix the weak points named in the message; keep version 4 for anything that does not get better.)
+
 ## Movement sample, shot 4 (2026-12-31, after 18:26)
 - "Still the animation shows the character sliding around"
   (A no to the sample. Feet must stay planted. Nothing said about the rest of the new acting.)
