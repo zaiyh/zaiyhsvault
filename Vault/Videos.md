@@ -10,6 +10,7 @@ Newest first. Back to [[00 Start Here|Start Here]]. Scores come from `lab/scores
 
 | Video | Status | Final score | Notes |
 |---|---|---|---|
+| Never Call Your Sister Scaredy-Cat 🥶 (`scaredy-cat`) | draft 3 approved by zaiyh 2027-01-01 ("good enough for a final"; 107 shots, 166.6 s); the 1080p final is being made, no final yes yet | – | First video on the five-stop workflow. "an improvement for the better, but we're not there or close yet". [[projects/scaredy-cat/notes\|notes, faults, next time]] |
 | My Dad Won't Say My Name 💔 (`three-words`; made as My Dad Has Three Words Left) | final, approved by zaiyh 2026-12-30 ("Yes"; 41 shots, 51.6 s) | – | Not uploaded; song is a Fallen Down cover, rights not confirmed. Known when approved: Dad's coat and hair nearly black at the lake and hospital. [[projects/three-words/notes\|notes]] |
 | Never Eat A Pie With No Name (`pie`) | done | – | 46 s, approved 2026-12-29; first video with a jointed Blender fur dog and `glitch_scan.py`; song rights not confirmed |
 | My Dad Is The Monster 👹 (`monster-dad`) | **final approved 2026-12-29** ("Yes"; 42 shots, 46.0 s, one song, thumbnail A). Posted by zaiyh 2026-12-29 ("I posted it"). Known when approved: video_check fails on 32 jumps, look_check on brightness (0.81x), sharpness and detail; the square is close to half the video | – | [[projects/monster-dad/notes\|notes]], [[projects/monster-dad/shots\|shots]] |

@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-01, Scaredy-Cat, draft 3 (approved for the final; feedback for the next one)
+**zaiyh:** "Alright, draft 3 is good enough for a final. However, we still have more improvement for the next video. Please log everything done in here. Obviously at the end, but it's an improvement for the better, but we're not there or close yet."
+**Wrong:** zaiyh named nothing this time. Named earlier on this video: props, set layout, effects, cameras behind Old Souls.
+**Cause:** 8. Each place was copied into many shots before one shot of it was finished, so its faults came back in all of them.
+**Change:** proposed, not tried: one finished, filmed shot per place beside a reference before the place is used again. Full list: "For the next video" in `projects/scaredy-cat/notes.md`.
+**Tested:** not yet; the next video tests it.
+
 ## 2027-01-01, Three Knocks, draft: bare family room, too few props, background sounds
 **zaiyh:** "the family room where he says, \"Go away, I like the sister better\" or more. It's super undetailed in that room. Add some stuff to kind of detail the room better"; "And also look around the story and add a bunch more props too."; "get rid of the background sounds that you added for the video. No need. Only keep the sound effects that correlate with the story."
 **Wrong:** the house was dressed for the lenses that look at the front door. Every lens that looks the other way (s32, s33, s36, s37, s61, s65) saw bare boards and blank walls 30 studs deep. Rain, a clock and wind ran under the voice.
