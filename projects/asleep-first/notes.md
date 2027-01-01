@@ -9,3 +9,10 @@ Transcripts could not be read: the Shorts have no transcript panel and the capti
 - No match found for: the sister who loses on purpose, and the brother who has to fall asleep first to save her.
 
 **Changed from the pitch because of that:** the sister no longer fights sleep. She goes first every night so he never has to.
+
+## 2027-01-01, test readers on version 2 (436 words, 2:08), asked for by zaiyh ("Let's have the test readers read it.")
+- **Reader 3, six pieces:** stayed all through, understood rule, twist, badge and last line. Strongest: the list with only Max left. Over-explained: "Somebody had to go first..." and "And the badge wasn't for school...". Paused at "So it wasn't Ivy I forgot."
+- **Reader 4, blind beside Three Knocks, Three Words, Scaredy-Cat:** ours came 3rd to finish, 2nd to rewatch, 2nd to send. Wrote its note on the first story late. Such rankings do not predict views (stage 1).
+- **Main fault:** reader 4 says it is Scaredy-Cat told again: "In this town", a big sister secretly protecting, the younger one wishing her away, a name hidden in a worn object, a taunt that returns. It would bother them on one channel.
+- Also: the race drags a little from "First, I had to keep her awake."
+- **Proposed, waits for zaiyh:** Ivy becomes the LITTLE sister; drop "In this town"; cut the badge line; shorten the race; "I still knew her. So who did I forget?". About 2:00.

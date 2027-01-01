@@ -6,3 +6,4 @@
 - Length: asked, not answered. Working to the standing 1:30.
 - On the first script (asked: a yes at 1:51, or cut closer to 1:30?): "If it needs to be a bit longer, that's totally fine. Because I just uploaded a video and it is longer. However, it's performing extremely good. So as long as if the script's better, it could be longer."
   This settles the length. It does not say yes to the script itself, so `script_yes` stays empty.
+- On version 2 (asked: is this script a yes?): "Let's have the test readers read it."
