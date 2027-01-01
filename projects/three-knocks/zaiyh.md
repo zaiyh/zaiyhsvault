@@ -2,6 +2,7 @@
 
 Add every new sentence here the moment it is said.
 
+- 2027-01-01, about 08:16, to the before/after sheet of nine shots (furnished family room, props in every place; told: filming it again, draft about 9:45, the portrait s25 stays plain): "That's good. Go ahead." (a yes to the props and to filming, not yet to the draft)
 - 2027-01-01, right after, about the same moment: "Like maybe start at A, then cut into B, or start at B, then cut into A." (taken: start at A, cut to B)
 - 2027-01-01, to "Which doorway do you want, A or B?" (s60, the two Junes passing; A = wide as in the rough cut, B = closer): "I say we do a mixture of both with certain cuts throughout." (taken as: cut between A and B inside that moment, and the closer size is allowed there)
 - 2026-12-31, 23:33, to "Do you approve this first clip?" (s1-s10 moving, every set, the cast; told: s10 dark with small faces and little camera, s9 quiet, s6 teacher from the side, no music yet, nobody has heard the sound): "Yep, continue, go."
