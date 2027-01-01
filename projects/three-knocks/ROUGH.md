@@ -60,6 +60,20 @@ Directions: x right, y up, z toward the lens in HOME, PORCH, ROOMS and CLASS. Ya
 - A lid, a box or a crown goes to the side or below the face from frame 0, not through it.
 - Under 1.2 GB of free memory: our window was restarted once, process 4448. `build_world.py`, then `zfight_fix.py` on HOME, ROOMS, SHOP, PHOTO and PORCH. CLASS, PARK and OTHER have not had it since.
 
+## The sister outside and the thing in the chair acted: s47 to s59 (2027-01-01)
+Plan, and every sound time: `movement.md`, fifth part. Code: `studio/rough10.luau` (wins over `rough3`, `rough4`, `rough5`); times in `T10`, each on its own frame. `scenes.py` now reads up to `rough10`.
+- **June's doormat** is one sheet of ribbed mat round her (`studio/matwrap.luau`, made by `build_world.py`, kept as `Store.MATWRAP`). `bundle(x, z, yaw, y, face)` seats her in it: her straight R6 arms and legs are hidden, her boots stand under the hem. `set(lean, roll, tight, toes)` moves it all.
+- A mesh with colours on its points comes out much darker and more orange than the numbers written: pick greyer and lighter ones. Its box is not centred on its points: take the middle away first, or it floats.
+- The mouth of `blinkflat` is a small smile. For a sad shut mouth use the one of `aside`, for trembling lips the one of `strain`.
+- `even(a, b, t)` is the copy's way of moving (one speed, dead stop); `tick10` walks her in equal steps on planted shoes.
+- Roll on someone facing the lens: plus leans them to the right of the picture, minus to the left.
+- An arm clamps when the point is further than 1.35 (him) or 1.1 (her) from the shoulder, without a word: if a held thing will not move, the body has to.
+- A light that climbs a face (s53): a shadow lamp with a panel a third of the way, and the panel goes up.
+- Someone big at the edge of the picture beside a small one (s54): turn the body so that the near shoulder points at the lens, and only the head at the other person. Side-on, the near arm covers the small one's face.
+- Hidden limbs still count for the overlap check: fold them out of the step (`bundle`).
+- A crown must stand up, points free, to be read as a crown (s55). Lying down it is a ring.
+- s20: the puddle nearest the lens turned pink in the lamp light; it is taken away in that shot only.
+
 ## The six hard shots acted: s34, s43 to s46, s60 (2026-12-31)
 `studio/rough7.luau`, last in line, so it wins over `rough2` to `rough4`. Plan, results and **the knock times for the sound**: `movement.md`, last part (also `HIS7` and `HERS7` at the top of `rough7`).
 - **Tools:** `rap7` (height of a knocking hand, 0 on the hit's own frame), `lay` (turns the arm until the hand is that high over the table), `peas7` (peas jump in a wave away from the hand), `kneel7` (shins stay, the body turns over them), `streak` (drops stretched along their way), faces `smile0` to `smile16` and `held`.

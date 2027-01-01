@@ -17,7 +17,7 @@ HOUSE = {"5398624477": "can", "11324928349": "street lamp", "14176164328": "wall
 if {"HOME", "PORCH", "CAST"} & set(want):
     s.timeout = 170
     for i, n in HOUSE.items(): store(i, n)
-    print("store trash bag", s.luau(rd("bag.luau")), flush=True); print("store wet crown", s.luau(rd("crown.luau")), flush=True); print("store shadow hair", s.luau(rd("shadowhair.luau")), flush=True)
+    print("store trash bag", s.luau(rd("bag.luau")), flush=True); print("store wet crown", s.luau(rd("crown.luau")), flush=True); print("store shadow hair", s.luau(rd("shadowhair.luau")), flush=True); print("store mat wrap", s.luau(rd("matwrap.luau")), flush=True)
     s.timeout = 120
 PLACE = {"ROOMS": {"11312820132": "bookshelf"}, "SHOP": {}, "PHOTO": {}, "CLASS": {"11312820132": "bookshelf", "17633595556": "globe"}, "OTHER": {"11443693510": "coat stand", "J94716746126775": "coat", "113368060863372": "boot"}, "PARK": {"14886003734": "pine", "128707014921507": "oak", "8174229353": "bush"}}
 for w in set(PLACE) & set(want):
