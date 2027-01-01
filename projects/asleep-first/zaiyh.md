@@ -23,3 +23,6 @@
 - "And it's not about what the helper's loaded. I thought you were supposed to put the information in front of them [...] tools they need to get it done."
 - Is it rough? "if we don't have to rebuild all of this, and you're just doing this to build my 15-second thing, then no, it needs to be built exactly the way I like it." Then: "Okay, if it's rough and every single thing gets rebuilt in the quality that I accept, then that's fine. But please hurry up."
 - On the rough cut (asked: a yes, or what to change? I had named s84, s91, s57, s77 as weak): "FIX IT THEN  CONTTINUE"
+- On the four fixed shots: "ok"
+- In the s1-s18 chat, 2027-01-01 (checked in that chat's log): "So can you send me what the new pictures look like with the new Roblox Studio? Because right now it still looks like everything is like bland." Then: "Because it looks like you're just building everything in Blender. It doesn't really look like the detailed stuff I want in Roblox Studio. I thought I already pushed everything else."
+  (That chat then showed three unfinished tests: cast try-on, badge, dog face. Nothing approved. Reading: detail in the places is the thing to win; "already pushed" is probably the craft teardown study of this day, a guess.)
