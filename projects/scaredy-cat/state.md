@@ -1,5 +1,7 @@
 # Scaredy-Cat: state
 
+**07:10:** zaiyh asked for music that loops perfectly and a list of what else needs fixing. Done in `loop_song.py` + `mix_audio.py --loop`; draft 2 sent, same picture. `v2_yes` is still open.
+
 **NOW (2027-01-01 04:50):** every shot is filmed (107 shots, 4999 frames) and joined: `studio/draft.py --build --music audio/one-more-second/music_upbeat_beginning.m4a`, rendered low quality to `renders/scaredy-cat/DRAFT.mp4`. Goes to zaiyh as **STOP 4, the draft** (whole check: `camera_move` fails on s5 and s11, `look_check` and `video_check` fail, the rest passes), with the list "Small shot changes" in `movement.md`. Seen: first, middle and last frame of every shot, the whole cut at one frame a second, every frame measured for one-frame jumps (none). Not heard by anybody: 188 sounds, the song (a stand-in, the one of Candles and Raffle), the wasp buzz. `look_stills` was filled after STOP 3 with frames of the finished recordings. **After a yes:** quote it into `v2_yes`, fix the notes and nothing else, then one full-quality recording.
 Traps of this stretch: a shot filmed alone can give `camera_move` nothing readable (it then says 0.0%/s): film it with its neighbour. `out/scaredy-cat/clip/scene.sh` films a run, later folders win in TAKES.
 
