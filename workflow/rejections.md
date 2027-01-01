@@ -10,7 +10,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Trap:** rebuilding a set throws away its flicker fixes (the store school has its own): after every `build_world.py` take one still of a shot there (that puts the set in Workspace), then run `zfight_fix.py`. Without the still it finds nothing and fails.
 **Trap:** one child's shirt (K3) is half navy, half the brother's yellow stripes: it read as two children in one. `mix` never gives it out.
 **Trap:** a patch of shade on the ground just in front of a person's shoes reads as their own shadow come loose: they seem to float, though the shoes are on the floor and every check passes. Look at the feet of the nearest person in three frames; a branch or sign near the lens that shades that spot gets CastShadow off.
-**Trap:** flags, bricks or posts at perfectly even steps fool the camera check (it reads the next flag as the same one: +5.6 % where the lens went -1.7 %). Hang them a little uneven, in size, gap and colour; it looks more real too.
+**Trap:** a slide past people that keeps aiming at somebody has two layers: near things go one way, the house behind goes the other. The camera check follows one layer a step, by chance, and can call a real slide no slide. Draw its blocks step by step before blaming the picture (I blamed the even flags first, wrongly), and film parts of 25 frames or more, so its steps are the 0.2 s it was made for.
 **Tested:** stills looked at beside his; zaiyh has not seen it yet.
 
 ## 2026-12-31, Scaredy-Cat, bridge clip s81: the school stands still
