@@ -41,6 +41,14 @@ Directions: x right, y up, z toward the lens in HOME, PORCH, ROOMS and CLASS. Ya
 - Shrink a strip to thumbnail size: what is not clear there is too small (main chat, 2026-12-31).
 - Arms in front of a face come from `reach` at chest height with a high lens: keep hands under y 3.9 (s8, s10).
 
+## Supper and the backstory acted: s11 to s24 (2027-01-01)
+`studio/rough8.luau` wins over `rough1`, `rough2` and `rough5`. Plan and **every knock, crash and door time for the sound**: `movement.md`, third part; the same numbers stand in `T8` at the top of the file.
+- **Tools:** `shade8` (the shadow in s12: 44 thin locks over 26 short thick ones, each with its own swing), `strip8` (the crown as a flat strip that bends into the very ring of `crown()`), `spray` (drops or crumbs thrown from a point), `crawl8` (arms that give way while the hands stay on the ground), `liehip` (sit up from lying, hips stay), `cape8` (40 rows, no stairs).
+- **Faces not in the cast's list** can be put together at the top of a scene file from eyes and mouths that are: `F.SETS.pain = { F.SETS.strain[1], F.SETS.fear[2] }`. `F.set` draws them the first time. A name that is nowhere stops the shot with "no face called".
+- **Thrown boxes (s15):** each box tries 60 throws and keeps the one that stays out of the line from the lens to both faces.
+- **Cloth turns white** when a lamp beside the lens meets a chest that faces it (s11, s21): move the lamp to the other side or turn the chest, do not darken the lamp.
+- **Before Studio:** look whether `out/three-knocks/studio_ready.txt` is still there, before every run and not only the first. Two chats in one window break each other's pictures.
+
 ## The six hard shots acted: s34, s43 to s46, s60 (2026-12-31)
 `studio/rough7.luau`, last in line, so it wins over `rough2` to `rough4`. Plan, results and **the knock times for the sound**: `movement.md`, last part (also `HIS7` and `HERS7` at the top of `rough7`).
 - **Tools:** `rap7` (height of a knocking hand, 0 on the hit's own frame), `lay` (turns the arm until the hand is that high over the table), `peas7` (peas jump in a wave away from the hand), `kneel7` (shins stay, the body turns over them), `streak` (drops stretched along their way), faces `smile0` to `smile16` and `held`.

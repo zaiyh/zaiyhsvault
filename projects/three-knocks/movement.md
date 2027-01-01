@@ -175,3 +175,39 @@ Same rules as above: cameras, sizes, places, order and voice stay those of the r
 - s34 took three crowns. Points that bend down over the lip read as a flower or a pepper (main chat, and two rounds of mine); points that stand up read as a crown at once.
 - s34: the lens sinks .26 stud after the falling crown, on top of the push of the card. A plain push of 18% counts as only 5% a second in the speed check.
 - s46 keeps the big smile s45 ends on. The rough cut went back to the small one.
+
+# Supper and the backstory: s11 to s24 (plan, 2027-01-01)
+Same rules: cameras, sizes, places, order and voice stay those of the rough cut. Code: `studio/rough8.luau` (wins over `rough1`, `rough2`, `rough5`).
+Extra reference moments, frame by frame (`out/three-knocks/motion/refE.jpg`, this computer only): hexed 80.5 (a laugh: the whole body rocks left and right, arms out, head back), ghost 142.6 (a skid: the body tips over as one, arms fling the other way), ghost 134.0 (back to the wall: small shuffles, eyes stay on the danger), old-souls 33.17 (a hit: one flat bright frame, then the pieces spread), hexed 119.3 (shoved: both stagger together).
+
+**Knock, crash and door times (the sound uses these; seconds from the start of the shot, each on its own frame)**
+| Shot | What | Seconds | Frames |
+|---|---|---|---|
+| s11 | fork touches the plate | 1.333 | 40 |
+| s12 | mail flap bangs, on "Open", "up", "peasant" | .033, .233, .567 | 1, 7, 17 |
+| s14 | the pea goes in, one chew | .600, .733 | 18, 22 |
+| s15 | crash into the tower; cart drops off the plinth | .000, .733 | 0, 22 |
+| s16 | scissors close, close and cut through; ring shut | .133, .367; 1.033 | 4, 11; 31 |
+| s17 | both boots land | .267 | 8 |
+| s18 | his arms give way, face in the grass | .900 | 27 |
+| s19 | her knocks on the wall: three, then three | .200 .433 .667, 1.200 1.433 1.667 | 6 13 20, 36 43 50 |
+| s20 | lightning; second lightning; door starts, hits the wall | .033; .500; .433, .600 | 1; 15; 13, 18 |
+| s21 | crown leaves his hand | .400 | 12 |
+| s22 | she falls; crown lands | .600; .267 .600 .900 1.167 | 18; 8 18 27 35 |
+| s23 | three knocks | .133, .500, .867 | 4, 15, 26 |
+| s24 | door starts, stands open | .000, .267 | 0, 8 |
+
+- **s11, he listens:** fork still in the air from s10. On "voice" only the eyes go (.50), the head a little (.58). He puts the fork down without looking and it clinks. On "little sister's" the head comes round to the dark hall, eyes first, and the face goes from worried to dread. Measured against skins 125.10.
+- **s12, the shadow beats the door:** the fist comes down on each of the three words, the flap bangs with it. On "peasant" the whole shape swells and the second arm flies up. Hair: forty thin locks, each moving by itself, lagging behind the head.
+- **s13, she is right here:** he already faces us, listening. Eyes snap to her, the head follows only as far as we can still read it, the mouth drops open. She goes on eating, then turns her head to him like a clock hand.
+- **s14, one pea:** straight up, dead stop, straight to the mouth, one chew, same smile. Only the fork moves. No sway, no breath.
+- **s15, the crash:** frame 0 is the hit. Boxes burst out from the cart's nose with real weight, fall, bounce; cereal sprays. She laughs with her whole body, hops when the cart drops off the plinth. He hangs on the handle like a flag and is thrown to the other side.
+- **s16, the crown:** two snips, the strip comes off the box and springs; scissors dropped; both hands bend it shut on "crown"; he lifts it to us and looks up, proud.
+- **s17, the queen:** wind-up with the arms behind her, jump, arms and chin up, both boots stamp down. Cape snaps after her.
+- **s18, the peasant:** he crawls, sinking at every step; she kicks her heels and points. On "peasant" his arms give way, she only points harder.
+- **s19, all night:** three knocks with her whole body; ear to the wall, grin; he lifts the pillow, hopes; three more; he slams the pillow back on his face and kicks the mattress.
+- **s20, the storm:** lightning shows the house, the gust bends the trees, the door bangs open, he stamps out with the crown in his hand.
+- **s21, the throw:** weight on the back foot, arm behind the head; step, hips, chest, arm, in that order; the back foot has to catch him. Then he stands there, breathing, and the shout is gone from his face.
+- **s22, after it:** the crown bounces and rolls ahead; she runs, both boots shoot out from under her, splash, on hands, up, on. At the end her hand is almost on it.
+- **s23, three knocks:** each one throws him off the door, head last; harder every time. After the second he looks up at the door behind him. After the third he does not move at all.
+- **s24, let in:** he pulls with his whole weight, door swings wide and back a little; his hand lets go when he sees her. She lifts her head until it is level, and stops.
