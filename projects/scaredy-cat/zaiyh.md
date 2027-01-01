@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## The bridge scene (2026-12-31, while it was being made)
+- "Nice" (to the plan for filming the rest)
+- "Send me the bridge scene when it's done"
+
 ## First clip approved (2026-12-31)
 - "Yes, film the rest"
   (Answer to "Do you approve the first clip so I can film the rest?". STOP 3 passed. Next stop: the draft.)
