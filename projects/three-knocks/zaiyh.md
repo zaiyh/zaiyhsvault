@@ -2,6 +2,8 @@
 
 Add every new sentence here the moment it is said.
 
+- 2027-01-01, right after, about the same moment: "Like maybe start at A, then cut into B, or start at B, then cut into A." (taken: start at A, cut to B)
+- 2027-01-01, to "Which doorway do you want, A or B?" (s60, the two Junes passing; A = wide as in the rough cut, B = closer): "I say we do a mixture of both with certain cuts throughout." (taken as: cut between A and B inside that moment, and the closer size is allowed there)
 - 2026-12-31, 23:33, to "Do you approve this first clip?" (s1-s10 moving, every set, the cast; told: s10 dark with small faces and little camera, s9 quiet, s6 teacher from the side, no music yet, nobody has heard the sound): "Yep, continue, go."
 - 2026-12-31, 21:15, to "Which one do you want: A, B or C?" (three hairs for the Teacher; A = messy high grey bun with loose strands): "A"
 - 2026-12-31, 20:15, after the pictures of the cast and the sets: "I don't like the hair on the teacher". Nothing was said about the rest; that is no yes.
