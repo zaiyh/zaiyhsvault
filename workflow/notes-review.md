@@ -8,7 +8,8 @@ so a cleanup on one computer counts for all three.
 2. Judge each note against the files here. The file wins. Bad = it contradicts a file, or is a status or to-do of a finished video.
 3. Bad notes: app.graphify.com, Memory, Advanced, Review. Find each by its text, tick it, reason "Outdated: replaced by <file>", Dismiss.
    It can be restored from the Changes tab. Read a note before ticking it, never a whole page at once. The site takes about 10, then
-   "not sent": wait half a minute. It works through the queue in about 5 minutes. A note linked to code isn't listed there: save the correction with `remember`.
+   "not sent": wait half a minute. "This change is not allowed for this memory" means one protected note blocks
+   the whole batch: send those one at a time and skip the refused one. It works through the queue in about 5 minutes. A note linked to code isn't listed there: save the correction with `remember`.
 4. Suggestions tab: read each one, accept only what the files agree with.
 5. Search step 1 again. Done when no bad note comes back. Tell zaiyh how many went and name the worst.
 
