@@ -49,6 +49,17 @@ Directions: x right, y up, z toward the lens in HOME, PORCH, ROOMS and CLASS. Ya
 - **Cloth turns white** when a lamp beside the lens meets a chest that faces it (s11, s21): move the lamp to the other side or turn the chest, do not darken the lamp.
 - **Before Studio:** look whether `out/three-knocks/studio_ready.txt` is still there, before every run and not only the first. Two chats in one window break each other's pictures.
 
+## Perfect June and the wet crown acted: s25 to s42 without s34 (2027-01-01)
+`studio/rough9.luau` wins over `rough2`, `rough3` and `rough5`. Plan and **every sound time**: `movement.md`, last part; the same numbers stand in `T9` at the top of the file.
+- **Two ways of moving:** the copy starts and stops dead (`flow` with no bounce), never blinks; he and real June overshoot, settle and breathe.
+- **Tools:** `wet9` (the sprung-open crown of s34, upright), `pour9` (water off it, then drips), `kneel9`, `liehip`, `march9` (tiny even steps), `cloud9` (soft breath), `pool9` (wet stain on the floor), `gaze` (eyes only), `aim9`, `within` (mouth open now).
+- **Soft smoke or breath that is the same in every take:** a `Beam` as wide as it is long with `smoke_main.dds` on it, `LightInfluence` 0. Plain beams (`wisps`) have straight edges and read as glass when they are bright. Particles cannot be posed by time.
+- **A stain of several round pieces:** draw them as frames in one `CanvasGroup` on one see-through plate. Parts on top of each other flicker or show as plates.
+- **A warm lamp eats a blue floor:** darker paint on the ground did not help in s60b, Neon went black or poster blue. Find the lamp that reaches the ground (`PorchLight`, range 18) and shorten it for the shot.
+- **A hand that must touch a wall behind the head:** lift it to the height of the shoulder first. Low across the bed the arm is used up before the wall.
+- A lid, a box or a crown goes to the side or below the face from frame 0, not through it.
+- Under 1.2 GB of free memory: our window was restarted once, process 4448. `build_world.py`, then `zfight_fix.py` on HOME, ROOMS, SHOP, PHOTO and PORCH. CLASS, PARK and OTHER have not had it since.
+
 ## The six hard shots acted: s34, s43 to s46, s60 (2026-12-31)
 `studio/rough7.luau`, last in line, so it wins over `rough2` to `rough4`. Plan, results and **the knock times for the sound**: `movement.md`, last part (also `HIS7` and `HERS7` at the top of `rough7`).
 - **Tools:** `rap7` (height of a knocking hand, 0 on the hit's own frame), `lay` (turns the arm until the hand is that high over the table), `peas7` (peas jump in a wave away from the hand), `kneel7` (shins stay, the body turns over them), `streak` (drops stretched along their way), faces `smile0` to `smile16` and `held`.

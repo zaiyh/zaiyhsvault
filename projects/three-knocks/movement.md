@@ -220,3 +220,59 @@ Extra reference moments, frame by frame (`out/three-knocks/motion/refE.jpg`, thi
 - **s23:** he sits .2 stud nearer to the door. Thrown forward he filled more of the picture than the card allows. His soles are darker in this shot only, and the lamp hangs more to the middle: soles and sleeve were brighter than his face.
 - **s16, the lens ends 3% closer:** the push was measured at 2.6% in one run and 4.3% in another, it needs 3%. The crown is now really made in the shot, from a flat strip off the same box as in the shop.
 - **Shoes.** Standing and sitting people slide less than .3 stud. Three shots cannot be judged by that number: s15 (both ride on the cart), s18 (he crawls, knees and toes drag through the grass, 2.5 studs) and s22 (the run zaiyh approved on 2026-12-29 rolls about 1 stud a step under the body, seen from 18 studs up). In s24 his shoes are outside the picture.
+
+# Perfect June and the wet crown: s25 to s42 without s34 (plan, 2027-01-01)
+Same rules: cameras, sizes, places, order and voice stay those of the rough cut. Code: `studio/rough9.luau` (wins over `rough2`, `rough3`, `rough5`).
+**The two of them move differently, and that is the story.** The copy: starts and stops dead, no swing past the mark, everything level, never a blink. He and real June: eyes first, then head, then body, arms late, breath, small mistakes.
+
+**Times for the sound (seconds from the start of the shot, each on its own frame; `T9` at the top of `rough9`)**
+| Shot | What | Seconds | Frames |
+|---|---|---|---|
+| s25 | camera flash, on "perfect" | .567 | 17 |
+| s26 | till beep, the box is over the reader | .333 | 10 |
+| s27 | one snore: in, then out | .000 to .433, .500 to .967 | 0-13, 15-29 |
+| s28 | chair creaks; thumb jabs at the bag on "out" and "trash" | .800; 1.133, 1.367 | 24; 34, 41 |
+| s29 | bag leaves the floor; her shoes, a tick every 4 frames | .067; .200 .333 .467 .600 .733 .867 1.000 1.133 | 2; 6 10 14 18 22 26 30 34 |
+| s30 | two knocks, far away; curtains pulled shut right after each | .100, .667 | 3, 20 |
+| s31 | flap lifts; breath on "Peasant?" and on "I'm cold"; flap falls shut | .067; .000 to .600, .733 to 1.367; 1.500 | 2; 0-18, 22-41; 45 |
+| s32 | his shoe stamps, twice | .133, .500 | 4, 15 |
+| s33 | his shoe stamps, on "better" | .667 | 20 |
+| s35 | water pours off the crown, then only drips | .000 to .700, then every .2 | 0-21 |
+| s36 | bin lid hits its stop; bin tilts and stops | .133; .300 | 4; 9 |
+| s37 | nothing at all | | |
+| s38 | one drop hits the floor | .633 | 19 |
+| s39 | her lamp clicks on; two soft knocks | .133; .633, 1.000 | 4; 19, 30 |
+| s40 | she holds her breath from here; crown slips, she catches it | .400; .700, .933 | 12; 21, 28 |
+| s41 | two soft knocks back | .500, .833 | 15, 25 |
+| s42 | her lamp off, his lamp off | .500, .967 | 15, 29 |
+
+- **s25, the school photo.** She sits with her head a little to one side and no smile. Her head clicks upright like a clock hand, the smile arrives in three steps, the flash goes off on "perfect". She does not blink. After it nothing moves. Legs hang down off the stool, so no soles in the picture.
+- **s26, please.** The box goes straight up over the reader, beep, one bow of 12 degrees from the hips and back to exactly where she was. The shopkeeper melts after her: chin, shoulders, hands to his chest.
+- **s27, he sleeps.** One snore: chest and quilt rise, mouth opens, his arm slides off the bed and hangs there swinging. She: not one hair moves.
+- **s28, the lazy king.** Hands behind his head, foot wagging. Eyes open, one arm comes out from behind the head, thumb over the shoulder, two small jabs. The foot stops while he points and wags on after it.
+- **s29, she does it.** Bag up without effort, then off at full speed in one frame. Eight tiny steps, all alike, like a ticking clock; free arm dead at her side; only the bag swings. Her head comes round to us while she walks.
+- **s30, the town knows.** Knock one: the far windows go out in a wave. Knock two: near curtains snap shut, then the light behind them dies. The street lamp is the only thing left.
+- **s31, cold.** The flap comes up a finger's width, twice: once per sentence. Breath rolls in with the voice, a soft cloud that spreads and fades. Then the flap sinks shut.
+- **s32, go away.** Two stamps, the shout throws his whole body at the door, fists behind him. After it he stands there panting and still glares: s33 goes on from that anger.
+- **s33, this one.** His arm flies back at her, jabs on "this", stamp and jab on "better". She starts to wave on the very frame he points: same height, same speed.
+- **s35, soaking wet.** He lifts the crown off the floor, a sheet of water pours out of it, thins to drips. His hands hold it from below and behind, so the crown hides nothing of his face. He looks at it, brows first, mouth after, head sinks on "wet".
+- **s36, she is suddenly there.** He flinches, the crown jerks. She is already still. The lid goes off to her side like a shield, never over her face; bin tilted, stop. She speaks, the smile snaps back.
+- **s37, the stare.** His shadow starts at .1, stands still from .6, and stops halfway: half the smile is in the dark. Nothing else.
+- **s38, two knocks?** Eyes leave the crown, then head, then shoulders. The hands forget the crown and sink. One drop.
+- **s39, how she knocked.** Lamp on, a look at us, two soft knocks with the near hand, below her chin, then she leans in and waits.
+- **s40, awake?** Ear on the wall, shoulders up, breath held. The crown slides, she catches it without taking her ear away. She heard something: she smiles.
+- **s41, twice back.** Eyes open in the dark. The near arm goes back beside his head, two soft knocks on the wall, then the eyes shut again over a smile.
+- **s42, nobody else knew.** Straight down. Her lamp, his lamp. Two quilts breathe, not in step. The hands stay.
+
+Measured against: R20 (s25, s37), R26 (s26), R05 (s27, s39), R28 (s28, s33, s36), R21 (s29), R25 (s30), R18 (s31), R27 (s32), R30 (s35), R48 (s38), R35 (s40), R08 (s41, s42); for the two ways of moving: skins 125.10 (still body, only the face works), hexed 149.83 (head and hair after the body).
+
+**What came out, and what differs from the rough cut (2027-01-01)**
+- **s41, lens turned 10 degrees and moved.** From the old side the lens stood inside the wall he knocks on (the check found it), and the wall was a black strip. It looks from side 10 instead of 20, on a point .5 stud nearer to the wall; the slide is .5 stud instead of .75, same direction. Size, tilt and lens are the same. He lies .5 stud nearer to the wall so his hand really reaches it. The wall has its own lamp.
+- **s39 and s41 have no knock marks any more** (main chat, 2027-01-01). s39 had them in the rough cut too (`rough3.luau`). The hand and the sound carry the knock.
+- **s25:** the stool stands .55 stud further back and .12 lower, her legs cut into it. Knees up, legs down, so no soles in the picture.
+- **s26:** the shopkeeper keeps his arms down, lifted they stood at the edge of the picture. He melts with face and shoulders. The slide is .64 stud instead of .5: s24 to s32 measured 7.7 to 8 % a second in the middle, the check wants 8.
+- **s28:** soles dark in this shot only, as in s23. The hoodie is still pale in the middle, from the set's own lamp, as in the rough cut.
+- **s31:** breath is smoke pictures on beams (`cloud9`), the gap behind the flap is dark blue. No frost and no flakes: frost looked like splinters, flakes like crumbs.
+- **s35:** the puddle is one dark wet stain with an uneven edge (`pool9`).
+- **s60 and s60b have the same night-blue ground.** The lantern by the door lit it brown in s60b only. In these two shots that lamp reaches 9 stud instead of 18, the door lamp 8 instead of 18, the lamp on the road is gone and one blue one hangs over it. Faces kept their lamps.
+- **Shoes:** everybody who stands or sits slides less than .3 stud (s26 .01, s28 .28, s32 s33 s36 s37 s38 0, s39 .03, s40 .09). s29 is a walk; the one shoe the tool counts there slides .29.
