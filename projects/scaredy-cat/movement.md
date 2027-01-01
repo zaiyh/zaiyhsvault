@@ -56,3 +56,11 @@ Slide is the worst shoe in the shot, from `studio/feet.py`. Sheets: `out/scaredy
 | s86 | eyes: his arms, hers, his, hers; the head follows the second time, breath in, a small smile | body still on purpose | 0 |
 
 Open after `record.py --check-only` (frames 3216-3985): `zfight` fails on SET_SCHOOL (the catalog school, s81), `camera_move` fails on s77 (card says slide R, measured side -2%). Cameras were left as they were; turning the aim of s77 from `V(-.2, 3.7, .6)` -> `V(0, 3.7, .6)` to `V(-.3, 3.7, .6)` -> `V(.1, 3.7, .6)` should give the slide (not tried).
+
+## The rescue relit and the brother turned to the lens (2027-01-01)
+
+zaiyh said yes to fixing "the bridge's light and the brother's face". Side by side with the reference showed two faults: the light was even, and he stood with his back to us.
+- **Light:** `hush()` in `acting.luau`, called last in the set-up of s73-s86 (not s81): moon and fills down to about a third, one small spotlight fixed to each head (range 9, angle 42) that dies before the body, the dark tinted blue by the ambient colour and a little haze, engine lamp and its light down by a third. Darkening by ambient alone made near-black go from 17 to 23%; the blue tint brought it back to 18%.
+- **Staging:** two people who face each other are both cheated about 25-30 degrees toward the lens, and the head adds the rest (s77, s82, s84, s85). s82 is seen from her other side.
+- **Feet:** sleepers are 1.1 deep, centres at z 0, 2.3, 4.6. The recorder's "feet 99 studs above the ground" means a shoe over a gap: stand people on those centres. s77, s82, s83, s84, s85 moved for it.
+- The first take of s77 and s82 was filmed with his shoes over a gap and was filmed again.

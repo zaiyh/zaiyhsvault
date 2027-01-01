@@ -8,6 +8,8 @@ Add every new sentence here the moment it is said. Never shorten or improve it.
 
 2026-12-31, while version 2 was rendering: "Make sure you put it side by side with old souls to see how it is". Made for all 15 shots and sent 2026-12-31 with version 2. What it shows (my reading, not zaiyh's): theirs lights the face and lets the rest fall dark, ours is evenly bright; in their two-shots both faces show, the brother is turned away in s77, s82, s84, s85; s81 moves more than their crowd but has flat daylight and empty pavement.
 
+2027-01-01 00:1x, asked "Do you want me to fix the bridge's light and the brother's face before I film the rest?": "Yes do what needed and get ready to fix anything you mess up". A copy of everything from before is in `out/scaredy-cat/before_bridge_light/` and in git (fc245f81).
+
 ## The bridge scene (2026-12-31, while it was being made)
 - "Nice" (to the plan for filming the rest)
 - "Send me the bridge scene when it's done"
