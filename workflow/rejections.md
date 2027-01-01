@@ -15,7 +15,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Cause:** a planned silence was never named in the send; and I did not measure where the music stops before deciding what "loop" meant.
 **Change:** the song plays straight through the whole video, the opening as it was. No birdsong under anything. When zaiyh says the music breaks: measure every stop first.
 **Trap:** `speech_end` in words.json was .2 s early and clipped the last word ("say."): `mix_audio.py --length <video seconds>`.
-**Tested:** see `state.md`; not heard by anybody but zaiyh.
+**Tested (08:27):** the quietest half second of music is -40 dB, it matches the unbroken song .96 or better in every second, no bird cue left, the last word is whole. Measured, not heard.
 
 ## 2027-01-01, Scaredy-Cat, bridge version 3, s81: the school shot is flat
 **zaiyh:** "Yeah, the school shot is pretty flat. It needs more detail, more props and stuff added around to kind of make it a bit better. That's 100% sure. ... we just need to work on props, set layout, effects. Like we can add more effects to shots and just maybe something that he's doing that we're not."
