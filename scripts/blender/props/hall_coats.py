@@ -1,0 +1,34 @@
+"""What hangs on the hall hooks (Scaredy-Cat s68, s87, s88): a navy duffel coat, a knitted scarf, a small plum raincoat.   blender -b -P scripts/blender/props/hall_coats.py -- <duffel.blend> <scarf.blend> <rain.blend>
+Each hangs from the origin (the hook's tip), down -z, its front +y. In Studio y up, +y = +z, x mirrored."""
+import sys, bpy, numpy as np; from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent)); import sculpt as S
+lin = lambda *c: ((np.array(c, float) / 255 + .055) / 1.055) ** 2.4; bell = lambda x, m, s: np.exp(-((x - m) / s) ** 2)
+def grid(nu, nv): u, w = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv), indexing="ij"); i = np.arange(nu * nv).reshape(nu, nv); return u.ravel(), w.ravel(), np.stack((i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]), -1).reshape(-1, 4)
+def out(v, q, mid): n = S.normals(v.astype("f4"), q); return q if ((v - mid) * n).sum(1).mean() > 0 else q[:, ::-1]      # faces look away from the middle
+def save(path, name, parts):
+    V, F, K, o = [], [], [], 0
+    for v, q, c in parts: V.append(v); F.append(q + o); K.append(np.broadcast_to(c, (len(v), 3))); o += len(v)
+    v, q, c = np.vstack(V), np.vstack(F), np.clip(np.vstack(K), 0, 1); bpy.ops.wm.read_factory_settings(use_empty=True); me = bpy.data.meshes.new(name); me.from_pydata(v.tolist(), [], q.tolist()); me.materials.append(bpy.data.materials.new("cloth")); at = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); at.data.foreach_set("color", np.c_[c, np.ones(len(c))].astype("f4").ravel()); me.shade_smooth()
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new(name, me)); print("[coats]", name, len(v), v.min(0).round(2), v.max(0).round(2)); bpy.ops.wm.save_as_mainfile(filepath=str(Path(path).resolve()))
+def tube(p, r, c, m=12):                                                                            # p: points along it, r: radius at each
+    p = np.asarray(p, float); d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; a = np.cross(d, (0, 1, .01)); a /= np.linalg.norm(a, axis=1)[:, None]; b = np.cross(d, a); i, k = np.meshgrid(np.arange(len(p)), np.linspace(0, 2 * np.pi, m), indexing="ij"); i, k = i.ravel(), k.ravel()
+    v = p[i] + (a[i] * np.cos(k)[:, None] + b[i] * np.sin(k)[:, None]) * np.asarray(r)[i][:, None]; n = np.arange(len(p) * m).reshape(len(p), m); q = np.stack((n[:-1, :-1], n[1:, :-1], n[1:, 1:], n[:-1, 1:]), -1).reshape(-1, 4); return v, out(v, q, p[i]), c if np.ndim(c) == 1 else np.asarray(c)[i]
+def coat(C, L, toggles, lining, seed):
+    parts = []; u, w, q = grid(190, 120); t = u * 2 * np.pi; sh = np.clip(w / .2, 0, 1); rx = .1 + .36 * np.sin(sh * np.pi / 2) + .1 * w; ry = .09 + .1 * sh + .1 * w                                                     # narrow on the hook, out to the shoulders, a little flare at the hem
+    f = 1 + w ** .8 * (.1 * np.sin(t * 5 + seed) + .06 * np.sin(t * 9 + 2 * w + seed)) ; x, y, z = rx * f * np.sin(t), .2 + ry * f * np.cos(t), -L * w + .05 * np.sin(t * 3 + seed) * w; front = np.abs(((t + np.pi) % (2 * np.pi)) - np.pi)
+    y = y + .035 * (front * rx < .1) * (w > .2); dark = .66 + .34 * np.clip(.5 + .5 * np.sin(t * 5 + seed) + .25 * np.sin(t * 9 + 2 * w + seed), 0, 1); c = C * dark[:, None]; seam = (np.abs(front * rx - .1) < .012) | (np.abs(w - .965) < .006) | (np.abs(w - .22) < .006) & (front < 1.5); c = np.where(seam[:, None], c * .5, c)
+    pk = (np.abs(x) > .14) & (np.abs(x) < .38) & (w > .6) & (w < .78) & (np.cos(t) > 0); edge = pk & ((np.abs(np.abs(x) - .26) > .105) | (w < .625) | (w > .765)); y = y + .03 * pk; c = np.where(edge[:, None], c * .55, c); v = np.c_[x, y, z]; q = out(v, q, np.c_[0 * x, .2 + 0 * x, z]); parts += [(v, q, c), (v - .035 * S.normals(v.astype('f4'), q), q[:, ::-1], lining)]
+    for s in (-1, 1):                                                                               # sleeves hang a little forward, creased at the elbow, a turned-up cuff
+        k = np.linspace(0, 1, 46); p = np.c_[s * (.36 + .17 * np.sin(k * 1.7)), .2 + .09 * k + .05 * np.sin(k * 5), -.2 * L - k * L * .58]; r = .135 - .02 * k + .012 * np.sin(k * 24) * bell(k, .5, .2) + .022 * (k > .86); cc = C * (.72 + .28 * (.5 + .5 * np.sin(k * 24 + s)))[:, None]; cc = np.where(((k > .84) & (k < .88))[:, None], C * .5, cc); parts.append(tube(p, r, cc, 20)); parts.append(tube(p[-3:] + (0, 0, .03), r[-3:] * .86, lining * .5, 20))
+    u, w, q = grid(60, 40); a, b = (u - .5) * np.pi * 1.1, w; hood = np.c_[.3 * np.sin(a) * np.sin(b * np.pi * .8 + .3), .29 + .17 * np.cos(a) * np.sin(b * np.pi * .9 + .1), -.02 - .44 * b + .05 * np.cos(a * 3)]; hq = out(hood, q, np.array((0, .15, -.2))); parts += [(hood, hq, C * (.8 + .2 * np.cos(a * 4))[:, None]), (hood * (.94, 1, 1) - (0, .03, 0), hq[:, ::-1], lining)]
+    for i in range(toggles):
+        zz = -L * (.3 + i * .16); wy = .2 + (.19 + .1 * (.3 + i * .16)) * 1.0 + .07; parts.append(tube(np.c_[np.linspace(-.13, .13, 7), np.full(7, wy), np.full(7, zz)], .008 + 0 * np.arange(7), lin(214, 190, 150), 6)); parts.append(tube(np.c_[np.linspace(-.07, .07, 9), np.full(9, wy + .03), np.full(9, zz)], .03 * np.sin(np.linspace(.35, np.pi - .35, 9)), lin(150, 100, 60), 10))
+    parts.append(tube(np.c_[.05 * np.cos(np.linspace(0, np.pi, 12)), np.full(12, .1), .05 * np.sin(np.linspace(0, np.pi, 12)) - .05], np.full(12, .012), C * .5, 8)); return parts
+def scarf():
+    parts = []
+    for s, L, seed in ((-1, 2.05, 0.), (1, 1.55, 1.7)):                                              # over the hook, two ends, ribs along it, bands of colour, a fringe
+        u, w, q = grid(70, 230); wid = .3 - .16 * np.exp(-w / .12); x = s * (.05 + .13 * np.clip(w / .15, 0, 1)) + (u - .5) * wid + .03 * np.sin(w * 5 + seed); rib = np.sin(u * 2 * np.pi * 7); st = np.sin(w * L * 2 * np.pi * 11 + (np.floor(u * 14) % 2) * np.pi); y = .12 + .05 * np.sin(u * np.pi) + .012 * rib + .008 * st + .04 * np.sin(w * 7 + seed) + .05 * s * (w < .1); z = .04 - L * w
+        k = np.floor(w * L / .24).astype(int); B = np.array([lin(232, 222, 200), lin(74, 142, 140), lin(232, 222, 200), lin(206, 138, 84)])[k % 4]; v = np.c_[x, y, z]; n = S.normals(v.astype("f4"), q); q = q if n[:, 1].mean() > 0 else q[:, ::-1]; c = B * (.74 + .16 * rib + .1 * st)[:, None]; parts += [(v, q, c), (v - (0, .05, 0), q[:, ::-1], c * .6)]
+        for i in range(11): xx = s * .18 + (i / 10 - .5) * .29 + .03 * np.sin(5 + seed); parts.append(tube(np.c_[xx + .012 * np.sin(np.linspace(0, 5, 6) + i), np.full(6, .13 + .04 * np.sin(7 + seed)), .04 - L - np.linspace(0, .16, 6)], np.linspace(.013, .006, 6), lin(232, 222, 200) * .9, 6))
+    return parts
+a, b, c = sys.argv[-3:]; save(a, "coat_duffel", coat(lin(56, 74, 116), 2.35, 4, lin(196, 160, 110), .4)); save(b, "scarf_hang", scarf()); save(c, "coat_rain", coat(lin(138, 104, 160), 1.8, 0, lin(222, 214, 226), 2.1))

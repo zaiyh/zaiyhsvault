@@ -17,7 +17,7 @@ def puff(v, q, h): v = v.astype("f4"); return v + S.normals(v, q) * h[:, None]
 def up(v, q): return q if S.normals(v.astype("f4"), q)[:, 2].mean() > 0 else q[:, ::-1]   # faces look up
 over, fold, held = sys.argv[-3:]; bell = lambda x, m, s: np.exp(-((x - m) / s) ** 2)
 # over the legs: two soft ridges that end in the feet, the far part nearly flat, the sides hanging down past the mattress, the near edge rolled under
-u, w, q = grid(230, 240); a, b = (u - .5) * 6.6, w * 5.6; side = np.clip(np.abs(a) - 2.3, 0, 1); x = np.sign(a) * (np.minimum(np.abs(a), 2.3) + .28 * np.sin(side * np.pi / 2)); feet = 1 / (1 + np.exp((b - 1.5) * 5.5))
+u, w, q = grid(330, 330); a, b = (u - .5) * 6.6, w * 5.6; side = np.clip(np.abs(a) - 2.3, 0, 1); x = np.sign(a) * (np.minimum(np.abs(a), 2.3) + .28 * np.sin(side * np.pi / 2)); feet = 1 / (1 + np.exp((b - 1.5) * 5.5))
 ridge = np.exp(-(x / 1.14) ** 6) * (1 - .16 * bell(x, 0, .17)); z = .14 + feet * ridge * (1.14 - .06 * b) + .2 * feet * ridge * bell(b, 1.1, .26) + .06 * np.sin(x * 2.1 + b * 1.7) * np.sin(b * 2.3) + .05 * np.sin(b * 5 + 3 * np.sin(x * 1.3)) * (1 - feet) - 1.0 * np.clip(side - .12, 0, 1) + .05 * np.sin(b * 7) * side
 lip = np.clip(1 - b / .3, 0, 1); z = z - .16 * lip ** 2.2; y = b + .1 * np.sin(x * 2.2) * np.clip(1 - b, 0, 1) + .16 * lip; v = np.c_[x, y, z]; q = up(v, q); c, h = patch(a + 9.9, b + 9.9); save(over, "quilt_over", puff(v, q, h), q, c)
 # pushed down: a bunched roll, round in front, its back end lying on the bed

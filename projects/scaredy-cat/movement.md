@@ -109,3 +109,7 @@ Slide: s11-s13 at most .05, s14 .41 (in the air on the ladder), s15 and s17 at m
 - s51: the camera stands further back so Wren is whole in the picture as she climbs up.
 - s57, s60: her house has painted boards, shutters and a flower box outside the window.
 - s64: a LION board, a balloon, spilled popcorn and paving at the zoo.
+- s31: the camera pushes in harder on the crowd.
+- s56, s61, s62, s66, s72, s94-s96, s104: a new run, each shoe lands and grips; grit flies up behind him.
+- s70: he stops on a planted heel and leans back, instead of gliding to a stop.
+- s48: the camera rises more.

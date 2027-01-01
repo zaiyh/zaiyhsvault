@@ -53,6 +53,8 @@ Tools: `plant`, `tread`, `flow`, `trail` in `projects/scaredy-cat/studio/acting.
 - **A swinging shoe leaves and lands with no speed of its own, in the world, not beside the body.** A stamp: the leg goes up in its socket first, then swings. Somebody who falls back sits down behind planted heels: move the body back as far as the legs come forward.
 - **A hand that puts something somewhere is on the lens side**, and the thing stays in the hand until it is let go (`hold`). If a post hides it from two sides, change the arm, not only the camera (s35).
 - `take.py s33:.9` is .9 SECONDS into the shot, not nine tenths of it.
+- **A run is `sprint(r, x, z, yaw, v, t, y, lean, phase)`** (`acting.luau`; x, z = the START place), not the library's `R.run` under a moving body: that one skated up to 1.6 studs in a single frame (five night runs, the bus run, the carry on the bridge; found with `feet.py` 2027-01-01). Each shoe lands, grips while the body passes over it, pushes off, and both are in the air between steps; measured slide .00-.03. `kicks(colour)` throws up grit at each landing. A stop is a planted heel, a lean back over it, then the other shoe steps up beside it (s70), never a glide.
+- Somebody carried, or riding a bus roof, always shows a slide in `feet.py`: that is the ride, not skating.
 
 ## Examples
 | | Entry | Why |
