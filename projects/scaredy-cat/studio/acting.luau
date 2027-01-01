@@ -62,6 +62,23 @@ local TALK = { "talk", "calm", "talk", "grin", "talk", "laugh" } local function 
 -- a walk: legs from the distance covered, so planted feet stay planted
 local function walk(r, x, z, yaw, t, v, ph) local k = r:GetScale() local L = 1.5 * k local c0 = t * v / L + (ph or 0) / pi local dir = A(0, rad(yaw), 0) local b = V(x, 0, z) + dir * V(0, 0, -v * t) local q = {} for i, s in { -1, 1 } do local u = (c0 - .5 + (i == 1 and 1 or 0)) % 2 local w = u < 1 and .5 - u or -.5 + (u - 1) * (u - 1) * (5 - 2 * u) local p = b + dir * V(.5 * s * k, 0, -w * L) q[i] = { { p.X, p.Z, u < 1 and 0 or .2 * k * sin((u - 1) * pi) } } end
 	plant(r, q[1], q[2], 0)(0, yaw, 3) local s = sin(c0 * pi) R.j(r, "RA", -27 * sin(c0 * pi - .35), 5) R.j(r, "LA", 27 * sin(c0 * pi - .35), 5) R.j(r, "NK", 2, 0) return s end
+-- s73-s86 (2026-12-31). shoes = plant under a second name: night.luau and rough3/4.luau have an older local plant that only sets a height
+local shoes = plant
+-- flow for a point: flow3(t, start, { { when, to, seconds, bounce, windup }, ... }, late)
+local function flow3(t, v, K, late) local q = {} for i, c in { "X", "Y", "Z" } do local L = {} for j, k in K do L[j] = { k[1], k[2][c], k[3], k[4], k[5] } end q[i] = flow(t, v[c], L, late) end return V(q[1], q[2], q[3]) end
+-- an arm end on a world point; an arm too short for it borrows up to .34 of a stud at the shoulder
+local function hold(r, k, p) local _, short = R.reach(r, k, p) local m = r.Torso[k == "RA" and "Right Shoulder" or "Left Shoulder"] local d = r.Torso.CFrame:VectorToObjectSpace(short) m.C0 = CF(d.Magnitude > .34 and d.Unit * .34 or d) * m.C0 end
+-- both shoes where a straight stance at x, z, yaw puts them, on a floor y high: two footprints for shoes()
+local function stance(x, z, yaw, k, y) local d = A(0, rad(yaw), 0):VectorToWorldSpace(V(.5 * k, 0, 0)) return { x - d.X, z - d.Z, y or 0 }, { x + d.X, z + d.Z, y or 0 } end
+-- the ice on a sleeve ended level with the top of the arm, so the jumper's own green flickered through it: every sheet stands a little prouder. After Wr.frost
+local function iced(r) for _, p in r:GetChildren() do if p.Name == "Frost" and p.Material == MT.Ice then p.Size += V(0, .05, 0) end end end
+-- breath in the cold: soft round clouds from the nose, one at every moment in T. Pure function of time
+local function breath(r, T) local L = {} for i, t0 in T do local p = part("Breath", V(.05, .05, .05), AWAY, C(206, 228, 255)) p.Transparency = 1 p.CastShadow = false local g = Instance.new("BillboardGui") g.LightInfluence = 0 g.Parent = p local q = {} for k = 1, 9 do local f = Instance.new("Frame") f.AnchorPoint = Vector2.new(.5, .5) f.Position = UDim2.fromScale(.5, .5) f.Size = UDim2.fromScale(k / 9, k / 9) f.BackgroundColor3 = C(206, 228, 255) f.BorderSizePixel = 0 f.Parent = g Instance.new("UICorner", f).CornerRadius = UDim.new(.5, 0) q[k] = f end L[i] = { p, g, q, t0 } end
+	return function(t) for _, x in L do local h = (t - x[4]) / .95 if h <= 0 or h >= 1 then x[1].CFrame = AWAY else local u = 1 - (1 - h) ^ 2 x[1].CFrame = CF((r.Head.CFrame * CF(.1, -.3, -.8 - .7 * u)).Position + V(0, .2 * h, 0)) x[2].Size = UDim2.fromScale(.25 + .8 * u, .2 + .6 * u) for _, f in x[3] do f.BackgroundTransparency = 1 - .1 * sm(0, .15, h) * (1 - h) end end end end end
+-- the cape as a flag (the same one night.luau and rough4.luau have)
+local function flag(cp, t, r, d, len, h) local T, n = r.Torso.CFrame, d.Unit local p, rt = (T * CF(0, .8, .62)).Position, T.RightVector cp(t, { lay = function(x, v) local u = math.min(1, 3 * v) return p + rt * (x * .8 * (1 - u)) + V(0, x * h * u + .4 * v * sin(t * 9 - v * 6), 0) + n * (len * v) end }) end
+-- nobody's floor: tread() on the bridge, where a ray between two sleepers would fall through
+local DECK = Instance.new("Folder")
 local S = {}
 local function laneend() part("EndWall", V(70, 3.4, 1.4), CF(o + V(0, 1.7, 121)), C(186, 140, 112), MT.Brick) part("EndCap", V(70, .4, 1.8), CF(o + V(0, 3.6, 121)), C(214, 208, 196), MT.Concrete) for i = -4, 4 do local m = SS.Kit.real_oak_far:Clone() for _, p in m:GetDescendants() do if p:IsA("BasePart") then p.Anchored = true p.CanCollide = false p.CastShadow = false end end m.Parent = Pr m:PivotTo(CF(o + V(i * 11 + (i % 2) * 3, -.2, 130 + (i % 3) * 6)) * A(0, i * 1.3, 0)) end end
 local function cuff(r, side) local arm, rnd, L = r[side .. " Arm"], Random.new(12), {} local lo, h = -.02, arm.Size.X / 2 + .02 local function add(n, s, cf, col, tr, wedge) local p = wedge and Instance.new("CornerWedgePart") or Instance.new("Part") p.Name = n p.Anchored = true p.CanCollide = false p.CastShadow = false p.Material = MT.SmoothPlastic p.Reflectance = .1 p.Color = col p.Transparency = tr p.Parent = Pr table.insert(L, { p, s, cf, rnd:NextNumber(0, .5) }) end
