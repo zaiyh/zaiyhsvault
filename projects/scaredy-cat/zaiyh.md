@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## First clip approved (2026-12-31)
+- "Yes, film the rest"
+  (Answer to "Do you approve the first clip so I can film the rest?". STOP 3 passed. Next stop: the draft.)
+
 ## First clip version 5 (2026-12-31, after 20:00)
 - "The movements look miles better"
   (A yes to the movement: footprints, face first, parts arriving apart. Light, cameras of s8 and the clip as a whole not named, so `v1_yes` stays empty until zaiyh says so.)
