@@ -128,3 +128,50 @@ Widest slide of a shoe while it stands on the ground, in studs (limit .3). Judge
 | s8 | 0 | hands stay low, off her smile |
 | s9 | under .1 | eyes move, heads almost not |
 | s10 | under .1 | one pea falls; a bigger lean and head jerk for small screens (hips stay low: the table is just above his thighs) |
+
+# The six hard shots: s34, s43-s46, s60 (plan, 2026-12-31)
+Same rules as above: cameras, sizes, places, order and voice stay those of the rough cut. Code: `studio/rough7.luau` (wins over `rough2`, `rough3`, `rough4`), crown model: `studio/crown.luau`.
+
+**Knock times (the sound uses these; seconds from the start of the shot, one frame exactly each)**
+| Shot | Knocks | Frames | Words they sit on |
+|---|---|---|---|
+| s43, him | .700 and 1.500 | 21, 45 | "knocked" (.65), right after "table." (1.48) |
+| s44 | none | | "Twice." is the silence after them |
+| s46, her | .500, .967, 1.433 | 15, 29, 43 | "knocked back", "three", "times"; 14 frames apart, all alike |
+
+**s34: the crown comes through the slot** (58 frames, I)
+- **Wants:** the crown is pushed by somebody small outside who cannot open the door. Three shoves: .10, .50, .95.
+- **Frame 0:** a row of straight yellow points already stands in the slot.
+- **Main move:** the crown lies pressed flat in the slot and stands up at the lip, so the points are upright all the time: points, then the band under them, in three shoves. Same crown as June wears (band, six separate points, one yellow, no jewels), only dented and with one point folded over.
+- **End:** 1.06 the last edge comes over the lip, the ring springs open, rocks on the brass, tips into the room, lets go at 1.47 and falls out of the picture. The flap claps shut behind it, water keeps running.
+- **Answers:** door shivers with each shove, water spits with each shove, runs creep down the boards. The flap is already pushed up at frame 0.
+- **Measured against:** ghost 119.0 (hang, tumble, fall faster).
+
+**s43: two knocks by him** (54 frames, I)
+- **Wants:** to find out, and not to find out. His fist hangs over the table and trembles; he looks at it, not at her.
+- **Main move:** up, strike .700, flat on the wood. He waits. Second one higher and harder, 1.500. Shoulder and chest go with the fist, head nods last.
+- **Answers:** peas jump, nearest to the fist first, higher the second time. **Settle:** hand stays flat, eyes go to her.
+- **Risk:** fist before his face: it goes up beside the head, never higher than his mouth.
+
+**s44: not breathing** (25 frames, M)
+- Eyes leave the hand first (.06), head after them (.12), one breath in (.25), then nothing moves but the last pea, which rolls and stops.
+
+**s45: her smile** (34 frames, C)
+- Nothing moves but the mouth: from the small smile to all her teeth in 17 small steps (.10 to 1.05). No blink, no head, no arm in the picture. Lamp light drifts over the wall.
+
+**s46: three knocks by her** (60 frames, F)
+- Straight back, dead level head. Only the arm works, the same height three times, like a clock. Peas jump each time, a wave that runs to the lens. After the third the hand lies flat; at 1.62 the head tips, slowly.
+
+**s60: the two pass** (92 frames, W)
+- **Copy:** stands in the doorway at 0, .48 walks at 1.72 studs a second, never faster, never slower, bag in her far hand, near arm still. Eyes ahead: she never looks at June. Down the step at about 2.7.
+- **June:** on her knees by the frame. .22 head comes up: that is her own face. She shrinks away from her to the left; at 1.60, as the copy passes, she swings past behind her back to the open door, one hand out, and looks into the house.
+- **Something keeps happening:** look up, shrink, pass, swing to the door, step down, hand to the door.
+- **Risk:** the copy hides June while she passes. The two move against each other, so June's face is fully hidden for 4 frames and at least 80% hidden for 7 (1.67 to 1.87), on "my".
+
+**How they came out (2026-12-31)**
+- Hands on the table, measured on the hand end itself (`lay` in `rough7.luau`): 0.00 stud above the wood on frames 21 and 45 of s43 and on 15, 29 and 43 of s46. In s44 it lies there the whole shot.
+- To reach it the bodies sit closer to the table than in the rough cut: his z 12.68, hers 12.86 (12.4 before).
+- s60: same size as the rough cut (W, the standing copy measures 19 to 20% of the height): zaiyh locked the sizes. Picture middle at y 4.8 instead of 6.5 and tilt 9 instead of 13, so both faces are clear of the caption word. Pines behind the next house fill the sky, two lamps low over the road take away the black strip. **A closer version (about 30%) lies ready in `studio/s60_close.luau`, outside the film, for zaiyh to choose;** same acting, other camera line. Picture of both: `out/three-knocks/motion/s60_choice.jpg` (this computer only).
+- s34 took three crowns. Points that bend down over the lip read as a flower or a pepper (main chat, and two rounds of mine); points that stand up read as a crown at once.
+- s34: the lens sinks .26 stud after the falling crown, on top of the push of the card. A plain push of 18% counts as only 5% a second in the speed check.
+- s46 keeps the big smile s45 ends on. The rough cut went back to the small one.
