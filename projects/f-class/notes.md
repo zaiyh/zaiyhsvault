@@ -1,0 +1,19 @@
+# F Class: notes
+
+## 2027-01-01, script
+- V1 522 words. V2 513 words (dog renamed Baron: Duke is used by a sample). V3 501 words after two readers zaiyh asked for.
+- **Viewer reader** (V2, unnamed between two others): STAY on all six pieces; understood rule, twist, last line; felt it at "What's my name?" and the last two lines. Would send it to dog and underdog fans; picked Three Knocks as the one to rewatch. Weakest: the king part, most expected.
+- **Editor reader** (V2): yes to animating. Taken: reason to be at the king's, cracked ground, "Not a Gerald", shorter sheet line, "Nobody ever comes back", Bram put there by the king, clearer chair lines. "Burn him back" and "I'd just stare at her" are ours. No reader has read V3.
+- `script_check.py` on V1 flagged words, sentences, quoted lines: old sample ranges, ignored as `story-craft` says.
+
+## Closest on YouTube (searched in the browser; vidIQ had no credits)
+One transcript read (the first). The rest by title and description only: captions did not load.
+| Video | Views that day | Different in ours |
+|---|---|---|
+| youtu.be/p8c0pDguyWA In This World, Everyone Is Born With a Rank | 37K, 1 day | comedy, he tricks his way up; dad is the server owner |
+| youtu.be/Rl4Epr6kbdY In This Town, EVERYONE Has a RANK | 1.4M, 10 min | rank from a serum at sixteen |
+| youtu.be/QpCdkNd-kFw My Class Threw Me Into a Dungeon, So I Became an SSS Rank Boss | 24K, 1 day | he is thrown in, not the dog |
+| youtu.be/d7ZyD0V7M5I I Told My F-Rank Dog to Sit | 3K | the dog has the power |
+| youtu.be/xsRyQjHZZe8 My F-Rank Puppy Had ONE Skill | 1.2K | the dog has the power |
+| youtu.be/sq0xzdTfIkw Your NAME Decides Your RANK | 18K | name gives the power |
+Crowded: "F is secretly SSS" is on dozens of Shorts from the last two weeks. None found with the chair or the missing name.
