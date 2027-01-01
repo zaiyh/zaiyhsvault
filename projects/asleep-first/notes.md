@@ -26,3 +26,8 @@ YouTube again: no match for the title "My Little Brother Always Falls Asleep Fir
 - Reader 6, blind beside the same three: ours last to finish (close to Scaredy-Cat), 2nd to rewatch, 2nd to send; called the last line one of the two best of the four. Said ours, Scaredy-Cat and Three Knocks are "one story in three costumes": a sibling pushed away who was loving them all along. Seeing all three on one channel would bother it. The brother did not fix that.
 - Changed after: "Somebody had to go first." cut, "But I yawned first.", "That kept him up." cut. Now 407 words, 1:59.
 - **For the next video (proposal):** leave the shape "annoying sibling secretly loved them" alone for a while.
+
+**Version 3c (412 words, 2:01): every version compared line by line by the main chat, no new reader.** Two of the three edits made after readers 5 and 6 were undone:
+- "Somebody had to go first." is back: without it "He made sure it was never me" points at nothing, and it is the twist. A reader who says "I already knew that" read ahead; it does not mean the line can go.
+- "Then, finally, I yawned." is back: it is the payoff of nine hundred sheep. "And I was out" already says who slept first.
+Stays out: "That kept him up." and the line explaining the badge. No more readers on this script.
