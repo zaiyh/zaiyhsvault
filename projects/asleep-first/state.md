@@ -8,3 +8,4 @@
 **Unchecked:** the Graphify website clean-up in `workflow/notes-review.md` was not done; only the script notes were recalled, none was wrong.
 **Look:** violet night, mint-white windows, one gold bed; orange = the badge only (`look.md`).
 **Song:** Fallen Down (zaiyh, 2027-01-01: "Let's go fallen down"). On this PC: only `short Roblox story soundboard/knights_background.wav`, 72 s of a cover. Needed from zaiyh before the draft: the full file, and the rights before it is public (known claim risk).
+**How it is built (zaiyh, 2027-01-01):** in Roblox Studio, not Blender. The rough stills hold no Blender model. Every still is rebuilt at finished quality after the rough cut yes. Asked: may the fur dog from Pie (made in Blender) be used?

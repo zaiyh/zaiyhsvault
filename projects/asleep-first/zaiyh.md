@@ -15,3 +15,6 @@
 - Asked for a song, or "go" for the shot cards: "Let's go fallen down"
 - "Then go ahead and go shots"
 - During the rough cut stills (2027-01-01): "Remember, when the story doesn't call for it, add some shots in a random area just for like a scenery change and to make it look nice."
+- "Let me see a picture of him." (sent: rough Max, Gus, both)
+- On the size of the badge and where it goes: "Okay, that's fine." Then: "Show me everything you have right now." (sent: 73 stills and the voice)
+- On the 73 rough stills: "Like, obviously, you're gonna rebuild all these with the studio quality I want. No, because they're supposed to be built in Roblox Studio, not Blender. I thought we kind of went over that."
