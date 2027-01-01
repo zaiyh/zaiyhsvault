@@ -33,3 +33,26 @@ One smooth curve moved every joint of a pose at once, `sin()` filled the rest, a
 
 ## Shoes (2026-12-31, after "the character sliding around")
 The study missed it: poses were compared, feet were not. `at()` turns and leans a body about its middle, so the shoes skate. Now everybody in s1-s10 stands on footprints (`plant`, `tread`, `walk` in `studio/acting.luau`) and `studio/feet.py` measures the slide: up to 7.1 studs before, .34 or less after. The rest of the video (s11 on) still uses `at()`: same change, scene by scene.
+
+## The bridge rescue, s73-s86 (2026-12-31; stills and numbers only, not seen in motion, not seen by zaiyh)
+Slide is the worst shoe in the shot, from `studio/feet.py`. Sheets: `out/scaredy-cat/look/s73_s76.jpg`, `s77_s81.jpg`, `s82_s84.jpg`, `s85_s86.jpg`.
+
+| shot | what moves | weak | slide |
+|---|---|---|---|
+| s73 | only the bag: it swings and twists on its strap and dies down; she is ice | very still by design | 0 |
+| s74 | her pupils jump twice to where he will come from, shake, drop to her hands; a tear wells, breath | head is ice, all acting is in the eyes | 0 |
+| s75 | two heaves, hips back, strap shakes, bag falls, his shoes shoot out and he lands on his knees, looks up | his shoes skid on purpose | .97, on purpose |
+| s76 | on the bag he throws the cape over her head, it whips round, two tugs on the knot | the cloth hides him for about .2 s; his face is mostly turned to her | .08 |
+| s77 | he waits, shakes her three times, his face falls and turns to the lens | his hair covers his face until the turn | .02 |
+| s78 | head hangs, snaps to the train, feet step round, one step back, arm up against the light | | .18 |
+| s79 | hen: four steps, elbow flaps, pecking head, holds the last pose shaking, arms sink | an arm cuts across his mouth at the start | .01 |
+| s80 | the tear runs and stops, cape | .6 s, nothing else can move | 0 |
+| s81 | 32 kids butt their horns, the butt travels down the rows; he butts back, then folds up laughing | small in frame | .03 |
+| s82 | knees give, hands catch him, three uneven sobs, the wet face comes up | his face is hidden until 1.3 s | .01 |
+| s83 | eyes shut, head ducks, hands over his ears, the sound costs him a step | tiny, his hair shades his face | .17 |
+| s84 | head up, arms dip then fly open, he steps in, the other foot catches up | his face is never seen; his face and arm glow white for about .2 s near the start, and he is cut by the left edge there | .15 |
+| s85 | he looks for a cape on his own shoulder, head snaps to the light, one foot gives and he sags | seen from behind | .14 |
+| s85b | arms stop dead, body runs into them, he wrenches left and right, frost climbs, he stares | | .06 |
+| s86 | eyes: his arms, hers, his, hers; the head follows the second time, breath in, a small smile | body still on purpose | 0 |
+
+Open after `record.py --check-only` (frames 3216-3985): `zfight` fails on SET_SCHOOL (the catalog school, s81), `camera_move` fails on s77 (card says slide R, measured side -2%). Cameras were left as they were; turning the aim of s77 from `V(-.2, 3.7, .6)` -> `V(0, 3.7, .6)` to `V(-.3, 3.7, .6)` -> `V(.1, 3.7, .6)` should give the slide (not tried).
