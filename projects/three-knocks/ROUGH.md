@@ -61,7 +61,7 @@ Directions: x right, y up, z toward the lens in HOME, PORCH, ROOMS and CLASS. Ya
 - Water lit by a warm lamp turns into white beads: colour it much darker and bluer than it should look.
 - s60: a low lens with the picture's middle lowered goes under the road (a blue slab over the picture). Lower the middle and flatten the tilt together.
 - **One person passing in front of another:** let them move against each other. Walking on alone the copy hid June for 38 frames; with June swinging the other way it is 4 (7 if 80% counts as hidden). `out/three-knocks/motion/hide.py` counts it (this computer only).
-- **The size gate measures everyone as a 5.4-stud adult.** A .72 child in a W can be about 20% of the height at most; 30% measures .42, which is an F. Sizes are locked by the rough cut: only zaiyh changes one. `s60_close.luau` is such a choice, nothing loads it.
+- **The size gate measures everyone as a 5.4-stud adult.** A .72 child in a W can be about 20% of the height at most; 30% measures .42, which is an F. Sizes are locked by the rough cut: only zaiyh changes one. s60b (F) is such a choice.
 - The speed check counts a zoom for half. A push alone scores low; let the lens follow something a little as well.
 
 ## The cast, dressed (2026-12-31)
