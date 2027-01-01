@@ -1,6 +1,6 @@
 # F Class: story sheet (stop 1, 2027-01-01)
 
-Script: `script.txt`, version 6. **539 words = 2:38** at 205 a minute. No `script_yes` yet.
+Script: `script.txt`, version 7. **543 words = 2:39** at 205 a minute. No `script_yes` yet.
 
 ## Three plain sentences
 1. In a world where everyone is born with a class, an F class boy has no chair and no name, and only his dog Baron, Poppy and her grandma are good to him.
@@ -18,7 +18,7 @@ Script: `script.txt`, version 6. **539 words = 2:38** at 205 a minute. No `scrip
 - Unexpected: told by the dog. Dropped: loses "what's my name?".
 
 ## The four opening lines
-1. First 10 seconds: a great hall, every class at the table, a boy on the floor sharing a bowl with a dog; then a huge magic mirror over a baby, showing !!!.
+1. First 10 seconds: a great hall, every class at the table, a boy on the floor sharing a bowl with a dog; then a huge magic mirror over a baby, showing !!!, then shattering.
 2. Who, strange, cost: born F, you eat on the floor with the dog (line 1).
 3. Own problem, who he loves: parents disown him at 14 s, Baron at 22 s.
 4. The rule, and the ending: class decides who gets a chair; the chair they made him breaks that rule.
@@ -31,7 +31,7 @@ Others: bowl on the floor (with Bram at the palace), Baron's stick (last trace i
 ## Clues
 | Clue | Viewer thinks | Paid |
 |---|---|---|
-| Mirror shows !!! | an error, so F | one mark for every S |
+| Mirror shows !!!, then shatters | broken, so F | one mark for every S |
 | "Kevin! Gerald!" | Poppy is odd | she was finding him a name |
 | String on his legs | coffin joke | chair the right size |
 | Sheet | a secret | the chair, and Baron |
@@ -49,6 +49,8 @@ Open for comments: should he have let Bram off? Do his parents get a second chan
 Closed: why he is at the king's (to get help); how Baron got out (the hole).
 
 ## For the pictures
+**Big effect 1, the mirror breaks (zaiyh: "crack and break, basically, with a cool VFX"), about 9 to 11 s:** the three marks burn brighter one by one, cracks run out from them, light comes through the cracks, the glass bursts toward the lens and the pieces hang in the air for a beat, each with a glowing !, then drop. The baby is not scared and no piece touches him. Same light and the same hanging pieces when the gate goes, so the two link. First idea only: work it out with the `vfx` skill at the shot cards; it is a hard shot, so test it early.
+
 Ending must show he lives there: three bowls, the chair at the table, a bed with a dog blanket. The mirror and the badge draw !!! the same way, so the eye links them. Badge changes to SSS on "I was triple S". Hole is dog-sized. A silent beat on his face after "It's just a dog."
 
 ## Next to our own

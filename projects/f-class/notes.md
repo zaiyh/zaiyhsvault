@@ -23,3 +23,6 @@ The class stone that cracks is gone (zaiyh has it in another video). V4, a lamp 
 
 ## 2027-01-01, version 6
 Poppy is the love interest: two lines added, one line longer, nothing else changed. 539 words. Setup before the dungeon is now about a minute: first place to trim.
+
+## 2027-01-01, version 7
+The mirror shatters after the three marks (zaiyh); "sent my parents the bill" is back because something is broken again. 543 words.

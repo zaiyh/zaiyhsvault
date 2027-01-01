@@ -6,3 +6,4 @@
 - On version 3 (asked: is this script a yes?): "Instead of the stone cracking in half, let's do something else, because I have a video that has like another stone cracking in half." Not a yes yet.
 - Right after: "Maybe it's something that reads the class, and instead of it cracking, it just has 3 exclamation marks. That was .f class."
 - On version 5 (asked: is this script a yes?): "And during the story, I want you to add a love interest for the main character too. And that's what people know, but you don't have to go too in depth in it." Not a yes yet.
+- On version 6 (asked: is this script a yes, and cut "Hey, F."?): "will then have the mirror go 3 exclamation marks, then crack and break, basically, with a cool VFX." Neither question answered: no yes yet, the line stays.
