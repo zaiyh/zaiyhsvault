@@ -10,7 +10,7 @@ smooth parts, one palette, practical lights in frame, story signs): see its READ
 **Living room kit (2026-12-28):** `lr_sofa`, `lr_curtain`, `lr_window`, `lr_window_small`, `lr_telly`, `lr_table`, `lr_chair`, `lr_lamp`, `lr_rail`, made by `scripts/blender/props/living_kit.py` (soft `cushion()`, `loop()` cords). Into Studio with
 `library/mesh/push_props.py`; painted meshes (monsters, suits) go through `library/mesh/`. Room that uses it: `projects/monster-dad/studio/living.luau`.
 
-**F Class props (2027-01-01, first version, not approved):** `class_mirror` (9.4 x 16 tall, frame, letters, glass and marks apart) and `toby_chair` (4.5 tall, R6 seat), made by the scripts of the same name with `fclass_kit.py` (rounded boxes, wood grain, carved letters). Painted meshes: `to_studio.py`, then `library/mesh/push.py`.
+**F Class props (2027-01-01, first version, not approved):** `class_mirror` (8.7 x 16.5 tall, frame, letters, carved base, glass and marks apart), `toby_chair` (4.5 tall, R6 seat) and `class_badge` (1 wide, letters F D C B A S), made by the scripts of the same name with `fclass_kit.py` (rounded boxes, wood grain, carved letters). Painted meshes: `to_studio.py`, then `library/mesh/push.py`.
 
 **Default is Roblox-native** (zaiyh, 2026-12-11: models must look like Roblox): build with `run.py -- <root> --roblox <names>`. Each model is `<name>_rbx.glb`, one mesh per material with no painted texture, plus `<name>_rbx.json` giving each piece its Roblox Material and colour. After File > Import, set each MeshPart's Material and Color from the json (piece names match). The painted `<name>.glb` versions are kept only for comparison.
 

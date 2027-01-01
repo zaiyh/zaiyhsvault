@@ -1,0 +1,11 @@
+-- F Class: the cast side by side in soft daylight, stone floor and wall. Not a set.
+local L, WS, SS, V, C, M = game.Lighting, workspace, game.ServerStorage, Vector3.new, Color3.fromRGB, Enum.Material
+local o = WS:FindFirstChild("LOOK") if o then o:Destroy() end o = Instance.new("Folder") o.Name = "LOOK" o.Parent = WS for _, c in L:GetChildren() do c:Destroy() end
+local function part(s, p, c, m) local x = Instance.new("Part") x.Anchored = true x.Size = s x.Position = p x.Color = c x.Material = m x.TopSurface = 0 x.BottomSurface = 0 x.Parent = o return x end local R = Random.new(2)
+L.ClockTime = 14.2 L.GeographicLatitude = 28 L.Brightness = 1.2 L.ExposureCompensation = 0 L.Ambient = C(84, 80, 78) L.OutdoorAmbient = C(98, 94, 92) L.EnvironmentDiffuseScale = 0 L.EnvironmentSpecularScale = .3 L.GlobalShadows = true
+part(V(60, 1, 30), V(0, -.5, 0), C(176, 172, 164), M.Slate) part(V(70, 14, 1), V(0, 6, 5.6), C(70, 70, 74), M.Slate) for y = 0, 4 do for x = -8, 8 do local g = R:NextInteger(-7, 7) part(V(3.94, 1.94, 1), V(x * 4 + y % 2 * 2, y * 2 + 1, 5 + R:NextNumber(-.05, .05)), C(176 + g, 172 + g, 164 + g), M.Limestone) end end
+for _, q in { { V(-9, 11, -17), .75, C(255, 242, 222), true }, { V(11, 7, -17), .25, C(226, 234, 255), false } } do local p = part(V(.2, .2, .2), q[1], C(255, 255, 255), M.SmoothPlastic) p.Transparency = 1 p.CFrame = CFrame.lookAt(q[1], V(0, 2, 0)) local s = Instance.new("SpotLight") s.Face = Enum.NormalId.Front s.Angle = 80 s.Range = 40 s.Brightness = q[2] s.Color = q[3] s.Shadows = q[4] s.Parent = p end
+local e = Instance.new("ColorCorrectionEffect") e.Contrast = .08 e.Saturation = .04 e.Parent = L
+local N = { "Dad", "Mom", "Toby", "Poppy", "Grandma", "Bram" } for i, n in N do local r = SS.Outfits[n]:Clone() r.Parent = o local cf, z = r:GetBoundingBox() local hrp = r.HumanoidRootPart local low = 9e9 for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end
+	local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CFrame.new((3.5 - i) * 3.05, hrp.Position.Y - low, 0) * CFrame.Angles(0, math.rad(@TURN@), 0) * off) end
+local c = WS.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = 27 c.CFrame = CFrame.lookAt(V(0, 3.4, -23), V(0, 3, 0)) c.Focus = CFrame.new(0, 3, 0) return #o:GetDescendants()
