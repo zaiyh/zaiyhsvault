@@ -1,3 +1,6 @@
+# Song: DECIDED (2027-01-01)
+zaiyh: "just send the draft with the upbeat song we have in the vault." = `audio/one-more-second/music_upbeat_beginning.m4a` (One More Second, Class Photo, Candles). Right to use it: zaiyh, 2026-12-27, "Yes I have the right". One song from first frame to last, `mix_audio.py --bed-db 5`: 9 dB under the voice on a phone; it dips 10 dB a tenth of a second before each important knock (`make_sounds.py`). The three below were not chosen; nothing was downloaded and no credit line is needed for them.
+
 # Three Knocks: the song (one song, zaiyh chooses; nothing downloaded yet)
 
 Checked 2027-01-01 03:10 on the composer's own pages. Nobody has listened: mood is the composer's own description.
