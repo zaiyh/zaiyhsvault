@@ -292,8 +292,7 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
 - Shots.lua hints, set on a rig inside frame(): `QA_Walk` (walking: must travel and swing legs), `QA_Talk` (speaking: face
   must change over the line), `QA_Air` (off the ground on purpose), `QA_Spin` on a prop (must turn 0.03-0.5 rad a frame).
 - (e) framing sheet: `studio_vrec.py Shots.lua <out> --mids 0.6` records one frame per shot through the same checks.
-- Then the reviewer agent (`.claude/agents/qa-reviewer.md`, Agent subagent_type "qa-reviewer") reads the sheet and the
-  report against the SEND CHECK and answers PASS or a fault list. Fix every fault, re-record those frames, re-check.
+- Then I read the sheet and the report against `workflow/send.md`. No reviewer agent unless zaiyh asks.
 - First test (Sky Drill 880-920): the feet check flagged kids hidden behind Big Bro until it learned to skip unseen feet.
 
 ## Lighting and atmosphere (2026-12-13)
@@ -310,7 +309,7 @@ the bar; these are the Studio moves that serve it.
 - **Two PointLights per lamp the eye should catch:** a bright short-range one and a dim long-range one (about 0.3x
   brightness, 3x range). The room fills and corners stop going dead black, while the lamp keeps its pool. Built into
   library/sets/living_room as `lamp()`.
-- Ambient sound loops (room tone, rain, forest) are part of the atmosphere: list them for the mix.
+- No ambient sound loops (room tone, rain, forest, birds): zaiyh, 2027-01-01. Only sounds of things the story shows.
 - Studio quality: Edit Quality Level was Automatic (drops shadows when busy); studio_rec now pins Level 21 per recording.
 
 ## Found 2026-12-19 (Eyes Down look gate)
@@ -427,3 +426,8 @@ PointLight in front left square edges on skin.
   remove it. Hiding it once was not enough either: it came back in a later frame. `studio_vrec.py` now hides it on every render step and shows it again afterwards. Nine test frames came out clean.
 - Parked people keep the last pose they were given, and it leaks into their next shot. Put them back to a plain stance when they are parked (`R.at` in `projects/monster-dad/studio/Rig.luau`).
 - White stones under a story lamp burn: s20 fell from 28% to 0.2% burnt white with the lamps cut from 1.6 and 3 to 0.3 and 0.7.
+
+## Saved from hidden Graphify notes (2027-01-01)
+- A low lens sees the top edge of built sky walls: put a lid just inside them (`sky.luau`, SkyLid).
+- Night shots: a black point of .218 in the grade turned faces black, .10 worked (Monster Dad, 2026-12-29). Judge night stills in the final grade.
+- A seated person whose root is anchored must be put back in place every frame. A rope or pole close to the lens ruins the shot: hide it or film from the side.

@@ -90,3 +90,5 @@ Add every new sentence here the moment it is said. Never shorten or improve it.
 - "That's not what I meant by the music looping. I meant by around 2 seconds, the music just stops. That's what I meant by looping. Put the beginning back to normal, then fix that."
 - "Also, add a few more props in some scenes too."
 - "Send me the before and after pictures"
+- "Alright, draft 3 is good enough for a final. However, we still have more improvement for the next video. Please log everything done in here. Obviously at the end, but it's an improvement for the better, but we're not there or close yet."
+- On the final and the three thumbnails: "Yes, it's final, go with the frozen face thumbnail"

@@ -4,6 +4,14 @@ Carried over from the full history on 2026-12-26. These stand until zaiyh change
 Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = old-souls-numbers, RM = recurring-mistakes, all under
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
+**2027-01-01**
+- **The song never stops, and no birdsong or background beds:** "around 2 seconds, the music just stops"; "You can get rid of all the birds chirping in the back of the video."; on Three Knocks: "Only keep the sound effects that correlate with the story."
+- **More props, set layout and effects, on ordinary shots too:** "we just need to work on props, set layout, effects"; "add a few more props in some scenes too". How: `set-building` step 8, `vfx`.
+- **People never slide and a crowd never stands still:** "Still the animation shows the character sliding around"; "there's no animation or anything going on". How: the `animation` skill.
+- **Old Souls is a bar for quality, never work to copy** (2026-12-31): "Not a copy, but a copy of quality, not a copy of work entirely."
+- **Every video is logged at its end** in its `notes.md`: "Please log everything done in here. Obviously at the end". What the next one needs goes in `start-kit.md`.
+- **Scaredy-Cat is final:** "it's an improvement for the better, but we're not there or close yet."
+
 **2026-12-31**
 - **A scene that does not need the built set goes somewhere else** (zaiyh, 2026-12-31, Three Knocks rough cut, like Gneef): "for some certain scenes that don't need an exact set, you can put those in like a random area to make it look different [...] to kind of change variety for the video." Step in `stages/03-preproduction.md`.
 - **Bare characters are fine in a rough cut, never in the final:** "if you're doing a rough draft, you can just use bare characters and then clothe them, furnish them afterwards. Just let me know first before you do anything." Hair, clothes and drawn faces from the first clip on.
@@ -18,12 +26,12 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 **Newest (2026-12-28)**
 - **2026-12-29, the score is in doubt, nothing replaced yet.** "our grading system is flawed because this is the best thing we've ever made. [...] We might have to devise a new grading system".
   Said of the Monster Dad first clip, which zaiyh then passed although two picture checks failed. A replacement was proposed; zaiyh has not answered it. Until then, checks and
-  the reviewer run as before and are reported, and zaiyh decides what passes.
+  are reported and zaiyh decides what passes (the reviewer is out since 2026-12-29).
 - **`library/actions/Moves.lua` is the way people walk, run, stop, turn, stand and talk.** "Yes, this is the new animations. I love them." It answers, on Memory Shop:
   "some of the characters just walk and they just stop". It replaces gait and the calm-room walk in new videos; finished ones stay as they are.
 - **Scene match is the norm** for animating, building and lighting (`scene-match` skill, `library/scene-match/`). "this is the best thing you've done by far"; "this
   needs to affect the main or whatever I'm currently using in the vault to animate with. This needs to be in there and the new norm." From a 4 s practice clip:
-  the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
+  the stops and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
 
 **2026-12-30**
 - **A quick check against the master prompt at every step change.** "Every time [...] you finish a task, you're going on to the next step, review it, do a quick review over it with a master prompt to make sure you completed
@@ -55,7 +63,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 
 **2026-12-29**
 - **The reviewer agent is out of the workflow.** "I've realized the reviewer is the reason why my videos take long usually it makes my quality worse find a workaround it". Replaced by my own
-  look, two fix rounds at most, one on grey blocks (`stages/07-artistic-review.md`). The technical scripts and the four stops stay. Overrides every older line that says the reviewer stays.
+  look, two fix rounds at most, one on grey blocks (`stages/07-artistic-review.md`). The technical scripts and the stops stay. Overrides every older line that says the reviewer stays.
 - **Every video ends on the last word**, no tail, hold or fade after it. "No I want the vid to end at the last cut"; "Last word it keeps my retention higher". Overrides the older 0.3 s tail and "hold the music at the end".
 - **The story itself cuts off at its strongest moment.** "cut off at the strongest moment so the retention doesn't go down at the end. Because whenever you calm down a video, what happens is people leave at the spike." The twist and any explaining come BEFORE the spike; no calm scene, moral or wrap-up after it.
 
@@ -65,7 +73,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - Switching V2 on: "Yes it's a ok".
 - **2026-12-27, every video: four stops: script, first clip, draft, final.** "I want to see the script before you start creating stuff"; "Then after the script, I want to see the
   first shot. Draft in the final." The shot plan is no longer a stop. Small shot changes (angle, size, poses, which shots go wide) are mine, each listed with the draft so he can
-  reverse it. Changes to an approved script, voice, character, set or look, and money, are still asked first. Checks and the reviewer stay.
+  reverse it. Changes to an approved script, voice, character, set or look, and money, are still asked first. Checks stay.
 
 - **2026-12-27, story openings:** the four opening rules go first in `stages/01-story.md`, before any writing. "Yes and make sure it's added in a way that's easier to
   understand and before". Changes one older line below: a rule may be line 1 if its cost is in the same line. Based on patterns, not proof: check them over the next 10 uploads.
@@ -77,7 +85,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - The directive is the main workflow. DIRECTIVE:3
 - Consider three approaches for big creative choices; take initiative, but never bypass approvals. DIRECTIVE:121, 146-150
 - He should never be the one who finds an obvious mistake. MP:13; "rely too much on me" L:46
-- Four stops: script, first clip (plus a still of every set and main character), draft, final.
+- Stops: five since 2026-12-31 (`MASTER.md`); the first clip comes with a still of every set and main character.
 - The storyboard goes to him before other scenes are recorded, without waiting; his notes are fixed before the long recording. MP:43-44
 - Nothing approved changes without asking, including "bug fixes" (small shot changes: see Newest, 2026-12-27). MP:39; L:613-616
 - One round of questions, each with a suggested answer; do not over-ask. MP:50; L:1463
@@ -124,7 +132,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - Do not rush the closing line ("Slow it down"). S2:35; N(streetlight):78
 - No mouths move on narration. S4:64
 - One song unless he asks for two. S8:33. S8:34 (hold the music at the end) is replaced by the next line.
-- **No dead space at the end (zaiyh, 2026-12-28):** "Just cut it right when it's over, so people don't have to skip the last 2 seconds and mess up my retention graph." File ends 0.3 s after the last word (Old Souls: 0.3 s).
+- **No dead space at the end (zaiyh, 2026-12-28):** "Just cut it right when it's over, so people don't have to skip the last 2 seconds and mess up my retention graph." (Now even tighter: it ends on the last word, see "Every video ends on the last word".)
 - No risers, transition sounds, dings or build-ups; soft opening. S8:55-57; L:817
 - Use his labelled and meme sounds. S8:58. Ask for each track's licence. S8:63
 

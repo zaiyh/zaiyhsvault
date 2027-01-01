@@ -35,7 +35,7 @@ description: Writes and fixes scripts, titles and hooks for zaiyh's Roblox story
 8. **Cold read** by a fresh agent (stage 1, step 5), never by yourself. Then read only the first and last lines.
 9. Second pass: cut every line that does not move, plant or pay.
 10. `script_check.py` for reused names and phrases. Its word and sentence ranges come from old samples: ignore them.
-11. Score out of 10: hook, question, simple, turns matter, clues, stakes, twist, ending, story prop (or a good reason for none), nothing to cut, human voice. Fix the lowest first.
+11. Check each, yes or no, never a score: hook, question, simple, turns matter, clues, stakes, twist, ending, story prop (or a good reason for none), nothing to cut, human voice. Fix each no.
 
 ## Writing
 Short everyday words. Median sentence 5-7 words, one or two long ones. Real speech in quotes. Concrete details over adjectives.
@@ -67,6 +67,6 @@ Nobody can promise views. Retention numbers from one video are a hint. A good sc
 "Robot": replace the clever line with what the person would actually say.
 
 ## Done when
-Every score is an honest 10; the 30-second map has no two explanations together; the cold reader explains the twist, rule and ending without guessing; first and
+Every check is a yes; the 30-second map has no two explanations together; the cold reader explains the twist, rule and ending without guessing; first and
 last lines connect; "N words = M:SS" is written.
 **Tools:** `scripts/script_check.py`, `scripts/plan_count.py`, `voice_check.py`, `listen.py`.

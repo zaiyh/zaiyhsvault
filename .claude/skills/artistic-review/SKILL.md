@@ -5,6 +5,8 @@ description: Judges how a Roblox story video looks, moves and tells its story wi
 
 # Artistic review
 
+**I do this look myself, two fix rounds at most, and send no score** (zaiyh, 2026-12-29: the reviewer "makes my quality worse"). The reviewer agent and the points below are only for when zaiyh asks for them. Steps: `workflow/stages/07-artistic-review.md`.
+
 **Job:** find what is wrong before zaiyh does. Technical results are reported separately and never raise this score.
 
 ## Method

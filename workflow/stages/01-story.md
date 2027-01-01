@@ -68,7 +68,7 @@ Skill: `story-craft`. Mistakes: M03, M04.
    wordings, and the twist. Read the transcripts of the closest matches, not only their titles. A shared idea is fine; our story has to be different
    (zaiyh, 2026-12-30: "as long as our story differentiates", "But I'm not saying be a copycat"). The same rule, twist AND main scenes: change the story now. Search the final titles again before sending. If YouTube can't be searched, tell zaiyh; never skip it silently.
 4. Draft. Then map the first 30 s second by second: what is at stake now, and why would a stranger stay?
-5. **Cold read.** A fresh agent gets only the spoken words, nothing else, and answers: what happened, who is telling it, what the rule does to
+5. **Cold read, twice at most, then zaiyh reads** (Scaredy-Cat had 24 versions; zaiyh: "I think we are on a wild goose chase"). A fresh agent gets only the spoken words, nothing else, and answers: what happened, who is telling it, what the rule does to
    people, what the last line means, which lines it had to guess. Never do this read yourself: you know the answer. A wrong answer, "I don't
    know", or a guess about the twist, the rule or the ending means rewrite and use a new reader.
    **It reads as a viewer, not a critic** (rebuilt with zaiyh, 2026-12-30). It gets the story in six pieces, one at a time, and after each writes what it feels, what it thinks is going on, and stay or swipe.
@@ -77,7 +77,7 @@ Skill: `story-craft`. Mistakes: M03, M04.
    Mix our script in with two or three others, unnamed, and ask which it would finish, rewatch and send. Never ask for a score: scores passed everything. It shows where people drop off; zaiyh decides.
    Test behind it: it put four stories in the order of their views (6.5M, 5.9M, 127K, 43K), but only 55 to 62% sure, and its notes had mentioned the first one. A second run put the 127K story just above the 5.9M one (55%), so its ranking does not predict views. Its notes on where it got lost were useful both times.
    What it liked most in the top stories: the jokes are the clues, and later they turn out to be the love.
-6. Rewrite once, harder. Score the story gates honestly; anything under 10 is fixed before zaiyh sees it.
+6. Rewrite once. Go through the story gates and fix each one that fails; no scores (they passed everything). Then zaiyh reads it.
 
 **Exit:** the four opening lines filled in and true of the final script, the story prop's three lines (or why there is none), script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, the closest YouTube matches (link, views, what is different in ours), and the story in three plain sentences
 (what is going on, the twist, what the ending means).
