@@ -1,0 +1,63 @@
+{
+ "meshes": {
+  "can__tin": [
+   "Metal",
+   [
+    146,
+    152,
+    176
+   ],
+   "can"
+  ],
+  "lid__zincrim": [
+   "Metal",
+   [
+    196,
+    206,
+    222
+   ],
+   "lid"
+  ],
+  "lid__zincdark": [
+   "Metal",
+   [
+    92,
+    100,
+    118
+   ],
+   "lid"
+  ],
+  "can__zincdark": [
+   "Metal",
+   [
+    92,
+    100,
+    118
+   ],
+   "can"
+  ],
+  "can__zincrim": [
+   "Metal",
+   [
+    196,
+    206,
+    222
+   ],
+   "can"
+  ]
+ },
+ "pivots": {
+  "lid": {
+   "at": [
+    0,
+    1.0,
+    2.8
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

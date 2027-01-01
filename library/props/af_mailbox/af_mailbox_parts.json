@@ -1,0 +1,138 @@
+{
+ "meshes": {
+  "body__boxblue": [
+   "SmoothPlastic",
+   [
+    156,
+    172,
+    222
+   ],
+   "body"
+  ],
+  "body__inside": [
+   "SmoothPlastic",
+   [
+    24,
+    24,
+    40
+   ],
+   "body"
+  ],
+  "body__boxdark": [
+   "SmoothPlastic",
+   [
+    104,
+    116,
+    176
+   ],
+   "body"
+  ],
+  "door__boxblue": [
+   "SmoothPlastic",
+   [
+    156,
+    172,
+    222
+   ],
+   "door"
+  ],
+  "door__boxdark": [
+   "SmoothPlastic",
+   [
+    104,
+    116,
+    176
+   ],
+   "door"
+  ],
+  "door__tin": [
+   "Metal",
+   [
+    146,
+    152,
+    176
+   ],
+   "door"
+  ],
+  "door__white": [
+   "SmoothPlastic",
+   [
+    240,
+    242,
+    248
+   ],
+   "door"
+  ],
+  "body__white": [
+   "SmoothPlastic",
+   [
+    240,
+    242,
+    248
+   ],
+   "body"
+  ],
+  "flag__white": [
+   "SmoothPlastic",
+   [
+    240,
+    242,
+    248
+   ],
+   "flag"
+  ],
+  "flag__tin": [
+   "Metal",
+   [
+    146,
+    152,
+    176
+   ],
+   "flag"
+  ],
+  "body__postwood": [
+   "Wood",
+   [
+    150,
+    136,
+    150
+   ],
+   "body"
+  ],
+  "body__tin": [
+   "Metal",
+   [
+    146,
+    152,
+    176
+   ],
+   "body"
+  ]
+ },
+ "pivots": {
+  "door": {
+   "at": [
+    0,
+    -1.06,
+    3.12
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  "flag": {
+   "at": [
+    0.62,
+    -0.3,
+    3.52
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

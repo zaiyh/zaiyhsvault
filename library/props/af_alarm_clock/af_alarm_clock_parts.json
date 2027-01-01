@@ -1,0 +1,135 @@
+{
+ "meshes": {
+  "body__clockmint": [
+   "SmoothPlastic",
+   [
+    112,
+    204,
+    190
+   ],
+   "body"
+  ],
+  "body__clockface": [
+   "SmoothPlastic",
+   [
+    252,
+    252,
+    244
+   ],
+   "body"
+  ],
+  "body__ink": [
+   "SmoothPlastic",
+   [
+    30,
+    30,
+    48
+   ],
+   "body"
+  ],
+  "hour__ink": [
+   "SmoothPlastic",
+   [
+    30,
+    30,
+    48
+   ],
+   "hour"
+  ],
+  "minute__ink": [
+   "SmoothPlastic",
+   [
+    30,
+    30,
+    48
+   ],
+   "minute"
+  ],
+  "body__chrome": [
+   "Metal",
+   [
+    208,
+    216,
+    234
+   ],
+   "body"
+  ],
+  "bells__chrome": [
+   "Metal",
+   [
+    208,
+    216,
+    234
+   ],
+   "bells"
+  ],
+  "body__steeldark": [
+   "Metal",
+   [
+    96,
+    102,
+    122
+   ],
+   "body"
+  ],
+  "hammer__steeldark": [
+   "Metal",
+   [
+    96,
+    102,
+    122
+   ],
+   "hammer"
+  ]
+ },
+ "pivots": {
+  "hour": {
+   "at": [
+    0,
+    -0.25,
+    0.66
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "minute": {
+   "at": [
+    0,
+    -0.27,
+    0.66
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "hammer": {
+   "at": [
+    0,
+    0,
+    1.1400000000000001
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "bells": {
+   "at": [
+    0,
+    0,
+    1.26
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  }
+ }
+}

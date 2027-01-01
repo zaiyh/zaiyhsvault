@@ -1,0 +1,90 @@
+{
+ "meshes": {
+  "back__badgeback": [
+   "SmoothPlastic",
+   [
+    206,
+    82,
+    0
+   ],
+   "back"
+  ],
+  "back__badgelining": [
+   "SmoothPlastic",
+   [
+    250,
+    236,
+    208
+   ],
+   "back"
+  ],
+  "back__badgethread": [
+   "SmoothPlastic",
+   [
+    255,
+    196,
+    120
+   ],
+   "back"
+  ],
+  "flap__badge": [
+   "SmoothPlastic",
+   [
+    255,
+    122,
+    0
+   ],
+   "flap"
+  ],
+  "flap__badgethread": [
+   "SmoothPlastic",
+   [
+    255,
+    196,
+    120
+   ],
+   "flap"
+  ],
+  "flap__badgeink": [
+   "SmoothPlastic",
+   [
+    16,
+    14,
+    20
+   ],
+   "flap"
+  ],
+  "flap__badgeclip": [
+   "Metal",
+   [
+    150,
+    156,
+    176
+   ],
+   "flap"
+  ],
+  "back__badgeclip": [
+   "Metal",
+   [
+    150,
+    156,
+    176
+   ],
+   "back"
+  ]
+ },
+ "pivots": {
+  "flap": {
+   "at": [
+    0,
+    -0.03,
+    0.67
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

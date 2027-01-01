@@ -1,0 +1,93 @@
+{
+ "meshes": {
+  "body__chrome": [
+   "Metal",
+   [
+    208,
+    216,
+    234
+   ],
+   "body"
+  ],
+  "body__clockmint": [
+   "SmoothPlastic",
+   [
+    112,
+    204,
+    190
+   ],
+   "body"
+  ],
+  "body__ink": [
+   "SmoothPlastic",
+   [
+    30,
+    30,
+    48
+   ],
+   "body"
+  ],
+  "body__nickel": [
+   "Metal",
+   [
+    200,
+    204,
+    212
+   ],
+   "body"
+  ],
+  "lever__ink": [
+   "SmoothPlastic",
+   [
+    30,
+    30,
+    48
+   ],
+   "lever"
+  ],
+  "toast__crust": [
+   "SmoothPlastic",
+   [
+    142,
+    106,
+    80
+   ],
+   "toast"
+  ],
+  "toast__crumb": [
+   "SmoothPlastic",
+   [
+    228,
+    208,
+    176
+   ],
+   "toast"
+  ]
+ },
+ "pivots": {
+  "toast": {
+   "at": [
+    0,
+    0,
+    0.78
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "lever": {
+   "at": [
+    0.8,
+    0,
+    0.92
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  }
+ }
+}

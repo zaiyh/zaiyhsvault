@@ -1,0 +1,574 @@
+"""Props of Never Fall Asleep First (Asleep First), clip s1 to s14, 2027-01-01. Fronts face -Y, floor at z = 0, studs; one clean piece per material, every edge rounded.
+Forms read off Wikimedia Commons photos (zinc wash tub, drum kit, rural mailbox, deckchair, alarm clock). Bright orange belongs to the badge alone.
+  blender -b -P scripts/blender/props/asleep_kit.py -- af_tub af_ice ...        -> library/props/<name>/<name>_rbx.glb + .json (or _parts.* for props with moving parts)
+  blender -b -P scripts/blender/props/asleep_look.py -- <scene> ...              -> a picture from the card's lens side
+See-through things: CLEAR below, set Transparency in Studio by hand (the json holds material and colour only)."""
+import bpy, bmesh, math, random, sys, json
+from pathlib import Path
+from mathutils import Vector, Matrix, noise
+sys.path.insert(0, str(Path(__file__).parent)); import kit; from kit import T, R; import living_kit as LK
+from living_kit import cushion, loop
+V = Vector; TAU = math.tau; ROOT = Path(__file__).resolve().parents[3]; MAKE, PARTS = {}, set()
+P, M_, N_ = "SmoothPlastic", "Metal", "Neon"
+COL = {"zinc": (M_, (150, 160, 178)), "zincrim": (M_, (196, 206, 222)), "zincdark": (M_, (92, 100, 118)), "icewater": (P, (120, 168, 206)), "ice": (P, (196, 226, 248)), "icecore": (P, (244, 250, 255))}
+CLEAR = {"ice": .35, "icewater": .15}
+def colours(d):
+    for n, v in d.items(): COL[n] = v; kit.ROBLOX[n] = v; kit.MAT_DEFS[n] = kit._flat((.3, .3, .3), (.35, .35, .35), 4)
+colours(dict(COL))
+def prop(name, parts=False):
+    def d(f): MAKE[name] = f; (PARTS.add(name) if parts else None); return f
+    return d
+
+# ---------- shapes
+def fin(k, bm, mat, M=Matrix(), angle=38, part=None):
+    """smooth skin with crisp edges over `angle` degrees"""
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); o = k.finish(k._obj("p", bm), mat, M, 0, 0, "X"); o.data.set_sharp_from_angle(angle=math.radians(angle))
+    if part: o["part"] = part
+    return o
+def soft(pts, r=.04, n=4, closed=False):
+    """a line with its corners rounded; a point may carry its own radius: (x, y, r)"""
+    o = []; L = len(pts)
+    for i, p in enumerate(pts):
+        q = V(p[:2]); rr = p[2] if len(p) > 2 else r
+        if not closed and i in (0, L - 1) or rr <= 0: o.append(tuple(q)); continue
+        a, b = V(pts[i - 1][:2]) - q, V(pts[(i + 1) % L][:2]) - q; la, lb = a.length, b.length
+        if la < 1e-6 or lb < 1e-6: continue
+        a /= la; b /= lb; c = max(-1, min(1, a.dot(b))); t = math.tan(math.acos(c) / 2)
+        if c < -.998: o.append(tuple(q)); continue
+        cut = min(rr / max(t, 1e-3), la * .48, lb * .48); s, e = q + a * cut, q + b * cut
+        for j in range(n + 1): u = j / n; o.append(tuple(s * (1 - u) ** 2 + q * 2 * u * (1 - u) + e * u * u))
+    return o
+def turn(k, pts, mat, M=Matrix(), segs=48, r=.03, n=4, push=None, part=None, angle=38):
+    """spun form from (radius, z) points with rounded corners; push(p) moves each point: dents, ribs"""
+    bm = bmesh.new(); rows = []
+    for x, z in soft(pts, r, n):
+        row = []
+        for i in range(segs): a = TAU * i / segs; q = V((max(x, .002) * math.cos(a), max(x, .002) * math.sin(a), z)); row.append(bm.verts.new(push(q) if push else q))
+        rows.append(row)
+    hoop = min(pts[0][0], pts[-1][0]) > .05                                                        # a profile that never comes to the middle is a ring: closed on itself, no lid
+    if hoop and (V(pts[0][:2]) - V(pts[-1][:2])).length < 1e-4: [bm.verts.remove(v) for v in rows.pop()]
+    for a, b in zip(rows, rows[1:] + (rows[:1] if hoop else [])):
+        for i in range(segs): bm.faces.new((a[i], a[(i + 1) % segs], b[(i + 1) % segs], b[i]))
+    if not hoop: bm.faces.new(rows[0][::-1]); bm.faces.new(rows[-1])
+    return fin(k, bm, mat, M, angle, part)
+def puff(k, line, h, mat, M=Matrix(), part=None, n=7):
+    """a padded badge: outline (x, y) round the origin, swelling to h in the middle, flat back at z = 0"""
+    L = [V(p[:2]) for p in line]; bm = bmesh.new(); rows = [[bm.verts.new((*(p * u), h * (1 - u ** 2.6) ** .5)) for p in L] for u in [math.cos(i / n * math.pi / 2 * .97) for i in range(n + 1)]]; m = len(L)
+    for a, b in zip(rows, rows[1:]): [bm.faces.new((a[i], a[(i + 1) % m], b[(i + 1) % m], b[i])) for i in range(m)]
+    bm.faces.new(rows[-1]); bm.faces.new(rows[0][::-1]); return fin(k, bm, mat, M, 60, part)
+def pipe(k, pts, r, mat, M=Matrix(), closed=False, seg=10, part=None, sub=0, flat=1.0):
+    """a rod bent along points; r is one number or a function of 0..1; sub smooths the line; flat squashes it"""
+    L = [V(p) for p in pts]
+    if sub:
+        o = []; m = len(L); g = lambda i: L[i % m] if closed else L[max(0, min(m - 1, i))]
+        for i in range(m if closed else m - 1):
+            a, b, c, d = g(i - 1), g(i), g(i + 1), g(i + 2)
+            for j in range(sub): u = j / sub; o.append(.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3))
+        L = o + ([] if closed else [L[-1]])
+    bm = bmesh.new(); n = len(L); rows = []; up = None
+    for i, p in enumerate(L):
+        d = ((L[(i + 1) % n] - L[i - 1]) if closed else (L[min(i + 1, n - 1)] - L[max(i - 1, 0)])).normalized()
+        if up is None: up = V((0, 0, 1)) if abs(d.z) < .9 else V((0, 1, 0))
+        s = d.cross(up).normalized(); up = s.cross(d).normalized(); q = r(i / max(1, n - 1)) if callable(r) else r
+        rows.append([bm.verts.new(p + s * math.cos(t) * q + up * math.sin(t) * q * flat) for t in [j / seg * TAU for j in range(seg)]])
+    for a, b in zip(rows, rows[1:] + (rows[:1] if closed else [])):
+        for j in range(seg): bm.faces.new((a[j], a[(j + 1) % seg], b[(j + 1) % seg], b[j]))
+    if not closed: bm.faces.new(rows[0]); bm.faces.new(rows[-1])
+    return fin(k, bm, mat, M, 50, part)
+def ring(k, R_, r, mat, M=Matrix(), segs=48, seg=8, part=None, a0=0, a1=360): full = a1 - a0 >= 360; n = segs; return pipe(k, [(R_ * math.cos(math.radians(a0 + (a1 - a0) * i / n)), R_ * math.sin(math.radians(a0 + (a1 - a0) * i / n)), 0) for i in range(n if full else n + 1)], r, mat, M, full, seg, part)
+def slab(k, pts, h, mat, M=Matrix(), r=.06, b=.03, part=None, bn=3, angle=38):
+    """a flat shape cut from a board: outline (x, y) with round corners, thickness h along z from 0, its edges bevelled by b"""
+    bn = 2 if b < .05 and bn == 3 else bn; o = soft(pts, r, 5 if r > .1 else 3, True); L = [V(p) for p in o]; L = [p for i, p in enumerate(L) if (p - L[i - 1]).length > 1e-4]; n = len(L); ar = sum(L[i - 1].x * L[i].y - L[i].x * L[i - 1].y for i in range(n)); L = L if ar > 0 else L[::-1]
+    nr = []
+    for i in range(n): d = (L[(i + 1) % n] - L[i - 1]).normalized(); nr.append(V((d.y, -d.x)))
+    bm = bmesh.new(); rows = []
+    for u in range(bn + 1): a = u / bn * math.pi / 2; rows.append((b * (1 - math.sin(a)), b * (1 - math.cos(a))))
+    rows = rows + [(i, h - z) for i, z in rows[::-1]]; G = [[bm.verts.new((*(p - q * i), z)) for p, q in zip(L, nr)] for i, z in rows]
+    for a, c in zip(G, G[1:]):
+        for i in range(n): bm.faces.new((a[i], a[(i + 1) % n], c[(i + 1) % n], c[i]))
+    bm.faces.new(G[0][::-1]); bm.faces.new(G[-1]); return fin(k, bm, mat, M, angle, part)
+def rect(w, h): return [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]
+def block(k, size, mat, M=Matrix(), b=.05, part=None, seg=3): o = k.box(size, mat, M, bevel=b, seg=seg); (o.__setitem__("part", part) if part else None); return o
+def ball(k, r, mat, M=Matrix(), sq=(1, 1, 1), sub=3, part=None): o = k.ball(r, mat, M, sub=sub, squash=sq); (o.__setitem__("part", part) if part else None); return o
+def rod(k, a, b, r, mat, part=None, seg=12): return pipe(k, [a, b], r, mat, seg=seg, part=part)
+def face(M, at=(0, 0, 0)): return T(*at) @ R("X", 90) @ M                                    # a shape drawn flat (x, y) stands up and looks to -Y
+UPR = R("X", 90)
+def words(k, s, h, depth, mat, M=Matrix(), font="C:/Windows/Fonts/ariblk.ttf", part=None, bev=.012, space=1.0, res=4):
+    """raised letters h tall, flat in x, y and centred, front to +z"""
+    cu = bpy.data.curves.new("t", "FONT"); cu.body = s; cu.font = bpy.data.fonts.load(font, check_existing=True); cu.size = 1; cu.space_character = space; cu.resolution_u = res; o = bpy.data.objects.new("t", cu); k.sc.collection.objects.link(o)
+    bpy.context.view_layer.update(); D = [v.co.copy() for v in o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh().vertices]; lo = V([min(v[i] for v in D) for i in range(3)]); hi = V([max(v[i] for v in D) for i in range(3)]); q = h / (hi.y - lo.y)
+    cu.extrude = depth / 2 / q; cu.bevel_depth = bev / q; cu.bevel_resolution = 2; bpy.context.view_layer.update(); bm = bmesh.new(); bm.from_mesh(o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()); bpy.data.objects.remove(o)
+    bm.transform(Matrix.Scale(q, 4) @ T(-(lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, 0)); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); return fin(k, bm, mat, M, 30, part)
+
+# ---------- s6, s8: the neighbour's tub of ice
+TUB = dict(floor=.16, r0=1.92, r1=2.28, h=2.24)
+def tub_r(z): return TUB["r0"] + (TUB["r1"] - TUB["r0"]) * (z / TUB["h"]) ** .9
+@prop("af_tub")
+def tub(k):       # 4.7 across the rim, 2.3 high, hollow; ice water inside at 1.5
+    h = TUB["h"]; dent = lambda p: p + V((p.x, p.y, 0)).normalized() * (.035 * noise.noise(V((p.x * .9, p.y * .9, p.z * 1.1))) + .012 * noise.noise(p * 2.6)) * min(1, max(0, p.z / .5)) * (1 if p.z < h - .25 else .25)
+    out = [(1.72, .10), (1.80, .0), (1.93, .0), (1.94, .16)]                                       # the foot ring, then the wall with its pressed bands
+    for z, d in ((.20, 0), (.30, .0), (.36, .055), (.44, .055), (.50, 0), (1.42, 0), (1.48, .06), (1.57, .06), (1.63, 0), (1.72, 0), (1.78, .06), (1.87, .06), (1.93, 0), (h - .08, 0)): out.append((tub_r(z) + d, z))
+    inn = [(tub_r(z) - .06, z) for z in (h - .08, 1.2, .4)] + [(1.78, .16), (.01, .16)]; turn(k, [(.01, .10)] + out + inn, "zinc", segs=96, r=.035, n=3, push=dent)
+    turn(k, [(TUB["r1"] + .11 * math.cos(a) - .01, h + .0 + .085 * math.sin(a)) for a in [i / 14 * TAU for i in range(15)]], "zincrim", segs=96, r=0)                                     # the rolled rim
+    for s in (-1, 1):                                                                             # riveted ears and hanging grips, left and right
+        A = R("Z", 0 if s > 0 else 180); r = tub_r(1.66)
+        for y in (-.42, .42): slab(k, [(-.16, -.2), (.16, -.2), (.16, .2), (-.16, .2)], .09, "zincrim", A @ T(r + .02, y, 1.67) @ R("Z", math.degrees(y / r)) @ R("Y", 84) @ R("Z", 90), r=.12, b=.03); [ball(k, .045, "zincdark", A @ T(r + .115, y + dy, 1.67 + dz), (.6, 1, 1), 2) for dy, dz in ((-.08, .1), (.08, .1), (-.08, -.1), (.08, -.1))]; ring(k, .1, .035, "zincdark", A @ T(r + .15, y, 1.64) @ R("X", 90), 16, 8)
+        pipe(k, [(r + .16, -.42, 1.60), (r + .24, -.46, 1.42), (r + .30, -.34, 1.22), (r + .31, 0, 1.15), (r + .30, .34, 1.22), (r + .24, .46, 1.42), (r + .16, .42, 1.60)], .052, "zincrim", A, sub=6, seg=10); turn(k, [(.01, -.27), (.085, -.27), (.1, 0), (.085, .27), (.01, .27)], "zincdark", A @ T(r + .31, 0, 1.15) @ R("X", 90), segs=16)
+    a = -62; c = R("Z", a)                                                                         # the folded seam with its rivets
+    pipe(k, [(tub_r(z) + .03, 0, z) for z in (.5, .8, 1.1, 1.4)], .05, "zincrim", c, seg=8, flat=1.5)
+    for i in range(6): z = .56 + i * .17; [ball(k, .032, "zincdark", c @ T(tub_r(z) + .05, s * .13, z), (.7, 1, 1), 2) for s in (-1, 1)]
+    slab(k, [(-.42, -.2), (.42, -.2), (.42, .2), (-.42, .2)], .05, "zincrim", T(0, -tub_r(.98) - .0, .98) @ R("X", 98), r=.09, b=.018); words(k, "No. 3", .2, .03, "zincdark", T(0, -tub_r(.98) - .055, .985) @ R("X", 98), bev=.006)     # the maker's plate
+    turn(k, [(.01, 1.3), (2.05, 1.3), (2.09, 1.46), (1.2, 1.5), (.01, 1.5)], "icewater", segs=64, r=0)
+CUBE = []
+def cubemesh(seed, n=3):
+    """one melting ice cube, half a stud: round corners, a hollow in one side"""
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=n, use_grid_fill=True); o = V((seed * 9.1, 0, 0)); w = 9
+    for v in bm.verts:
+        p = V([math.copysign(abs(c) ** .38, c) for c in v.co]); q = (abs(p.x) ** w + abs(p.y) ** w + abs(p.z) ** w) ** (1 / w); p = p / q; p *= 1 + .07 * noise.noise(p * 1.3 + o); dimple = math.exp(-(p.x ** 2 + p.y ** 2) / .22) if p.z > .5 else 0; p.z -= .3 * dimple; v.co = p * .21
+    return bm
+def ice_sim(n=165, seed=5, steps=280):
+    """drops n cubes round a sitting body and lets them settle: [(matrix, scale)]"""
+    sc = bpy.context.scene; rnd = random.Random(seed); bpy.ops.rigidbody.world_add(); sc.rigidbody_world.point_cache.frame_end = steps; sc.frame_start = 1; sc.frame_end = steps; sc.rigidbody_world.substeps_per_frame = 12; made = []
+    def body(bm, kind, shape, loc=(0, 0, 0)):
+        me = bpy.data.meshes.new("s"); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("s", me); o.location = loc; sc.collection.objects.link(o); bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.rigidbody.object_add(type=kind); o.select_set(False); o.rigid_body.collision_shape = shape; o.rigid_body.friction = .12; o.rigid_body.restitution = .05; o.rigid_body.use_margin = True; o.rigid_body.collision_margin = .004; made.append(o); return o
+    h = TUB["h"]; bm = bmesh.new(); pro = [(.01, 1.5), (2.1, 1.5), (2.2, h + .06), (2.4, h + .06), (2.02, 0), (.01, 0)]; rows = [[bm.verts.new((r * math.cos(i / 40 * TAU), r * math.sin(i / 40 * TAU), z)) for i in range(40)] for r, z in pro]
+    for a, b in zip(rows, rows[1:]): [bm.faces.new((a[i], a[(i + 1) % 40], b[(i + 1) % 40], b[i])) for i in range(40)]
+    body(bm, "PASSIVE", "MESH"); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=(24, 24, .5), verts=bm.verts); body(bm, "PASSIVE", "BOX", (0, 0, -.25))
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=1.12, radius2=.9, depth=60); body(bm, "PASSIVE", "MESH", (0, -.1, 30))                                            # where he sits
+    bm = bmesh.new(); W = [[bm.verts.new((r * math.cos(i / 40 * TAU), r * math.sin(i / 40 * TAU), z)) for i in range(40)] for r, z in ((2.2, h + .1), (2.2, 40), (2.6, 40), (2.6, h + .1))]           # a chimney over the rim while they fall, then it is lifted off and the top ones tumble out
+    for a, b in zip(W, W[1:] + W[:1]): [bm.faces.new((a[i], a[(i + 1) % 40], b[(i + 1) % 40], b[i])) for i in range(40)]
+    c = body(bm, "PASSIVE", "MESH"); c.rigid_body.kinematic = True; c.keyframe_insert("location", frame=150); c.location.z = 60; c.keyframe_insert("location", frame=165); L = []
+    for i in range(n):
+        while True:
+            a, d = rnd.random() * TAU, rnd.uniform(1.38, 1.85); x, y = d * math.cos(a), d * math.sin(a)
+            if d > 1.38: break
+        s = rnd.uniform(.85, 1.25); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=.41 * s); o = body(bm, "ACTIVE", "BOX", (x, y, 2.6 + i * .12)); o.rotation_euler = [rnd.random() * 3 for _ in range(3)]; L.append((o, s))
+    for f in range(1, steps + 1): sc.frame_set(f)
+    dg = bpy.context.evaluated_depsgraph_get(); out = [(o.evaluated_get(dg).matrix_world.copy(), s) for o, s in L]; bpy.ops.rigidbody.world_remove()
+    for o in made: bpy.data.objects.remove(o)
+    return out
+def put_ice(k, L):
+    a, b = bmesh.new(), bmesh.new()
+    for i, (m, s) in enumerate(L):
+        q = cubemesh(i, 3); q.transform(m @ Matrix.Scale(s, 4)); me = bpy.data.meshes.new("q"); q.to_mesh(me); q.free(); a.from_mesh(me)
+        q = bmesh.new(); bmesh.ops.create_icosphere(q, subdivisions=1, radius=.12)
+        for v in q.verts: v.co *= 1 + 1.1 * noise.noise(v.co * 11 + V((i * 3.3, 0, 0))); v.co.y *= .55
+        q.transform(m @ Matrix.Scale(s, 4)); q.to_mesh(me); q.free(); b.from_mesh(me)
+    fin(k, a, "ice", angle=180); fin(k, b, "icecore", angle=180)
+@prop("af_ice")
+def ice(k): L = [q for q in ice_sim() if V(q[0].translation.xy).length < 2.45 and q[0].translation.z > 1.3]; print("ice in the tub", len(L), "top", max(q[0].translation.z for q in L)); L.sort(key=lambda q: q[0].translation.z); put_ice(k, [q for q in L if q[0].translation.z < 2.95][:103])
+@prop("af_ice_spill")
+def spill(k):     # a dozen that slid over the rim, lying on flat ground round the tub (same origin as af_tub), most on the lens side
+    q = random.Random(4); L = []
+    while len(L) < 13:
+        a = math.radians(q.gauss(-50, 62)); d = 2.35 + abs(q.gauss(0, .9)) + .15; p = V((d * math.cos(a), d * math.sin(a), 0))
+        if all((p - m.translation.xy.to_3d()).length > .55 for m, _ in L): z = q.uniform(.7, 1.15); L.append((T(p.x, p.y, .2 * z) @ R("Z", q.uniform(0, 90)) @ R("X", q.choice((0, 90))), z))
+    put_ice(k, L)
+@prop("af_ice_cube")
+def one(k): put_ice(k, [(Matrix(), 1.1)])
+
+
+# ---------- s8: her giant drum kit. Player at +Y, the star looks to -Y
+colours({"shell": (P, (212, 62, 118)), "shelldark": (P, (128, 30, 76)), "skin": (P, (246, 246, 238)), "skinworn": (P, (206, 208, 212)), "chrome": (M_, (208, 216, 234)), "steeldark": (M_, (96, 102, 122)), "cym": (M_, (232, 214, 150)), "mint": (P, (126, 226, 200)), "mintdark": (P, (58, 142, 128)), "black": (P, (34, 32, 44)), "bulb": (N_, (236, 255, 246)), "stick": (P, (232, 206, 164)), "seatblue": (P, (74, 82, 150)), "seatpipe": (P, (226, 230, 244))})
+def drum(k, d, h, M, lugs=8, claws=False, worn=True, part="drums", feet=False):
+    """d across, h deep, along z, struck side up: shell with two inlaid lines, hoops, skins, lugs and tuning rods"""
+    r = d / 2; g = .018
+    turn(k, [(.01, .02), (r - .03, .02), (r, .06), (r, h * .5 - .16), (r - g, h * .5 - .15), (r - g, h * .5 - .11), (r, h * .5 - .10), (r, h * .5 + .10), (r - g, h * .5 + .11), (r - g, h * .5 + .15), (r, h * .5 + .16), (r, h - .06), (r - .03, h - .02), (.01, h - .02)], "shell", M, 72, .012, 2, part=part)
+    for z, s in ((0, -1), (h, 1)):
+        F = M @ T(0, 0, z) @ (Matrix() if s > 0 else R("X", 180)); w = .30 if claws else .17
+        turn(k, [(.01, .035), (r * .55, .03), (r - .10, .0), (r - .02, -.02), (r - .02, -.06), (.01, -.06)], "skin", F, 72, .01, 2, part=part)
+        if claws: turn(k, [(r - .03, -w), (r + .13, -w), (r + .13, .10), (r - .03, .10), (r - .03, -w)], "shelldark", F, 72, .03, 3, part=part); ring(k, r + .135, .022, "skin", F @ T(0, 0, -w * .36), 72, 6, part)
+        else: turn(k, [(r + .0, -w), (r + .07, -w), (r + .065, .04), (r + .10, .09), (r + .03, .12), (r - .02, .06), (r, -w)], "chrome", F, 72, .015, 2, part=part)
+        if worn and s > 0: turn(k, [(.01, .046), (r * .34, .043), (r * .36, .025), (.01, .02)], "skinworn", F, 40, .005, 2, part=part)
+    for i in range(lugs):
+        A = M @ R("Z", 360 * (i + .5) / lugs); o = r + (.17 if claws else .085); q = .30 if h < 2 else .42
+        for z0, z1, s in ((h * .5 + .2, h + .06, 1), (h * .5 - .2, -.06, -1)):
+            zz = h * .5 + s * (h * .5 - q * .9) * .62; slab(k, rect(.17, q), .14, "chrome", A @ T(r - .02, 0, zz) @ R("Y", 90) @ R("Z", 90), .08, .045, part, 3)
+            pipe(k, [(o, 0, zz), (o, 0, z1)], .026, "chrome", A, seg=8, part=part); k_ = A @ T(o, 0, z1 + s * (.05 if claws else -.02)); block(k, (.085, .085, .13), "chrome", k_, .02, part, 2)
+            if claws: block(k, (.24, .17, .10), "chrome", A @ T(r + .10, 0, z1 + s * .07), .035, part)
+    slab(k, [(-.2, -.13), (.2, -.13), (.2, .13), (-.2, .13)], .03, "chrome", M @ R("Z", -90) @ T(r - .004, 0, h * .5) @ R("Y", 90) @ R("Z", 90), .12, .01, part); slab(k, [(-.12, -.05), (.12, -.05), (.12, .05), (-.12, .05)], .012, "shelldark", M @ R("Z", -90) @ T(r + .024, 0, h * .5) @ R("Y", 90) @ R("Z", 90), .04, .004, part)
+def tripod(k, x, y, h, rad=1.15, a0=20, part="stands", top=.045):
+    """a double braced stand: three pairs of flat legs, rubber feet, two tubes with a collar and a wing nut"""
+    C = T(x, y, 0); rod(k, (x, y, .28), (x, y, h * .55), .075, "chrome", part); rod(k, (x, y, h * .5), (x, y, h), top, "chrome", part)
+    for z in (h * .55, 1.45, .55): turn(k, [(.01, -.1), (.12, -.1), (.13, 0), (.12, .1), (.01, .1)], "steeldark", C @ T(0, 0, z), segs=20, part=part)
+    for s in (-1, 1): slab(k, [(0, -.03), (.16, -.08), (.16, .08), (0, .03)], .035, "chrome", C @ T(.1, 0, h * .55) @ R("X", 90) @ R("Z", 35 * s), .04, .01, part)
+    for i in range(3):
+        A = C @ R("Z", a0 + i * 120)
+        for s in (-1, 1): pipe(k, [(.1, s * .07, 1.45), (rad * .55, s * .07, .78), (rad, s * .07, .1)], .032, "chrome", A, seg=8, part=part, flat=.6); pipe(k, [(.1, s * .07, .55), (rad * .55, s * .07, .78)], .028, "chrome", A, seg=8, part=part, flat=.6)
+        ball(k, .12, "black", A @ T(rad, 0, .1), (1.15, 1, .85), 3, part); ball(k, .05, "steeldark", A @ T(rad * .55, 0, .78), (1, 2.1, 1), 2, part)
+def cymbal(k, r, M, part): turn(k, [(.03, .20), (.12, .21), (.24, .17), (.30, .09), (r * .6, .03), (r - .02, -.06), (r, -.075), (r - .02, -.09), (r * .6, -.005), (.30, .05), (.2, .12), (.03, .14)], "cym", M, 80, .02, 2, push=lambda p: p + V((0, 0, .006 * math.sin(p.xy.length * 62) * (1 if p.xy.length > .34 else 0))), part=part)
+def cym_top(k, M, part="stands"): turn(k, [(.01, .2), (.1, .2), (.11, .28), (.01, .28)], "black", M, segs=18, part=part); turn(k, [(.01, .28), (.07, .28), (.06, .42), (.01, .42)], "steeldark", M, segs=16, part=part); [slab(k, [(0, -.03), (.16, -.07), (.16, .09), (0, .04)], .03, "chrome", M @ T(.03, .015, .34) @ R("X", 90) if s > 0 else M @ T(-.03, -.015, .34) @ R("Z", 180) @ R("X", 90), .04, .01, part) for s in (-1, 1)]
+def star(r, q=.5, n=5, a0=90, rr=.06): return [(r * (1 if i % 2 == 0 else q) * math.cos(math.radians(a0 + 180 * i / n)), r * (1 if i % 2 == 0 else q) * math.sin(math.radians(a0 + 180 * i / n)), rr) for i in range(2 * n)]
+@prop("af_drumkit", True)
+def kit_(k):      # 10 wide, 7.6 tall; bass drum 4.7 across
+    F = T(0, 1.15, 2.52) @ UPR; drum(k, 4.7, 2.3, F, 10, claws=True, worn=False, part="bass")                     # z of the drum runs to -Y: its front skin is the far end
+    f = -1.15 - .075; slab(k, star(1.5, .5, rr=.16), .05, "mint", T(0, f + .03, 2.5) @ R("X", 90), .16, .02, "bass"); ring(k, 1.78, .035, "mintdark", T(0, f + .03, 2.52) @ UPR, 72, 8, "bass"); slab(k, star(.72, .5, rr=.08), .03, "skin", T(0, f - .015, 2.49) @ R("X", 90), .08, .012, "bass")
+    for s in (-1, 1): pipe(k, [(s * 2.05, -.35, 1.25), (s * 2.5, -.75, .6), (s * 2.85, -1.05, .1)], .06, "chrome", sub=3, part="stands"); ball(k, .13, "black", T(s * 2.86, -1.06, .1), part="stands"); turn(k, [(.01, -.12), (.13, -.12), (.13, .12), (.01, .12)], "steeldark", T(s * 2.1, -.39, 1.2) @ R("X", 45), segs=18, part="stands")
+    for s in (-1, 1):                                                                              # two toms on a post, tipped to the player
+        M = T(s * 1.48, .15, 5.15) @ R("X", -20) @ R("Y", s * 7); drum(k, 2.3 if s > 0 else 2.15, 1.55 if s > 0 else 1.4, M, 6, part="tomL" if s < 0 else "tomR"); pipe(k, [(s * .22, .35, 5.1), (s * .3, .35, 5.65), (s * .6, .3, 5.72)], .07, "chrome", sub=4, part="stands"); turn(k, [(.01, -.12), (.14, -.12), (.14, .12), (.01, .12)], "steeldark", T(s * .26, .35, 5.45), segs=18, part="stands")
+    rod(k, (-.22, .35, 4.75), (-.22, .35, 5.3), .075, "chrome", "stands"); rod(k, (.22, .35, 4.75), (.22, .35, 5.3), .075, "chrome", "stands"); block(k, (.85, .5, .16), "steeldark", T(0, .35, 4.94), .05, "stands")
+    M = T(-3.35, 2.1, .75); drum(k, 2.8, 2.7, M, 8, part="floor")                                                  # floor tom on three legs (left as the lens sees it)
+    for a in (90, 210, 330): c, q = math.cos(math.radians(a + 22)), math.sin(math.radians(a + 22)); r = 1.52; pipe(k, [(-3.35 + r * c, 2.1 + r * q, 2.6), (-3.35 + r * c, 2.1 + r * q, .7), (-3.35 + (r + .18) * c, 2.1 + (r + .18) * q, .12)], .055, "chrome", part="stands"); ball(k, .12, "black", T(-3.35 + (r + .19) * c, 2.1 + (r + .19) * q, .11), part="stands"); block(k, (.3, .26, .3), "steeldark", T(-3.35 + 1.47 * c, 2.1 + 1.47 * q, 1.9) @ R("Z", a + 22), .06, "stands")
+    M = T(1.85, 2.75, 2.55) @ R("X", -6); drum(k, 2.3, .95, M, 8, part="snare"); tripod(k, 1.85, 2.75, 2.2, .95, 50)        # snare on its basket
+    for a in range(3): pipe(k, [(1.85, 2.75, 2.1), (1.85 + .8 * math.cos(a * 2.094), 2.75 + .8 * math.sin(a * 2.094), 2.38), (1.85 + 1.2 * math.cos(a * 2.094), 2.75 + 1.2 * math.sin(a * 2.094), 2.52), (1.85 + 1.24 * math.cos(a * 2.094), 2.75 + 1.24 * math.sin(a * 2.094), 2.75)], .04, "chrome", part="stands")
+    k.pivots = {}
+    for n, x, y, z, r, rx, ry in (("cymL", -3.75, .55, 7.15, 1.65, -14, 10), ("cymR", 3.55, .35, 7.45, 1.8, -14, -10)):
+        tripod(k, x, y, z - .25, 1.2, 75 if x < 0 else 45); M = T(x, y, z) @ R("X", rx) @ R("Y", ry); turn(k, [(.01, -.16), (.13, -.16), (.13, -.02), (.01, -.02)], "steeldark", M, segs=20, part="stands"); cymbal(k, r, M, n); cym_top(k, M); k.pivots[n] = {"at": [x, y, z], "axis": [1, 0, 0]}
+    x, y, z = 3.75, 2.55, 4.15; tripod(k, x, y, z + .75, .95, 10, top=.035)                            # hi-hat
+    cymbal(k, 1.12, T(x, y, z + .16), "hat"); cymbal(k, 1.12, T(x, y, z - .02) @ R("X", 180), "hat"); turn(k, [(.01, .36), (.12, .36), (.12, .56), (.01, .56)], "steeldark", T(x, y, z), segs=18, part="stands"); k.pivots["hat"] = {"at": [x, y, z], "axis": [1, 0, 0]}; slab(k, rect(.34, 1.15), .07, "chrome", T(x, y + .85, .22) @ R("X", 12), .06, .02, "stands")
+    slab(k, rect(.46, 1.3), .08, "chrome", T(0, 2.1, .25) @ R("X", 14), .08, .025, "stands"); slab(k, rect(.7, 1.5), .06, "steeldark", T(0, 2.05, .03), .08, .02, "stands"); [rod(k, (s * .3, 1.5, .05), (s * .3, 1.5, 1.5), .05, "chrome", "stands") for s in (-1, 1)]; rod(k, (-.36, 1.5, 1.5), (.36, 1.5, 1.5), .05, "chrome", "stands"); rod(k, (0, 1.5, 1.5), (0, 1.32, 2.5), .035, "chrome", "stands"); turn(k, [(.01, -.16), (.14, -.16), (.17, 0), (.14, .16), (.01, .16)], "skin", T(0, 1.34, 2.52) @ UPR, segs=20, part="stands")
+@prop("af_throne")
+def throne(k):    # her stool, wound up as far as it goes: seat top 4.85, so a tiny woman sees over the kit and her feet hang
+    for i in range(3): A = R("Z", 30 + i * 120); pipe(k, [(.08, 0, 1.7), (.75, 0, .85), (1.2, 0, .1)], .055, "chrome", A, seg=10, flat=.7); ball(k, .13, "black", A @ T(1.2, 0, .1)); pipe(k, [(.08, 0, .7), (.75, 0, .85)], .04, "chrome", A, seg=8)
+    rod(k, (0, 0, .5), (0, 0, 2.3), .1, "chrome"); rod(k, (0, 0, 2.2), (0, 0, 4.5), .075, "steeldark"); turn(k, [(.01, -.1), (.16, -.1), (.16, .12), (.01, .12)], "steeldark", T(0, 0, 2.3), segs=20); slab(k, [(0, -.03), (.2, -.09), (.2, .09), (0, .03)], .04, "chrome", T(.12, 0, 2.3) @ UPR, .05, .012)
+    turn(k, [(.01, 4.45), (.9, 4.45), (1.02, 4.55), (1.04, 4.71), (.95, 4.85), (.5, 4.82), (.01, 4.77)], "seatblue", segs=56, r=.07, n=5, push=lambda p: p + V((0, 0, .02 * noise.noise(p * 2.2)))); ring(k, 1.045, .035, "seatpipe", T(0, 0, 4.6), 56, 8); ball(k, .09, "seatpipe", T(0, 0, 4.77), (1, 1, .5))
+@prop("af_stick")
+def stick(k):     # 1.9 long along z, butt at 0, tip up
+    turn(k, [(.01, 0), (.06, .01), (.078, .08), (.075, 1.2), (.035, 1.72), (.034, 1.74), (.06, 1.8), (.05, 1.88), (.01, 1.92)], "stick", segs=18, r=.02)
+@prop("af_lawn_lamp")
+def lawnlamp(k):  # an indoor reading lamp carried out on the grass; the light sits at (0, -1.35, 5.55) and looks down to -Y
+    turn(k, [(.01, 0), (.95, 0), (1.0, .08), (.92, .2), (.3, .3), (.12, .5), (.01, .5)], "mintdark", segs=56, r=.05, n=5); rod(k, (0, 0, .4), (0, 0, 3.1), .085, "chrome"); turn(k, [(.01, -.12), (.14, -.12), (.15, 0), (.14, .12), (.01, .12)], "steeldark", T(0, 0, 3.05), segs=24)
+    pipe(k, [(0, 0, 3.0), (0, .02, 4.6), (0, -.12, 5.7), (0, -.6, 6.25), (0, -1.05, 6.15)], .06, "chrome", sub=8, seg=12); M = T(0, -1.2, 5.95) @ R("X", -28)
+    turn(k, [(.1, .28), (.2, .24), (.3, .1), (.42, -.05), (.95, -.72), (.93, -.74), (.36, -.06), (.1, .1)], "mint", M, 64, .03, 4); ring(k, .945, .03, "chrome", M @ T(0, 0, -.725), 64, 8); ball(k, .27, "bulb", M @ T(0, 0, -.38), (1, 1, 1.2)); turn(k, [(.01, -.22), (.13, -.22), (.13, .02), (.01, .02)], "steeldark", M, segs=24)
+    for i in range(5): slab(k, rect(.05, .17), .02, "mintdark", M @ R("Z", i * 72 + 20) @ T(.34, 0, .06) @ R("Y", 48), .02, .005)
+    pipe(k, [(0, .9, .12), (.25, 1.5, .05), (-.25, 2.1, .05), (.3, 2.8, .05), (.1, 3.6, .05), (.6, 4.4, .05)], .04, "black", sub=8, seg=8); rod(k, (.1, -1.2, 5.3), (.1, -1.2, 5.0), .012, "chrome"); ball(k, .045, "chrome", T(.1, -1.2, 4.97))
+
+# ---------- THE BADGE. Centre at the origin, front to -Y. "flap" swings up on the two brads; behind it the pocket for the folded list
+colours({"badge": (P, (255, 122, 0)), "badgeback": (P, (206, 82, 0)), "badgethread": (P, (255, 196, 120)), "badgeink": (P, (16, 14, 20)), "badgelining": (P, (250, 236, 208)), "badgeclip": (M_, (150, 156, 176)), "badgeclipdark": (M_, (70, 72, 90))})
+def stitches(k, pts, y, mat, part, gap=.115, l=.072, r=.0135):
+    L = [V(p) for p in soft(pts, .15, 6, True)]; d = [0]
+    for i in range(len(L)): d.append(d[-1] + (L[(i + 1) % len(L)] - L[i]).length)
+    n = round(d[-1] / gap)
+    def at(s):
+        s %= d[-1]; i = next(i for i in range(len(L)) if d[i + 1] >= s); u = (s - d[i]) / max(1e-6, d[i + 1] - d[i]); return L[i].lerp(L[(i + 1) % len(L)], u)
+    for i in range(n): a, b, c = (at(i * d[-1] / n + q) for q in (-l / 2, 0, l / 2)); pipe(k, [(a.x, y + .006, a.y), (b.x, y - r, b.y), (c.x, y + .006, c.y)], r, mat, seg=6, part=part)
+@prop("af_badge", True)
+def badge(k):     # 2.06 x 1.46, .2 deep
+    slab(k, rect(2.06, 1.46), .075, "badgeback", T(0, .0, 0) @ UPR, .17, .03, "back"); k.pieces[-1].matrix_world = T(0, .085, 0) @ UPR; slab(k, rect(1.72, 1.12), .012, "badgelining", T(0, .016, -.03) @ UPR, .1, .005, "back")
+    slab(k, [(-.84, -.62), (.84, -.62), (.84, .02), (.5, .06), (0, -.02), (-.5, .06), (-.84, .02)], .02, "badgeback", T(0, .006, 0) @ UPR, .08, .008, "back")                                     # the pocket
+    stitches(k, [(-.79, -.57), (.79, -.57), (.79, .0), (.5, .02), (0, -.06), (-.5, .02), (-.79, .0)], -.013, "badgethread", "back")
+    slab(k, rect(1.99, 1.39), .085, "badge", T(0, -.022, 0) @ UPR, .16, .035, "flap"); stitches(k, rect(1.86, 1.26), -.108, "badgethread", "flap")
+    for ch, x, w, a, z in (("M", -.575, .60, 2, -.075), ("A", .035, .54, -2, -.06), ("X", .615, .50, 3, -.075)):                                                     # huge, a finger of orange between them
+        words(k, ch, .88, .07, "badgeink", part="flap", bev=.02, res=6); o = k.pieces[-1]; X = [v.co.x for v in o.data.vertices]; o.matrix_world = T(x, -.118, z) @ R("Y", a) @ UPR @ Matrix.Diagonal((w / (max(X) - min(X)), 1, 1, 1))
+    for s in (-1, 1): turn(k, [(.01, .0), (.075, .0), (.06, .03), (.01, .045)], "badgeclip", T(s * .78, -.106, .585) @ UPR, segs=20, r=.012, part="flap")
+    # the big safety pin that holds it on the wool: coil left, cap right, its lower wire goes in and out of the felt
+    y, z = -.15, .615; pipe(k, [(.43, y, z + .14), (-.40, y, z + .13), (-.52, y, z + .10), (-.55, y, z + .03), (-.48, y, z - .03), (-.41, y, z + .03), (-.47, y - .03, z + .09), (-.53, y - .03, z + .02), (-.44, y - .03, z - .045), (-.30, y, z - .05), (.1, y + .02, z - .06), (.43, y, z - .02)], .026, "badgeclip", sub=6, seg=10, part="back")
+    slab(k, [(.36, z - .1), (.55, z - .07), (.60, z + .06), (.55, z + .19), (.36, z + .22)], .09, "badgeclip", T(0, y + .045, 0) @ UPR, .07, .03, "back"); rod(k, (-.33, y + .07, z + .13), (-.33, .09, z + .13), .03, "badgeclip", "back"); rod(k, (.25, y + .07, z + .14), (.25, .09, z + .14), .03, "badgeclip", "back")
+    k.pivots = {"flap": {"at": [0, -.03, .67], "axis": [1, 0, 0]}}
+
+# ---------- STREET
+colours({"boxblue": (P, (156, 172, 222)), "boxdark": (P, (104, 116, 176)), "inside": (P, (24, 24, 40)), "postwood": ("Wood", (150, 136, 150)), "white": (P, (240, 242, 248)), "canvas": (P, (120, 206, 192)), "canvasw": (P, (242, 244, 244)), "frame": ("Wood", (196, 176, 152)), "glowmint": (N_, (222, 255, 242)), "iron": (P, (58, 56, 82)), "tin": (M_, (146, 152, 176)), "coffee": (P, (74, 46, 36)), "foam": (P, (196, 160, 124)), "milk": (P, (252, 250, 242)), "mugblue": (P, (84, 108, 196)), "mugdark": (P, (58, 74, 150)), "starcream": (P, (252, 244, 202)), "clockmint": (P, (112, 204, 190)), "clockface": (P, (252, 252, 244)), "ink": (P, (30, 30, 48)), "slipblue": (P, (110, 142, 206)), "slipdark": (P, (70, 92, 156)), "fleece": (P, (246, 240, 228)), "drip": (P, (190, 228, 250))})
+def recolour(k, m, drop=()):
+    for o in list(k.pieces):
+        n = o.data.materials[0].name.split(".")[0]
+        if n in drop: k.pieces.remove(o); bpy.data.objects.remove(o)
+        elif n in m: o.data.materials[0] = k.mat(m[n])
+def wrap(o, r, M):
+    """bends a flat piece (front +z) round a cylinder of radius r standing on z, then places it by M"""
+    bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    for _ in range(3): bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > r * .22], cuts=1); bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    bm.to_mesh(o.data); bm.free()
+    for v in o.data.vertices: p = o.matrix_world @ v.co; a = p.x / r; q = r + p.z; v.co = (q * math.sin(a), -q * math.cos(a), p.y)
+    o.matrix_world = M; return o
+def arch(w, h, n=26): r = w / 2; return [(-r, 0, .05), *[(-r * math.cos(math.pi * i / n), h + r * math.sin(math.pi * i / n), 0) for i in range(n + 1)], (r, 0, .05)]
+@prop("af_mailbox", True)
+def mailbox(k):   # 4.95 to the top of the raised flag; the box 1.2 wide, 2.1 long, its door to -Y
+    z = 3.1; A = lambda y: T(0, y, z) @ UPR; slab(k, arch(1.16, .55), 2.0, "boxblue", A(1.0), 0, .03, "body", angle=30); slab(k, arch(1.02, .5), .03, "inside", A(-.985) @ T(0, .05, 0), 0, .005, "body")
+    for y in (-.93, .93, .28, -.32): L = [(x, y, z + q) for x, q, *_ in arch(1.19 if abs(y) > .9 else 1.17, .55)]; pipe(k, L, .045 if abs(y) > .9 else .022, "boxblue", seg=8, part="body")
+    for sx in (-1, 1): [ball(k, .035, "boxdark", T(sx * .59, y, z + q), (.5, 1, 1), 2, "body") for y in (-.78, .78) for q in (.12, .5)]
+    slab(k, arch(1.24, .55), .07, "boxblue", A(-1.02), 0, .025, "door", angle=30); pipe(k, [(x * .8, -1.10, z + .07 + q * .8) for x, q, *_ in arch(1.16, .55)], .025, "boxdark", seg=8, part="door", closed=True)
+    slab(k, [(-.1, 0), (.1, 0), (.1, .22), (-.1, .22)], .05, "tin", T(0, -1.09, z + .96) @ UPR, .05, .015, "door"); pipe(k, [(-.05, -1.13, z + 1.07), (-.05, -1.24, z + 1.05), (.05, -1.24, z + 1.05), (.05, -1.13, z + 1.07)], .025, "tin", sub=4, seg=8, part="door")
+    words(k, "12", .36, .035, "white", T(0, -1.105, z + .46) @ UPR, part="door", bev=.008); words(k, "12", .36, .03, "white", T(-.585, -.02, z + .33) @ R("Z", -90) @ UPR, part="body", bev=.008)
+    for sx in (-1, 1): turn(k, [(.01, -.1), (.04, -.1), (.04, .1), (.01, .1)], "tin", T(sx * .45, -1.06, z + .02) @ R("Y", 90), segs=12, part="door")
+    slab(k, [(-.05, -.08), (.05, -.08), (.05, .92, .02), (.62, .92, .05), (.50, 1.10, .03), (.62, 1.28, .05), (-.05, 1.28, .04)], .05, "white", T(.60, -.3, z + .42) @ R("Z", 90) @ UPR, .04, .012, "flag"); turn(k, [(.01, 0), (.1, 0), (.1, .1), (.01, .1)], "tin", T(.58, -.3, z + .42) @ R("Y", 90), segs=20, part="flag", r=.02)
+    block(k, (1.3, 2.05, .14), "postwood", T(0, 0, z - .08), .04, "body"); block(k, (.44, .44, 3.02), "postwood", T(0, .1, 1.5), .05, "body"); block(k, (.36, 1.7, .26), "postwood", T(0, 0, z - .27), .04, "body")
+    for s_ in (-1, 1): o = k.beam((0, .1 + s_ * .12, 1.95), (0, .1 + s_ * .72, z - .32), .26, .2, "postwood", bevel=.04); o["part"] = "body"
+    for q in (.32, .75): [ball(k, .04, "tin", T(sx * .23, .1 , 2.9 - q), (.5, 1, 1), 2, "body") for sx in (-1, 1)]
+    k.pivots = {"door": {"at": [0, -1.06, z + .02], "axis": [1, 0, 0]}, "flag": {"at": [.62, -.3, z + .42], "axis": [1, 0, 0]}}
+@prop("af_deckchair")
+def deckchair(k): # striped canvas on two folding frames; faces -Y; the sling's low point 1.35 up; 2.7 wide
+    w = 1.25; top, front = V((1.55, 3.95)), V((-1.45, 1.72))                                       # (y, z)
+    for s_ in (-1, 1):
+        for a, b, x in (((-1.45, .06), (1.6, 4.06), w + .14), ((1.45, .06), (-1.55, 1.86), w)): L = (V(b) - V(a)).length; an = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])); slab(k, [(-.1, -.11), (L + .05, -.11), (L + .05, .11), (-.1, .11)], .13, "frame", T(s_ * x - .065, a[0], a[1]) @ R("X", an) @ R("Z", 90) @ UPR, .09, .025)
+        o = k.beam((s_ * (w + .28), .62, 2.78), (s_ * (w + .28), 1.3, .24), .1, .16, "frame", bevel=.03); [turn(k, [(.01, -.06), (.075, -.06), (.09, 0), (.01, .05)], "chrome", T(s_ * (w + .3), y, z) @ R("Y", 90 * s_), segs=16) for y, z in ((.1, 2.1), (.62, 2.78))]
+        block(k, (.13, 1.5, .17), "frame", T(s_ * (w + .05), -.1, 2.62) @ R("X", 3), .05); rod(k, (s_ * (w + .05), -.72, 1.45), (s_ * (w + .05), -.72, 2.55), .05, "frame")
+    for y, z, x in ((1.55, 3.95, w + .2), (-1.48, 1.76, w + .06), (-1.3, .26, w + .2), (1.3, .22, w + .32)): rod(k, (-x, y, z), (x, y, z), .075, "frame", seg=14)
+    N = 7; W = w * 1.84 / N; P_ = [(1.47, 4.02), (1.64, 4.03), (1.64, 3.9), (1.05, 2.72), (.35, 1.62), (-.35, 1.36), (-1.0, 1.52), (-1.42, 1.66), (-1.58, 1.72), (-1.52, 1.86), (-1.40, 1.84)]
+    from mathutils import geometry
+    def line(d):
+        o = [];  L = [V(q) for q in P_]
+        for i in range(len(L) - 1):
+            a, b, c, e = L[max(0, i - 1)], L[i], L[i + 1], L[min(len(L) - 1, i + 2)]
+            for j in range(6): u = j / 6; o.append(.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - e) * u * u + (3 * b - a - 3 * c + e) * u ** 3))
+        o.append(L[-1]); return [q + V((-(o[min(len(o) - 1, i + 1)] - o[max(0, i - 1)]).y, (o[min(len(o) - 1, i + 1)] - o[max(0, i - 1)]).x)).normalized() * d for i, q in enumerate(o)]
+    A, B_ = line(.022), line(-.022)
+    for i in range(N):
+        x0, x1 = -N * W / 2 + i * W, -N * W / 2 + (i + 1) * W; bm = bmesh.new(); sag = lambda x, j: -.07 * (1 - (x / (N * W / 2)) ** 2) * math.sin(math.pi * j / (len(A) - 1)); rows = [[bm.verts.new((x, q.x, q.y + sag(x, j))) for x, q in ((x0, A[j]), ((x0 + x1) / 2, A[j]), (x1, A[j]), (x1, B_[j]), ((x0 + x1) / 2, B_[j]), (x0, B_[j]))] for j in range(len(A))]
+        for a, b in zip(rows, rows[1:]): [bm.faces.new((a[q], a[(q + 1) % 6], b[(q + 1) % 6], b[q])) for q in range(6)]
+        bm.faces.new(rows[0]); bm.faces.new(rows[-1]); fin(k, bm, "canvas" if i % 2 == 0 else "canvasw", angle=50)
+@prop("af_porch_light")
+def porch(k):     # hangs on a wall at y = 0, middle of the glass at (0, -.75, 0); put the light there
+    slab(k, [(-.24, -.45), (.24, -.45), (.24, .5), (-.24, .5)], .08, "iron", T(0, 0, .3) @ UPR, .18, .03); pipe(k, [(0, -.08, .45), (0, -.3, .78), (0, -.6, .92), (0, -.75, .78), (0, -.75, .62)], .05, "iron", sub=6)
+    M = T(0, -.75, 0); turn(k, [(.01, .44), (.48, .44), (.5, .5), (.3, .62), (.1, .74), (.05, .8), (.01, .8)], "iron", M, 8, .01, 2); turn(k, [(.01, -.52), (.06, -.52), (.1, -.44), (.34, -.4), (.36, -.34), (.01, -.34)], "iron", M, 8, .01, 2)
+    for i in range(8): a = math.radians(i * 45); rod(k, (.33 * math.cos(a), -.75 + .33 * math.sin(a), -.36), (.43 * math.cos(a), -.75 + .43 * math.sin(a), .46), .025, "iron", seg=8)
+    turn(k, [(.01, -.33), (.29, -.33), (.385, .43), (.01, .43)], "glowmint", M, 8, .01, 2)
+@prop("af_trash_can", True)
+def trash(k):     # 2 across, 3.3 tall with the lid on
+    rib = lambda p: p + V((p.x, p.y, 0)).normalized() * (.03 * math.cos(math.atan2(p.y, p.x) * 28) * max(0, min(1, (p.z - .46) / .2, (2.44 - p.z) / .2, (abs(p.z - 1.44) - .09) / .14)) * (p.xy.length > .8) + .03 * noise.noise(p * 1.1))
+    turn(k, [(.01, .05), (.82, .05), (.84, .0), (.9, .0), (.9, .3), (.94, .34), (.9, .4), (.905, .47, 0), (.915, .68, 0), (.935, 1.19, 0), (.945, 1.34), (.985, 1.44), (.95, 1.54), (.96, 1.69, 0), (.985, 2.22, 0), (.995, 2.44, 0), (1.0, 2.5), (1.04, 2.55), (1.0, 2.62), (1.0, 2.76), (1.06, 2.8), (1.0, 2.85), (.95, 2.8), (.9, .2), (.01, .2)], "tin", segs=112, r=.02, n=2, push=rib, part="can")
+    dent = lambda p: p + V((0, 0, .05 * noise.noise(p * 1.3))); turn(k, [(.01, 2.95), (1.0, 2.86), (1.02, 2.72), (1.12, 2.72), (1.12, 2.9), (1.04, 2.97), (.8, 3.05), (.76, 3.0), (.7, 3.05), (.3, 3.16), (.01, 3.18)], "zincrim", segs=64, r=.03, n=3, push=dent, part="lid")
+    pipe(k, [(-.3, 0, 3.12), (-.27, 0, 3.32), (0, 0, 3.38), (.27, 0, 3.32), (.3, 0, 3.12)], .05, "zincdark", sub=5, part="lid")
+    for s_ in (-1, 1): A = R("Z", 0 if s_ > 0 else 180); pipe(k, [(1.0, -.28, 2.2), (1.14, -.27, 2.2), (1.2, -.2, 2.1), (1.2, .2, 2.1), (1.14, .27, 2.2), (1.0, .28, 2.2)], .045, "zincdark", A, sub=4, part="can"); [slab(k, rect(.2, .26), .05, "zincrim", A @ T(.98, y, 2.2) @ R("Y", 90), .06, .015, "can") for y in (-.28, .28)]
+    k.pivots = {"lid": {"at": [0, 1.0, 2.8], "axis": [1, 0, 0]}}
+def mug_(k, r, h, body, band, fill, star_=None, sg=56):
+    """origin in the middle of the base; handle to +X"""
+    turn(k, [(.01, .03), (r * .78, .03), (r * .8, 0), (r * .86, 0), (r * .92, .06), (r, h * .3), (r, h * .93), (r * 1.02, h * .98), (r * .96, h), (r * .88, h * .95), (r * .86, h * .3), (.01, h * .2)], body, segs=sg, r=.03, n=4 if sg > 40 else 2)
+    for z in (h * .16, h * .88): turn(k, [(r * .90 if z < h * .5 else r * .97, z - .03), (r * .965 if z < h * .5 else r + .014, z - .02), (r * .985 if z < h * .5 else r + .014, z + .02), (r * .92 if z < h * .5 else r * .97, z + .03)], band, segs=sg, r=.008, n=1)
+    pipe(k, [(r * .9, 0, h * .78), (r * 1.25, 0, h * .84), (r * 1.58, 0, h * .7), (r * 1.6, 0, h * .44), (r * 1.3, 0, h * .24), (r * .9, 0, h * .22)], lambda u: .075 + .02 * abs(u - .5), body, sub=7 if sg > 40 else 4, seg=12 if sg > 40 else 8, flat=1.35); turn(k, [(.01, h * .74), (r * .9, h * .74), (r * .9, h * .8), (.01, h * .8)], fill, segs=sg, r=.005, n=1)
+    if fill == "coffee": ring(k, r * .80, .025, "foam", T(0, 0, h * .8), 24, 6); [ball(k, .03 + .02 * (i % 3), "foam", T(r * .62 * math.cos(i * 2.1), r * .62 * math.sin(i * 2.1), h * .8), (1, 1, .35), 2) for i in range(7)]
+    if star_: o = slab(k, star(r * .66, .52, rr=.06), .035, star_, T(0, h * .5, 0), .06, .014); wrap(o, r - .006, Matrix())
+@prop("af_cup")
+def cup(k): mug_(k, .36, .74, "white", "clockmint", "coffee", sg=32)
+@prop("af_star_mug")
+def starmug(k): mug_(k, .45, .95, "mugblue", "mugdark", "milk", "starcream")
+@prop("af_alarm_clock", True)
+def alarm(k):     # 1.5 tall, face to -Y, three in the morning; hands turn about Y at the face's middle
+    c = .66; F = T(0, 0, c) @ UPR                                                                  # z of the clock runs to -Y
+    turn(k, [(.01, -.28), (.40, -.28), (.50, -.22), (.52, -.1), (.52, .2), (.56, .24), (.55, .31), (.47, .31), (.455, .22), (.01, .22)], "clockmint", F, 64, .03, 4, part="body"); turn(k, [(.01, .2), (.46, .2), (.46, .225), (.01, .225)], "clockface", F, 56, .005, 1, part="body")
+    for i in range(12): a = math.radians(i * 30); block(k, (.03 if i % 3 else .05, .07 if i % 3 else .1, .02), "ink", F @ R("Z", -i * 30) @ T(0, .40, .23), .006, "body", 1)
+    for n_, a in (("12", 0), ("3", 90), ("6", 180), ("9", 270)): words(k, n_, .13, .015, "ink", F @ T(.275 * math.sin(math.radians(a)), .275 * math.cos(math.radians(a)), .232), part="body", bev=.002, res=3)
+    slab(k, [(-.03, -.05), (.03, -.05), (.035, .17), (0, .25), (-.035, .17)], .02, "ink", F @ T(0, 0, .245) @ R("Z", -90), .012, .005, "hour"); slab(k, [(-.02, -.06), (.02, -.06), (.022, .3), (0, .37), (-.022, .3)], .02, "ink", F @ T(0, 0, .27), .01, .005, "minute"); turn(k, [(.01, .22), (.045, .22), (.045, .31), (.01, .315)], "chrome", F, 20, .012, part="body")
+    for s_ in (-1, 1):
+        pipe(k, [(s_ * .26, -.02, c - .42), (s_ * .40, -.1, .1), (s_ * .43, -.11, .05)], .04, "chrome", part="body"); ball(k, .065, "chrome", T(s_ * .43, -.11, .06), part="body"); M = T(s_ * .29, 0, c + .55) @ R("Y", s_ * 32)
+        turn(k, [(.24, -.02), (.25, -.01), (.245, .05), (.19, .15), (.09, .2), (.01, .21), (.01, .18), (.08, .17), (.17, .12), (.22, .04)], "chrome", M, 40, .012, 3, part="bells"); rod(k, tuple(M @ V((0, 0, -.14))), tuple(M @ V((0, 0, .2))), .03, "steeldark", "body"); ball(k, .045, "steeldark", M @ T(0, 0, .22), (1, 1, .7), part="body")
+    rod(k, (0, 0, c + .48), (0, 0, c + .72), .022, "steeldark", "hammer"); turn(k, [(.01, -.07), (.06, -.07), (.06, .07), (.01, .07)], "steeldark", T(0, 0, c + .74) @ R("Y", 90), segs=18, r=.015, part="hammer")
+    pipe(k, [(-.3, .05, c + .58), (-.26, .05, c + .84), (0, .05, c + .95), (.26, .05, c + .84), (.3, .05, c + .58)], .03, "chrome", sub=6, part="body"); [turn(k, [(.01, -.36), (.07, -.36), (.07, -.27), (.01, -.27)], "chrome", F @ T(x, .05, 0), 16, .015, part="body") for x in (-.16, .16)]
+    k.pivots = {"hour": {"at": [0, -.25, c], "axis": [0, 1, 0]}, "minute": {"at": [0, -.27, c], "axis": [0, 1, 0]}, "hammer": {"at": [0, 0, c + .48], "axis": [0, 1, 0]}, "bells": {"at": [0, 0, c + .6], "axis": [0, 1, 0]}}
+@prop("af_slipper")
+def slipper(k):   # one slipper, toe to -Y, 1.5 long, for a big bare foot; mirror in x is not needed
+    sole = [(-.20, .74), (.20, .74), (.33, .5), (.29, .05), (.37, -.3), (.31, -.62), (.1, -.78), (-.12, -.78), (-.31, -.62), (-.37, -.3), (-.29, .05), (-.33, .5)]; slab(k, sole, .13, "slipdark", T(0, 0, 0), .14, .03); o = slab(k, [(x * .93, y * .96) for x, y in sole], .09, "fleece", T(0, 0, .12), .14, .035)
+    def sh(u, v, d=0):                                                                            # v: 0 the toe, 1 the opening; u: 0 left, 1 right, over the foot
+        y = -.79 + .80 * v ** 1.15 - d * (1 - v); q = (1 - (1 - min(1, v * 1.25)) ** 2.3) ** .5; w = (.385 - .02 * v) * q + d + .01; h = (.50 + .05 * v) * (1 - (1 - v) ** 2.6) ** .6 * 1 + d; a = math.pi * u; c_, s2 = math.cos(a), math.sin(a); return V((-w * math.copysign(abs(c_) ** .72, c_), y + .06 * (1 - s2) * v, .09 + h * s2 ** .72))
+    for d, m in ((.025, "slipblue"), (-.02, "fleece")):
+        bm = bmesh.new(); G = [[bm.verts.new(sh(i / 28, j / 18, d)) for i in range(29)] for j in range(19)]
+        for j in range(18): [bm.faces.new((G[j][i], G[j][i + 1], G[j + 1][i + 1], G[j + 1][i])) for i in range(28)]
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); up = sum(f.normal.dot(f.calc_center_median() - V((0, -.3, .1))) for f in bm.faces) > 0
+        if up != (d > 0): bmesh.ops.reverse_faces(bm, faces=bm.faces)
+        o = k.finish(k._obj("p", bm), m, Matrix(), 0, 0, "X")
+    pipe(k, [sh(i / 40, 1, .005) + V((0, .01, 0)) for i in range(41)], lambda u: .062 + .012 * noise.noise(V((u * 40, 0, 0))), "fleece", seg=10); pipe(k, [sh(i / 30, .70, .03) for i in range(1, 30)], .016, "slipdark", seg=6); pipe(k, [sh(i / 30, .62, .03) for i in range(1, 30)], .016, "fleece", seg=6)
+@prop("af_drip")
+def drip(k):      # the frozen drip on his nose: hangs from the origin, .62 long
+    turn(k, [(.01, .05), (.1, .03), (.12, -.05), (.085, -.2), (.06, -.36), (.045, -.45), (.05, -.5), (.035, -.58), (.01, -.62)], "drip", segs=24, r=.05, n=5)
+
+# ---------- OTHER (sofa, breakfast)
+colours({"sofav": (P, (108, 104, 168)), "sofav2": (P, (78, 74, 130)), "cushmint": (P, (150, 212, 200)), "cushcream": (P, (232, 226, 214)), "walnut": ("Wood", (112, 92, 96)), "walnut2": ("Wood", (82, 66, 74)), "tellyteal": (P, (84, 138, 150)), "screen": (N_, (186, 255, 232)), "birch": ("Wood", (206, 194, 174)), "paint": (P, (240, 238, 230)), "seatpale": (P, (152, 182, 214)), "nickel": (M_, (200, 204, 212)),
+    "crust": (P, (142, 106, 80)), "crumb": (P, (228, 208, 176)), "cardblue": (P, (96, 150, 214)), "cardnavy": (P, (40, 50, 110)), "moon": (P, (252, 240, 176)), "card": (P, (226, 218, 204)), "cereal": (P, (218, 196, 152)), "cerealpink": (P, (232, 150, 176)), "bowlw": (P, (246, 246, 248)), "blanket": (P, (100, 124, 196)), "blanketw": (P, (232, 234, 242)), "blanketd": (P, (70, 86, 150))})
+@prop("af_sofa")
+def af_sofa(k): LK.sofa(k); recolour(k, {"lrgreen": "sofav", "lrgreen2": "sofav2", "lrmustard": "cushcream", "lrrust": "cushmint", "lrwood2": "walnut2"})
+@prop("af_telly")
+def af_telly(k): LK.telly(k); recolour(k, {"lrwood": "walnut", "lrwood2": "walnut2", "lrtelly": "tellyteal", "lrscreen": "screen", "lrbrass": "nickel", "lrcream": "paint", "lrdark": "ink"})
+@prop("af_table")
+def af_table(k):  # round breakfast table, 3.9 across, top at 2.7
+    turn(k, [(.01, 2.48), (1.7, 2.48), (1.84, 2.5), (1.95, 2.58), (1.95, 2.64), (1.88, 2.7), (.01, 2.7)], "birch", segs=72, r=.035, n=4); turn(k, [(.01, 2.3), (1.1, 2.3), (1.2, 2.38), (1.2, 2.49), (.01, 2.49)], "paint", segs=56)
+    turn(k, [(.01, .3), (.24, .3), (.3, .44), (.3, .62), (.2, .74), (.17, .92), (.3, 1.2, .2), (.34, 1.5, .2), (.24, 1.78, .1), (.17, 1.9), (.23, 1.98), (.17, 2.06), (.3, 2.24, .1), (.34, 2.32), (.01, 2.32)], "paint", segs=40, r=.05, n=5)
+    for i in range(4): A = R("Z", 45 + i * 90); pipe(k, [(.15, 0, .55), (.55, 0, .52), (.95, 0, .28), (1.3, 0, .1), (1.5, 0, .1)], lambda u: .15 - .05 * u, "paint", A, sub=6, seg=12, flat=.9); ball(k, .12, "paint", A @ T(1.52, 0, .11), (1.2, 1, .9))
+@prop("af_chair")
+def af_chair(k): LK.chair(k); recolour(k, {"lrwhite": "paint", "lrrust": "seatpale"})
+@prop("af_toaster", True)
+def toaster(k):   # 1.75 x 1.0 x 1.25; the slices stand up .55 when "toast" is lifted; rest position = popped
+    slab(k, [(-.44, 0, .05), (.44, 0, .05), (.42, .62, .2), (.30, .98, .3), (-.30, .98, .3), (-.42, .62, .2)], 1.34, "chrome", T(-.67, 0, .12) @ R("Z", 90) @ UPR, .2, .07, "body", bn=5)
+    for s_ in (-1, 1):
+        slab(k, [(-.47, 0, .05), (.47, 0, .05), (.45, .62, .2), (.33, 1.02, .3), (-.33, 1.02, .3), (-.45, .62, .2)], .15, "clockmint", T(s_ * .735 - .075, 0, .10) @ R("Z", 90) @ UPR, .2, .05, "body", bn=4); [turn(k, [(.01, 0), (.09, 0), (.1, .1), (.01, .1)], "ink", T(s_ * .6, y, 0), segs=18, r=.02, part="body") for y in (-.32, .32)]
+    block(k, (1.42, .84, .1), "ink", T(0, 0, .12), .03, "body")
+    for i in range(3): pipe(k, [(-.55, -.455 + i * .012, .34 + i * .11), (.55, -.455 + i * .012, .34 + i * .11)], .018, "nickel", part="body", seg=8)
+    for y in (-.16, .16): slab(k, rect(1.12, .2), .03, "nickel", T(0, y, 1.085), .09, .012, "body"); slab(k, rect(1.02, .13), .012, "ink", T(0, y, 1.108), .06, .004, "body")
+    block(k, (.03, .07, .6), "ink", T(.815, 0, .64), .01, "body"); slab(k, rect(.34, .13), .15, "ink", T(.80, 0, .92) @ R("Y", 90) @ R("Z", 90), .05, .03, "lever"); turn(k, [(.01, 0), (.12, 0), (.1, .09), (.01, .09)], "nickel", T(.81, -.27, .38) @ R("Y", 90), segs=28, r=.02, part="body"); block(k, (.02, .02, .09), "ink", T(.905, -.27, .42), .004, "body", 1)
+    pipe(k, [(-.8, .2, .2), (-1.1, .3, .05), (-1.35, .1, .045), (-1.6, .4, .045), (-1.5, .8, .045), (-1.9, 1.1, .045)], .035, "ink", sub=8, seg=8, part="body")
+    sl = [(-.40, 0, .07), (.40, 0, .07), (.40, .5, .06), (.47, .64, .13), (.36, .86, .16), (0, .92, .3), (-.36, .86, .16), (-.47, .64, .13), (-.40, .5, .06)]
+    for y, a in ((-.16, -2), (.16, 3)): M = T(0, y, .78) @ R("Y", a) @ UPR; slab(k, sl, .12, "crust", M @ T(0, 0, -.06), .1, .03, "toast"); [slab(k, [(x * .9, .03 + q * .93, *r) for x, q, *r in sl], .012, "crumb", M @ T(0, 0, z), .1, .004, "toast") for z in (-.066, .054)]
+    k.pivots = {"toast": {"at": [0, 0, .78], "axis": [0, 0, 1]}, "lever": {"at": [.8, 0, .92], "axis": [0, 0, 1]}}
+def crescent(r, cut=.5, n=18): a = [(r * math.cos(math.radians(50 + 260 * i / n)), r * math.sin(math.radians(50 + 260 * i / n)), 0) for i in range(n + 1)]; e = V(a[0][:2]); q = e.x + cut * r; R2 = math.hypot(e.x - q, e.y); t0 = math.degrees(math.atan2(-e.y, e.x - q)) % 360; b = [(q + R2 * math.cos(math.radians(t0 + (360 - 2 * t0) * i / n)), R2 * math.sin(math.radians(t0 + (360 - 2 * t0) * i / n)), 0) for i in range(1, n)]; return a + b
+@prop("af_cereal_box")
+def cerealbox(k): # MOON LOOPS, 1.25 x 1.85 x .5, lid open; front to -Y
+    w, h, d = 1.25, 1.75, .48; block(k, (w, d, h), "cardblue", T(0, 0, h / 2), .025); f = T(0, -d / 2, 0) @ UPR
+    slab(k, rect(w - .1, .62), .014, "cardnavy", f @ T(0, 1.38, 0), .05, .004); words(k, "MOON", .25, .03, "moon", f @ T(0, 1.52, .015), bev=.006, space=.95); words(k, "LOOPS", .22, .03, "white", f @ T(0, 1.22, .015), bev=.006, space=.95); slab(k, crescent(.3), .03, "moon", f @ T(-.3, .78, .002) @ R("Z", 20), .03, .01)
+    slab(k, [(-.42, .22, .04), (-.30, -.14, .2), (.30, -.14, .2), (.42, .22, .04)], .03, "bowlw", f @ T(.08, .32, .004), .1, .01); slab(k, rect(.86, .07), .035, "white", f @ T(.08, .55, .004), .03, .01)
+    for i, (x, y) in enumerate(((-.2, .63), (-.02, .67), (.17, .64), (.34, .63), (.07, .78), (.26, .79), (.42, .98))): ring(k, .065, .027, "cerealpink" if i % 3 == 1 else "cereal", f @ T(x, y, .03), 18, 8)
+    slab(k, rect(w - .1, .09), .012, "white", f @ T(0, .09, 0), .02, .004); s_ = T(w / 2, 0, 0) @ R("Z", 90) @ UPR; slab(k, rect(d - .1, .9), .01, "white", s_ @ T(0, .7, 0), .03, .003); [slab(k, rect(d - .18 - .06 * (i % 3), .028), .008, "ink", s_ @ T(0, 1.05 - i * .085, .008), .01, .002) for i in range(9)]
+    block(k, (w - .05, d - .05, .01), "ink", T(0, 0, h + .002), .002)
+    for a, y in ((58, -d / 2), (-25, d / 2)): block(k, (w, .22, .016), "card", T(0, y, h) @ R("X", a) @ T(0, .11 if y < 0 else -.11, .008), .005) if y < 0 else block(k, (w, .24, .016), "cardblue", T(0, y, h) @ R("X", 65) @ T(0, .12, .008), .005)
+@prop("af_bowl")
+def bowl(k):      # cereal bowl with milk, loops and a spoon, 1.15 across
+    turn(k, [(.01, .05), (.24, .05), (.25, 0), (.31, 0), (.33, .07), (.5, .24), (.575, .44), (.56, .47), (.53, .45), (.46, .27), (.3, .12), (.01, .1)], "bowlw", segs=56, r=.02); turn(k, [(.53, .36), (.562, .36), (.575, .41), (.55, .41)], "cardblue", segs=56, r=.004, n=1); turn(k, [(.01, .3), (.49, .3), (.50, .345), (.01, .35)], "milk", segs=40, r=.004, n=1); q = random.Random(2); L = []
+    while len(L) < 21:
+        a, d = q.random() * TAU, .42 * q.random() ** .6; p = V((d * math.cos(a), d * math.sin(a), .36))
+        if all((p - o).length > .115 for o in L): L.append(p); ring(k, .056, .027, ("cereal", "cereal", "cerealpink")[len(L) % 3], T(*p) @ R("X", q.uniform(-25, 25)) @ R("Y", q.uniform(-25, 25)), 16, 8)
+    pipe(k, [(.05, .1, .33), (.28, .24, .44), (.5, .38, .58), (.78, .55, .72)], lambda u: .032 + .018 * u, "nickel", sub=5, seg=10, flat=.5)
+def cloth(size, res, start, solids, pins=None, frames=90, mass=.35, stiff=12, floor=True):
+    """lets a blanket fall on boxes [(size, matrix)], gives the grid's points: (nx, ny, [V])"""
+    sc = bpy.context.scene; nx, ny = round(size[0] / res), round(size[1] / res); made = []
+    for s_, M in list(solids) + ([((40, 40, 2), T(0, 0, -1))] if floor else []):
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=s_, verts=bm.verts); bmesh.ops.bevel(bm, geom=bm.edges[:], offset=min(.1, min(s_) * .25), segments=3, affect="EDGES"); bm.transform(M); me = bpy.data.meshes.new("c"); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("c", me); sc.collection.objects.link(o); m = o.modifiers.new("c", "COLLISION"); o.collision.thickness_outer = .03; o.collision.cloth_friction = 12; made.append(o)
+    bm = bmesh.new(); G = [[bm.verts.new(start @ V(((i / nx - .5) * size[0], (j / ny - .5) * size[1], .004 * noise.noise(V((i * .3, j * .3, 0)))))) for i in range(nx + 1)] for j in range(ny + 1)]
+    for j in range(ny): [bm.faces.new((G[j][i], G[j][i + 1], G[j + 1][i + 1], G[j + 1][i])) for i in range(nx)]
+    me = bpy.data.meshes.new("cl"); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("cl", me); sc.collection.objects.link(o); made.append(o); m = o.modifiers.new("cloth", "CLOTH"); c = m.settings; c.quality = 8; c.mass = mass; c.tension_stiffness = c.compression_stiffness = stiff; c.shear_stiffness = 4; c.bending_stiffness = .7; c.air_damping = 1.2; m.collision_settings.collision_quality = 4; m.collision_settings.distance_min = .035; m.collision_settings.use_self_collision = True; m.collision_settings.self_distance_min = .03; m.point_cache.frame_end = frames
+    if pins:
+        g = o.vertex_groups.new(name="pin"); ids = [j * (nx + 1) + i for j in range(ny + 1) for i in range(nx + 1) if pins((i / nx - .5) * size[0], (j / ny - .5) * size[1])]; g.add(ids, 1, "REPLACE"); c.vertex_group_mass = "pin"
+    sc.frame_start = 1; sc.frame_end = frames
+    for f in range(1, frames + 1): sc.frame_set(f)
+    me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; P_ = [v.co.copy() for v in me.vertices]
+    for q in made: bpy.data.objects.remove(q)
+    sc.frame_set(1); return nx, ny, P_
+def sheet(k, g, colour, th=.05, smooth=2):
+    """the fallen cloth as a skin with a back and a hem, coloured by colour(u, v), one smooth surface across the colours"""
+    nx, ny, P_ = g; I = lambda i, j: j * (nx + 1) + i
+    for _ in range(smooth): Q = [p.copy() for p in P_]; [Q.__setitem__(I(i, j), P_[I(i, j)] * .5 + (P_[I(i - 1, j)] + P_[I(i + 1, j)] + P_[I(i, j - 1)] + P_[I(i, j + 1)]) * .125) for j in range(1, ny) for i in range(1, nx)]; P_ = Q
+    nr = [(P_[I(min(nx, i + 1), j)] - P_[I(max(0, i - 1), j)]).cross(P_[I(i, min(ny, j + 1))] - P_[I(i, max(0, j - 1))]).normalized() for j in range(ny + 1) for i in range(nx + 1)]; F = {}
+    for j in range(ny):
+        for i in range(nx): c = colour((i + .5) / nx, (j + .5) / ny); a = (I(i, j), I(i + 1, j), I(i + 1, j + 1), I(i, j + 1)); F.setdefault(c, []).extend([(a, 1), (a[::-1], -1)])
+    for c, L in F.items():
+        V_, N, f, at = [], [], [], {}
+        for a, s_ in L:
+            q = []
+            for v in a:
+                if (v, s_) not in at: at[v, s_] = len(V_); V_.append(P_[v] + nr[v] * s_ * th / 2); N.append(nr[v] * s_)
+                q.append(at[v, s_])
+            f.append(q)
+        me = bpy.data.meshes.new("sh"); me.from_pydata(V_, [], f); o = bpy.data.objects.new("sh", me); k.sc.collection.objects.link(o); o = k.finish(o, c, Matrix(), 0, 0, "X"); o.data.normals_split_custom_set_from_vertices(N)
+    hem = [P_[I(i, 0)] for i in range(nx)] + [P_[I(nx, j)] for j in range(ny)] + [P_[I(i, ny)] for i in range(nx, 0, -1)] + [P_[I(0, j)] for j in range(ny, 0, -1)]; pipe(k, hem[::2], th * .85, "blanketd", closed=True, seg=6)
+@prop("af_lap_blanket")
+def lap(k):       # for s2, same origin as af_sofa: one blanket over a dad's knees (R6, middle) and a child's on each side (k .62)
+    legs = [((2.0, 2.35, 1.0), T(0, -1.0, 2.55))] + [((1.25, 1.5, .62), T(s_ * 2.02, -.95, 2.36)) for s_ in (-1, 1)]; g = cloth((6.3, 3.3), .085, T(0, -1.5, 3.16), [((7.0, 2.8, 2.0), T(0, 0, 1.05))] + legs, pins=lambda x, y: y > 1.6 and abs(x) < .95, frames=80)
+    sheet(k, g, lambda u, v: "blanketw" if int(u * 15) % 3 == 1 else "blanket")
+
+# ---------- HALL
+colours({"bagnavy": (P, (48, 62, 128)), "bagdark": (P, (32, 40, 88)), "bagblue": (P, (120, 176, 232)), "zip": (M_, (196, 202, 216)), "heart": (P, (236, 120, 152)), "keysteel": (M_, (196, 204, 222)), "keydark": (M_, (128, 136, 160)), "rail": ("Wood", (172, 156, 150)), "rail2": ("Wood", (126, 110, 112)), "gold": (M_, (222, 212, 168))})
+def heart(r, n=40): L = [(16 * math.sin(t) ** 3, 13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) for t in [i / n * TAU for i in range(n)]]; return [(x * r / 17, y * r / 17, 0) for x, y in L]
+@prop("af_nurse_bag")
+def bag(k):       # Mom's: 2.3 wide, 1.5 high without the handles, 2.75 with; front to -Y; hang it by the handles at (0, 0, 2.6)
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2); bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=15, use_grid_fill=True); w = 4.5
+    for v in bm.verts:
+        p = V([math.copysign(abs(c) ** .6, c) for c in v.co]); q = (abs(p.x) ** w + abs(p.y) ** w + abs(p.z) ** w) ** (1 / w); p /= q; t = (p.z + 1) / 2; y = p.y * (.60 - .34 * t ** 1.6); x = p.x * (1.15 - .06 * t); z = .76 + p.z * .74; c_ = V((x, y, z)); c_ += V((0, p.y, 0)) * (.05 * noise.noise(c_ * 1.7) + .03 * noise.noise(c_ * 4)) * 1.3; c_.z -= .10 * (1 - p.x ** 2) * max(0, p.z); v.co = c_
+    from mathutils.bvhtree import BVHTree
+    BV = BVHTree.FromBMesh(bm); ty = lambda x: BV.ray_cast(V((x, 0, 5)), V((0, 0, -1)))[0].z; fin(k, bm, "bagnavy", angle=180); X = [-.84 + i * .056 for i in range(31)]
+    pipe(k, [(x, 0, ty(x) + .008) for x in X], .055, "bagdark", seg=10, flat=.6); [block(k, (.032, .07, .03), "zip", T(x, 0, ty(x) + .042), .006, None, 1) for x in X[1:-1]]; [block(k, (.1, .16, .06), "bagblue", T(x, 0, ty(x) + .02), .02) for x in (X[0] - .03, X[-1] + .03)]; slab(k, rect(.09, .22), .03, "zip", T(.66, -.09, ty(.66) + .05) @ R("X", 25), .04, .01)
+    cushion(k, (1.35, .26, .78), "bagdark", T(0, -.56, .58) @ R("X", -5), n=10, power=6, wrinkle=.02); cushion(k, (1.40, .30, .24), "bagblue", T(0, -.565, .93) @ R("X", -8), n=8, power=5, wrinkle=.01); ball(k, .05, "zip", T(0, -.735, .90), (1, .6, 1)); puff(k, heart(.21), .07, "heart", T(0, -.675, .55) @ R("X", -5) @ UPR)
+    for s_ in (-1, 1):
+        y = s_ * .30; yb = s_ * .62; pipe(k, [(-.62, yb * .98, .25), (-.62, yb * .94, .8), (-.60, y * 1.32, 1.3), (-.52, y * .8, 1.75), (-.3, y * .5, 2.45), (0, y * .42, 2.66), (.3, y * .5, 2.45), (.52, y * .8, 1.75), (.60, y * 1.32, 1.3), (.62, yb * .94, .8), (.62, yb * .98, .25)], .062, "bagblue", sub=6, seg=10, flat=1.0)
+        for x in (-.61, .61): slab(k, rect(.24, .2), .04, "bagdark", T(x, s_ * .44, 1.24) @ R("X", 90 - s_ * 14 if s_ < 0 else -90 + 14), .04, .012)
+    for s_ in (-1, 1): [turn(k, [(.01, 0), (.09, 0), (.09, .07), (.01, .07)], "bagdark", T(s_ * .8, y, 0), segs=16, r=.02) for y in (-.3, .3)]
+    pipe(k, [(.60, -.42, 1.28), (.80, -.50, 1.12), (.84, -.58, .95)], .018, "bagblue", sub=4, seg=8); M = T(.85, -.61, .68) @ R("X", -6) @ R("Y", 6) @ UPR; slab(k, rect(.36, .5), .03, "white", M, .05, .01); slab(k, rect(.36, .12), .01, "bagblue", M @ T(0, .17, .028), .02, .003); slab(k, [(-.07, -.1, .03), (.07, -.1, .03), (.05, .0, .03), (.06, .08, .05), (-.06, .08, .05), (-.05, 0, .03)], .01, "bagnavy", M @ T(-.07, -.02, .028), .03, .003); [slab(k, rect(.28 - .08 * i, .025), .008, "ink", M @ T(-.0 - .04 * i, -.15 - .05 * i, .028), .01, .002) for i in range(2)]
+@prop("af_keys")
+def keys(k):      # hang from the origin: split ring, three keys, a mint star from Gus; 1.15 long
+    ring(k, .17, .018, "keysteel", T(0, 0, -.17) @ UPR, 40, 8); ring(k, .17, .018, "keysteel", T(0, .03, -.17) @ UPR, 40, 8)
+    for i, (a, y, m, q) in enumerate(((-22, -.03, "keysteel", 1), (4, .02, "gold", 1.1), (26, .07, "keydark", .92))):
+        M = T(0, y, -.17) @ R("Y", a) @ T(0, 0, -.15) @ UPR @ Matrix.Scale(q, 4); hd = [(.16 * math.cos(math.radians(t)), -.13 + .15 * math.sin(math.radians(t)), 0) for t in range(0, 360, 20)] if i != 1 else [(-.14, -.28, .06), (.14, -.28, .06), (.16, -.06, .06), (0, .03, .05), (-.16, -.06, .06)]
+        slab(k, hd, .035, m, M @ T(0, 0, -.0175), .05, .01); ring(k, .055, .012, "ink", M @ T(0, -.06, .018), 18, 6); slab(k, [(-.045, -.25, 0), (-.045, -.74, .02), (0, -.80, .02), (.045, -.74, .02), (.045, -.70, .01), (.09, -.66, .01), (.045, -.61, .01), (.10, -.55, .01), (.06, -.50, .01), (.085, -.45, .01), (.045, -.40, .01), (.045, -.25, 0)], .03, m, M @ T(0, 0, -.015), .02, .007)
+    pipe(k, [(-.15, 0, -.25), (-.24, -.02, -.36), (-.27, -.03, -.48)], .016, "keysteel", sub=4, seg=8); [puff(k, soft(star(.2, .52), .05, 4, True), .055, "mint", T(-.28, 0, -.66) @ R("Y", 12) @ UPR @ (Matrix() if s_ > 0 else R("Y", 180))) for s_ in (-1, 1)]; ring(k, .03, .012, "keysteel", T(-.275, -.03, -.49) @ UPR, 14, 6)
+@prop("af_hooks")
+def hooks(k): LK.rail(k); recolour(k, {"lrwood": "rail", "lrwood2": "rail2", "lrbrass": "nickel"})
+@prop("af_fob_watch")
+def fob(k):       # pinned on Mom's front: bar at the origin, .62 long, the face upside down for everyone but her
+    slab(k, rect(.34, .075), .04, "gold", T(0, 0, 0) @ UPR, .03, .012); [ring(k, .028, .009, "gold", T(0, -.02, -.055 - .05 * i) @ (UPR if i % 2 == 0 else R("Y", 90)), 14, 6) for i in range(4)]; F = T(0, .01, -.41) @ UPR; turn(k, [(.01, -.0), (.16, 0), (.19, .03), (.19, .07), (.17, .085), (.155, .07), (.01, .07)], "gold", F, 40, .015); turn(k, [(.01, .06), (.157, .06), (.157, .074), (.01, .075)], "clockface", F, 32, .004, 1)
+    [block(k, (.014, .03, .01), "ink", F @ R("Z", i * 30) @ T(0, .125, .076), .002, None, 1) for i in range(12)]; block(k, (.016, .09, .01), "ink", F @ R("Z", 200) @ T(0, .04, .08), .003, None, 1); block(k, (.012, .12, .01), "ink", F @ R("Z", 80) @ T(0, .055, .084), .003, None, 1)
+
+# ---------- LIVING, STAIRS
+colours({"lampwhite": (P, (232, 236, 242)), "shadelit": (N_, (222, 240, 232)), "rugd": (P, (78, 94, 134)), "rugm": (P, (126, 146, 184)), "rugl": (P, (214, 218, 224)), "bedplum": (P, (112, 98, 130)), "bedplum2": (P, (84, 72, 102)), "bedcream": (P, (222, 214, 206)), "bone": (P, (240, 232, 212)), "peg": (P, (226, 204, 164)), "pole": ("Wood", (190, 166, 136)), "pillowa": (P, (186, 192, 222)), "pillowb": (P, (136, 206, 192)), "chalk": (P, (250, 250, 246)), "chalkdust": (P, (206, 210, 216)), "felt": (P, (66, 72, 98)), "traywood": ("Wood", (142, 112, 92))})
+@prop("af_lamp")
+def af_lamp(k): LK.lamp(k); recolour(k, {"lrwood2": "lampwhite", "lrbrass": "nickel", "lrshade": "shadelit", "lrrust": "lampwhite"})
+@prop("af_rug")
+def rug(k):       # round braided rug, 11 across, .11 thick
+    L = ["rugd", "rugd", "rugm", "rugl", "rugm", "rugd", "rugd", "rugm", "rugl", "rugl", "rugm", "rugd", "rugm", "rugl", "rugd", "rugd"]; W = 5.5 / len(L); M = {c: bmesh.new() for c in set(L)}
+    for i, c in enumerate(L):
+        r0 = i * W; n = max(12, round(TAU * (r0 + W / 2) / .135)); n += n % 2; bm = M[c]; rows = []
+        for j in range(5):
+            u = j / 4; R_ = r0 + W * u
+            rows.append([bm.verts.new(((R_ + .018 * math.sin(a * 3 + i)) * math.cos(a), (R_ + .018 * math.sin(a * 3 + i)) * math.sin(a), .012 + .072 * math.sin(math.pi * (.06 + .88 * u)) ** .6 + .020 * math.sin(a * n / 2 + (1 if u < .5 else -1) * 4.2 * abs(u - .5) + (math.pi if u > .5 else 0)) * math.sin(math.pi * u))) for a in [q / n * TAU for q in range(n)]])
+        for a, b in zip(rows, rows[1:]): [bm.faces.new((a[q], b[q], b[(q + 1) % n], a[(q + 1) % n])) for q in range(n)]
+    for c, bm in M.items():
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); up = sum(f.normal.z for f in bm.faces) > 0
+        if not up: bmesh.ops.reverse_faces(bm, faces=bm.faces)
+        for f in bm.faces:
+            if f.normal.z < 0: f.normal_flip()
+        k.finish(k._obj("p", bm), c, Matrix(), 0, 0, "X")
+    ring(k, 5.5, .045, "rugl", T(0, 0, .045), 120, 8)
+@prop("af_dog_bed")
+def dogbed(k):    # 3.9 x 3.3, low in front; the dog lies on the cushion at .55
+    f = lambda a: .46 - .17 * max(0, -math.sin(a)) ** 3; n = 72; E = lambda a, q=1.0: (1.52 * q * math.copysign(abs(math.cos(a)) ** .85, math.cos(a)), 1.25 * q * math.copysign(abs(math.sin(a)) ** .85, math.sin(a)))
+    bm = bmesh.new(); rows = []
+    for i in range(n):
+        a = i / n * TAU; x, y = E(a); nx_ = V((x / 1.52 ** 2, y / 1.25 ** 2, 0)).normalized(); r = f(a); row = []
+        for j in range(18): t = j / 18 * TAU; cr = 1 + .05 * math.sin(a * 16) * (1 if math.sin(t) > -.3 else 0) + .05 * noise.noise(V((x * 2, y * 2, t))); row.append(bm.verts.new(V((x, y, r * .92)) + nx_ * math.cos(t) * r * .95 * cr + V((0, 0, 1)) * math.sin(t) * r * .92 * cr))
+        rows.append(row)
+    for a, b in zip(rows, rows[1:] + rows[:1]): [bm.faces.new((a[j], a[(j + 1) % 18], b[(j + 1) % 18], b[j])) for j in range(18)]
+    fin(k, bm, "bedplum", angle=180); pipe(k, [(*[c * 1.0 for c in E(i / n * TAU)], f(i / n * TAU) * 1.90) for i in range(n)], .035, "bedplum2", closed=True, seg=8)
+    cushion(k, (2.7, 2.1, .5), "bedcream", T(0, 0, .34), n=16, power=3.2, sag=.1, wrinkle=.05); [ball(k, .05, "bedplum2", T(x, y, .51), (1, 1, .5)) for x in (-.55, .55) for y in (-.4, .35)]
+    M = T(.75, -.35, .60) @ R("Z", 35); rod(k, tuple(M @ V((-.25, 0, 0))), tuple(M @ V((.25, 0, 0))), .065, "bone"); [ball(k, .1, "bone", M @ T(sx * .28, sy * .07, 0)) for sx in (-1, 1) for sy in (-1, 1)]
+    slab(k, rect(.34, .24), .03, "bedcream", T(0, -1.60, .30) @ UPR, .04, .01)
+CH = 2.95
+@prop("af_fort")
+def fort(k):      # what holds the blanket up: two chairs back to back, a broom pole, pegs, and cushions inside. Open side to -Y. Blanket: af_fort_blanket, same origin
+    LK.chair(k); recolour(k, {"lrwhite": "paint", "lrrust": "seatpale"}); A = list(k.pieces); C_ = {}
+    for o in A: C_[o.name] = o.matrix_world.copy()
+    k.pieces = []; M1, M2 = T(-CH, .1, 0) @ R("Z", -90) @ T(0, -1, 0), T(CH, .1, 0) @ R("Z", 90) @ T(0, -1, 0)     # their backs hold the pole, their seats look outward
+    for o in A: q = o.copy(); q.data = o.data.copy(); k.sc.collection.objects.link(q); q.matrix_world = M2 @ C_[o.name]; o.matrix_world = M1 @ C_[o.name]; k.pieces += [o, q]
+    rod(k, (-CH - .7, .1, 4.02), (CH + .7, .1, 4.02), .085, "pole", seg=14); [turn(k, [(.01, -.06), (.1, -.06), (.1, .06), (.01, .06)], "pillowb", T(sx * (CH + .7), .1, 4.02) @ R("Y", 90), segs=18, r=.03) for sx in (-1, 1)]
+    for x in (-2.1, -.7, .7, 2.1): M = T(x, .02, 4.14) @ R("Z", 7 * x); [slab(k, [(-.05, -.26, .03), (.05, -.26, .03), (.05, .24, .03), (-.05, .24, .03)], .05, "peg", M @ T(0, s_ * .055 + .02, 0) @ R("X", 90 + s_ * 9), .03, .012) for s_ in (-1, 1)]; ring(k, .05, .016, "chrome", M @ T(0, 0, .02) @ R("Y", 90), 16, 6)
+    cushion(k, (4.6, 3.0, .42), "pillowa", T(0, .9, .22), n=16, power=5, wrinkle=.06); cushion(k, (1.7, .6, 1.25), "pillowb", T(-1.1, 1.75, .95) @ R("X", -24), power=3); cushion(k, (1.6, .6, 1.2), "blanketw", T(.9, 1.8, .92) @ R("X", -24) @ R("Y", 9), power=3)
+@prop("af_fort_blanket")
+def fortcloth(k): # pegged on the pole: short in front (the way in), long behind, spread on the floor
+    S_ = [((.3, 1.75, .5), T(sx * (CH - .03), .1, 3.62)) for sx in (-1, 1)] + [((.22, .22, 3.6), T(sx * (CH - .1), .1 + sy * .8, 1.8)) for sx in (-1, 1) for sy in (-1, 1)] + [((2 * CH + 1, .2, .2), T(0, .1, 4.0)), ((4.4, 2.8, .4), T(0, .9, .2)), ((3.6, .8, 1.1), T(0, 1.8, .9))]
+    def pin(x, y): return abs(y + .55) < .07 and any(abs(x - q) < .12 for q in (-2.1, -.7, .7, 2.1, -3.0, 3.0))
+    g = cloth((6.7, 7.4), .12, T(0, .1 + .55, 4.17), S_, pins=pin, frames=110, mass=.3)
+    sheet(k, g, lambda u, v: "blanketw" if int(v * 16) % 4 == 1 else "blanketd" if int(v * 16) % 4 == 3 and False else "blanket")
+@prop("af_chalk")
+def chalk(k):     # .62 long, lies along x, worn slanting at -x
+    turn(k, [(.01, -.31), (.05, -.30), (.085, -.22), (.088, .28), (.07, .31), (.01, .31)], "chalk", R("Y", 90), 24, .015, 3, push=lambda p: p + V((.5 * (-.31 - p.z) * 0, 0, max(0, -p.z - .2) * p.x * 2.0)) + p.xy.to_3d() * .06 * noise.noise(p * 9))
+@prop("af_chalk_ledge")
+def ledge(k):     # the tray under the board: 6 long, wall at y = 0, sticks out to -Y; chalk, a felt wiper, dust
+    block(k, (6, .5, .1), "traywood", T(0, -.25, 0), .03); block(k, (6, .07, .2), "traywood", T(0, -.48, .07), .03); block(k, (6, .08, .28), "traywood", T(0, -.04, .1), .03); q = random.Random(5)
+    for x, l, a in ((-2.3, .6, 8), (-1.62, .34, -20), (-1.2, .5, 4), (.55, .22, 40), (1.9, .62, -5), (2.45, .18, 70)): turn(k, [(.01, -l / 2), (.06, -l / 2), (.082, -l / 2 + .05), (.082, l / 2 - .02), (.01, l / 2)], "chalk", T(x, -.26, .132) @ R("Z", a) @ R("Y", 90), 20, .015, 2)
+    M = T(-.35, -.27, .05) @ R("Z", -6); block(k, (.85, .34, .16), "felt", M @ T(0, 0, .08), .03); block(k, (.85, .34, .13), "traywood", M @ T(0, 0, .225), .05); block(k, (.86, .36, .02), "chalkdust", M @ T(0, 0, .012), .008)
+    for i in range(46): x = q.choice((-2.1, -1.3, -.3, .6, 2.0)) + q.gauss(0, .3); ball(k, q.uniform(.012, .035), "chalk" if i % 2 else "chalkdust", T(max(-2.9, min(2.9, x)), q.uniform(-.42, -.1), .055), (1.3, 1.1, .5), 1)
+def mark(k, lines, w, cell=.026, seed=1, hard=.5):
+    """chalk on a wall: cells along each line, kept where the chalk took; full in the middle, broken at the rims and where the hand lifted. Flat, front to -Y, just off y = 0"""
+    bm = bmesh.new(); q = random.Random(seed)
+    for li, L in enumerate(lines):
+        L = [V(p) for p in L]; d = [0]
+        for a, b in zip(L, L[1:]): d.append(d[-1] + (b - a).length)
+        n = max(2, round(d[-1] / cell)); m = max(3, round(w / cell)); o = V((seed * 3.1 + li * 7.7, li * 2.3, 0)); G = []
+        for i in range(n + 1):
+            s_ = d[-1] * i / n; t = next(t for t in range(len(L) - 1) if d[t + 1] >= s_ - 1e-6); u = (s_ - d[t]) / (d[t + 1] - d[t]); p = L[t].lerp(L[t + 1], u); dr = (L[min(len(L) - 1, t + 1 + (u > .5 and t + 2 < len(L)))] - L[max(0, t - (u < .5 and t > 0))]).normalized(); nn = V((-dr.y, dr.x)); ww = w * (1 + .10 * noise.noise(V((s_ * 2.2, seed, li)))); G.append([(p + nn * ww * (j / m - .5), s_, j / m) for j in range(m + 1)])
+        vs = {}
+        def vert(i, j):
+            if (i, j) not in vs: p, *_ = G[i][j]; e = cell * .3; vs[i, j] = bm.verts.new((p.x + q.uniform(-e, e), -.012, p.y + q.uniform(-e, e)))
+            return vs[i, j]
+        for i in range(n):
+            for j in range(m):
+                c = (j + .5) / m; edge = abs(c - .5) * 2; lift = max(0, 1 - min(i, n - i) / (n * .06 + 1)); g_ = noise.noise(V((i * .55, j * .9, 0)) + o) + .6 * noise.noise(V((i * .12, j * .5, 5)) + o)
+                Q = (vert(i, j), vert(i, j + 1), vert(i + 1, j + 1), vert(i + 1, j))
+                for z_, tr in ((0, (0, 1, 2)), (1, (0, 2, 3))):
+                    if g_ + q.uniform(-.28, .28) > -.58 + hard * edge ** 3 + .5 * lift: bm.faces.new([Q[t] for t in tr])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for f in bm.faces:
+        if f.normal.y > 0: f.normal_flip()
+    return k.finish(k._obj("p", bm), "chalk", Matrix(), 0, 0, "X", smooth=False)
+def tally(seed, n=5, h=1.0, gap=.22):
+    q = random.Random(seed); L = []
+    for i in range(min(4, n)): x = (i - 1.5) * gap + q.uniform(-.03, .03); a = q.uniform(-.05, .05); L.append([(x - a, -h / 2 + q.uniform(-.05, .05)), (x + .01, 0), (x + a, h / 2 + q.uniform(-.05, .05))])
+    if n == 5: L.append([(-2.15 * gap, -h * .30 + q.uniform(-.06, .06)), (0, q.uniform(-.03, .03)), (2.15 * gap, h * .30 + q.uniform(-.06, .06))])
+    return L
+for i_, nm in enumerate("abcd"): MAKE["af_tally_" + nm] = lambda k, i_=i_: mark(k, tally(i_ + 3), .085, .019, i_ + 3)
+MAKE["af_tally_four"] = lambda k: mark(k, tally(9, 4), .085, .019, 9); MAKE["af_stroke"] = lambda k: mark(k, [[(0, -.5), (.012, 0), (.0, .5)]], .085, .019, 12)
+def arcs(cx, cz, rx, rz, a0, a1, n=20): return [(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cz + rz * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+MAKE["af_chalk_max"] = lambda k: mark(k, [[(-2.55, -1), (-2.42, 1)], [(-2.42, 1), (-1.75, -.35)], [(-1.75, -.35), (-1.12, 1.03)], [(-1.12, 1.03), (-.98, -1.02)], [(-.62, -1.03), (.08, 1.02)], [(.08, 1.02), (.78, -.97)], [(-.35, -.32), (.52, -.28)], [(1.1, 1.0), (2.45, -1.02)], [(2.5, 1.04), (1.02, -1.0)]], .2, .034, 2)
+MAKE["af_chalk_gus"] = lambda k: mark(k, [arcs(-1.55, 0, .82, .98, 48, 318, 24), [(-1.5, -.12), (-.88, -.1), (-.9, -.72)], [(-.45, 1.0), (-.47, -.3)] + arcs(.12, -.3, .58, .68, 180, 360, 16) + [(.72, 1.02)], arcs(1.72, .5, .5, .48, 35, 270, 14) + arcs(1.72, -.49, .55, .5, 90, -150, 16)[1:]], .2, .034, 4)
+MAKE["af_chalk_zero"] = lambda k: mark(k, [arcs(0, 0, .82, 1.2, 100, 466, 44)], .23, .034, 6)
+
+def main(names):
+    for n in names:
+        k = kit.Kit(seed=7)
+        try: MAKE[n](k)
+        except Exception as e: import traceback; print("[FAIL]", n, traceback.format_exc()[-500:]); continue
+        out = ROOT / "library/props" / n; pts = n in PARTS; t, size = (kit.export_parts if pts else kit.export_roblox)(k, n, out); (out / ("preview_parts.png" if pts else "preview_rbx.png")).unlink(missing_ok=True); print(f"[af] {n}: {t} tris, size {size}", flush=True)
+if __name__ == "__main__": main(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else list(MAKE))

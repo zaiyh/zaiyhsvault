@@ -13,6 +13,8 @@ N3 = lambda p, s, k=0: noise.noise(V(p) * s + V((k * 7.1, k * 3.3, k * 5.7)))
 def mix(a, b, u): return a + (b - a) * min(1, max(0, u))
 JOINT = {"body": (0, 0, .95), "head": (0, -.80, 1.42), "jaw": (0, -1.20, 1.535), "earL": (-.25, -.98, 1.95), "earR": (.25, -.98, 1.95), "legFL": (-.23, -.60, .84), "legFR": (.23, -.60, .84), "legBL": (-.23, .62, .84), "legBR": (.23, .62, .84), "tail": (0, .90, 1.13)}
 CREAM, GOLD, RUST, PALE = C(238, 202, 144), C(228, 176, 104), C(200, 126, 58), C(250, 230, 194)
+# another dog from the same bones: set these from your own script before build() (see shaggy_dog.py); the defaults are Biscuit
+NAME, COLLAR, NOSE_SKIN, SHAG, EXTRA = "biscuit_fur", C(206, 20, 32), None, (lambda part, p, n: 1.0), {}
 JOINT["tag"] = (0, -1.05, 1.0); OUT = {k: [] for k in JOINT}            # part -> list of (verts, normals, colours, tris)
 
 def add(part, v, n, c, f): OUT[part].append((np.array(v, "f4"), np.array(n, "f4"), np.clip(np.array(c, "f4"), 0, 1), np.array(f, "i4")))
@@ -60,7 +62,7 @@ def fur(part, bm, flow, look, gap, bald=lambda p: False):
                 for l in (-1, 0, 1):
                     if any((p - q).length_squared < g * g for q in grid.get((k[0] + i, k[1] + j, k[2] + l), ())): near = True
         if near: continue
-        grid.setdefault(k, []).append(p); L, w, lift, col = look(p, n); L *= rnd.uniform(.78, 1.22); d = V(flow(p, n)); d = d - n * d.dot(n)
+        grid.setdefault(k, []).append(p); L, w, lift, col = look(p, n); L *= rnd.uniform(.78, 1.22) * SHAG(part, p, n); d = V(flow(p, n)); d = d - n * d.dot(n)
         if d.length < 1e-4: continue
         d.normalize(); s = n.cross(d); d = (d + s * (rnd.gauss(0, .16) + .55 * N3(p, 3.2, 1))).normalized(); s = n.cross(d); o = len(v); col = np.asarray(col) * (1 + rnd.gauss(0, .045) + .10 * N3(p, 4.5, 3))
         root = p - n * .012; m1 = p + d * L * .38 + n * L * lift; m2 = p + d * L * .72 + n * L * lift * .95; tip = p + d * L + n * L * lift * .45 + s * L * rnd.uniform(-.12, .12); th = w * .55
@@ -91,9 +93,13 @@ def build():
     def fb(p, n): neck = min(1, max(0, (-.42 - p.y) / .25)); return V((0, 1, -.42)).lerp(V((p.x * .4, .25, -1)), neck)
     def lb(p, n):
         chest = min(1, max(0, (-.5 - p.y) / .2)); belly = min(1, max(0, (.78 - p.z) / .15)); rump = min(1, max(0, (p.y - .55) / .3)); up = (p - cN).dot(cA); k = min(1, .22 + max(0, up - .05) / .22) if up > 0 else 1; return (.13 + .06 * chest + .05 * belly + .05 * rump) * k, .0092 + .002 * chest, .17 + .09 * chest + .06 * rump, cb(p)
-    fur("body", b, fb, lb, lambda p: .0178, lambda p: -.040 < (p - cN).dot(cA) < .052)
+    fur("body", b, fb, lb, lambda p: .0178, (lambda p: -.040 < (p - cN).dot(cA) < .052) if COLLAR is not None else (lambda p: False))
+    if "body" in EXTRA: EXTRA["body"](b)
     # ---- collar: strap, stitches, buckle, ring, tag with his name
-    RED = C(206, 20, 32); tube("body", ring, 0, lambda p, n: RED * (.8 + .25 * max(0, n.z)), True, 10, (.052, .017))
+    if COLLAR is not None: collar(ring, ringp, R, cN, cA)
+    legs_on()
+def collar(ring, ringp, R, cN, cA):
+    RED = COLLAR; tube("body", ring, 0, lambda p, n: RED * (.8 + .25 * max(0, n.z)), True, 10, (.052, .017))
     for i in range(0, 64, 2):
         for s in (-1, 1): d = ringp[i][0]; ball("body", ring[i] + d * .016 + cA * .038 * s, .0055, C(240, 150, 140), sub=1)
     d, r = ringp[6][0], R[6]; c0 = cN + d * (r + .022); t = cA.cross(d); tube("body", [c0 + t * a * .055 + cA * b_ * .066 for a, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))], .0105, C(206, 212, 220), True); tube("body", [c0 - cA * .05, c0 + cA * .05], .008, C(206, 212, 220))
@@ -102,6 +108,7 @@ def build():
     tube("tag", [M @ V((math.cos(a) * .112, -.010, math.sin(a) * .112)) for a in [i / 40 * math.tau for i in range(40)]], .010, C(232, 236, 242), True)
     cu = bpy.data.curves.new("t", "FONT"); cu.body = "BISCUIT"; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.size = .052; cu.extrude = .004; cu.space_character = 1.08; to = bpy.data.objects.new("t", cu); bpy.context.scene.collection.objects.link(to); bpy.context.view_layer.update()
     bm = bmesh.new(); bm.from_mesh(to.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()); bpy.data.objects.remove(to); grab("tag", bm, C(34, 34, 42), M @ Matrix.Translation((0, -.0135, 0)) @ Matrix.Rotation(math.radians(90), 4, "X"))
+def legs_on():
     # ---- legs
     for sx, S in ((-1, "L"), (1, "R")):
         x = sx * .23; cl = lambda p, n=None: mix(CREAM, PALE, (.32 - p.z) / .3)
@@ -128,6 +135,7 @@ def build():
     def lh(p, n): m = min(1, max(0, (p.y + 1.24) / .30)); ck = min(1, max(0, (1.62 - p.z) / .15)) * m; return .030 + .058 * m + .075 * ck, .0042 + .0040 * m, .10 + .10 * m + .08 * ck, ch(p)
     NOSE = V((0, -1.525, 1.672))
     fur("head", b, fh, lh, lambda p: .0080 + .0065 * min(1, max(0, (p.y + 1.26) / .25)), lambda p: min((p - EYE[s]).length for s in (-1, 1)) < .050 or (p - NOSE).length < .070 or (p.z < 1.515 and p.y < -1.24))
+    if "head" in EXTRA: EXTRA["head"](b, EYE, ch, NOSE)
     for s in (-1, 1):       # eyes: wet dark brown ball, dark lids, two lights
         e = EYE[s] + V((0, .024, 0)); out = V((s * .32, -1, .04)).normalized()
         def ce(p, n, e=e, out=out): a = n.dot(out); return C(8, 6, 8) if a > .90 else mix(C(40, 20, 10), C(112, 62, 26), (.90 - a) / .16) if a > .72 else C(26, 16, 14)
@@ -189,7 +197,7 @@ def save(out):
             o = np.cumsum([0] + [len(g[0]) for g in G]); v, n, c = (np.concatenate([g[j] for g in G]) for j in range(3)); f = np.concatenate([g[3] + o[j] for j, g in enumerate(G)]); assert len(f) <= 20000 and len(v) < 60000, (part, len(f), len(v)); tot += len(f); m = f"{part}_{i}"
             D[m + "_v"], D[m + "_n"], D[m + "_c"], D[m + "_f"] = y(v), y(n), (c * 255).round().astype("u1"), f.astype("u2")
             me = bpy.data.meshes.new(m); me.from_pydata(v.tolist(), [], f.tolist()); a = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.concatenate([c ** 2.2, np.ones((len(c), 1))], 1).astype("f4").ravel()); me.shade_smooth(); me.normals_split_custom_set_from_vertices(n.tolist()); me.materials.append(mt); sc.collection.objects.link(bpy.data.objects.new(m, me))
-    np.savez_compressed(out / "biscuit_fur_vc.npz", **D); json.dump({k: [p[0], p[2], -p[1]] for k, p in JOINT.items()}, open(out / "joints.json", "w")); print("[biscuit]", tot, "tris", len(D) // 4, "meshes", flush=True)
+    np.savez_compressed(out / f"{NAME}_vc.npz", **D); json.dump({k: [p[0], p[2], -p[1]] for k, p in JOINT.items()}, open(out / "joints.json", "w")); print("[biscuit]", tot, "tris", len(D) // 4, "meshes", flush=True)
     bm = bmesh.new(); bmesh.ops.create_grid(bm, size=8); me = bpy.data.meshes.new("g"); bm.to_mesh(me); g = bpy.data.objects.new("g", me); gm = bpy.data.materials.new("g"); gm.use_nodes = True; gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.12, .16, .08, 1); me.materials.append(gm); sc.collection.objects.link(g)
     for e, r in ((3.0, (48, 0, 35)), (1.0, (60, 0, -70))): l = bpy.data.objects.new("s", bpy.data.lights.new("s", "SUN")); l.data.energy = e; l.rotation_euler = [math.radians(q) for q in r]; sc.collection.objects.link(l)
     sc.world = bpy.data.worlds.new("w"); sc.world.use_nodes = True; sc.world.node_tree.nodes["Background"].inputs[0].default_value = (.35, .36, .38, 1); sc.view_settings.view_transform = "Standard"; sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x = sc.render.resolution_y = 760
@@ -197,4 +205,4 @@ def save(out):
     for i, (p, l, mm) in enumerate((((4.6, -2.6, 1.7), (0, 0, .95), 58), ((.9, -4.2, 1.9), (0, -1.05, 1.62), 105), ((-5.2, .1, 1.2), (0, 0, .98), 62))): cam.location = p; cam.rotation_euler = (V(l) - V(p)).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = mm; sc.render.filepath = str(out / f"preview_{i}.png"); bpy.ops.render.render(write_still=True)
 
 if __name__ == "__main__":
-    bpy.ops.wm.read_factory_settings(use_empty=True); build(); puppy(); joints(); save(Path(sys.argv[sys.argv.index("--") + 1]).resolve() / "biscuit_fur")
+    bpy.ops.wm.read_factory_settings(use_empty=True); build(); puppy(); joints(); save(Path(sys.argv[sys.argv.index("--") + 1]).resolve() / NAME)

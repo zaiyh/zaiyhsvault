@@ -1,0 +1,339 @@
+{
+ "meshes": {
+  "bass__shell": [
+   "SmoothPlastic",
+   [
+    212,
+    62,
+    118
+   ],
+   "bass"
+  ],
+  "bass__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    246,
+    238
+   ],
+   "bass"
+  ],
+  "bass__shelldark": [
+   "SmoothPlastic",
+   [
+    128,
+    30,
+    76
+   ],
+   "bass"
+  ],
+  "bass__chrome": [
+   "Metal",
+   [
+    208,
+    216,
+    234
+   ],
+   "bass"
+  ],
+  "bass__mint": [
+   "SmoothPlastic",
+   [
+    126,
+    226,
+    200
+   ],
+   "bass"
+  ],
+  "bass__mintdark": [
+   "SmoothPlastic",
+   [
+    58,
+    142,
+    128
+   ],
+   "bass"
+  ],
+  "stands__chrome": [
+   "Metal",
+   [
+    208,
+    216,
+    234
+   ],
+   "stands"
+  ],
+  "stands__black": [
+   "SmoothPlastic",
+   [
+    34,
+    32,
+    44
+   ],
+   "stands"
+  ],
+  "stands__steeldark": [
+   "Metal",
+   [
+    96,
+    102,
+    122
+   ],
+   "stands"
+  ],
+  "tomL__shell": [
+   "SmoothPlastic",
+   [
+    212,
+    62,
+    118
+   ],
+   "tomL"
+  ],
+  "tomL__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    246,
+    238
+   ],
+   "tomL"
+  ],
+  "tomL__chrome": [
+   "Metal",
+   [
+    208,
+    216,
+    234
+   ],
+   "tomL"
+  ],
+  "tomL__skinworn": [
+   "SmoothPlastic",
+   [
+    206,
+    208,
+    212
+   ],
+   "tomL"
+  ],
+  "tomL__shelldark": [
+   "SmoothPlastic",
+   [
+    128,
+    30,
+    76
+   ],
+   "tomL"
+  ],
+  "tomR__shell": [
+   "SmoothPlastic",
+   [
+    212,
+    62,
+    118
+   ],
+   "tomR"
+  ],
+  "tomR__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    246,
+    238
+   ],
+   "tomR"
+  ],
+  "tomR__chrome": [
+   "Metal",
+   [
+    208,
+    216,
+    234
+   ],
+   "tomR"
+  ],
+  "tomR__skinworn": [
+   "SmoothPlastic",
+   [
+    206,
+    208,
+    212
+   ],
+   "tomR"
+  ],
+  "tomR__shelldark": [
+   "SmoothPlastic",
+   [
+    128,
+    30,
+    76
+   ],
+   "tomR"
+  ],
+  "floor__shell": [
+   "SmoothPlastic",
+   [
+    212,
+    62,
+    118
+   ],
+   "floor"
+  ],
+  "floor__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    246,
+    238
+   ],
+   "floor"
+  ],
+  "floor__chrome": [
+   "Metal",
+   [
+    208,
+    216,
+    234
+   ],
+   "floor"
+  ],
+  "floor__skinworn": [
+   "SmoothPlastic",
+   [
+    206,
+    208,
+    212
+   ],
+   "floor"
+  ],
+  "floor__shelldark": [
+   "SmoothPlastic",
+   [
+    128,
+    30,
+    76
+   ],
+   "floor"
+  ],
+  "snare__shell": [
+   "SmoothPlastic",
+   [
+    212,
+    62,
+    118
+   ],
+   "snare"
+  ],
+  "snare__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    246,
+    238
+   ],
+   "snare"
+  ],
+  "snare__chrome": [
+   "Metal",
+   [
+    208,
+    216,
+    234
+   ],
+   "snare"
+  ],
+  "snare__skinworn": [
+   "SmoothPlastic",
+   [
+    206,
+    208,
+    212
+   ],
+   "snare"
+  ],
+  "snare__shelldark": [
+   "SmoothPlastic",
+   [
+    128,
+    30,
+    76
+   ],
+   "snare"
+  ],
+  "cymL__cym": [
+   "Metal",
+   [
+    232,
+    214,
+    150
+   ],
+   "cymL"
+  ],
+  "cymR__cym": [
+   "Metal",
+   [
+    232,
+    214,
+    150
+   ],
+   "cymR"
+  ],
+  "hat__cym": [
+   "Metal",
+   [
+    232,
+    214,
+    150
+   ],
+   "hat"
+  ],
+  "stands__skin": [
+   "SmoothPlastic",
+   [
+    246,
+    246,
+    238
+   ],
+   "stands"
+  ]
+ },
+ "pivots": {
+  "cymL": {
+   "at": [
+    -3.75,
+    0.55,
+    7.15
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  "cymR": {
+   "at": [
+    3.55,
+    0.35,
+    7.45
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  },
+  "hat": {
+   "at": [
+    3.75,
+    2.55,
+    4.15
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}
