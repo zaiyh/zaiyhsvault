@@ -9,6 +9,6 @@ caps = [{"w": text(w["w"]), "f": round(w["t"] * FPS)} for w in words]; caps[0]["
 assert all(c["w"] for c in caps) and all(b["f"] - a["f"] >= 2 for a, b in zip(caps, caps[1:]))
 J = lambda n, o: json.dump(o, open(os.path.join(H, n), "w", encoding="utf8"), indent=0)
 J("captions.json", caps); J("words_mix.json", {"speech_end": N / FPS, "words": words})
-# raised: s1 (the usual spot is on her face at the door) and s7, where the usual spot is on the teacher's teeth: the word goes on the sky
-J("blender_final.json", {"frames": "blender/three-knocks", "count": N, "captions": caps, "audio": "audio/three-knocks.wav", "captionStyle": "oldsouls", "raised": [[0, 34], [233, 266]]})
+# raised: s1 (the usual spot is on her face at the door) and s7, where the usual spot is on the teacher's teeth: the word goes on the sky; s22 (on the crown), s51 (on her tears) to s53 (on the grin), s52 with them so the word does not jump
+J("blender_final.json", {"frames": "blender/three-knocks", "count": N, "captions": caps, "audio": "audio/three-knocks.wav", "captionStyle": "oldsouls", "raised": [[0, 34], [233, 266], [849, 891], [2069, 2218]]})
 print(len(caps), "captions,", N, "frames:", " ".join(c["w"] for c in caps))

@@ -1667,5 +1667,14 @@
   "kind": "oneshot",
   "seconds": 1.5,
   "what": "one long blast of a steam whistle"
+ },
+ "till_beep": {
+  "title": "till beep",
+  "creator": "made for the studio with numpy (1760 Hz, 0.11 s)",
+  "licence": "our own",
+  "kind": "oneshot",
+  "seconds": 0.11,
+  "what": "short scanner beep of a shop till",
+  "where": "a thing passes the reader at a till"
  }
 }

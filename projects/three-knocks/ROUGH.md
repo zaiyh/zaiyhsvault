@@ -74,6 +74,15 @@ Plan, and every sound time: `movement.md`, fifth part. Code: `studio/rough10.lua
 - A crown must stand up, points free, to be read as a crown (s55). Lying down it is a ring.
 - s20: the puddle nearest the lens turned pink in the lamp light; it is taken away in that shot only.
 
+## The ending acted: s61 to s71 (2027-01-01)
+Plan, and every sound time: `movement.md`, sixth part. Code: `studio/rough11.luau` (wins over `rough4`); times in `T11`. `scenes.py` now reads up to `rough11`. With this every shot of the film is acted.
+- **Tools:** `soaked` (June wet and muddy, mud toned for the light), `wet11` (the bent crown), `drops11`, `pool11`, `down11` (falls on both knees, toes stay), `chain`, `gaze`, `ring` (something that was hit rings out), `every` (two drawings in turn), `aim11` (the arm angles for a point, to blend from).
+- **Brown mud in a warm lamp turns blood red.** Mix green into it (`soaked`).
+- **Two people, one small:** the arm of the one behind hides his own face as soon as it reaches over her. One hand, from outside, then away.
+- **Knocking on a wall above a lying head:** raise the arm until the hand shows clear of the hair; `reach` stops short, so move the shoulder joint the last bit.
+- **Something tiny far away must jump (s70):** a shake alone is lost. Let light, angle and a small swing go together and die out over 4 to 5 frames.
+- **A face behind a slot (s71):** what comes nearer also sinks out of the slot. Lift it as it comes.
+
 ## The six hard shots acted: s34, s43 to s46, s60 (2026-12-31)
 `studio/rough7.luau`, last in line, so it wins over `rough2` to `rough4`. Plan, results and **the knock times for the sound**: `movement.md`, last part (also `HIS7` and `HERS7` at the top of `rough7`).
 - **Tools:** `rap7` (height of a knocking hand, 0 on the hit's own frame), `lay` (turns the arm until the hand is that high over the table), `peas7` (peas jump in a wave away from the hand), `kneel7` (shins stay, the body turns over them), `streak` (drops stretched along their way), faces `smile0` to `smile16` and `held`.

@@ -19,6 +19,7 @@ edit its punctuation (pops, whooshes), the second gives the world its sound.
 | `pop_soft` | 0.12 s | soft pop | small appearances and face changes |
 | `loading_anim` | 3.81 s | soft loading for animation | under something being built, drawn or assembled on screen |
 | `money` | 0.83 s | money sound | money, prices, treasure, a reward |
+| `till_beep` | 0.11 s | short scanner beep of a shop till | a thing passes the reader at a till |
 | `pop_b` | 0.76 s | pop | appearances; alternate with the other pops |
 | `click` | 0.19 s | click | a switch, a decision, a small precise action |
 | `whoosh_short` | 0.15 s | whoosh | camera whips and fast cuts; alternate with whoosh_air |
