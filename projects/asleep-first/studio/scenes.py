@@ -10,7 +10,7 @@ ROWS = [[c.strip() for c in l.split("|")[1:]] for l in (D.parent / "shots.md").r
 LEN, T = {}, 0.0
 for r in ROWS: a = round(T * 30); T += float(r[2]); LEN[r[0]] = round(T * 30) - a
 OF = {s: m for m, f in SCENES.items() for s in re.findall(r"^function S\.(s\d+b?)\(", rd(f), re.M)}
-def setof(card): w = card.split()[0]; return "HOUSE" if w in HOUSE else w
+def setof(card): w = "CLOUDS" if card == "DREAM clouds" else card.split()[0]; return "HOUSE" if w in HOUSE else w
 def src(n):
     if n not in SCENES: return rd(MODS[n])
     fr = ", ".join(f"{k} = {v}" for k, v in LEN.items() if OF.get(k) == n)

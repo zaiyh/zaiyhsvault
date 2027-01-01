@@ -1,7 +1,7 @@
 -- The sets, built once by build_world.py, kept in ServerStorage.Worlds and swapped in whole with their own light. W.use("HOUSE") -> origin. One set in the world at a time.
 -- HOUSE holds HALL, LIVING, STAIRS, KITCHEN and BEDROOM (one joined house).
 local SS, L, W = game.ServerStorage, game.Lighting, {}
-W.AT = { STREET = Vector3.new(0, 0, 0), HOUSE = Vector3.new(1200, 0, 0), OTHER = Vector3.new(2400, 0, 0), BATH = Vector3.new(3600, 0, 0), SCHOOL = Vector3.new(4800, 0, 0), LOST = Vector3.new(6000, 0, 0), DREAM = Vector3.new(7200, 0, 0) }
+W.AT = { STREET = Vector3.new(0, 0, 0), HOUSE = Vector3.new(1200, 0, 0), OTHER = Vector3.new(2400, 0, 0), BATH = Vector3.new(3600, 0, 0), SCHOOL = Vector3.new(4800, 0, 0), LOST = Vector3.new(6000, 0, 0), DREAM = Vector3.new(7200, 0, 0), HILL = Vector3.new(8400, 0, 0), SQUARE = Vector3.new(9600, 0, 0), LAKE = Vector3.new(10800, 0, 0), CLOUDS = Vector3.new(12000, 0, 0) }
 local P = { "ClockTime", "GeographicLatitude", "Brightness", "Ambient", "OutdoorAmbient", "EnvironmentDiffuseScale", "EnvironmentSpecularScale", "ExposureCompensation", "ShadowSoftness", "ColorShift_Top" }
 local Q = { BloomEffect = { "Intensity", "Size", "Threshold" }, ColorCorrectionEffect = { "TintColor", "Contrast", "Saturation", "Brightness" }, Atmosphere = { "Density", "Offset", "Haze", "Glare", "Color", "Decay" } }
 for c in Q do if not L:FindFirstChildOfClass(c) then Instance.new(c).Parent = L end end

@@ -1,0 +1,14 @@
+-- LAKE (s30): a wooden foot bridge along z (deck top y 0, x -2.6..2.6, z -46..26) over a lake (water y -3.4). Rails at x -2.5 and 2.5, 2.9 high: RailL.., RailR... Red autumn trees on every shore, pale mountains, the sun low over the water to -x -z with its glitter: GLIT.
+local r, K2 = Random.new(5), SS.Kit local function ball(n, s, cf, c) local p = P(n, s, cf, c) local m = Instance.new("SpecialMesh") m.MeshType = Enum.MeshType.Sphere m.Parent = p return p end
+B("Water", -300, 300, -4, -3.4, -260, 120, C(92, 150, 196)) local WD = C(158, 116, 90) for i = 0, 47 do B("Plank", -2.6, 2.6, -.25, i % 2 * -.02, -46 + i * 1.5, -44.58 + i * 1.5, WD:Lerp(C(110, 78, 66), r:NextNumber(0, .5))) end
+for _, s in { -1, 1 } do local n = s < 0 and "RailL" or "RailR" for i = 0, 12 do local z = -45.43 + i * 5.9 B(n .. "Post", s * 2.5 - .2, s * 2.5 + .2, -4, 3.1, z - .2, z + .2, C(132, 94, 76)) end B(n .. "Top", s * 2.5 - .26, s * 2.5 + .26, 2.72, 2.94, -46, 26, C(176, 132, 104)) B(n .. "Mid", s * 2.5 - .1, s * 2.5 + .1, 1.4, 1.62, -46, 26, C(150, 110, 88)) end
+-- shores and trees
+ball("Shore", V(240, 12, 70), CF(-40, -4, -86), C(150, 130, 84)) ball("Shore", V(80, 10, 150), CF(-118, -4.4, -20), C(140, 126, 86)) ball("Shore", V(80, 10, 150), CF(84, -4.4, -20), C(146, 122, 82))
+local RED = { { C(150, 34, 44), C(186, 50, 54), C(214, 84, 78) }, { C(126, 28, 48), C(160, 40, 58), C(196, 70, 80) }, { C(168, 120, 50), C(200, 156, 70), C(226, 190, 98) } }
+local function tree(x, y, z, k, n, kind) local c = RED[n] local m = K2[kind or "real_oak_far"]:Clone() m:ScaleTo(k) m.WorldPivot = CF() m:PivotTo(O * CF(x, y, z) * A(0, r:NextNumber(0, 6), 0)) for _, p in m:GetDescendants() do if p:IsA("BasePart") then p.Color = ({ bark = C(96, 72, 66), leafA = c[1], leafB = c[2], leafC = c[3] })[p.Name] or p.Color end end m.Name = "TREE" m.Parent = K end
+for i = 0, 11 do tree(-138 + i * 19 + r:NextNumber(-4, 4), .6, -74 - i % 3 * 10, r:NextNumber(.75, 1.15), i % 4 == 2 and 3 or i % 2 + 1) end for i = 0, 4 do tree(-98 - i % 2 * 12, -.6, -56 + i * 20, r:NextNumber(.8, 1.1), i % 2 + 1) tree(62 + i % 2 * 12, -.6, -58 + i * 20, r:NextNumber(.8, 1.1), i % 3 + 1) end
+for i = 0, 8 do ball("Mount", V(130, 90 + i % 3 * 34, 50), CF(-260 + i * 62, -10, -190 - i % 2 * 24), i % 2 == 0 and C(150, 170, 208) or C(172, 188, 220)) end
+for i = 1, 150 do local d = 8 + 62 * r:NextNumber() local a = rad(27 + r:NextNumber(-22, 22)) local p = P("GLIT", V(r:NextNumber(.5, 1.6) * (1 + d / 40), .05, .16 + d / 260), CF(-math.sin(a) * d - 3, -3.36, -math.cos(a) * d + 4), C(255, 244, 206), MT.Neon) p.CastShadow = false end
+P("SUN", V(.5, 30, 30), CF(-108, 34, -214) * A(0, rad(63), 0), C(255, 246, 214), MT.Neon, CYL)
+dome(290, 220, { C(192, 172, 152), C(156, 164, 174), C(132, 152, 174), C(112, 140, 172) })
+grade { clock = 15.8, sun = 2.2, lat = 30, amb = C(136, 130, 146), out = C(136, 130, 146), exp = 0, tint = C(255, 248, 238), con = .12, sat = .12 }
