@@ -30,3 +30,9 @@ The mirror shatters after the three marks (zaiyh); "sent my parents the bill" is
 ## 2027-01-01, versions 8 and 9
 zaiyh: something always wrong, good things at the very end. V8 (601 words) rebuilt the Poppy stretch and everything after triple S. A fresh viewer on V8: STAY on all six pieces; understood twist, guards, crush and last line. Too fast: Poppy to jail rule, and king to princess to guards. Generic: the princess. Felt: "Triple S?", the dog going in, the name.
 V9 (583 words): princess cut, "Or I will" gives Bram's scene a threat, guards sent "to her house". Nobody has read V9 cold.
+
+## 2027-01-01, versions 10 and 11
+V10 (562 words): zaiyh's yes to the early threat; four cuts (burned door, "they were hiding something", "Nobody knew what that meant", string and coffin). Two fresh readers zaiyh asked for.
+- Viewer: STAY on all six; worried about the dog from the threat line on; understood everything. Weak: "Kevin! Gerald!", the calm Poppy stretch, king and Bram fast, why he stops looking for Baron.
+- Editor: would animate it. Sheet unclear at first sight; rule said "sits" but the guard arrests for building; "I can fix that" unclear; doors locked before people run in; nothing said Baron knows the house; "home to Poppy" too early.
+V11 (555 words): all of those fixed, mostly in the editor's words; "Where's my dog?" is ours. Lines marked do-not-touch are untouched. V11 not read cold.

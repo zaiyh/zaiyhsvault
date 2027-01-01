@@ -1,6 +1,6 @@
 # F Class: story sheet (stop 1, 2027-01-01)
 
-Script: `script.txt`, version 9. **583 words = 2:51** at 205 a minute. No `script_yes` yet.
+Script: `script.txt`, version 11. **555 words = 2:42** at 205 a minute. No `script_yes` yet.
 
 ## Three plain sentences
 1. An F class boy has no chair and no name, and only his dog, Poppy and her grandma are good to him, until Grandma throws him out and the bully sends the dog into the dungeon.
@@ -24,7 +24,7 @@ Script: `script.txt`, version 9. **583 words = 2:51** at 205 a minute. No `scrip
 4. The rule, and the ending: class decides who gets a chair; the chair they made him breaks that rule.
 
 ## Props
-**Story prop: the chair.** F's are not allowed one. Early: nobody gives him one (17 s), jail for it (36 s), string, sheet, "Get out!" when he touches it. Middle: the king's gold chair in a locked hall, given to Bram. Turn: the guards found a chair for an F. End: his own chair, name carved on it. Named in "An F doesn't get a chair". Take it out and the ending goes.
+**Story prop: the chair.** F's are not allowed one. Early: nobody gives him one (17 s), jail for it (36 s), the jail rule, then the sheet and "Get out!" when he reaches under it. Middle: the king's gold chair in a locked hall, given to Bram. Turn: the guards found a chair for an F. End: his own chair, name carved on it. Named in "An F doesn't get a chair". Take it out and the ending goes.
 Second: the class badge, big on the chest. F, then the F burns off and it shows !!!, then SSS on "I was triple S"; at home he never needs it.
 Others: bowl on the floor (with Bram at the palace), Baron's stick (last trace in the dungeon), the magic mirror (shows each baby's letter; !!! for him, zaiyh's idea).
 
@@ -33,7 +33,6 @@ Others: bowl on the floor (with Bram at the palace), Baron's stick (last trace i
 |---|---|---|
 | Mirror shows !!!, then shatters | broken, so F | one mark for every S |
 | "Kevin! Gerald!" | Poppy is odd | she was finding him a name |
-| String on his legs | coffin joke | chair the right size |
 | Sheet, "Get out!" | a secret; they are done with him | the chair; they were hiding it to surprise him, and it is a crime |
 | Little hole in the wall | Baron got out | he is at Grandma's |
 
@@ -42,10 +41,10 @@ Kept: this world, classes, F "or so everyone thought", bad life, parents, dog, b
 Changed or added: no name and no chair for an F; Bram throws the dog's stick in the dungeon; **the dog lives**; "better than them" = he gives Bram his chair instead of burning him.
 
 ## Love interest (zaiyh: "you don't have to go too in depth in it")
-Poppy. Viewers know at once; he never says it to her. Three touches: he forgets how to chew; "I'm going home to Poppy"; a little heart beside the name on the chair. Shy and sweet only: looks, a blush on the last line. Her trying names on him, and him staring, now read as a crush too.
+Poppy. Viewers know at once; he never says it to her. Three touches: he forgets how to chew; "I'm going to Poppy's"; a little heart beside the name on the chair. Shy and sweet only: looks, a blush on the last line. Her trying names on him, and him staring, now read as a crush too.
 
 ## Something always wrong (zaiyh, 2027-01-01)
-Each good thing and what it costs: Poppy smiles > Bram burns the door · they are kind > they hide something, "Get out!" · he breaks the gate > no Baron · triple S > "I'd lost my dog" · gold chair > locked in · everyone loves him > no one knows his name · spares Bram > the king sends the guards. First thing that goes right and stays right: the guard runs, near the very end.
+Each good thing and what it costs: he has a dog > Bram keeps threatening it · they are kind > it could mean jail, then "Get out!" · he breaks the gate > no Baron · triple S > "I'd lost my dog" · the king promises to find Baron > he never looks · gold chair > locked in · everyone loves him > no one knows his name · spares Bram > the king sends the guards. First thing that goes right and stays right: the guard runs, near the very end.
 
 ## Holes
 Open for comments: should he have let Bram off? Do his parents get a second chance? Nobody asked what !!! meant? King's table or Grandma's?
@@ -54,7 +53,7 @@ Closed: why he is at the king's (to get help); why the guards come (the king sen
 ## For the pictures
 **Big effect 1, the mirror breaks (zaiyh: "crack and break, basically, with a cool VFX"), about 9 to 11 s:** the three marks burn brighter one by one, cracks run out from them, light comes through the cracks, the glass bursts toward the lens and the pieces hang in the air for a beat, each with a glowing !, then drop. The baby is not scared and no piece touches him. Same light and the same hanging pieces when the gate goes, so the two link. First idea only: work it out with the `vfx` skill at the shot cards; it is a hard shot, so test it early.
 
-Ending must show he lives there: three bowls, the chair at the table, a bed with a dog blanket. The mirror and the badge draw !!! the same way, so the eye links them. Badge changes to SSS on "I was triple S". Hole is dog-sized. A silent beat on his face after "It's just a dog."
+A chair leg sticks out from under the sheet when the guards are there. Bram's "He keeps saying he'll feed my dog to the dungeon" needs the gate in the picture. Ending must show he lives there: three bowls, the chair at the table, a bed with a dog blanket. The mirror and the badge draw !!! the same way, so the eye links them. Badge changes to SSS on "I was triple S". Hole is dog-sized. A silent beat on his face after "It's just a dog."
 
 ## Next to our own
 Different shape from the last three: no secretly loving sibling. Still shared: a name on an object (cape, badge, now chair) and the early jokes being the clues.
