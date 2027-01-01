@@ -7,7 +7,10 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** even daylight on a flat wall, a third of the picture empty paving, nothing lying about, nothing in the air.
 **Cause:** the light and the props of this yard were never done for this lens; I named it as a weakness in the send and sent it anyway. Effects are planned only for magic, never for ordinary shots.
 **Change:** counted eight of his outdoor wides: something strung overhead 6, glowing windows or lamps 7, one bright patch on the ground with darker edges 7, the place's name on a board 5, something close to the lens 4. Ours had none of them. Now a checklist in the `set-building` skill (step 8) and "Ordinary shots too" in `vfx`. The yard: flags, lit windows with two heads, name board, clock, lanterns, ivy, old tree, dropped toys and books, sun from the side, every child in different clothes; the crowd's roar sends birds up and a gust through the flags.
-**Trap:** rebuilding a set throws away its flicker fixes (the store school has its own): run `zfight_fix.py` after every `build_world.py`.
+**Trap:** rebuilding a set throws away its flicker fixes (the store school has its own): after every `build_world.py` take one still of a shot there (that puts the set in Workspace), then run `zfight_fix.py`. Without the still it finds nothing and fails.
+**Trap:** one child's shirt (K3) is half navy, half the brother's yellow stripes: it read as two children in one. `mix` never gives it out.
+**Trap:** a patch of shade on the ground just in front of a person's shoes reads as their own shadow come loose: they seem to float, though the shoes are on the floor and every check passes. Look at the feet of the nearest person in three frames; a branch or sign near the lens that shades that spot gets CastShadow off.
+**Trap:** flags, bricks or posts at perfectly even steps fool the camera check (it reads the next flag as the same one: +5.6 % where the lens went -1.7 %). Hang them a little uneven, in size, gap and colour; it looks more real too.
 **Tested:** stills looked at beside his; zaiyh has not seen it yet.
 
 ## 2026-12-31, Scaredy-Cat, bridge clip s81: the school stands still

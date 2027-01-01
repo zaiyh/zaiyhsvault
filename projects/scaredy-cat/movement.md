@@ -80,3 +80,17 @@ Slide: s11-s13 at most .05, s14 .41 (in the air on the ladder), s15 and s17 at m
 | s23 | he runs in and stops short, she hides the mittens and steps back | |
 | s24 | she charges on footprints, he sits down hard | |
 | s81 | as before, every child now in different clothes | birds, a gust through flags and leaves, laughing tears |
+| s27 | he spins and leans in with both hands out; she skids to a stop and shakes; the class turns its heads one after another | leaves, sun motes |
+| s28-s32 | each child butts, points or folds on its own beat; she looks for a way out | leaves and motes |
+| s33-s42 | sunset bridge: she creeps, he dares her, the bag swings; steps on sleepers only | foam, birds, falling stones |
+| s43-s56 | night in the bedroom and the memory: blankets pulled, heads turning before bodies, his run at the speed the shoes grip | moth, claws, feathers |
+| s57 | comes in out of the light, stops short, hand still on the frame | dust in the moonlight |
+| s58, s59 | one foot feels for the next sleeper, the other follows; a look down she takes back | breath, moonlit specks |
+| s60 | the glass shakes, his head snaps to it | rings in the water |
+| s61, s62, s66 | the approved run at 12.8 studs a second | breath, lamp-lit dust, leaves |
+| s63-s65 | hands go blue and she pulls them in; arms drop one after the other; she stamps because she cannot clap | sea spray, candle flames duck at each stamp |
+| s67-s69 | he teeters, she runs under him; teeth on the sleeve; three pushes, the last with her whole weight | bricks, wool fluff |
+| s70-s72 | he brakes, looks up; stones jump on the rail; runs to her | gravel, dust off the sleepers |
+| s87-s89 | he waits with open arms, she tries one and it will not come | light specks |
+| s90-s98 | he tips forward on his own feet till the heads meet; a tiny rub; she steps back as the ice goes; both runs at 15.4 studs a second | sparks, breath, ice |
+| s99-s106 | fireflies; petals on the double bump; a wind-up before the mittens fly; small shaking feet | fireflies, petals, birds, leaves |

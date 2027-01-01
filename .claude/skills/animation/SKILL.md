@@ -48,6 +48,7 @@ Tools: `plant`, `tread`, `flow`, `trail` in `projects/scaredy-cat/studio/acting.
 - Face changes 1-2 frames before the head, the head before the body; arms dip first, then arrive after the body, then keep drifting. No two parts start or stop on the same frame.
 - One clear action per shot, something answers it. In a group, people react one after another, never together.
 - A solid animal moves its paws only in a hop. Before recording, measure the slide: `studio/feet.py`, about .3 stud a shoe at most. 0.00 for everybody can also mean nobody is acting.
+- After any edit to a scene file run `studio/poses.py` (about a minute): every shot built and posed at its first, middle and last frame. One broken shot stops the filming of all the others (2027-01-01).
 
 ## Examples
 | | Entry | Why |
