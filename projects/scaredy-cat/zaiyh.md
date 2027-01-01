@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## First clip version 5 (2026-12-31, after 20:00)
+- "The movements look miles better"
+  (A yes to the movement: footprints, face first, parts arriving apart. Light, cameras of s8 and the clip as a whole not named, so `v1_yes` stays empty until zaiyh says so.)
+
 ## First clip version 4 (2026-12-31, after 19:32)
 - "Fix what's needed but don't make it worse"
   (Not a yes. Fix the weak points named in the message; keep version 4 for anything that does not get better.)
