@@ -1,0 +1,142 @@
+[
+ {
+  "type": "bed",
+  "t": 0,
+  "level": -99
+ },
+ {
+  "type": "rain_light",
+  "t": 0.0,
+  "gain": -8,
+  "dur": 3.2
+ },
+ {
+  "type": "door_knock",
+  "t": 1.387,
+  "gain": 5
+ },
+ {
+  "type": "door_knock",
+  "t": 1.687,
+  "gain": 6
+ },
+ {
+  "type": "door_knock",
+  "t": 1.987,
+  "gain": 9
+ },
+ {
+  "type": "door_creak",
+  "t": 2.317,
+  "gain": -14,
+  "len": 0.4,
+  "fade": 0.15
+ },
+ {
+  "type": "soft_thud",
+  "t": 2.887,
+  "gain": 3
+ },
+ {
+  "type": "rain_light",
+  "t": 3.2,
+  "gain": -18,
+  "dur": 1.533
+ },
+ {
+  "type": "door_knock",
+  "t": 3.4,
+  "gain": 8
+ },
+ {
+  "type": "chain_rattle",
+  "t": 3.43,
+  "gain": -7
+ },
+ {
+  "type": "door_knock",
+  "t": 3.82,
+  "gain": 11
+ },
+ {
+  "type": "chain_rattle",
+  "t": 3.85,
+  "gain": -4
+ },
+ {
+  "type": "chain_rattle",
+  "t": 4.34,
+  "gain": -16,
+  "len": 0.35,
+  "fade": 0.15
+ },
+ {
+  "type": "rain_light",
+  "t": 4.733,
+  "gain": -10,
+  "dur": 1.633
+ },
+ {
+  "type": "door_creak",
+  "t": 4.733,
+  "gain": -8,
+  "len": 0.7,
+  "fade": 0.25
+ },
+ {
+  "type": "door_creak",
+  "t": 6.367,
+  "gain": -11,
+  "len": 0.6,
+  "fade": 0.25
+ },
+ {
+  "type": "papers_throw",
+  "t": 6.717,
+  "gain": -6,
+  "len": 0.9,
+  "fade": 0.3
+ },
+ {
+  "type": "lantern_creak",
+  "t": 7.867,
+  "gain": -2,
+  "len": 0.9,
+  "fade": 0.2
+ },
+ {
+  "type": "papers_throw",
+  "t": 9.32,
+  "gain": -4,
+  "len": 0.4,
+  "fade": 0.15
+ },
+ {
+  "type": "book_thud",
+  "t": 9.74,
+  "gain": 4
+ },
+ {
+  "type": "pop_soft",
+  "t": 11.247,
+  "gain": -14,
+  "len": 0.1,
+  "fade": 0.05
+ },
+ {
+  "type": "rain_light",
+  "t": 11.3,
+  "gain": -18,
+  "dur": 1.567
+ },
+ {
+  "type": "door_knock",
+  "t": 11.65,
+  "gain": 8
+ },
+ {
+  "type": "door_knock",
+  "t": 12.05,
+  "gain": 11
+ }
+]
