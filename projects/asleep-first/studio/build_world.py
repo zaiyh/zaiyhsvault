@@ -1,12 +1,11 @@
-"""Builds the sets once and keeps them in ServerStorage.Worlds for World.luau.   build_world.py [NAME ...]   One file can give several sets: the street by day and at night (LANE), the bridge at night and at gold hour, the bedroom as his, hers and years ago."""
-import sys; sys.path[:0] = ["library/mesh", "scripts/roblox", "projects/asleep-first/studio"]; from push import find; from scenes import rd
-FILE = dict(STREET=("street", "", "STREET"), LANE=("street", "night", "STREET"), HOME=("home", "", "HOME"), SCHOOL=("school", "", "SCHOOL"), SEA=("sea", "", "SEA"), ZOO=("zoo", "", "ZOO"), BEDROOM=("bedroom", "", "PAST"), HERS=("bedroom", "hers", "PAST"), PAST=("bedroom", "past", "PAST"), NIGHT=("bridge", "night", "BRIDGE"), GOLD=("bridge", "gold", "BRIDGE"))
-s = find("asleep-first"); s.timeout = 55
-for n, f in dict(Strong="Strong.luau", Faces="Faces.luau", Rig="Rig.luau", Wear="Wear.luau", World="World.luau").items(): s.luau(f'local S=game.ServerStorage local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{rd(f)}]=====] m.Parent=S return 1')
-for n in sys.argv[1:] or FILE:
-    f, mood, ref = FILE[n]; t = rd(f + "_ref.luau")
-    for k in ("TRAIN", "TOWN", "BUS", "SKY"): t = t.replace(f"--{k}--", rd(k.lower() + ".luau"))
-    a = s.luau(f'_G.MOOD="{mood}"\n' + rd("setkit.luau") + "\n" + t)
-    print(n, a[:80], "|", s.luau(f"""local SS=game.ServerStorage local T=SS:FindFirstChild("Worlds") or Instance.new("Folder",SS) T.Name="Worlds" for _,p in {{T,workspace,SS.Hidden}} do for _,o in p:GetChildren() do if o.Name=="SET_{n}" then o:Destroy() end end end
-local f=workspace:FindFirstChild("REF_{ref}") f.Name="SET_{n}" require(SS.World:Clone()).save(f) f.Parent=T for _,h in {{SS.Hidden,workspace}} do for _,x in h:GetChildren() do if x.Name:sub(1,4)=="SET_" then x.Parent=T end end end local c=0 for _,d in f:GetDescendants() do if d:IsA("BasePart") then c+=1 end end return c.." parts" """)[:200], flush=True)
+"""Makes the plain cast and the sets in this video's own Studio, kept in ServerStorage.   build_world.py [CAST] [STREET] [HOUSE] [OTHER] ...   (none = all). A new set: write <name>_ref.luau and add it to SETS."""
+import sys; from pathlib import Path
+V = Path(__file__).resolve().parents[3]; D = Path(__file__).resolve().parent; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]; from push import find
+SETS = ["STREET", "HOUSE", "OTHER"]
+rd = lambda f: (D / f).read_text(encoding="utf8"); s = find("asleep-first"); s.timeout = 55; want = sys.argv[1:] or ["CAST", *SETS]
+print(s.luau('local L=game.Lighting local o={} for k,v in {GlobalShadows=true,LightingStyle=Enum.LightingStyle.Realistic,PrioritizeLightingQuality=true} do local ok,e=pcall(function() L[k]=v end) o[#o+1]=k.."="..tostring(ok and L[k] or e) end return table.concat(o,", ")'))   # a blank place opens with soft light and no shadows
+for n in ("Strong", "Faces", "Rig", "World"): s.luau(f'local S=game.ServerStorage if not S:FindFirstChild("Worlds") then local f=Instance.new("Folder") f.Name="Worlds" f.Parent=S end local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{rd(n + ".luau")}]=====] m.Parent=S return 1')
+for n in want:
+    if n == "CAST": print("CAST", s.luau(rd("cast.luau")), flush=True); continue
+    print(n, s.luau(f'_G.SET="{n}"\n' + rd("roughset.luau") + "\n" + rd(n.lower() + "_ref.luau") + f'\nfor _,p in {{SS.Worlds,workspace}} do local o=p:FindFirstChild("SET_{n}") if o then o:Destroy() end end W.save(K) K.Parent=SS.Worlds return #K:GetChildren().." parts"'), flush=True)
 s.close()
