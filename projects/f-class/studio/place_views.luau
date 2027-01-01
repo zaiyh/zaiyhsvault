@@ -1,0 +1,15 @@
+-- people and lens for each view of a place: who = { outfit, x, z, yaw (0 = looks away from the lens, 180 = at it), face, sit? }
+local SS, V, CF, A, rad, WS = game.ServerStorage, Vector3.new, CFrame.new, CFrame.Angles, math.rad, workspace local W, F = require(SS.World:Clone()), require(SS.Faces:Clone())
+local o = WS:FindFirstChild("LOOK") if o then o:Destroy() end o = WS:FindFirstChild("PLACEPEOPLE") if o then o:Destroy() end o = Instance.new("Folder") o.Name = "PLACEPEOPLE" o.Parent = WS
+local O = W.use("@SET@") local set = W.folder("@SET@")
+local function copy(name, k, cf) for _, l in SS.MeshCache.grandma_tools[name]:GetChildren() do local p = l:Clone() p.Size *= k p.CFrame = CF(O) * cf * CF(l:GetAttribute("Mid") * k) p.Parent = o end end
+local VIEWS = { HOUSE = {
+	wide = { eye = V(-9.2, 3.5, 10.9), at = V(1.5, 3.3, -4.5), fov = 58, who = { { "Poppy", .4, .4, 150, "grin" }, { "Grandma", 2.6, -1, 140, "happy" }, { "Toby", -3.4, 1.0, 215, "hopeful" } } },
+	corner = { eye = V(-1, 3.3, 7.4), at = V(5.4, 3, -5), fov = 55, who = { { "Poppy", 1.1, 1.2, 190, "grin" }, { "Grandma", 4.4, .8, 170, "happy" } } },
+	door = { eye = V(-1.2, 3.6, -8.2), at = V(-9.5, 3.2, 3.4), fov = 60, who = { { "Toby", -8.6, 3, -50, "hopeful" } } },
+	table = { eye = V(-6.4, 3.9, .6), at = V(3.4, 2.9, -5.4), fov = 55, who = { { "Grandma", .6, -.5, 120, "happy" } } },
+	bench = { eye = V(11.6, 4.4, 11.3), at = V(4.5, 3.2, -5), fov = 58, who = { { "Toby", 3.6, 1.6, 30, "calm" } } },
+	all = { eye = V(0, 5.2, 11.7), at = V(0, 3.9, -6), fov = 66, who = { { "Poppy", 2, 1.2, 165, "grin" }, { "Grandma", 4.6, 1.8, 150, "happy" }, { "Toby", -1.6, 1.4, 195, "hopeful" } } },
+} } local v = VIEWS["@SET@"]["@VIEW@"]
+for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end
+local c = WS.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = v.fov c.CFrame = CFrame.lookAt(O + v.eye, O + v.at) c.Focus = CF(O + v.at) return #o:GetChildren()

@@ -1,0 +1,18 @@
+# F Class: the places, with a reason for everything (`set-building` step 0)
+
+## GRANDMA'S HOUSE
+**One line:** a carpenter's only room, where the work, the kitchen and the beds all share one warm floor. **The big shape:** the corner under the red sheet; second, the stove's fire behind whoever stands in the middle.
+Plan (x right, z to the lens, floor 0; the children are about 4.3 tall): room x -13..13, z -10..12, ceiling 9.6, beams 8.5. **Door** left wall, z 1..5. **Stove** back wall, x -4. **Window** back wall, x -9.5. **Table** middle, a little back. **Free floor** in front of it (they eat there). **Workbench** right wall, z 0..8. **The corner** back right.
+| Object | Who put it there, why | What it does in the shots |
+|---|---|---|
+| Red sheet over a shape | Poppy and Grandma, hiding the chair they are making him | seen in s30, guarded in s45, wags in s119 |
+| Stove, pot, ladle | the one fire; soup is always on | light behind people, steam, s117 |
+| Table, three chairs, nobody on them | she makes chairs for people who can pay | s41: empty chairs, full floor |
+| Four bowls | one is the dog's from the first day | s42, s126 |
+| Workbench, vice, plane, shavings | where she works, by the lamp | foreground of s43 |
+| Saws in a row, big to small | she reaches for them without looking | one row, not clutter; s43 hangs in front of the lens |
+| Half-made chair legs on pegs | the next orders | the clue: one leg is missing from the row |
+| Oil lamp from the middle beam | the only lamp they can pay for | every mood: swings, goes low, goes out |
+| String on a nail, pencil marks on the post | she measures everybody: Poppy's height each year | s36: then his own mark |
+| Herbs and spoons from the beams | kitchen and wood share the ceiling | something overhead in each wide |
+Red: only the sheet. Free middle: 9 x 8 studs.

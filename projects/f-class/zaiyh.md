@@ -16,3 +16,5 @@
 - Asked for pictures of what was built (answer: nothing built yet), then: "And you can open up your own studio tab. Just make sure any tabs that aren't being already used on studio can be closed."
 - On the first mirror and chair pictures (asked: anything about the shape to change?): "GIVE IT MORE DETAIL ON THE BOTTOM THEN CONTINUE" (taken as the mirror's base first, the chair legs too)
 - On the carved base, the chair and the cast of six, with the weak spots named (asked: anyone to change?): "Fix what's needed."
+- On the fixed cast and mirror, with the last small seams named and the house and hall next: "fix then continue"
+- While the house was being built: "Please use the reference photos while making these. And remember, detailed and every scene should have nice props around." (every place: reference picture beside ours before it is sent, props with a reason in every shot)
