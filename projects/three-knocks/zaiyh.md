@@ -31,3 +31,4 @@ Add every new sentence here the moment it is said.
 - "leave some sort of holes in the plot to get comments"
 - On readers and scores: "I feel like the reviewer might be making it worst"; "I think we are on a wild goose chase tbh"
 - 2027-01-01, draft and song: "just send the draft with the upbeat song we have in the vault." (told before: the motion check is red, what it flags, and that it would be left as is)
+- 2027-01-01 about 07:34, after the draft, with a Drive link: "Download the song from this link and put it in my video." = "It's just a burning memory" (The Caretaker, 2016), replaces the upbeat song. Private 40 MB WAV, the Drive connector stops at 10 MB.
