@@ -42,6 +42,13 @@ while people come to it (R21, R22).
 **Fights:** wide wind-up behind the shoulder, sweep, cut or burst on contact, victim already moving in the next shot. Both fighters in frame for the
 clash. Impact frames: dark beat, white, then the result. Every sentence about the fight has its own beat. Feet cover ground.
 
+**Feet and follow-through for acted poses in code** (zaiyh on Scaredy-Cat's first clip, 2026-12-31: "The movements look miles better"; the version before was sent back for "the character sliding around").
+Tools: `plant`, `tread`, `flow`, `trail` in `projects/scaredy-cat/studio/acting.luau`; the study behind them: `projects/scaredy-cat/movement.md`.
+- Shoes stand on footprints and the body moves over them (`plant`); a turn or a walk is made of steps (`tread`). Turning or leaning the whole body about its middle makes the shoes skate.
+- Face changes 1-2 frames before the head, the head before the body; arms dip first, then arrive after the body, then keep drifting. No two parts start or stop on the same frame.
+- One clear action per shot, something answers it. In a group, people react one after another, never together.
+- A solid animal moves its paws only in a hop. Before recording, measure the slide: `studio/feet.py`, about .3 stud a shoe at most. 0.00 for everybody can also mean nobody is acting.
+
 ## Examples
 | | Entry | Why |
 |---|---|---|

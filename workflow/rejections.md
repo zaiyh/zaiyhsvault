@@ -14,7 +14,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** shoes skate over the pavement when a body leans or turns.
 **Cause:** 4 and 6. `at()` turns and leans a person about the middle of the body, so the feet swing; `R.ground` only fixes their height. No check measures sideways foot travel, and the send looked at poses, not feet.
 **Change:** people stand and walk on footprints: `plant` (shoes stay put, the body moves over them), `tread` (makes the steps for anyone who walks or turns) and the shared `walk`, all in `projects/scaredy-cat/studio/acting.luau`. Never turn or lean a standing person with `at()` alone. A solid animal moves its paws only in a hop. Measure every acted shot before recording with `projects/scaredy-cat/studio/feet.py`: total slide of each shoe on the ground, under about .3 stud.
-**Tested:** measured on s1-s5, s8-s10: up to 7.1 studs of slide before, .34 or less after. zaiyh has not judged it yet.
+**Tested:** measured on s1-s5, s8-s10: up to 7.1 studs of slide before, .34 or less after. zaiyh on version 5: "The movements look miles better".
 
 ## 2026-12-31, Scaredy-Cat, first clip version 3 (s1-s10): movement not detailed or fluid enough
 **zaiyh:** "The cameras look all right. I feel like the movement could be a lot more detailed. I would like for you to, yet again, show like the fluidity movement of Old Souls and the rest of his stuff."
