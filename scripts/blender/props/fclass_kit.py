@@ -1,0 +1,41 @@
+"""Shared helpers for F Class props (2027-01-01): rounded boxes in a distance field, wood grain and old silver as vertex colours, one .blend per prop, a quick look render.
+Front faces -Y, floor at z 0."""
+import sys, bpy, math, numpy as np; from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent)); import sculpt as S
+lin = lambda *c: ((np.array(c, float) / 255 + .055) / 1.055) ** 2.4
+def rbox(f, c, h, r=.06, k=.02):
+    g = np.meshgrid(*f.ax, indexing="ij"); a = [np.abs(x - q) - (b - r) for x, q, b in zip(g, c, h)]
+    f._put((slice(None),) * 3, (np.sqrt(sum(np.maximum(x, 0) ** 2 for x in a)) + np.minimum(np.maximum.reduce(a), 0) - r).astype("f4"), k, False)
+def wood(v, n, ax, base, seed, worn=.0):
+    """grain that runs along axis ax: fine lines, slow bands, a few dark streaks; paler where hands wore the edges"""
+    p = v + np.array([seed * 3.7, seed * 1.3, seed * 2.1]); s = np.full(3, 11.); s[ax] = .55; q = p * s; w = p.copy(); w[:, ax] *= .35
+    band = np.sin((w[:, (ax + 1) % 3] * 9 + w[:, (ax + 2) % 3] * 5 + 2.2 * S.noise(w, 1.3, seed)) * 2.2); line = S.noise(q, 1.6, seed + 1); streak = np.clip(S.noise(q * .6, 1, seed + 2) - .35, 0, 1)
+    g = 1 + .17 * band + .24 * line - .8 * streak + .05 * S.noise(v, 3, seed + 3); return np.clip(base * g[:, None] * (1 + worn[:, None] * .55 if np.ndim(worn) else 1), 0, 1)
+def crease(v, q, r=6):                                                         # + on edges that stick out, - in grooves, about -1..1
+    n = S.normals(v, q); d = ((v - S.smooth(q, v.astype("f8"), r)) * n).sum(1); return np.clip(d / (np.percentile(np.abs(d), 97) + 1e-9), -1, 1)
+class Prop:
+    def __init__(s): bpy.ops.wm.read_factory_settings(use_empty=True)
+    def add(s, name, parts, mat="paint"):
+        V, Q, C, o = [], [], [], 0
+        for v, q, c in parts: V.append(v); Q.append(np.asarray(q) + o); C.append(np.broadcast_to(c, (len(v), 3))); o += len(v)
+        v, c = np.vstack(V), np.clip(np.vstack(C), 0, 1); me = bpy.data.meshes.new(name); me.from_pydata(v.tolist(), [], np.vstack(Q).tolist()); me.materials.append(bpy.data.materials.new(mat))
+        at = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); at.data.foreach_set("color", np.c_[c, np.ones(len(c))].astype("f4").ravel()); me.shade_smooth()
+        ob = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(ob); print("[prop]", name, len(v), "verts", v.min(0).round(2), v.max(0).round(2)); return ob
+    def save(s, out): bpy.ops.wm.save_as_mainfile(filepath=str(Path(out).resolve()))
+def stroke(ch, x, z, h, y):
+    """letter as polylines cut by a knife: list of 3D point lists. x = left edge seen from the front (-Y), which is -x side"""
+    w = h * .62; A = lambda *p: [(x + a * w, y, z + b * h) for a, b in p]; arc = lambda cx, cz, rx, rz, a0, a1, n=12: [(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cz + rz * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+    return [A(*l) for l in {"T": [[(0, 1), (1, .97)], [(.5, .98), (.47, 0)]], "O": [arc(.5, .5, .5, .5, 90, 450, 20)], "B": [[(.05, 0), (.05, 1)], [(.05, 1)] + arc(.45, .76, .42, .24, 90, -90, 8) + [(.05, .52)], [(.05, .52)] + arc(.5, .26, .48, .26, 90, -90, 8) + [(.05, 0)]],
+        "Y": [[(0, 1), (.5, .5)], [(1, 1.02), (.5, .5), (.46, 0)]], "F": [[(.1, 0), (.1, 1), (.9, 1)], [(.1, .52), (.7, .52)]], "E": [[(.9, 0), (.1, 0), (.1, 1), (.9, 1)], [(.1, .5), (.75, .5)]], "D": [[(.05, 0), (.05, 1)] + arc(.4, .5, .55, .5, 90, -90, 12) + [(.05, 0)]],
+        "C": [arc(.55, .5, .5, .5, 50, 310, 16)], "A": [[(0, 0), (.5, 1), (1, 0)], [(.2, .38), (.8, .38)]], "S": [arc(.5, .74, .42, .26, 30, 270, 12) + arc(.5, .25, .44, .26, 90, -150, 12)]}[ch]]
+def look(out, target, dist, yaw=0, pitch=8, lens=60, size=(900, 1200), sun=3.0, back=(.055, .06, .075), glow=()):
+    sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.samples = 24; sc.cycles.use_denoising = True; sc.render.resolution_x, sc.render.resolution_y = size; sc.view_settings.view_transform = "Standard"
+    for m in bpy.data.materials:
+        m.use_nodes = True; t = m.node_tree; b = t.nodes["Principled BSDF"]; a = t.nodes.new("ShaderNodeVertexColor"); a.layer_name = "Col"; t.links.new(a.outputs[0], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = .32 if "silver" in m.name else .6; b.inputs["Metallic"].default_value = .55 if "silver" in m.name else 0
+        if m.name.startswith("glow"): t.links.new(a.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 5
+    w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (*back, 1); w.node_tree.nodes["Background"].inputs[1].default_value = 1.6
+    def area(loc, e, s, col): l = bpy.data.lights.new("l", "AREA"); l.energy = e; l.size = s; l.color = col; o = bpy.data.objects.new("l", l); o.location = loc; sc.collection.objects.link(o); d = np.array(target) - np.array(loc); import mathutils; o.rotation_euler = mathutils.Vector(d).to_track_quat("-Z", "Y").to_euler()
+    D = dist; T = np.array(target, float); area(T + (-.7 * D, -.5 * D, .55 * D), 16 * sun * D * D, .35 * D, (1, .9, .74)); area(T + (.9 * D, -.35 * D, .2 * D), 5 * sun * D * D, .5 * D, (.6, .72, 1)); area(T + (.2 * D, .8 * D, .7 * D), 9 * sun * D * D, .3 * D, (.9, .9, 1))
+    bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, 0)); g = bpy.context.object; gm = bpy.data.materials.new("floor"); gm.use_nodes = True; gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.06, .055, .05, 1); g.data.materials.append(gm)
+    import mathutils; cam = bpy.data.objects.new("c", bpy.data.cameras.new("c")); sc.collection.objects.link(cam); y, p = math.radians(yaw), math.radians(pitch); cam.location = T + D * np.array([math.sin(y) * math.cos(p), -math.cos(y) * math.cos(p), math.sin(p)]); cam.rotation_euler = (mathutils.Vector(T) - cam.location).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = lens; sc.camera = cam
+    sc.render.filepath = str(Path(out).resolve()); sc.render.image_settings.file_format = "JPEG"; bpy.ops.render.render(write_still=True)
