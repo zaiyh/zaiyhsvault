@@ -3,6 +3,7 @@ usage (studio folder): .venv\\Scripts\\python scripts/sfx_synth.py [name ...]   
 
   city_traffic  street bed: low engine rumble, cars passing left/right on a damp road, a far horn now and then
   wasp_buzz     a wasp hovering (3 s); wasp_land: it flies in, lands, stops (1.5 s)
+  door_knock    one knuckle knock on a wooden door; chain_rattle: a door chain jumping and settling
   lunch_room    school lunch room bed: room tone, many far voices babbling, kids' giggles, trays and cutlery
 """
 import sys, os, wave
@@ -240,6 +241,20 @@ def wasp_land():
     fly = np.where(t < T, 0.12 + 0.88 * (t / T) ** 2.2, np.exp(-(t - T) / 0.012)); sit = sum(np.exp(-((t - a) / 0.045) ** 4) for a in (1.12, 1.31))
     return mono_out(_wings(1.5, np.where(t < T, 255 - 45 * (t / T) ** 3, 262), fly + 0.4 * sit), 0.7)
 
+def door_knock():
+    """one knuckle knock on a heavy wooden door: a dull contact, then the panel's own short notes (mid notes too, so a phone plays it)"""
+    L = 0.5; t = np.arange(int(L * SR)) / SR
+    y = sum(a * np.sin(2 * np.pi * f * t + p) * np.exp(-t / d) for f, a, d, p in ((118, .4, .085, 0), (197, .65, .075, .4), (372, 1.0, .065, 1.1), (561, .9, .045, .2), (884, .5, .028, .9), (1430, .22, .014, 0)))
+    tap = band(rng.standard_normal(len(t)), 500, 3200) * np.exp(-t / .004); room = band(rng.standard_normal(len(t)), 150, 900) * np.exp(-t / .09) * np.minimum(1, t / .012)
+    return mono_out((y * np.minimum(1, t / .0012) + .7 * tap / np.abs(tap).max() + .16 * room / np.abs(room).max()) * np.minimum(1, (L - t) / .05), 0.85)
+def chain_rattle():
+    """a short door chain jumping and settling: small links clinking, each quieter than the last"""
+    L = 0.7; n = int(L * SR); y = np.zeros(n); r = np.random.default_rng(11)
+    for i, at in enumerate(np.cumsum(r.uniform(.018, .062, 13))):
+        k = int(at * SR); t = np.arange(n - k) / SR; f0 = r.uniform(1900, 3300)
+        y[k:] += .86 ** i * sum(a * np.sin(2 * np.pi * f0 * m * t) * np.exp(-t / d) for m, a, d in ((1, 1, .03), (1.52, .6, .022), (2.31, .35, .013)))
+    return mono_out(y * np.minimum(1, np.arange(n)[::-1] / (.06 * SR)), 0.6)
+
 def save(path, st):
     pcm = (np.clip(st, -1, 1) * 32767).astype("<i2")
     with wave.open(path, "wb") as w:
@@ -248,7 +263,7 @@ def save(path, st):
 MAKERS = {"city_traffic": city_traffic, "lunch_room": lunch_room, "slip_squeak": slip_squeak, "soft_thud": soft_thud, "oof_kid": oof_kid,
           "yeah_kid": yeah_kid, "whisper_hi": whisper_hi, "glass_shimmer": glass_shimmer,
           "riser_whoosh": riser_whoosh, "riser_hook": riser_hook, "riser_tone": riser_tone, "riser_hit": riser_hit, "riser_soft": riser_soft,
-          "wasp_buzz": wasp_buzz, "wasp_land": wasp_land}
+          "wasp_buzz": wasp_buzz, "wasp_land": wasp_land, "door_knock": door_knock, "chain_rattle": chain_rattle}
 # yeah_kid and whisper_hi in sfx/ are now real CC0 recordings (see sfx/credits.json); name them explicitly to remake the synthesized ones
 if __name__ == "__main__":
     os.makedirs("sfx", exist_ok=True)

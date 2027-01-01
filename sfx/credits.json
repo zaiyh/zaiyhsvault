@@ -1627,5 +1627,29 @@
   "kind": "oneshot",
   "seconds": 1.8,
   "check": "event stands 52 dB above the quiet parts, at 0.01 s"
+ },
+ "door_knock": {
+  "title": "one knuckle knock on a wooden door, synthesised in the studio (three-knocks)",
+  "creator": "made in the studio",
+  "licence": "own work",
+  "kind": "oneshot",
+  "seconds": 0.5,
+  "what": "one knuckle knock on a wooden door"
+ },
+ "chain_rattle": {
+  "title": "a short door chain jumping and settling, synthesised in the studio (three-knocks)",
+  "creator": "made in the studio",
+  "licence": "own work",
+  "kind": "oneshot",
+  "seconds": 0.7,
+  "what": "a short door chain jumping and settling"
+ },
+ "soft_thud": {
+  "title": "a soft body thump, a child running into someone, synthesised in the studio (three-knocks)",
+  "creator": "made in the studio",
+  "licence": "own work",
+  "kind": "oneshot",
+  "seconds": 0.5,
+  "what": "a soft body thump, a child running into someone"
  }
 }

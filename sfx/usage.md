@@ -160,3 +160,6 @@ level from that frame on (-99 = off). Gnomes uses it to cut the music on "Crack!
 | `chair_scrape` | 1.0 s | single event | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. wooden chair pushed over a hard floor |
 | `whistle_man` | 2.37 s | single event | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. a man's short cheerful whistle. pie: Dad on the stairs |
 | `kibble_rattle` | 1.8 s | single event | Freesound CC0, 2026-12-29, picked by title and measurement, not yet heard by zaiyh. dog food poured into a bowl |
+| `door_knock` | 0.5 s | single event | made here (`scripts/sfx_synth.py`), 2026-12-31, measured, not yet heard by zaiyh. three-knocks: one knuckle knock on a wooden door; place one for each knock |
+| `chain_rattle` | 0.7 s | single event | made here (`scripts/sfx_synth.py`), 2026-12-31, measured, not yet heard by zaiyh. three-knocks: the door chain jumps after a knock |
+| `soft_thud` | 0.5 s | single event | made here (`scripts/sfx_synth.py`). three-knocks: a child runs into her legs |
