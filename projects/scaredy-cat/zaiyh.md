@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## Movement sample, shot 4 (2026-12-31, after 18:26)
+- "Still the animation shows the character sliding around"
+  (A no to the sample. Feet must stay planted. Nothing said about the rest of the new acting.)
+
 ## First clip version 3 (2026-12-31, 18:10)
 - "The cameras look all right. I feel like the movement could be a lot more detailed. I would like for you to, yet again, show like the fluidity movement of Old Souls and the rest of his stuff."
   (Cameras on s1-s10 stay as they are. The movement is not good enough: study it in all his videos, show it, bring ours up. Not a yes to the first clip.)

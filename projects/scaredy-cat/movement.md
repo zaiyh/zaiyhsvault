@@ -30,3 +30,6 @@ One smooth curve moved every joint of a pose at once, `sin()` filled the rest, a
 | s8 | three jokes fail | each stops at a different moment, eyes first | shoulders drop, then arms, then the prop | fish slides off, book sinks |
 | s9 | capes come out down the row | the near mother shakes hers out | cloth swings after the hands, the child reaches | the next door starts a beat later |
 | s10 | she pats the big dog | she looks at it before the hand goes | hand dips, pats twice, body leans in after | dog lowers its head into the hand, then wags |
+
+## Shoes (2026-12-31, after "the character sliding around")
+The study missed it: poses were compared, feet were not. `at()` turns and leans a body about its middle, so the shoes skate. Now everybody in s1-s10 stands on footprints (`plant`, `tread`, `walk` in `studio/acting.luau`) and `studio/feet.py` measures the slide: up to 7.1 studs before, .34 or less after. The rest of the video (s11 on) still uses `at()`: same change, scene by scene.
