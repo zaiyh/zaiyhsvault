@@ -49,7 +49,7 @@ local CAST = {
 	{ n = "Small", k = .62, skin = SK3, wear = { { 112567114281583 } }, shirt = { 10696230662, C(214, 246, 255) }, pants = 11882387047, shoe = LT, head = 1.14 },
 	{ n = "Teacher", k = 1.14, thin = .84, skin = SK4, legs = C(60, 60, 70), under = WH, wear = { { 134988931540034, tint = { .7, .7, .73 } } }, shirt = 271178270, pants = { 101601834584423, C(120, 120, 134) }, shoe = C(40, 40, 46), head = 1.08 },
 	{ n = "K1", k = .86, skin = SK, under = WH, wear = { { 107282930892007, tint = { .42, .42, .5 } } }, shirt = 8991465616, pants = 17830804174, shoe = DK, head = 1.1 },
-	{ n = "K2", k = .88, skin = SK4, under = WH, wear = { { 100053236465890, tint = { .86, .76, .64 } } }, shirt = 2090342459, pants = 6493305494, shoe = BR, head = 1.1 },
+	{ n = "K2", k = .88, skin = SK4, under = WH, wear = { { 100053236465890, tint = { .86, .76, .64 } } }, shirt = { 113564766649982, C(238, 230, 232) }, pants = 6493305494, shoe = BR, head = 1.1 },
 	{ n = "K3", k = .84, skin = SK3, under = WH, wear = { { 119872351731119 } }, shirt = 130938036274042, pants = 8751243362, shoe = DK, head = 1.1 },
 	{ n = "K4", k = .86, skin = SK2, wear = { { 70886576917855, tint = { .72, .52, .4 } } }, shirt = { 10696230662, C(156, 124, 172) }, pants = 1367545802, shoe = LT, head = 1.1 },
 	{ n = "K5", k = .88, skin = SK2, under = WH, wear = { { 105308782998182 } }, shirt = 112671014153865, pants = 11568298240, shoe = DK, head = 1.1 },
