@@ -26,8 +26,10 @@ py = sys.executable; run = lambda *a: subprocess.run([py, *a], check=True)
 run("projects/scaredy-cat/make_captions.py", str(N))
 song = sys.argv[sys.argv.index("--music") + 1] if "--music" in sys.argv else None
 run("projects/scaredy-cat/make_sounds.py", *(["--song"] if song else []))
+if song:   # the music loops: its cut sits just before it comes back in at s82, where the bed is off
+    loop = "out/scaredy-cat/mix/loop.wav"; Path(loop).parent.mkdir(parents=True, exist_ok=True); run("projects/scaredy-cat/loop_song.py", song, loop, str(N / 30), str(AT["s82"][0] / 30 - .1)); song = loop
 wav = "public/audio/scaredy-cat-draft.wav"
-run("scripts/mix_audio.py", "audio/scaredy-cat/narration.wav", "projects/scaredy-cat/words.json", wav, "--sounds", "projects/scaredy-cat/sounds.json", "--stems", "out/scaredy-cat/mix/stem", *(["--music", song, "--bed-db", "5"] if song else []))
+run("scripts/mix_audio.py", "audio/scaredy-cat/narration.wav", "projects/scaredy-cat/words.json", wav, "--sounds", "projects/scaredy-cat/sounds.json", "--stems", "out/scaredy-cat/mix/stem", *(["--music", song, "--bed-db", "5", "--loop", str(N / 30)] if song else []))
 P = json.load(open("projects/scaredy-cat/blender_final.json", encoding="utf-8")); P.update(frames="blender/scaredy-cat-draft", audio="audio/scaredy-cat-draft.wav", count=N)
 json.dump(P, open("out/scaredy-cat/draft_props.json", "w", encoding="utf-8"))
 print("npx remotion render src/index.ts BlenderFinal 'renders/scaredy-cat/DRAFT.mp4' --props=out/scaredy-cat/draft_props.json --scale=0.6666666666666666 --crf=22")

@@ -82,3 +82,6 @@ Add every new sentence here the moment it is said. Never shorten or improve it.
 
 ## The story (2026-12-30)
 - "it has to be 2 family members. No dad"; "let's go back to putting the first thing, the rule in the line"; "we're still keeping the quality of the old souls."
+
+## The draft (2027-01-01)
+- "fix the music so it's a loop, a perfect loop. And tell me what else needs fixing."
