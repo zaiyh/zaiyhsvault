@@ -7,7 +7,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** zaiyh did not say what. Our reading: one smooth grey cap with a flat fringe and a bun; close up in s7 and s8 it looks like a hard helmet and makes her a plain grandmother.
 **Cause:** 4. It was checked for scalp, gaps and colour only, and passed by the main chat on a small sheet. Nobody asked whether it looks good in her biggest shot.
 **Change:** main people's hair is judged in their closest shot, beside two other choices, and zaiyh picks from real pictures. The new hair: three choices in s7 and s8 sent to zaiyh.
-**Tested:** not yet.
+**Tested:** three choices shown in s7 and s8 the same evening; zaiyh picked "A", the messy high bun with loose strands.
 
 ## 2026-12-31, Scaredy-Cat, movement sample s4: people slide
 **zaiyh:** "Still the animation shows the character sliding around"
