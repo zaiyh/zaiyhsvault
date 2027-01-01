@@ -14,7 +14,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** the house was dressed for the lenses that look at the front door. Every lens that looks the other way (s32, s33, s36, s37, s61, s65) saw bare boards and blank walls 30 studs deep. Rain, a clock and wind ran under the voice.
 **Cause:** the dressing list was made per set, not per direction of view; the wide check was held against one wide per set. I saw s33 in the one-a-second sheet and did not name the empty room.
 **Change:** before a set is called done: one still for every DIRECTION a planned lens looks, each held against the wide list. No looping background sounds unless zaiyh asks.
-**Tested:** in work, see `projects/three-knocks/state.md`.
+**Tested:** all 72 shots filmed again with the new dressing and sent as draft 2 (2027-01-01, 10:12); waiting for zaiyh. New traps: a prop put in later can stand round a planned lens (`overlap_check` caught a car in s49 and a toy box in s52) or float when a shot takes its table away (s15, only seen by eye): after dressing, look at the first and last frame of every shot, and use `HIDE` in `acting.luau`. A yellow Neon flame turns lime under a warm grade: make it orange.
 
 ## 2027-01-01, Scaredy-Cat, draft: the music stops at 2:01
 **zaiyh:** "fix the music so it's a loop, a perfect loop." then "That's not what I meant by the music looping. I meant by around 2 seconds, the music just stops. That's what I meant by looping. Put the beginning back to normal, then fix that." Also: "You can get rid of all the birds chirping in the back of the video."
