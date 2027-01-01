@@ -5,6 +5,8 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
 **2027-01-01**
+- **The redone s11 and s105 (big BRAVE badge, darker wall behind the face, a lit lantern in frame, leaves near the lens):** "I think it looks nice". Asked with it: use the badge idea and the darker wall in the next video.
+  How: `start-kit.md` steps 2 and 4. Seen as stills only, never in motion. Example: `projects/scaredy-cat/studio/redo.luau`, `library/props/cape_badge`.
 - **The song never stops, and no birdsong or background beds:** "around 2 seconds, the music just stops"; "You can get rid of all the birds chirping in the back of the video."; on Three Knocks: "Only keep the sound effects that correlate with the story."
 - **More props, set layout and effects, on ordinary shots too:** "we just need to work on props, set layout, effects"; "add a few more props in some scenes too". How: `set-building` step 8, `vfx`.
 - **People never slide and a crowd never stands still:** "Still the animation shows the character sliding around"; "there's no animation or anything going on". How: the `animation` skill.

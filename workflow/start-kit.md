@@ -13,6 +13,8 @@ The rules are in `RULES.md` and `MASTER.md`; this page only adds what cost us ti
 |---|---|---|
 | 1 Script | two or three versions, then zaiyh reads | 24 versions and many test readers settled nothing; zaiyh: "I think we are on a wild goose chase" |
 | 2 Cards | props, side light and one effect with a cause are on the card before the rough cut | they came in three rounds after the draft |
+| 2 Cards | the story prop carries its key word, big, on the chest, where every waist shot shows it, and it changes owner or word at the turn (`library/props/cape_badge`, the word is an argument of its script) | the cape's name could be read for 3 s of 167 s; zaiyh on the redone shots: "I think it looks nice" |
+| 4 Sets | day shots: a darker, calmer wall behind the head, one lit thing in the frame, one thing near the lens, checked at every waist shot too. Pick a wall that still looks like day, and shutters that differ from it | same yes; the test house was so blue it looked like evening |
 | 3 Rough cut | vary lens height and side here; a model of every animal and story prop is looked at close | about 47 shots got new angles on finished stills |
 | 4 First clip | **one finished, filmed shot per place beside a reference, before that place is used again** (my proposal, not tried, zaiyh has not decided on it) | every fault of a place was copied into all its shots |
 | 4 First clip | everybody on footprints from the first acted shot | five versions of the clip; "the character sliding around" |

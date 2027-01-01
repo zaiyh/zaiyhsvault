@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## Two shots redone as a test after the upload (2027-01-01, s11 and s105, before and after stills)
+- "I think it looks nice"
+  (Reading: a yes to the look of both stills, and to my question right before it: the key word worn big on the chest and a darker wall behind faces in day shots, for the next video. Named to zaiyh with the stills: the blue house looks like evening, the shutters sink into the wall, leaves with no branch. The uploaded video stays as it is.)
+
 ## Bridge version 3 (2027-01-01, after watching it; I had asked "Does anything in version 3 look worse to you than before?" and named the school shot's flat daylight)
 - "Yeah, the school shot is pretty flat. It needs more detail, more props and stuff added around to kind of make it a bit better. That's 100% sure. Fix child source you need to fix. I feel like we're getting a lot better at animations, everything else. However, our sets, the quality of our sets are a lot better, but still, we just need to work on props, set layout, effects. Like we can add more effects to shots and just maybe something that he's doing that we're not."
   (Reading: s81 is a no until it has more detail and props. Animation and sets: better. For every shot from here: props, layout, effects, and find what Old Souls does that we do not. "Fix child source" is probably a dictation slip for "fix whatever". Nothing named worse than before; no plain yes to the other 14 shots.)
