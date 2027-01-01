@@ -31,3 +31,9 @@ YouTube again: no match for the title "My Little Brother Always Falls Asleep Fir
 - "Somebody had to go first." is back: without it "He made sure it was never me" points at nothing, and it is the twist. A reader who says "I already knew that" read ahead; it does not mean the line can go.
 - "Then, finally, I yawned." is back: it is the payoff of nine hundred sheep. "And I was out" already says who slept first.
 Stays out: "That kept him up." and the line explaining the badge. No more readers on this script.
+
+## Voice take 1 (2027-01-01)
+- Adam - Dominant, Firm (pNInz6obpgDQGcFmaJgB), eleven_v4, 1 take, a delivery tag on every line, 2698 credits (the last videos: 1091 and 1828). Flow 1RJHJLgmPIt8IeADZlEz. Raw 149.6 s, 412 of 412 words.
+- `VOICE_PITCH_ST=3.5 slow_section.py raw.wav words_v1.json narration.wav words.json 187 229 1.15 0.35 1.0 0.5` (slow part = "There was one name left" to "left to forget."). 203 wpm, 122.2 s. 1.20 gave 211, 1.25 gave 219.
+- Nobody has listened to it by ear. The listening script hears "asleep" in line 1 as "to sleep" after the speed-up; in the raw take it heard "asleep". Ask zaiyh with the rough cut.
+- Voice files stay out of git (`audio/asleep-first/`).
