@@ -74,7 +74,7 @@ Free store models, put back by `build_world.py`: can 5398624477, street lamp 113
 **After every rebuild of a set run the flicker fix on it, while it is the set in the window** (take a still of it first): `ZF_ROOT=SET_HOME .venv/Scripts/python.exe scripts/roblox/zfight_fix.py projects/three-knocks`. It moves about 10 parts by .04. A set that is not in the window gives "no such set", which looks like a fault and is none.
 
 ## CLASS, OTHER and PARK, finished (2026-12-31)
-`studio/placekit.luau` holds what they share (`mesh`, `planks`, `boards`, `desk`, `chalk`); `build_world.py` gives them the helpers at the top of `housekit.luau` too (down to `-- HELPERS END`). Names and places the shots rely on did not move: `TDesk..`, `HomeworkTray`, `BIN`, `CD_..`, `SWING_1..4`, `Hinge`, `Swing`.
+`studio/placekit.luau` holds what they share (`mesh`, `planks`, `boards`, `desk`, `chalk`); `build_world.py` gives them the helpers at the top of `housekit.luau` too (ROOMS, SHOP and PHOTO get both as well) (down to `-- HELPERS END`). Names and places the shots rely on did not move: `TDesk..`, `HomeworkTray`, `BIN`, `CD_..`, `SWING_1..4`, `Hinge`, `Swing`.
 
 | Set | What it is now |
 |---|---|
@@ -82,11 +82,28 @@ Free store models, put back by `build_world.py`: can 5398624477, street lamp 113
 | OTHER | teal wallpaper, white boards, marble tiles, pot with rolled umbrellas, coat stand 11443693510, two small and two big boots, post on a table, round mirror. The slide of s4 ends .3 from the wall: `clear()` takes the stripes there away |
 | PARK | the lawn is **Terrain grass**, pines 14886003734, oaks 128707014921507, bushes, rail fence, hills. Round posts, net, slide, chains with links. Trees do not cast shadows |
 
-- Terrain: the surface stands 2 above a fill, so fill to -2 for a floor at 0. Blades cannot be shorter than about .8 (`GrassLength` .1), and only `Grass` grows them. s18's lens is at .97, so its strip is `LeafyGrass` with a dark `Neon` slab and 2100 small wedges: every lit material glares white against the low sun. The Terrain stays in the place, `build_world.py PARK` clears and refills it.
+- Terrain: the surface stands 2 above a fill, so fill to -2 for a floor at 0. Blades cannot be shorter than about .8 (`GrassLength` .1), and only `Grass` grows them. s18's lens is at .97, so its strip is `grass.luau`: three clumps of 620 thin bent blades each, one mesh, green painted on the points, laid along the lens's view. Material Plaster: SmoothPlastic gives white specks against the low sun. In gold light the pines are plain dark shapes (`pinesdark` in `rough5.luau`). The Terrain stays in the place, `build_world.py PARK` clears and refills it.
 - `Fabric` draws black here: use SmoothPlastic. Text on a set part did not show in stills: chalk is drawn as strokes.
 - **Checks after these sets (2026-12-31 evening):** flicker 0 pairs on CLASS, OTHER, PARK, PORCH, HOME; record check passes on 0-520, 520-959 and 1844-2114. On 1056-1371 only s33 fails, camera alone: its arc (17 degrees in the code) measures 1% sideways, on the edge of the limit; its camera was not changed.
 - **`zfight_fix.py` moves parts in the open window only.** Every rebuild of a set undoes that: run it last, on that set.
 
+
+## ROOMS, SHOP and PHOTO, finished (2026-12-31)
+| Set | What it is now |
+|---|---|
+| ROOMS | his side: blue wall, bookcase 11312820132, moon poster, slippers, alarm clock, door to the hall with the front door at its end. Her side: pink stripes, paper flags, two drawings of the queen, window into the night, a castle of cardboard boxes behind the bed. The wall between is cut through (plaster, stud, plaster), with a worn spot on each side where they knock and tallies in pairs. Quilts, pillows and lampshades are meshes (`bedding.luau`) |
+| SHOP | mint shelves with one thing per row (boxes, jars, bags), steel grid ceiling, lamps in a row, signs with pictures, three lit fridges, a till with belt and keys. Yellow only on the cereal boxes |
+| PHOTO | one sheet of blue paper from a roll down to the floor, lighter behind her head; stool, two soft boxes, school wall with bars past the paper |
+
+- `part("Blanket")`, `part("Pillow")`, `part("LampShade")` and `part("ShadeOff")` in a shot give the cloth piece instead of a block, same size and place (`SOFT` in `acting.luau`).
+- The castle is plain cardboard, not yellow: yellow stays with the crown and the shop's boxes.
+- s12: the shadow is a flat figure (round head under locks from `shadowhair.luau`, narrow body, one arm down, one fist up), every part apart from the next. June's own parts ran together into one block.
+- s24: the dry patch is soft see-through ellipses on a SurfaceGui, no disc. s9 s6 s7 s47: K2 wears a buttoned cream knit, the heart is gone.
+- s33: lens path turned round against the arc and the arc widened to 24 degrees (171 to 147); size and staging as before.
+- The lens check looks at the whole box of a mesh. The blue paper is two pieces (sheet and floor), because the lens stands over the paper. `bedding.luau` is drawn .24 higher, to lie over legs like the block did. s39 and s68: her pillow stands against the headboard, or it sits in her legs.
+- s10: one ceiling beam right before the lens is taken away (`clear`), it filled the top of the first frame with black.
+- **Checks (2026-12-31, 20:20 to 21:10), `--check-only`:** flicker 0 on all eight sets. Pass: 0-190, 455-712, 959-1055, 1183-1371 (s33 now -10% sideways), 1844-1960. 191-454: all pass but **s7's arc (2% sideways, needs 3)**; its camera is the same as at 18:30, when it measured 4%; cause not found. 713-958 and 1056-1147, 1546-1670, 2949-3037: no fault of their own in runs that failed on s25, s27, s39 and s68. s25 and s27 pass since. **s39 and s68 not run again after the pillow was moved**: memory ran low.
+- Studio grows by 100 to 400 MB with every check run (3.9 GB after the restart, 8.1 GB after 13 runs and about 150 stills). `ResetWaypoints` and clearing the actors do not give it back. Plan about 12 runs per start of Studio.
 
 ## The sets
 | Set | Where things stand |
@@ -97,7 +114,7 @@ Free store models, put back by `build_world.py`: can 5398624477, street lamp 113
 | CLASS | board wall z -10, door x 5.6-9.4, clock (4.45, 7.3), desks at z -1 and 3.4, bin (3.6, -5.6) |
 | PARK | climbing tower at the middle, deck top y 7.2, open front edge z 2.9. Swings at (-14, 0), turned 50 degrees, `SWING_1` to `SWING_4`, their frame in the folder's attribute `Swing`. Picnic table (12, 12), top y 3.0, bench y 1.8. Pines and hills all round. The set's own light is noon (s7); `gold()` makes it late afternoon |
 | SHOP | the aisle runs along z, shelves x ±5.5 from z -42 to 6. The tower of 20 yellow boxes (`BOX_1` to `BOX_20`) at (1.6, -1.5). Till z 7.3 to 9.1, top y 2.0 |
-| PHOTO | blue cloth, stool with its seat at y 1.9, two soft boxes |
+| PHOTO | blue paper, stool with its seat at y 1.9, two soft boxes |
 | OTHER | another family's teal hall, white door at z 0 that works with `door(f)`, umbrella stand (3.0, 1.1) |
 
 A shot can stand anywhere in a set: `o += V(x, 0, z)` right after `begin` moves everything in that shot (s18).
@@ -149,7 +166,10 @@ A shot can stand anywhere in a set: `o += V(x, 0, z)` right after `begin` moves 
 - `away(f, "Pane")` takes every part with those letters in its name, `Panel` too. Look at the names before naming a new part. A part borrowed twice in one shot used to be lost for good; `borrow` now remembers its first place.
 - Haze (`grade`, `haze`) at night fades everything past 150 studs to pure black, the sky too. Both sets have it at 0.
 - Neon in a dark colour comes out much darker and bluer than its numbers: test it on a still.
-- A store model can be turned inside its own file (the clock, 25 degrees): half of it was in the wall. Look at its `LookVector` first.
+- **Studio turns an inserted store model the way the camera looks.** After a restart the lantern, clock, street lamps and jar shelf stood crooked (bars beside the lantern in s1). `store()` in `build_world.py` now points the camera straight first and marks the model `Straight`; a model without the mark is fetched again.
+- A mesh made in Studio is drawn round the 0 of its points, not round its middle. Centre the points, or the piece floats (the school backdrop hung 8 studs up).
+- Colour settings made by hand in the window are lost at a restart. They belong in `World.luau`.
+- `zfight_fix.py` while a shot holds borrowed parts (chairs in s33): the next shot puts them back unfixed. Show the bare set first, then fix.
 - A mesh made in Studio takes 20,000 triangles at most, and it is empty after the place is opened again: `build_world.py` makes the bag new.
 - Fabric on small parts close to the lens is black noise (the mat in s50). Plain parts with thin darker rows read as woven.
 - "No lens in a wall" means nothing within .3 of the lens. A finished set has trims where the rough one had air: `clear(f, V(lens), radius, "Panel", ..)` takes away only the named pieces that touch the lens (s21, s22, s65). `away` with a common name parks matching pieces side by side 900 studs down, where the flicker scan can see faces that the wall hid.

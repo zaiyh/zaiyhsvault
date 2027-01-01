@@ -33,7 +33,7 @@ local function supper(hf, cf) local h, c = who("Brother", hf), who("Copy", cf) p
 local function gloom(tr) local p = part("Gloom", V(7.9, 11, .05), CF(o + V(0, 5.5, 6.2)), C(0, 0, 0)) p.Transparency = tr p.CastShadow = false end   -- a dark veil across the hall, so the door is far and black
 local function hold(mv, r, k, tilt) mv(fist(r, k) * A(rad(tilt or -90), 0, 0) * CF(0, .1, -.1)) end
 -- s10: two children at supper and the dark door far behind them
-function S.s10() local f = begin("HOME") local d, sw = door(f), hanging(f) local h, c, f1, f2 = supper("worried", "perfect") away(f, "HallLight") gloom(.28)
+function S.s10() local f = begin("HOME") local d, sw = door(f), hanging(f) local h, c, f1, f2 = supper("worried", "perfect") away(f, "HallLight") clear(f, V(5.65, 10.3, 26.4), .9, "Beam") gloom(.28)
 	return function(t) local j = math.abs(hit(.35, t)) + math.abs(hit(.75, t)) d(0, .14 * j) sw(7 * sin(t * 6) * sm(.35, .6, t)) sit(h, HISX, SEATZ, 180, HISY, 4) reach(h, "RA", V(-2.2, 3.7 - .3 * bump(0, .15, .3, t), 13.9)) reach(h, "LA", V(-1.2, 3.3, 14.1)) head(h, -4 + 10 * sm(.35, .5, t), 0) sit(c, HERX, SEATZ, 180, HERY, 3) reach(c, "RA", V(1.5, 3.6, 13.6)) R.j(c, "LA", 40, -6) hold(f1, h, "RA", -50) hold(f2, c, "RA", -50)
 		shot("s10", t, { c0 = V(.2, 3.85, 12.4), c1 = V(.2, 3.85, 12.4), a0 = 20, a1 = 20, v0 = .272, v1 = .315, p0 = -22, p1 = -22, fov = 60 }) end end
 -- s11: him listening, eyes sliding to the door
