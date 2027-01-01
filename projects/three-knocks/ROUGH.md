@@ -41,6 +41,21 @@ Directions: x right, y up, z toward the lens in HOME, PORCH, ROOMS and CLASS. Ya
 - Shrink a strip to thumbnail size: what is not clear there is too small (main chat, 2026-12-31).
 - Arms in front of a face come from `reach` at chest height with a high lens: keep hands under y 3.9 (s8, s10).
 
+## The six hard shots acted: s34, s43 to s46, s60 (2026-12-31)
+`studio/rough7.luau`, last in line, so it wins over `rough2` to `rough4`. Plan, results and **the knock times for the sound**: `movement.md`, last part (also `HIS7` and `HERS7` at the top of `rough7`).
+- **Tools:** `rap7` (height of a knocking hand, 0 on the hit's own frame), `lay` (turns the arm until the hand is that high over the table), `peas7` (peas jump in a wave away from the hand), `kneel7` (shins stay, the body turns over them), `streak` (drops stretched along their way), faces `smile0` to `smile16` and `held`.
+- **The wet crown:** `studio/crown.luau` makes 46 models in `ServerStorage.Store.WETCROWN`, `F0` (points standing in the slot) to `F45` (out, sprung open). `build_world.py` makes them anew. `F45` can lie in s35, s36, s55 and s67, which still have the old crown of stacked pieces.
+- `plant` and `tread` in `acting.luau` take a last number, how high a shoe lifts. Left out it is .2 as before, so s1 to s10 are the same. Long steps need .34 or the shoes drag.
+- **Measure the hand end, not the arm.** The lowest corner of a lifted arm is the elbow: measured that way the hand hung half a stud over the table and the number said 0.
+- A hand that must reach the table needs the body nearer: .3 to .5 stud forward on the chair.
+- A crown whose points hang down reads as a flower, whatever the shading. Keep the points up and straight, with bare band between them; bend the band, not the points.
+- Flap past 110 degrees turns into the wood of the door and shows as a loose bar: start it fully lifted.
+- Water lit by a warm lamp turns into white beads: colour it much darker and bluer than it should look.
+- s60: a low lens with the picture's middle lowered goes under the road (a blue slab over the picture). Lower the middle and flatten the tilt together.
+- **One person passing in front of another:** let them move against each other. Walking on alone the copy hid June for 38 frames; with June swinging the other way it is 4 (7 if 80% counts as hidden). `out/three-knocks/motion/hide.py` counts it (this computer only).
+- **The size gate measures everyone as a 5.4-stud adult.** A .72 child in a W can be about 20% of the height at most; 30% measures .42, which is an F. Sizes are locked by the rough cut: only zaiyh changes one. `s60_close.luau` is such a choice, nothing loads it.
+- The speed check counts a zoom for half. A push alone scores low; let the lens follow something a little as well.
+
 ## The cast, dressed (2026-12-31)
 All of it is the table `CAST` in `studio/cast.luau`, one line per person: hair, shirt, trousers, shoes, skin, height. Same names in `ServerStorage.Outfits` and same heights as the rough figures. After a change: `build_world.py CAST` (4 s; it also puts the two free shoe models back into `ServerStorage.Store` when they are missing).
 | Who | Look | Keep |
