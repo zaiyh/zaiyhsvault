@@ -1,0 +1,11 @@
+-- THE OPENING ACTED, s1-s10 (movement.md). Cameras, lamps, places and timing are those of rough1 and rough5; only people and things move better. This file wins over the older shots.
+-- s5: a mother opens her door to herself. Smile dies first, then head, chest, a step back, the hand last; the other one copies the hand a third of a second late
+function S.s5() local f = begin("PORCH") local d, a, b = door(f), who("Mum", "happy"), who("Mum", "happy", nil, "MumCopy") local rn = rain(V(-7, 0, 4.4), V(6, 13, 6.4), 70) lamp("SpotLight", V(-2.6, 6.4, 5), V(-.4, 4.4, -1), .9, 14, PEACH, 60) lamp("SpotLight", V(-9, 7, 7), V(1.4, 4, 2.6), 1.0, 24, BLUE, 40)
+	local al, ar = stance(a, -.72, -.78, 196, 0, .2) local A1 = plant(a, { al, { .58, .19, al[1] + .72, al[2] - .42, 0 } }, { ar, { .86, .17, ar[1] + .5, ar[2] - .2, 0 } }) local bl, br = stance(b, 1.15, 2.75, 62, .5, .1) local B1 = plant(b, { bl }, { br }, .5)
+	local function ay(t) return flow(t, 10, { { .5, -6, .16, .14 }, { .86, -10, .5, 0 } }) end local function ap(t) return flow(t, -5, { { .5, 13, .13, .16, .06 }, { .74, 3, .34, .06 } }) end local function by(t) return flow(t, 37, { { .74, 41, .5, 0 } }) end
+	return function(t) d(flow(t, 44, { { -.14, 106, .44, .04 }, { .66, 101, .4, 0 } }))
+		A1(t, flow(t, 199, { { -.1, 194, .4 }, { .58, 203, .3 } }), flow(t, 6, { { .55, -13, .19, .12, .05 }, { .84, -6, .4, 0 } }), flow(t, -3, { { .58, 3, .3 } }), 0, flow(t, .16, { { .55, -.12, .22 } })) face(a, t < .42 and "happy" or t < .49 and "flat" or "shock") head(a, ap(t), ay(t), flow(t, 3, { { .54, -5, .2 } }))
+		R.j(a, "LA", flow(t, -22, { { 0, 6, .34, .1 }, { .62, 46, .24, .12, .2 }, { .9, 20, .5, 0 } }), flow(t, 44, { { 0, 20, .3 }, { .64, 14, .24, .08 } })) R.j(a, "RA", flow(t, -6, { { .1, -10, .24 }, { .66, 12, .24, .14, .12 }, { .95, 6, .5, 0 } }), 3) hair(a, t, ay, ap)
+		B1(t, 62, flow(t, 2, { { .8, 7, .7, 0 } }), 0, 0, flow(t, 0, { { .8, .1, .7, 0 } })) face(b, t < .96 and "happy" or t < 1.02 and "perfect" or t < 1.09 and "widening" or "toowide") head(b, flow(t, 2, { { .76, -2, .5, 0 } }), by(t), flow(t, 0, { { .74, -9, .55, 0 } }))
+		R.j(b, "RA", flow(t, 4, { { .97, 27, .26, .08, .2 } }), flow(t, 5, { { .99, 14, .26, .04 } })) R.j(b, "LA", 5, 6) rn(t)
+		shot("s5", t, { c0 = V(.25, 3.5, 1), c1 = V(.5, 3.5, 1), a0 = -24, a1 = -42, v0 = .59, v1 = .5, h0 = .5, h1 = .7 }) end end
