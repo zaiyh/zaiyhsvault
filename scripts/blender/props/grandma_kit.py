@@ -2,29 +2,6 @@
 blender -b -P scripts/blender/props/grandma_kit.py -- tools|more|sheet <out.blend> [look.jpg]   Each thing stands on its own origin, floor z 0; the sheet stands where the chair stands."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent)); from fclass_kit import *; import bmesh
 A = sys.argv[sys.argv.index("--") + 1:]; P = Prop(); IRON, COPPER, BRASS, STEEL = lin(58, 56, 58), lin(176, 98, 58), lin(188, 148, 74), lin(160, 164, 168); OAK, PALE, DARK, CREAM = lin(166, 110, 62), lin(214, 164, 106), lin(112, 70, 40), lin(232, 222, 198)
-def skin(rings, closed=True, caps=True):                                       # rings of equal length -> one skin
-    n = len(rings[0]); v = [p for r in rings for p in r]; q = []
-    for i in range(len(rings) - 1):
-        for j in range(n if closed else n - 1): k = (j + 1) % n; q.append((i * n + j, i * n + k, (i + 1) * n + k, (i + 1) * n + j))
-    if caps:
-        for b in (0, (len(rings) - 1) * n): c = len(v); v.append(np.mean(v[b:b + n], 0)); q += [(b + j, b + (j + 1) % n, c, c) for j in range(n)]
-    return np.array(v, float), q
-def lathe(pr, n=32, at=(0, 0, 0)): T = np.linspace(0, 2 * np.pi, n, endpoint=False); v, q = skin([[(r * math.cos(t), r * math.sin(t), z) for t in T] for r, z in pr]); return v + at, q
-def tube(pts, r, n=10):
-    p = np.array(pts, float); r = np.broadcast_to(r, len(p)); d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9; u = np.cross(d[0], (.31, .9, .2)); R = []
-    for i in range(len(p)): u = u - d[i] * (u @ d[i]); u /= np.linalg.norm(u); w = np.cross(d[i], u); R.append([p[i] + r[i] * (math.cos(t) * u + math.sin(t) * w) for t in np.linspace(0, 2 * np.pi, n, endpoint=False)])
-    return skin(R)
-def block(c, h, b=.03):                                                        # box with bevelled edges
-    c, h = np.array(c, float), np.array(h, float); o = lambda x, y: [(x, -y + b), (x, y - b), (x - b, y), (-x + b, y), (-x, y - b), (-x, -y + b), (-x + b, -y), (x - b, -y)]
-    return skin([[(*(np.array(p) * s), z) for p in o(h[0], h[1])] for z, s in ((-h[2], 1 - b / max(h[0], h[1])), (-h[2] + b, 1), (h[2] - b, 1), (h[2], 1 - b / max(h[0], h[1])))])[0] + c, skin([[(0, 0, 0)] * 8] * 4)[1]
-def turn(v, ax, deg, at=(0, 0, 0)): a = math.radians(deg); i, j = [(1, 2), (2, 0), (0, 1)][ax]; v = v.copy(); x, y = v[:, i].copy(), v[:, j].copy(); v[:, i] = x * math.cos(a) - y * math.sin(a); v[:, j] = x * math.sin(a) + y * math.cos(a); return v + at
-arc = lambda c, r, a0, a1, n=14, pl="xz": [(c[0] + r * math.cos(math.radians(a)), c[1], c[2] + r * math.sin(math.radians(a))) if pl == "xz" else (c[0] + r * math.cos(math.radians(a)), c[1] + r * math.sin(math.radians(a)), c[2]) for a in np.linspace(a0, a1, n)]
-metal = lambda v, c, s=0, k=.1: c * (1 + k * S.noise(v, 5, s) + k * .7 * S.noise(v, 17, s + 1))[:, None]
-def obj(name, parts, mat="paint"):
-    o = P.add(name, [(v, [f[:3] if f[2] == f[3] else f for f in q], c) for v, q, c in parts], mat) if False else None; V, F, Cc, k = [], [], [], 0
-    for v, q, c in parts: V.append(v); F += [tuple(int(i) + k for i in (f[:3] if f[2] == f[3] else f)) for f in q]; Cc.append(np.broadcast_to(c, (len(v), 3))); k += len(v)
-    v, c = np.vstack(V), np.clip(np.vstack(Cc), 0, 1); me = bpy.data.meshes.new(name); me.from_pydata(v.tolist(), [], F); me.materials.append(bpy.data.materials.get(mat) or bpy.data.materials.new(mat)); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
-    at = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); at.data.foreach_set("color", np.c_[c, np.ones(len(c))].astype("f4").ravel()); me.shade_smooth(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); print("[prop]", name, len(v), "verts", v.min(0).round(2), v.max(0).round(2)); return o
 def tools():
     # STOVE: a pot-bellied iron stove on bowed legs, its door open a hand so the fire shows
     L = []; add = lambda m, c, s=0, k=.1: L.append((m[0], m[1], metal(m[0], c, s, k)))

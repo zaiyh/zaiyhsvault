@@ -16,3 +16,18 @@ Plan (x right, z to the lens, floor 0; the children are about 4.3 tall): room x 
 | String on a nail, pencil marks on the post | she measures everybody: Poppy's height each year | s36: then his own mark |
 | Herbs and spoons from the beams | kitchen and wood share the ceiling | something overhead in each wide |
 Red: only the sheet. Free middle: 9 x 8 studs.
+
+## GREAT HALL (also the king's hall)
+**One line:** a feast built to show everybody where they rank. **The big shape:** the throne under the mirror's empty frame, the one bright end every line runs to. References: R16 (veined grey marble, gold trim), R24 (gold lines in the floor lead to the goal), R13 (things repeated evenly), R42 (one point).
+Plan: x -19..19, z -52 (throne) .. 44 (doors), ceiling 27. Two tables at x -9 and 9, z -28..36. Aisle 10 wide, two gold lines in it. Columns every 12. Sun from the right, so the left table's inner side keeps one dark strip: his place.
+| Object | Who put it there, why | What it does in the shots |
+|---|---|---|
+| Two long tables, 68 carved chairs | the king: everybody with a class has a seat | s1 legs like a road; s16 chairs slam in, one after another |
+| A class badge standing at each plate | tells each guest what they are worth | the rule is seen before it is said |
+| Roasts, cakes, fruit, candles in turn | too much food for anybody | foreground; a cake slides in s86 |
+| Wooden bowl, crusts, a bone on the floor | his dinner | the only brown thing in the hall |
+| Blue banners with badges on the columns | the classes, big | something overhead in each wide |
+| Chandeliers | show | halo in low shots |
+| Mirror frame, empty, over the throne | the king had it hung there after it broke | he rules under the thing that was right about the boy |
+| Great doors | | s88, s93, s105 |
+No red anywhere.

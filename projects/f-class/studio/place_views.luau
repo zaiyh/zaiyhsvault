@@ -10,6 +10,13 @@ local VIEWS = { HOUSE = {
 	table = { eye = V(-6.4, 3.9, .6), at = V(3.4, 2.9, -5.4), fov = 55, who = { { "Grandma", .6, -.5, 120, "happy" } } },
 	bench = { eye = V(11.6, 4.4, 11.3), at = V(4.5, 3.2, -5), fov = 58, who = { { "Toby", 3.6, 1.6, 30, "calm" } } },
 	all = { eye = V(0, 5.2, 11.7), at = V(0, 3.9, -6), fov = 66, who = { { "Poppy", 2, 1.2, 165, "grin" }, { "Grandma", 4.6, 1.8, 150, "happy" }, { "Toby", -1.6, 1.4, 195, "hopeful" } } },
+}, HALL = {
+	aisle = { eye = V(1.2, 2.6, 34), at = V(.2, 8.6, -40), fov = 62, who = { { "Toby", -1.6, 20.5, 190, "hopeful" } } },
+	under = { eye = V(-5.2, .8, 29), at = V(-2.2, 3.6, 0), fov = 66, who = { { "Toby", -2.6, 20.6, 200, "calm" } } },
+	throne = { eye = V(-2.4, 2.1, -23), at = V(.3, 9.4, -48), fov = 62, who = { { "Toby", 1.1, -33.5, 0, "calm" } } },
+	table = { eye = V(-7.2, 5.2, 33.6), at = V(-7.0, 4.3, 10), fov = 60, who = { { "Toby", -2.9, 24.5, 130, "calm" } } },
+	doors = { eye = V(2.2, 3.8, 16), at = V(0, 9, 44), fov = 62, who = { { "Dad", -1.9, 30, 0, "prim" }, { "Mom", 1.9, 30.5, 0, "prim" } } },
+	all = { eye = V(0, 7, 42), at = V(0, 9, -40), fov = 60, who = { { "Toby", -3, 21.5, 160, "calm" } } },
 } } local v = VIEWS["@SET@"]["@VIEW@"]
 for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end
 local c = WS.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = v.fov c.CFrame = CFrame.lookAt(O + v.eye, O + v.at) c.Focus = CF(O + v.at) return #o:GetChildren()
