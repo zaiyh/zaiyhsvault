@@ -2,7 +2,7 @@
 A new part of the rough cut: write rough2.luau (rough3, rough4) beside this file; it is picked up by itself. A shot written in a later file wins."""
 import re; from pathlib import Path
 D = Path(__file__).resolve().parent; HEAD = "acting.luau"
-SCENES = {f"Rough{i}": f"rough{i}.luau" for i in range(1, 11) if (D / f"rough{i}.luau").exists()}
+SCENES = {f"Rough{i}": f"rough{i}.luau" for i in range(1, 12) if (D / f"rough{i}.luau").exists()}
 MODS = dict(Strong="Strong.luau", Faces="Faces.luau", Rig="Rig.luau", World="World.luau", **SCENES)
 def rd(f): return (D / f).read_text(encoding="utf8")
 ROWS = [[c.strip() for c in l.split("|")[1:]] for l in (D.parent / "shots.md").read_text(encoding="utf8").splitlines() if re.match(r"\| s\d+b? \|", l)]

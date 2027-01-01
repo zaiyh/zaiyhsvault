@@ -317,3 +317,48 @@ Same rules: cameras, sizes, places, order and voice stay those of the rough cut.
 **Measured against:** R37 (s47, s52), R19 (s51), R17 (s49, s50), R20 (s53, s55, s58), R27 (s54, s56), R32 (s57), R24 (s59).
 
 **How it came out (`studio/rough10.luau`).** As planned, but: s50 has no smoking breath (it lay over her face like a white smear) and the rain falls beside her, not in front of her eyes. s52: she sits bent a little forward and her head is turned to him so far that it is wrong for a person; the body catches up with it. s54: his chest is turned away from her and only his head looks at her, else his near arm covers her face; the crown is whole at the lower left. s55: the crown stands upright beside his back, points up, with its own small light. s56 to s59: her white shoes are a little darker than in other shots, or they are the brightest thing on the floor.
+
+# The ending: s61 to s71 (plan, 2027-01-01)
+Same rules: cameras, sizes, places, order and voice stay those of the rough cut. Code: `studio/rough11.luau` (wins over `rough4`).
+**One arc:** pulled in with all his weight, slammed shut, real and furious, one laugh, down to her height, the most loving face, the crown, two knocks each way, then three from the wrong place, and the smile.
+
+**Times for the sound (seconds from the start of the shot, each on its own frame; `T11` at the top of `rough11`)**
+| Shot | What | Seconds | Frames |
+|---|---|---|---|
+| s61 | his shoes on the boards, going backwards; the mat slaps over | .133 .300 .467; .233 | 4 9 14; 7 |
+| s62 | bolt scrapes, bolt slams home, its knob clacks down | .100 to .300; .300; .600 | 3-9; 9; 18 |
+| s63 | clod of mud hits the floor; drips; teeth chatter | .467; .167 .767 1.133 1.433; .900 to 1.500 | 14; 5 23 34 43; 27-45 |
+| s64 | her boot in his shin; he lands from each hop | .300; .533 .733 .933 | 9; 16 22 28 |
+| s65 | his knees hit the floor; his fist on the boards, on "knocking" and "twice" | .333; .667 .933 | 10; 20 28 |
+| s66 | one drip off her hair; the tear | .667; 1.233 | 20; 37 |
+| s67 | the crown sits down on her head (soft bell); it slips | .667; .867 | 20; 26 |
+| s68 | two knocks, hers | .950, 1.400 | 28, 42 |
+| s69 | two knocks, his | .367, .733 | 11, 22 |
+| s70 | three knocks on the front door, 14 frames apart; chain rattles after each | .367 .833 1.300 | 11 25 39 |
+| s71 | flap creaks up, stops | .067 to .533 | 2-16 |
+
+- **s61, pulled in.** He already has her round the middle. He drops back with his whole weight, three short steps backwards over the sill; she leaves the ground, boots kick up at us, arms fly out. Her heel takes the edge of the mat and it slaps over. Mud, wet clothes and the blue ground as in s60b.
+- **s62, locked.** The hand is already on the knob. It runs the bolt over and it slams on "locked"; the door, the chain and the dust jump; then he turns the knob down, on "it". Sleeve and hand in the shade: the bolt is the bright thing.
+- **s63, real.** She stands there dripping. A burst of shivers, a clod drops off her sleeve and splats; the head comes up slowly to a glare; on "freezing" she presses her arms in, the teeth go and the glare stays. The puddle grows, thin and dark.
+- **s64, the kick.** Boot back, a step into it, boot in his shin on "kicked". Mud flies. He folds round the leg and hops three times, each lower than the one before. She is done on the spot: arms folded, chin up.
+- **s65, her height.** He drops forward on both knees, so his eyes end level with hers. He asks; on "knocking twice" his fist knocks twice on the floorboards. Then he looks up at her and waits. She looks at the fist, then away.
+- **s66, you always knock back.** Eyes come up to him first, then the face. She says it as the most normal thing there is. Then nobody speaks: the lip goes, the tears come, and through them a small smile. Nothing ever crosses her face.
+- **s67, the crown.** He stands close behind her shoulder, one hand lowers it, slowly; it sits, slips a little to one side above the brow; her eyes go up to it, then the grin. His face is in the picture, smiling at her.
+- **s68, the same view as s19 and s39.** Clean, warm, lamps on, the crown on her head. Two small knocks; at the first his eyes go to the wall, at the second the smile. She puts her ear to the wall and waits. The pale knock marks stay as in the rough cut.
+- **s69, twice back.** Eyes shut, smiling, two knocks on the worn spot in his own wall, lit as a wall with its boards. The hand slides down it, he sinks into the pillow.
+- **s70, three.** Knock one: he stops moving. Knock two: his head turns to the hall. Knock three: he pushes himself back. The door, tiny and blue at the end of the hall, jumps each time and the chain swings on. He is a boy with brown hair in blue light, not a black shape.
+- **s71, please.** The flap comes up by itself. First only the mouth, smiling. Then the eyes. On "said" the smile gets wider than a face is. The lens never stops. Last frame = the widest.
+
+Measured against: R16 (s61), R19 (s63, s66), R06 (s64), R26 (s65), R08 and R23 (s67 to s69), R18 (s71), R25 (s70).
+
+**How it came out (`studio/rough11.luau`).** Cameras as in the rough cut, except s67. What differs from the plan or the rough cut:
+- **s39, the knock marks are back** in `rough9`: six pale strokes, size, colour and length as in `rough3`. They sit half a stud lower (4.25 instead of 4.75), because her hand now knocks there, and the first one comes with the knock at .633 instead of .62.
+- **s61:** the mat is a bending sheet of planks that slaps over at the lower left. Her boots are dragged and then off the floor, so `feet.py` counts a slide for her there on purpose.
+- **s63 to s67:** her mud is a greener brown than its picture. In warm light the old one turned blood red. June's own mud picture is not changed, only these shots and s61.
+- **s62:** he slides along with the bolt (`feet.py`: 1.3 stud). His shoes are not in the picture.
+- **s64:** the slides `feet.py` counts are his kicked leg and her kicking boot, both in the air.
+- **s67:** one hand, not two. Two arms hid his face. The lens stands 2 percent further back, the check found it a size too close.
+- **s68:** his pillow stays; he lifts a little as he turns to the wall, his head stood in it.
+- **s69:** he knocks with a raised arm, so the hand is seen on the wall and not behind his own head.
+- **s70:** the door also swings a little (2.8 degrees) at each knock. At this size the jump alone was not seen.
+- **s71:** the face is held higher as it gets nearer, so eyes and the whole smile are in the last frame.
