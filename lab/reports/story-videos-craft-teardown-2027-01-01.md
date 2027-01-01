@@ -659,7 +659,7 @@ Cheapest first. Each is a lead for zaiyh to weigh, not a rule. Use the technique
 10. **Make that prop change at the turn.** A number, a word, a colour. *Evidence:* Gneef, Blocko, dex animations, Tyler, Spok.
 11. **Build the story prop 1.5 to 2 times true size, in the one strong colour of the frame.** *Evidence:* the sets note saw story props larger than life in six videos. The 1.5 to 2 times figure is that note's advice, not a measurement.
 12. **Give every worked object a big bright grab point.** *Evidence:* valve, lever, knob, receiver.
-13. **Stage holds, not handovers.** Raised, hugged, on the lap, on a flat hand, flat to the lens. When a prop changes owner, cut and swap. *Evidence:* one handover in 26 videos. The forum has no clean way to un-weld mid-shot.
+13. **Stage holds, not handovers.** Raised, hugged, on the lap, on a flat hand, flat to the lens. When a prop changes owner, cut and swap. Start the shot with the prop already in the hand, and keep a hard hand action under about 0.6 s or hide the hands. *Evidence:* one handover in 26 videos from stills, none in six more studied in motion, and no slow pick-up in any of those six. The forum has no clean way to un-weld mid-shot.
 14. **Add one thing that moves by itself to each set,** and leave broken bits after a break. *Evidence:* paper, dust, leaves, sparks. Planks and scraps as aftermath.
 
 **Set and light work**
@@ -673,7 +673,7 @@ Cheapest first. Each is a lead for zaiyh to weigh, not a rule. Use the technique
 
 19. **Count the shots where someone is doing something.** Old Souls manages about 40 of 48. *Evidence:* the two Gneef videos lead on this. It fits what zaiyh has already asked for: feeling shown by what people do.
 20. **One big pose per shot, six or more faces for the hero.** *Evidence:* Old Souls swaps faces inside a single shot.
-21. **Check the cut rate:** about one a second, nothing over about 3.6 s. *Evidence:* all six videos studied in motion.
+21. **Check the cut rate:** about one a second is the usual, with nothing over about 3.6 s. *Evidence:* six of the seven videos scanned in full. *Caveat:* PurpleHat cuts half as often (28 a minute, one 6.0 s shot) and has the same 16.7M views as R6Rants, so pace alone does not decide it.
 
 **Bigger bets**
 
