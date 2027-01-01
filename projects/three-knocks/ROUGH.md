@@ -31,6 +31,16 @@ function S.s19() local f = begin("ROOMS") local h = who("Brother", "sad")   -- o
 **From card to lens:** `a` = the way the person faces + the card's side (right plus, left minus). Facing +z (from the table to us) base 0; facing the door base 180: "right 35" = 215; facing +x base 90. Lens position = c + distance x (sin a, cos a), distance = 5.4 / (2 tan(fov/2)) / v. The hall is narrow: a bigger `fov` (65 to 80) brings the lens inside the walls at the same size.
 Directions: x right, y up, z toward the lens in HOME, PORCH, ROOMS and CLASS. Yaw 180 looks at +z, 0 at -z, 90 at -x, 270 at +x.
 
+## Acted in the new way: s1 to s10 (2026-12-31)
+`studio/rough6.luau` holds the acted s1 to s10. It loads after `rough1` and `rough5`, so it wins over the old versions there, which stay for comparing. Plan and reference moments: `movement.md`. Cameras, sizes, order, sets, cast and knock times are the old ones.
+- **Tools** in `studio/acting.luau`: `flow` (a value that goes to marks, with a small dip before and a small overshoot after), `plant` (shoes stay on footprints, hips move over them), `tread`, `stance` (a turned stand with one shoe ahead), `hair` (one piece, lags behind the head). At the top of `rough6`: `aim` (the arm angles that hit a point, so a hand can swing to it), `ring` (what shakes on after a knock), `chain`, `gaze` (slides the drawn eyes; more than about 11 degrees puts them in the hair, more than 5 down puts them on the mouth).
+- **Look at it:** `studio/strip.py s4 --frames 0,3,6,12 --old --feet --ref hexed:149.83:1` puts Old Souls, the old version and the new one in three rows and prints how far each shoe slides. About 2 s a picture. Sheets: `out/three-knocks/motion/<shot>_before_after.jpg` (this computer only).
+- **Bare set for the flicker fix:** put the borrowed parts home first, otherwise the next shot undoes the fix.
+- s1: the window upstairs now really goes dark at .60. The card always asked for it, but the code only moved the pane, not the lamps behind it.
+- **Camera check is noisy on s7:** the same camera measured 4.1, 3.0 and 0.1% sideways. s2 and s7 got a last look-at point .25 and .2 stud further along; nothing else in any camera changed. Measure one shot alone: run `record.measure` through `sync.py` (45 s for two shots).
+- Shrink a strip to thumbnail size: what is not clear there is too small (main chat, 2026-12-31).
+- Arms in front of a face come from `reach` at chest height with a high lens: keep hands under y 3.9 (s8, s10).
+
 ## The cast, dressed (2026-12-31)
 All of it is the table `CAST` in `studio/cast.luau`, one line per person: hair, shirt, trousers, shoes, skin, height. Same names in `ServerStorage.Outfits` and same heights as the rough figures. After a change: `build_world.py CAST` (4 s; it also puts the two free shoe models back into `ServerStorage.Store` when they are missing).
 | Who | Look | Keep |
@@ -109,6 +119,7 @@ Free store models, put back by `build_world.py`: can 5398624477, street lamp 113
 - The lens check looks at the whole box of a mesh. The blue paper is two pieces (sheet and floor), because the lens stands over the paper. `bedding.luau` is drawn .24 higher, to lie over legs like the block did. s39 and s68: her pillow stands against the headboard, or it sits in her legs.
 - s10: one ceiling beam right before the lens is taken away (`clear`), it filled the top of the first frame with black.
 - **Checks (2026-12-31, 20:20 to 21:10), `--check-only`:** flicker 0 on all eight sets. Pass: 0-190, 455-712, 959-1055, 1183-1371 (s33 now -10% sideways), 1844-1960. 191-454: all pass but **s7's arc (2% sideways, needs 3)**; its camera is the same as at 18:30, when it measured 4%; cause not found. 713-958 and 1056-1147, 1546-1670, 2949-3037: no fault of their own in runs that failed on s25, s27, s39 and s68. s25 and s27 pass since. **s39 and s68 not run again after the pillow was moved**: memory ran low.
+- **Checks after the restart (2026-12-31, 21:10 to 21:45):** flicker passes on all eight sets. Pass: 0-190, 191-454 (s7's arc 4.1% with the new hair), 455-486, 1494-1545 (s39), 2886-2948 (s68). s2: the mother's arm went through the child's head at the end of the hug; it now swings down from the knock and lies round the child's back. s12: the shadow's hair has 85 thin locks instead of 31 thick ones.
 - Studio grows by 100 to 400 MB with every check run (3.9 GB after the restart, 8.1 GB after 13 runs and about 150 stills). `ResetWaypoints` and clearing the actors do not give it back. Plan about 12 runs per start of Studio.
 
 ## The sets
