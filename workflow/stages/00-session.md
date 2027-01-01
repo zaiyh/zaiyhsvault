@@ -1,5 +1,6 @@
 # Stage 0: session start
 
+0. zaiyh works on three computers. Run `git pull`, then `.venv\Scripts\python.exe scripts/sync_memory.py` (shares the memory notes, puts old skills away). Save a memory note: run it again. Anything another computer needs goes in the vault and is pushed.
 1. Started with a brief? Read only that brief: it is complete. Otherwise: `workflow/RULES.md`, `workflow/MASTER.md`, then the video's `state.md`, `zaiyh.md` and `gates.json`. Nothing else yet.
 2. Confirm which video, which PC, and whether another chat or recording is using Studio. If so, do not touch Studio.
 3. Check that the hooks fired (the session brief is at the top of the chat). If not, say so and run the brief by hand.

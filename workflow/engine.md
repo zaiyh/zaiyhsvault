@@ -292,8 +292,7 @@ A stronger yellow tint made rock lemon-coloured, so warm the lights, not the tin
 - Shots.lua hints, set on a rig inside frame(): `QA_Walk` (walking: must travel and swing legs), `QA_Talk` (speaking: face
   must change over the line), `QA_Air` (off the ground on purpose), `QA_Spin` on a prop (must turn 0.03-0.5 rad a frame).
 - (e) framing sheet: `studio_vrec.py Shots.lua <out> --mids 0.6` records one frame per shot through the same checks.
-- Then the reviewer agent (`.claude/agents/qa-reviewer.md`, Agent subagent_type "qa-reviewer") reads the sheet and the
-  report against the SEND CHECK and answers PASS or a fault list. Fix every fault, re-record those frames, re-check.
+- Then I read the sheet and the report against `workflow/send.md`. No reviewer agent unless zaiyh asks.
 - First test (Sky Drill 880-920): the feet check flagged kids hidden behind Big Bro until it learned to skip unseen feet.
 
 ## Lighting and atmosphere (2026-12-13)

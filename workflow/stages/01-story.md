@@ -77,7 +77,7 @@ Skill: `story-craft`. Mistakes: M03, M04.
    Mix our script in with two or three others, unnamed, and ask which it would finish, rewatch and send. Never ask for a score: scores passed everything. It shows where people drop off; zaiyh decides.
    Test behind it: it put four stories in the order of their views (6.5M, 5.9M, 127K, 43K), but only 55 to 62% sure, and its notes had mentioned the first one. A second run put the 127K story just above the 5.9M one (55%), so its ranking does not predict views. Its notes on where it got lost were useful both times.
    What it liked most in the top stories: the jokes are the clues, and later they turn out to be the love.
-6. Rewrite once, harder. Score the story gates honestly; anything under 10 is fixed before zaiyh sees it.
+6. Rewrite once. Go through the story gates and fix each one that fails; no scores (they passed everything). Then zaiyh reads it.
 
 **Exit:** the four opening lines filled in and true of the final script, the story prop's three lines (or why there is none), script with "N words = M:SS", 3+ titles, clue table, 30-second map, story gates, the cold reader's answers, the closest YouTube matches (link, views, what is different in ours), and the story in three plain sentences
 (what is going on, the twist, what the ending means).

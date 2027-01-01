@@ -26,12 +26,12 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 **Newest (2026-12-28)**
 - **2026-12-29, the score is in doubt, nothing replaced yet.** "our grading system is flawed because this is the best thing we've ever made. [...] We might have to devise a new grading system".
   Said of the Monster Dad first clip, which zaiyh then passed although two picture checks failed. A replacement was proposed; zaiyh has not answered it. Until then, checks and
-  the reviewer run as before and are reported, and zaiyh decides what passes.
+  are reported and zaiyh decides what passes (the reviewer is out since 2026-12-29).
 - **`library/actions/Moves.lua` is the way people walk, run, stop, turn, stand and talk.** "Yes, this is the new animations. I love them." It answers, on Memory Shop:
   "some of the characters just walk and they just stop". It replaces gait and the calm-room walk in new videos; finished ones stay as they are.
 - **Scene match is the norm** for animating, building and lighting (`scene-match` skill, `library/scene-match/`). "this is the best thing you've done by far"; "this
   needs to affect the main or whatever I'm currently using in the vault to animate with. This needs to be in there and the new norm." From a 4 s practice clip:
-  the four stops, the reviewer and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
+  the stops and "never his story, characters, sets or props" stay. Approved work in progress is not redone for it.
 
 **2026-12-30**
 - **A quick check against the master prompt at every step change.** "Every time [...] you finish a task, you're going on to the next step, review it, do a quick review over it with a master prompt to make sure you completed
@@ -63,7 +63,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 
 **2026-12-29**
 - **The reviewer agent is out of the workflow.** "I've realized the reviewer is the reason why my videos take long usually it makes my quality worse find a workaround it". Replaced by my own
-  look, two fix rounds at most, one on grey blocks (`stages/07-artistic-review.md`). The technical scripts and the four stops stay. Overrides every older line that says the reviewer stays.
+  look, two fix rounds at most, one on grey blocks (`stages/07-artistic-review.md`). The technical scripts and the stops stay. Overrides every older line that says the reviewer stays.
 - **Every video ends on the last word**, no tail, hold or fade after it. "No I want the vid to end at the last cut"; "Last word it keeps my retention higher". Overrides the older 0.3 s tail and "hold the music at the end".
 - **The story itself cuts off at its strongest moment.** "cut off at the strongest moment so the retention doesn't go down at the end. Because whenever you calm down a video, what happens is people leave at the spike." The twist and any explaining come BEFORE the spike; no calm scene, moral or wrap-up after it.
 
@@ -73,7 +73,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - Switching V2 on: "Yes it's a ok".
 - **2026-12-27, every video: four stops: script, first clip, draft, final.** "I want to see the script before you start creating stuff"; "Then after the script, I want to see the
   first shot. Draft in the final." The shot plan is no longer a stop. Small shot changes (angle, size, poses, which shots go wide) are mine, each listed with the draft so he can
-  reverse it. Changes to an approved script, voice, character, set or look, and money, are still asked first. Checks and the reviewer stay.
+  reverse it. Changes to an approved script, voice, character, set or look, and money, are still asked first. Checks stay.
 
 - **2026-12-27, story openings:** the four opening rules go first in `stages/01-story.md`, before any writing. "Yes and make sure it's added in a way that's easier to
   understand and before". Changes one older line below: a rule may be line 1 if its cost is in the same line. Based on patterns, not proof: check them over the next 10 uploads.
