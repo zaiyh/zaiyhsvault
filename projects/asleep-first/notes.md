@@ -16,3 +16,7 @@ Transcripts could not be read: the Shorts have no transcript panel and the capti
 - **Main fault:** reader 4 says it is Scaredy-Cat told again: "In this town", a big sister secretly protecting, the younger one wishing her away, a name hidden in a worn object, a taunt that returns. It would bother them on one channel.
 - Also: the race drags a little from "First, I had to keep her awake."
 - **Proposed, waits for zaiyh:** Ivy becomes the LITTLE sister; drop "In this town"; cut the badge line; shorten the race; "I still knew her. So who did I forget?". About 2:00.
+
+## 2027-01-01, version 3
+zaiyh kept "In this town" and allowed a little sister or a brother. Picked a little brother, Gus. Also in: shorter race, badge line cut, clearer morning.
+YouTube again: no match for the title "My Little Brother Always Falls Asleep First". One to know: `sYfJsNXLkiA` (929 views), "My little brother's notebook says 'How to lose'", Part 2; from its title, a brother who loses on purpose and a written thing that gives it away. Its description only advertises a game; the story itself could not be read.
