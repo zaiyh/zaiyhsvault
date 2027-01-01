@@ -19,6 +19,8 @@ The rules are in `RULES.md` and `MASTER.md`; this page only adds what cost us ti
 | 4 Sets | one still for every direction a lens looks, held against the wide list (`set-building` step 8). Daylight is planned like night: side sun, one bright patch, darker edges | the school was "pretty flat"; the sunny shots stayed our weakest |
 | 5 Draft | a crowd: the 8 nearest people each do their own thing | "there's no animation or anything going on" |
 | 5 Sound | one song that never stops, no birdsong or background beds, only sounds of things seen | zaiyh on both videos, 2027-01-01 |
+| 4 Sets | every place fully dressed before it is filmed (Three Knocks) | zaiyh: "super undetailed in that room", "add a bunch more props"; the whole film was filmed again |
+| 5 Sound | `mix_audio.py --steady-bed` from the first mix; a quiet sound is made louder, the song is never lowered (Three Knocks) | zaiyh: "it cuts off the music and turns it down" |
 | 5 Notes | an unclear word from zaiyh is measured or asked before anything is changed | "loop" meant the silence at 2:01; I changed the opening |
 | 6 Final | phone copy: picture 1230k, sound libfdk_aac 256k (160k failed `sound_match`) | |
 

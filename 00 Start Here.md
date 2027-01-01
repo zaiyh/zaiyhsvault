@@ -27,7 +27,7 @@ The front page of the studio vault. Claude reads this first at the start of a ta
 ## Right now
 - **Starting a new video? [[workflow/start-kit|Start kit]]**: what the last one taught, the tools to copy, the traps. One page.
 - **Scaredy-Cat** (`projects/scaredy-cat`): final and thumbnail A approved 2027-01-01, not uploaded. Full log: [[projects/scaredy-cat/notes|notes]]. [[projects/scaredy-cat/state|State]].
-- **Three Knocks** (`projects/three-knocks`): in work on the other computer. [[projects/three-knocks/state|State]].
+- **Three Knocks** (`projects/three-knocks`): final and thumbnail A approved 2027-01-01, not uploaded; song rights not confirmed. [[projects/three-knocks/state|State]].
 - **New animations (2026-12-28): [[library/actions/index|Moves]]**, how everyone walks, runs, stops, stands and talks.
 - **New norm (2026-12-28): [[library/scene-match/README|scene match]]**, the way every new set, first clip and hard shot is animated, built and lit.
 - **The new workflow (V2) replaced the old one on 2026-12-26.** What is proven and what is not: [[workflow/proof|proof]].
