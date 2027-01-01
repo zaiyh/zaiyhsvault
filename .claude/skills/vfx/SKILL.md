@@ -27,6 +27,12 @@ description: Designs visual effects for Roblox story videos - magic, bursts, bea
 **Fire and smoke:** ParticleEmitters with real textures and a small bright core. Never balls or cones. **Rain, dust, snow:** thin, mostly in the lit areas.
 **Vanishing:** short white blinks, then small cubes that shrink. Do not fade a body.
 
+## Ordinary shots too (zaiyh 2027-01-01: "we can add more effects to shots")
+Effects are not only for magic. Plan one answer of the place to what happens, on every shot card: the crowd roars, so birds leave the roof and a gust takes the flags. In Old Souls nearly every shot has small bright dots
+in the air, and feelings get a small drawn sign by the head (sweat drop, tears, notes). Helpers, in `projects/scaredy-cat/studio/acting.luau`, all pure functions of time so any frame can be filmed again:
+`breeze(set, low, high, leaves, motes, gust)` swings every part called Flag, drops leaves, floats dust; `tears(r, i)` laughing tears; `flock(places, t0)` birds off a roof; `facekey(r, bright, colour)` one light per face.
+Limit: one answer per shot, and nothing crosses the face the shot is about.
+
 ## Examples
 | | Entry | Why |
 |---|---|---|

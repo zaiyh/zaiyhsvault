@@ -2,6 +2,10 @@
 
 Add every new sentence here the moment it is said. Never shorten or improve it.
 
+## Bridge version 3 (2027-01-01, after watching it; I had asked "Does anything in version 3 look worse to you than before?" and named the school shot's flat daylight)
+- "Yeah, the school shot is pretty flat. It needs more detail, more props and stuff added around to kind of make it a bit better. That's 100% sure. Fix child source you need to fix. I feel like we're getting a lot better at animations, everything else. However, our sets, the quality of our sets are a lot better, but still, we just need to work on props, set layout, effects. Like we can add more effects to shots and just maybe something that he's doing that we're not."
+  (Reading: s81 is a no until it has more detail and props. Animation and sets: better. For every shot from here: props, layout, effects, and find what Old Souls does that we do not. "Fix child source" is probably a dictation slip for "fix whatever". Nothing named worse than before; no plain yes to the other 14 shots.)
+
 ## The bridge clip (2026-12-31, after watching it)
 - "In the clip where it shows the whole school laughing at her, there's no animation or anything going on. Can we do something about that the correct way?"
   (Shot 81. Nothing said yet about the other shots, the light or the sound: no yes and no no.)

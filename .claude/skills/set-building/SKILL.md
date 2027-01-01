@@ -29,6 +29,9 @@ description: Designs and builds environments, towns, rooms and hero props in Rob
 6. Build walls and ceiling on every side. A wall removed for a lens hides only while the lens is outside it.
 7. Beyond the frame: the next room, the street going on, land, water, a skyline.
 8. Dress in three passes: what the place needs to work; three pieces of evidence of its owner; one secret for close shots (R41: an insult scrubbed out).
+   **Then hold the wide against this list** (zaiyh 2027-01-01: "maybe something that he's doing that we're not"; counted on eight Old Souls outdoor wides). Take what the place has a reason for, usually four of the six:
+   something strung or hanging overhead (6 of 8: flags, lights, wires, washing) · windows and lamps that glow, by day too (7 of 8) · one bright patch on the ground with darker edges (7 of 8) ·
+   the place's name on a board (5 of 8) · something close to the lens at an edge or corner (4 of 8: leaves, washing, heads) · small things lying in the front third. Worked example: `school_ref.luau` in `projects/scaredy-cat/studio`.
 9. Quiet the rest: anything bright or saturated away from the target is toned down or moved.
    Behind a head: one plain wall, or one shape repeated evenly, plus one calm band (hedge, lit wall). No window, flower or fence touching the face. Ground light and plain. (Trying this since 2026-12-30: zaiyh said his backgrounds are cleaner with less texture. Example `square()` in `library/actions/acting-test/acts.luau`.)
 10. Life: smoke, a lit window with a figure, an animal, a half-finished job. Three per wide view.

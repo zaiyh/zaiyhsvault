@@ -44,6 +44,11 @@ No reason, no object. Things sit at the edges where their user needs them; the m
 | Two long railings with bikes along them | children park there | become the two walls of bleating children |
 | Painted hopscotch down the middle | the youngest play it | an empty lane she has to walk alone |
 | Bags in a heap by the gate | dropped to play | where he takes hers from |
+| Flags in two rows, paper pictures in the windows | the summer fair is on Friday | colour across the empty wall; they swing when the crowd roars |
+| Lit windows, two heads looking out | lessons are on | warm spots in a cool wall; the whole school sees it |
+| Lanterns on the gate posts, name board, clock in the gable | the school's own | the place has a name and an hour (added 2027-01-01) |
+| Ball, rope, chalk and its drawing, her open bag and books | all dropped to come and laugh | the front third of the picture, which was bare paving |
+| One old tree by the street | older than the school | its shade darkens the front edge, two branches hang into the top, its leaves come down |
 
 ## Home: hall, front room, bedroom
 **Theme:** a warm house where one person is always cold. **Big shape:** the round birthday table; in the bedrooms, the bed. Her room is across the hall from his (script: "I ran to her room").
