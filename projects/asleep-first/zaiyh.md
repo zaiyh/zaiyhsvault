@@ -11,3 +11,4 @@
   Done: "In this town" stays; little brother picked by Claude from those options, because the last two videos had a sister.
 - On version 3 (asked: is this script a yes?): "have the reviewers review it."
 - On the edits made after the reviewers: "Now make sure the reviewers aren't making it worse now."
+- **Script yes:** "Alright let's lock in the script before you build anything make sure to go over the instructions in the vault for the video"
