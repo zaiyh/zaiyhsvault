@@ -2,13 +2,21 @@
 blender -b -P scripts/blender/props/toby_chair.py -- <out.blend> [look.jpg]"""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent)); from fclass_kit import *
 A = sys.argv[sys.argv.index("--") + 1:]; P = Prop(); parts = []; OAK, PALE, DARK = lin(176, 118, 66), lin(198, 142, 86), lin(140, 88, 48); R = .032
-def done(f, ax, base, seed, n=1):
-    v, q = f.mesh(); v = S.smooth(q, v.astype("f8"), n); e = crease(v, q); c = wood(v, None, ax, base, seed, np.clip(e, 0, 1) * .45); c *= (1 + .5 * np.clip(e, -1, 0))[:, None]; parts.append((v, q, c)); return v, q, c
+def done(f, ax, base, seed, n=1, cut=.0):
+    v, q = f.mesh(); v = S.smooth(q, v.astype("f8"), n); w = v * 1.; w[:, ax] *= .12; N = S.normals(v, q)
+    v = v + N * (.009 * S.noise(w, 15, seed) + .006 * S.noise(w, 28, seed + 1))[:, None]                     # grain you can feel
+    if cut: z = v * 1.; z[:, ax] *= .55; a_, b_ = S.cells(z, 3.1, seed); v = v - N * (cut * (a_ ** 2))[:, None]    # flat faces left by the knife
+    e = crease(v, q); c = wood(v, None, ax, base, seed, np.clip(e, 0, 1) * .45); c *= (1 + .5 * np.clip(e, -1, 0))[:, None]; parts.append((v, q, c)); return v, q, c
+def leg(f, x, y, seed):                                                          # zaiyh: more detail on the bottom: turned rings, a collar, a scuffed foot
+    Z = (.12, .8, 1.5); X = np.interp; F_ = (lambda z: (x * X(z, Z, (1.06, 1.03, .96)), y * X(z, Z, (1.06, 1.03, .96)), X(z, Z, (.105, .165, .15)))) if y < 0 else (lambda z: (x * X(z, (.12, 1.5), (1.06, 1.02)), X(z, (.12, 1.5), (1.0, .93)), X(z, (.12, 1.5), (.11, .165))))
+    ring = lambda z, dr, w, cut: f.path([(F_(z)[0] + (F_(z)[2] + dr) * math.cos(a), F_(z)[1] + (F_(z)[2] + dr) * math.sin(a), z) for a in np.linspace(0, 2 * np.pi, 21)], [w] * 21, .02, cut=cut, mirror=False)
+    ring(.36, .0, .055, False); [ring(z, .03, .045, True) for z in (.27, .46, 1.12, 1.24)]
+    v, q, c = done(f, 2, OAK, seed, 0, .035); k = np.clip(1 - v[:, 2] / (.3 + .1 * S.noise(v, 6)), 0, 1)[:, None] ** .6; c[:] = c * (1 - .75 * k) + lin(214, 176, 128) * .75 * k * (.85 + .3 * np.clip(S.noise(v * (1, 1, .3), 22), 0, 1))[:, None]
 # legs: cut by hand, so each leans a little and has flat knife faces; the back ones run up into posts
 for i, (x, y) in enumerate(((-1, -.88), (1, -.88))):
-    f = S.Field((x - .4, y - .4, -.05), (x + .4, y + .4, 1.62), R); f.path([(x * 1.06, y * 1.06, .12), (x * 1.03, y * 1.03, .8), (x * .96, y * .96, 1.5)], [.105, .165, .15], .03, mirror=False); rbox(f, (x * 1.06, y * 1.06, .08), (.12, .12, .08), .03, .05); done(f, 2, OAK, 3 + i, 0)
+    f = S.Field((x - .4, y - .4, -.05), (x + .4, y + .4, 1.62), R); f.path([(x * 1.06, y * 1.06, .12), (x * 1.03, y * 1.03, .8), (x * .96, y * .96, 1.5)], [.105, .165, .15], .03, mirror=False); rbox(f, (x * 1.06, y * 1.06, .08), (.12, .12, .08), .03, .05); leg(f, x, y, 3 + i)
 for i, x in enumerate((-1, 1)):
-    f = S.Field((x - .45, .5, -.05), (x + .45, 1.75, 4.62), R); f.path([(x * 1.06, 1.0, .12), (x * 1.02, .93, 1.5), (x * 1.02, 1.05, 2.9), (x * 1.05, 1.32, 4.25)], [.11, .165, .15, .12], .03, mirror=False); f.ell((x * 1.05, 1.34, 4.37), (.17, .17, .19), .04, mirror=False); rbox(f, (x * 1.06, 1.0, .08), (.12, .12, .08), .03, .05); done(f, 2, OAK, 7 + i, 0)
+    f = S.Field((x - .45, .5, -.05), (x + .45, 1.75, 4.62), R); f.path([(x * 1.06, 1.0, .12), (x * 1.02, .93, 1.5), (x * 1.02, 1.05, 2.9), (x * 1.05, 1.32, 4.25)], [.11, .165, .15, .12], .03, mirror=False); f.ell((x * 1.05, 1.34, 4.37), (.17, .17, .19), .04, mirror=False); rbox(f, (x * 1.06, 1.0, .08), (.12, .12, .08), .03, .05); leg(f, x, 1.0, 7 + i)
 # seat: two boards with a gap, dished where you sit, pegs at the corners
 for i, (y, hy) in enumerate(((-.48, .56), (.58, .48))):
     f = S.Field((-1.35, y - hy - .1, 1.35), (1.35, y + hy + .1, 1.8), R); rbox(f, (0, y, 1.56), (1.24, hy, .105), .05); f.ell((0, .0, 1.93), (1.0, .95, .31), .05, True); done(f, 0, PALE, 11 + i)
