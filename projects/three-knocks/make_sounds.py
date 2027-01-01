@@ -65,7 +65,7 @@ for d, g in ((0, 0), (.02, -3), (.045, -5)): knocks("s47", tuple(x + d for x in 
 knocks("s48", (.233, .533), -9); knocks("s48", (.933, 1.233), -9); hit("soft_thud", "s48", 1.467, -18)
 layer("rain_light", "s49", "s52", -14)
 hit("click", "s51", .533, -18)
-hit("chair_scrape", "s52", .1, -10, len=.9, fade=.3)
+hit("chair_scrape", "s52", .1, -10, len=.62, fade=.12)
 hit("step_2", "s53", .333, -12); hit("lantern_creak", "s54", .467, -17, len=.4, fade=.2)
 hit("page_turn", "s55", .367, -16, len=.25, fade=.12); hit("gulp", "s55", .6, -12)
 hit("papers_throw", "s56", .1, -20, len=.3, fade=.15)
@@ -83,10 +83,9 @@ hit("bell_pop", "s67", .667, -20, len=.6, fade=.3)
 knocks("s68", (.95, 1.4), -7); knocks("s69", (.367, .733), -7)
 for t, g in ((.367, 1), (.833, 2.5), (1.3, 4)): hit("door_knock", "s70", t, g); hit("chain_rattle", "s70", t + .03, g - 14)
 hit("lantern_creak", "s71", .067, -10, len=.45, fade=.2)
-# With a song (2027-01-01): on a phone the knocks were as quiet as the music, and louder is not possible (the mixer holds effects under the voice). So the music goes down a
-# tenth of a second before each knock, by a silent cue: 10 dB for the knocks the story counts, 5 for the small ones.
-KEY = {"s2", "s3", "s10", "s23", "s30", "s43", "s46", "s47", "s48", "s68", "s70", "s12", "s39", "s65"}; ORDER = list(AT.items()); seen = -9
-for c in sorted([c for c in S if c["type"] == "door_knock"], key=lambda c: c["t"]):
-    k = [n for n, t in ORDER if t <= c["t"] + 1e-6][-1]; c["gain"] += 3
-    if c["t"] - seen > .1: seen = c["t"]; S.append({"type": "door_knock", "t": round(max(0, c["t"] - .1), 3), "gain": -99, "len": .36, "duck": 10 if k in KEY else 5})
+# The song keeps one level all the way (zaiyh, 2027-01-01: "when the knock happens, sometimes it cuts off the music and turns it down"). So no dips: a knock that has to be heard is louder
+# itself ("front": not turned down under the voice). LIFT: dB more per shot, measured with studio/knock_check.py: story knocks about 7 dB over the song on a phone, small ones about 4.
+LIFT = {"s2": 3.7, "s3": 6.0, "s10": -1.5, "s12": 14, "s19": 2.2, "s23": 3.9, "s30": 0.5, "s39": 9.0, "s41": -1.5, "s43": 1.5, "s46": -1.7, "s47": 6.9, "s48": 1.9, "s65": 3.0, "s68": -0.5, "s69": -1.5, "s70": -3}; ORDER = list(AT.items())
+for c in S:
+    if c["type"] == "door_knock": c["gain"] += 3 + LIFT.get([n for n, t in ORDER if t <= c["t"] + 1e-6][-1], 0); c["front"] = True
 if __name__ == "__main__": json.dump(sorted(S, key=lambda s: s["t"]), open(H / "sounds.json", "w"), indent=1); print(len(S), "cues", {k: round(AT[k], 2) for k in list(AT)[:11]})

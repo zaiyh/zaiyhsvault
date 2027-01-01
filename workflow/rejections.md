@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-01, Three Knocks, draft 2: music drops under the knocks, the copy stands on air (s52)
+**zaiyh:** "So in the beginning, some of the background, like some of the sounds in general, are just kind of like when the knock happens, sometimes it cuts off the music and turns it down. And there's one scene where the sister, it gets out the chair, the fake sister gets the chair, and she's just standing on thin air. Fix that."
+**Wrong:** 46 dips of up to 10 dB and more in the song, one under each knock. In s52 the copy rises from her chair and her feet stay at seat height with nothing under them.
+**Cause:** I made room for quiet knocks by lowering the song instead of making the knocks louder. The floating feet were known and written in the code ("in the black under the table"): a cheat hidden in the dark was never named in the send.
+**Change:** the song keeps one level from the first to the last second; a sound that is too quiet gets louder itself. Feet are on something in every shot where the legs show, dark or not.
+**Tested:** draft 3 (2027-01-01, 10:50), waiting for zaiyh. `mix_audio.py --steady-bed`: nothing may turn the music down (the dips under knocks, the 5 dB dip under the voice and the last limiter all did); a cue with `"front": true` is not turned down under the voice. `knock_check.py <song>` proves the level (0.00 dB). s52: a seated R6 child is higher than a standing one, so she goes DOWN to stand: off the side of the chair, a hop, then she unfolds.
+
 ## 2027-01-01, Scaredy-Cat, draft 3 (approved for the final; feedback for the next one)
 **zaiyh:** "Alright, draft 3 is good enough for a final. However, we still have more improvement for the next video. Please log everything done in here. Obviously at the end, but it's an improvement for the better, but we're not there or close yet."
 **Wrong:** zaiyh named nothing this time. Named earlier on this video: props, set layout, effects, cameras behind Old Souls.
