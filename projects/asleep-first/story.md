@@ -1,6 +1,6 @@
 # Asleep First: story sheet (stop 1, 2027-01-01)
 
-Script: `script.txt`. **416 words = 2:02** at 205 a minute. zaiyh allows longer if the script is better (2027-01-01). No `script_yes` yet.
+Script: `script.txt`. **407 words = 1:59** at 205 a minute. zaiyh allows longer if the script is better (2027-01-01). No `script_yes` yet.
 
 ## Three plain sentences
 1. In a town where the first one asleep forgets someone they love, Max is proud that he beats his little brother Gus every night, and annoyed by the name badge Gus makes him wear.
@@ -60,9 +60,10 @@ Who does Gus forget now that his list is empty? Will Mom tell them? Does a dog c
 Closed: why Mom does not go first (she works nights); whether Max still knows Gus ("I still knew him").
 
 ## Test readers
-Four, on earlier versions (`notes.md`). All understood the rule, twist and last line. Version 3 (Gus, shorter race, clearer morning) has not been read by anyone fresh.
+Six in all, two of them on version 3 (`notes.md`). All understood the rule, twist and last line. Three small wordings changed after that, not read again. Times in the prop table may be up to 3 s late.
 
 ## Closest on YouTube
 In `notes.md`. Titles and descriptions only, no transcripts.
 ## Next to our own
 One reader said version 2 was Scaredy-Cat told again. So the protector is now the LITTLE one, and it is two brothers (Scaredy-Cat and Three Knocks both have a sister). Still shared: secret protecting, "forget me too", a hidden name in a worn object, a taunt that returns.
+The last reader, blind: version 3, Scaredy-Cat and Three Knocks still feel like "one story in three costumes". The swap to a brother did not fix it.

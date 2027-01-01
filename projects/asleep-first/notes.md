@@ -20,3 +20,9 @@ Transcripts could not be read: the Shorts have no transcript panel and the capti
 ## 2027-01-01, version 3
 zaiyh kept "In this town" and allowed a little sister or a brother. Picked a little brother, Gus. Also in: shorter race, badge line cut, clearer morning.
 YouTube again: no match for the title "My Little Brother Always Falls Asleep First". One to know: `sYfJsNXLkiA` (929 views), "My little brother's notebook says 'How to lose'", Part 2; from its title, a brother who loses on purpose and a written thing that gives it away. Its description only advertises a game; the story itself could not be read.
+
+**Test readers on version 3** (zaiyh: "have the reviewers review it."):
+- Reader 5, six pieces: stayed in the first five pieces (its note on the last is missing), understood everything. Strongest: "Night, loser" said back, then the list. Checked twice who fell asleep first.
+- Reader 6, blind beside the same three: ours last to finish (close to Scaredy-Cat), 2nd to rewatch, 2nd to send; called the last line one of the two best of the four. Said ours, Scaredy-Cat and Three Knocks are "one story in three costumes": a sibling pushed away who was loving them all along. Seeing all three on one channel would bother it. The brother did not fix that.
+- Changed after: "Somebody had to go first." cut, "But I yawned first.", "That kept him up." cut. Now 407 words, 1:59.
+- **For the next video (proposal):** leave the shape "annoying sibling secretly loved them" alone for a while.

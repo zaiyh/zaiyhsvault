@@ -9,3 +9,4 @@
 - On version 2 (asked: is this script a yes?): "Let's have the test readers read it."
 - On the five proposed changes: "I think we should keep the in this town. But yeah, we can make it a little sister. Or change it to an older brother or a little brother."
   Done: "In this town" stays; little brother picked by Claude from those options, because the last two videos had a sister.
+- On version 3 (asked: is this script a yes?): "have the reviewers review it."
