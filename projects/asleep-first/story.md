@@ -1,6 +1,6 @@
 # Asleep First: story sheet (stop 1, 2027-01-01)
 
-Script: `script.txt`. **380 words = 1:51** at 205 a minute, 21 s over the standing 1:30. No `script_yes` yet.
+Script: `script.txt`. **436 words = 2:08** at 205 a minute. zaiyh allows longer if the script is better (2027-01-01). No `script_yes` yet.
 
 ## Three plain sentences
 1. In a town where the first one asleep forgets someone they love, Max is proud that he beats his sister Ivy every night, and annoyed by the name badge she makes him wear.
@@ -30,17 +30,17 @@ Not used: "Never Fall Asleep First", on at least fifteen Shorts.
 - Phrase that returns: "Night, loser"; also "ma'am".
 
 ## Props (zaiyh: "a good use of props through out the story")
-**Story prop: the name badge.** Ivy made it so she would still know him. Early: MAX on his chest (25 s). Middle: on the dog, chewed open, the list inside (34-50 s). Turn: MAX crossed out, IVY written, pinned on her (85 s). End: upside down on her (94-102 s). Named in "she makes me wear a name badge".
+**Story prop: the name badge.** Ivy made it so she would still know him. Early: MAX on his chest (26 s). Middle: on the dog, chewed open, the list inside (35-51 s). Turn: MAX crossed out, IVY written, pinned on her (101 s). End: upside down on her (110-116 s). Named in "she makes me wear a name badge".
 
 | Prop | Planted | Changed | Paid |
 |---|---|---|---|
-| Scoreboard, chalk | 13 s: MAX 200, IVY 0 | 44 s: he chalks another win | 104 s: IVY 1 |
-| The list | 48 s: falls out of the badge | names crossed out, one left | why the badge exists |
-| Ice bucket | 5 s: the neighbor's feet | - | 71 s: Ivy's feet |
-| Drums | 5 s: the neighbor's wife | - | 71 s: through the open window |
-| Warm milk | 16 s: looks lazy | 42 s: she takes it after the shout | 64 s: empty glass (seen) |
-| Sleep mask | 16 s: looks lazy | 64 s: on her | 77 s: on him |
-| Pancakes | - | - | 106 s: the stranger is Mom |
+| Scoreboard, chalk | 13 s: MAX 200, IVY 0 | 46 s: he chalks another win; 56 s: he looks at it again | 120 s: IVY 1 |
+| The list | 46 s: inside the badge | names crossed out, one left | why the badge exists |
+| Ice bucket | 5 s: the neighbor's feet | - | 79 s: Ivy's feet |
+| Drums | 5 s: the neighbor's wife | - | 79 s: through the open window |
+| Warm milk | 16 s: looks lazy | 43 s: she takes it after the shout | 87 s: he drinks the rest |
+| Sleep mask | 16 s: looks lazy | 72 s: on her | 87 s: on him |
+| Pancakes | - | - | 122 s: the stranger is Mom |
 
 Take the badge out and the list, the hurt, the turn and the morning all go: it passes the test.
 
@@ -60,7 +60,7 @@ Who does Ivy forget now that her list is empty? Will Mom tell them? Does a dog c
 Closed: why Mom does not go first (she works nights); whether he still knows Ivy ("So it wasn't Ivy I forgot").
 
 ## Cold readers (two, the limit)
-Both explained the rule, twist, badge and last line. Reader 1 was unsure who fell asleep and whether he still knew Ivy: lines added. Reader 2 understood both, with a little working out. Three small wordings changed after reader 2 and not read again: "to stay awake", "opened the window", "I forgot". The mix-in test with other scripts was not done.
+Both explained the rule, twist, badge and last line. Reader 1 was unsure who fell asleep and whether he still knew Ivy: lines added. Reader 2 understood both, with a little working out. Changed after reader 2 and not read again by anyone: the added lines (Mom's manners; the score, milk and mask; what the badge was for; awake first, then asleep; her milk; "Tell me about Grandma." "Who?") and "to stay awake", "opened the window", "I forgot". The mix-in test with other scripts was not done.
 
 ## Closest on YouTube
 In `notes.md`. Titles and descriptions only, no transcripts.

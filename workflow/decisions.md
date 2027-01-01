@@ -5,6 +5,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 `archive/v1/lab/`; N(x) = `projects/x/notes.md`. "Old Souls" is the reference creator.
 
 **2027-01-01**
+- **A video may be longer than 1:30 when the script is better for it:** "as long as if the script's better, it could be longer"; the longer one just uploaded is "performing extremely good". Replaces the fixed 1:30 of 2026-12-30.
 - **The redone s11 and s105 (big BRAVE badge, darker wall behind the face, a lit lantern in frame, leaves near the lens):** "I think it looks nice". Asked with it: use the badge idea and the darker wall in the next video.
   How: `start-kit.md` steps 2 and 4. Seen as stills only, never in motion. Example: `projects/scaredy-cat/studio/redo.luau`, `library/props/cape_badge`.
 - **The song never stops, and no birdsong or background beds:** "around 2 seconds, the music just stops"; "You can get rid of all the birds chirping in the back of the video."; on Three Knocks: "Only keep the sound effects that correlate with the story."

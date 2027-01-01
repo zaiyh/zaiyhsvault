@@ -1,7 +1,7 @@
 # Asleep First: state
 
-**Now:** STOP 1, script sent to zaiyh 2027-01-01. Next: the yes goes word for word into `script_yes`, then shot cards (stages 02, 03).
+**Now:** STOP 1, script version 2 (436 words, 2:08) sent to zaiyh 2027-01-01. Next: the yes goes word for word into `script_yes`, then shot cards (stages 02, 03).
 **Approved (quoted, dated):** idea only: "Let's do 3 make sure we have a good use of props through out the story" (2027-01-01). Script: not yet.
-**Open faults:** 1:51 against 1:30; same family shape as Scaredy-Cat; closest YouTube videos known by title and description only.
+**Open faults:** same family shape as Scaredy-Cat; closest YouTube videos known by title and description only.
 **Notes from zaiyh that apply to every scene:** props used through the whole story (`story.md`, table).
 **Unchecked:** the Graphify website clean-up in `workflow/notes-review.md` was not done; only the script notes were recalled, none was wrong.

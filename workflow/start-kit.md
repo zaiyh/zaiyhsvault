@@ -5,7 +5,7 @@ The rules are in `RULES.md` and `MASTER.md`; this page only adds what cost us ti
 
 ## Start
 1. `projects/<video>/` as in `stages/00-session.md` step 5. Write its name in `.claude/live_video.txt`, or the hooks keep showing the old video.
-2. zaiyh brings the idea. None given: ask for it, with the length as a second question (about 1:30 is the last standing answer; 2:30 was a test on Scaredy-Cat, result not known until it is uploaded).
+2. zaiyh brings the idea. None given: ask for it, with the length as a second question (longer than 1:30 is fine when the script is better for it, zaiyh 2027-01-01).
 3. Copy the tools (below) when the shot cards are done, not before.
 
 ## Do differently this time
