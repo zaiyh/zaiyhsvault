@@ -5,7 +5,7 @@
 3. Check that the hooks fired (the session brief is at the top of the chat). If not, say so and run the brief by hand.
 4. Read the current stage file and its rows in `mistakes.md`. Post the exit list and an ETA.
    Two computers at once: each works on its own video. Write its name in `.claude/live_video.txt` there, pull before each step, push after it, and touch no file of the other video.
-5. New video: read `workflow/start-kit.md` once. make `projects/<video>/` with `gates.json` (the brief prints the keys), `state.md` from `workflow/templates/state.md`, `zaiyh.md` (every word zaiyh says about this video, copied exactly) and `notes.md`. Put its name in `.claude/live_video.txt`.
+5. New video: read `workflow/start-kit.md` once. make `projects/<video>/` with `gates.json` (copy `workflow/templates/gates.json`), `state.md` from `workflow/templates/state.md`, `zaiyh.md` (every word zaiyh says about this video, copied exactly) and `notes.md`. Put its name in `.claude/live_video.txt`.
 6. Studio work: confirm the place name, save it, set quality 21, check nothing covers the window.
 
 **Exit:** right video, right stage, next action named, Studio free or left alone.

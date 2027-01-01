@@ -1,8 +1,8 @@
 # zaiyhsvault: the Roblox story-video studio (RI Studios)
 
 This repo is the studio: scripts (`scripts/`), every video (`projects/<name>/`), the workflow (`workflow/`), skills (`.claude/skills/`),
-reusable models and code (`library/`), sound (`sfx/`, "short Roblox story soundboard"). It is also an Obsidian vault: start with
-`00 Start Here.md`, then follow only the links the task needs.
+reusable models and code (`library/`), sound (`sfx/`, "short Roblox story soundboard"). It is also an Obsidian vault: `00 Start Here.md`
+is its front page (what is in work, where things are). A video starts with the list below.
 
 ## Making a video
 1. `workflow/RULES.md` (one short page), then `workflow/MASTER.md`, the one workflow, `workflow/start-kit.md` when the video is new (lessons, tools to copy, traps), then only the file for the stage you are in (`workflow/stages/`). Started with a brief from `projects/<video>/briefs/`: that brief is enough.

@@ -85,7 +85,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - The directive is the main workflow. DIRECTIVE:3
 - Consider three approaches for big creative choices; take initiative, but never bypass approvals. DIRECTIVE:121, 146-150
 - He should never be the one who finds an obvious mistake. MP:13; "rely too much on me" L:46
-- Four stops: script, first clip (plus a still of every set and main character), draft, final.
+- Stops: five since 2026-12-31 (`MASTER.md`); the first clip comes with a still of every set and main character.
 - The storyboard goes to him before other scenes are recorded, without waiting; his notes are fixed before the long recording. MP:43-44
 - Nothing approved changes without asking, including "bug fixes" (small shot changes: see Newest, 2026-12-27). MP:39; L:613-616
 - One round of questions, each with a suggested answer; do not over-ask. MP:50; L:1463
@@ -132,7 +132,7 @@ Source codes: L = lessons.md, MP = old MASTER-PROMPT, S0-S8 = old stages, OSN = 
 - Do not rush the closing line ("Slow it down"). S2:35; N(streetlight):78
 - No mouths move on narration. S4:64
 - One song unless he asks for two. S8:33. S8:34 (hold the music at the end) is replaced by the next line.
-- **No dead space at the end (zaiyh, 2026-12-28):** "Just cut it right when it's over, so people don't have to skip the last 2 seconds and mess up my retention graph." File ends 0.3 s after the last word (Old Souls: 0.3 s).
+- **No dead space at the end (zaiyh, 2026-12-28):** "Just cut it right when it's over, so people don't have to skip the last 2 seconds and mess up my retention graph." (Now even tighter: it ends on the last word, see "Every video ends on the last word".)
 - No risers, transition sounds, dings or build-ups; soft opening. S8:55-57; L:817
 - Use his labelled and meme sounds. S8:58. Ask for each track's licence. S8:63
 

@@ -310,7 +310,7 @@ the bar; these are the Studio moves that serve it.
 - **Two PointLights per lamp the eye should catch:** a bright short-range one and a dim long-range one (about 0.3x
   brightness, 3x range). The room fills and corners stop going dead black, while the lamp keeps its pool. Built into
   library/sets/living_room as `lamp()`.
-- Ambient sound loops (room tone, rain, forest) are part of the atmosphere: list them for the mix.
+- No ambient sound loops (room tone, rain, forest, birds): zaiyh, 2027-01-01. Only sounds of things the story shows.
 - Studio quality: Edit Quality Level was Automatic (drops shadows when busy); studio_rec now pins Level 21 per recording.
 
 ## Found 2026-12-19 (Eyes Down look gate)

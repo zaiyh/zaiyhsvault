@@ -68,7 +68,7 @@ Skill: `story-craft`. Mistakes: M03, M04.
    wordings, and the twist. Read the transcripts of the closest matches, not only their titles. A shared idea is fine; our story has to be different
    (zaiyh, 2026-12-30: "as long as our story differentiates", "But I'm not saying be a copycat"). The same rule, twist AND main scenes: change the story now. Search the final titles again before sending. If YouTube can't be searched, tell zaiyh; never skip it silently.
 4. Draft. Then map the first 30 s second by second: what is at stake now, and why would a stranger stay?
-5. **Cold read.** A fresh agent gets only the spoken words, nothing else, and answers: what happened, who is telling it, what the rule does to
+5. **Cold read, twice at most, then zaiyh reads** (Scaredy-Cat had 24 versions; zaiyh: "I think we are on a wild goose chase"). A fresh agent gets only the spoken words, nothing else, and answers: what happened, who is telling it, what the rule does to
    people, what the last line means, which lines it had to guess. Never do this read yourself: you know the answer. A wrong answer, "I don't
    know", or a guess about the twist, the rule or the ending means rewrite and use a new reader.
    **It reads as a viewer, not a critic** (rebuilt with zaiyh, 2026-12-30). It gets the story in six pieces, one at a time, and after each writes what it feels, what it thinks is going on, and stay or swipe.
