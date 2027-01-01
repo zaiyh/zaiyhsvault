@@ -1,6 +1,6 @@
 -- Every F Class set, built once by build_world.py and swapped in whole with its own light. W.use("HOUSE") -> origin. One set in the world at a time: far lamps shine through otherwise.
 local SS, L, W = game.ServerStorage, game.Lighting, {}
-W.AT = { HOUSE = Vector3.new(0, 0, 4000), HALL = Vector3.new(1200, 0, 4000), YARD = Vector3.new(2400, 0, 4000), CHAPEL = Vector3.new(3200, 0, 4000), PARENTS = Vector3.new(3600, 0, 4000), DUNGEON = Vector3.new(4400, 0, 4000), CITY = Vector3.new(5600, 0, 4000), OUTSIDE = Vector3.new(7000, 0, 4000) }
+W.AT = { HOUSE = Vector3.new(0, 0, 4000), HALL = Vector3.new(1200, 0, 4000), KDARK = Vector3.new(1200, 0, 4000), YARD = Vector3.new(2400, 0, 4000), CHAPEL = Vector3.new(3200, 0, 4000), PARENTS = Vector3.new(3600, 0, 4000), DUNGEON = Vector3.new(4400, 0, 4000), CITY = Vector3.new(5600, 0, 4000), OUTSIDE = Vector3.new(7000, 0, 4000) }
 local H = { "Density", "Offset", "Haze", "Glare", "Color", "Decay" }   -- the haze is part of a set's light too
 local P = { "ClockTime", "GeographicLatitude", "Brightness", "Ambient", "OutdoorAmbient", "EnvironmentDiffuseScale", "EnvironmentSpecularScale", "ExposureCompensation", "ShadowSoftness", "ColorShift_Top" }
 local Q = { BloomEffect = { "Intensity", "Size", "Threshold" }, ColorCorrectionEffect = { "TintColor", "Contrast", "Saturation", "Brightness" } }

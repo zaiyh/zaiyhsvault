@@ -31,3 +31,5 @@ Plan: x -19..19, z -52 (throne) .. 44 (doors), ceiling 27. Two tables at x -9 an
 | Mirror frame, empty, over the throne | the king had it hung there after it broke | he rules under the thing that was right about the boy |
 | Great doors | | s88, s93, s105 |
 No red anywhere.
+| Coats over chairs, leftovers, napkins, tipped cups | the guests: they eat, drop things, never clean up | proof of people before any are seen |
+| Dark version: shutters, padlock and chain on the doors, one torch, giant key | the king, to keep the boy | s94 to s105; one shaft falls on the boy's old place |
