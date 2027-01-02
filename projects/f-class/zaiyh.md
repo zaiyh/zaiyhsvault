@@ -48,3 +48,6 @@
 - 2027-01-02, asked "Is this rough cut a yes, so I can start the first real clip?" (rough cut 3): "Yes"
 - 2027-01-02, about the first clip (not seen yet, two hours and six recordings in): "A lot of this could have been solved if the reference images were used correctly it seems a lot of stuff you push out is just you trying to get work to me instead of sending out a quality project if focused on quality work we wouldn't need to rework these costing extra usage I'm well over my upload time but let's focus on quality and finish strong"
 - 2027-01-02, after hearing the clip was held back: "We've seen from a test where I gave you a ref image you perfected it so I know you can do but whenever we enter a workflow it's like something holding you back from pushing quality at first"
+- 2027-01-02, the goal for all our work: "I want our quality to get so good that our own work will be in the reference folder"
+- 2027-01-02, right after: "show me the chapel shot beside the reference" (sent before and after; nothing said about them yet)
+- 2027-01-02, asked whether to send the first clip although the look check fails: "Send it" (permission to send, not a yes to the clip)
