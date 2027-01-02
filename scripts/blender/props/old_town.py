@@ -155,7 +155,7 @@ def house(n, w, d, h1, h2, rise, wall, shut, rf, dr=-.5, posts=4, jet=.8, bay=No
     if iv: ivy(iv * w * .97, -d - .2, 0, h1 + h2 * .8, 2.2, 6)
     if junk: q = -1 if D > 0 else 1; barrel(q * (w - .9), -d - 1.15); barrel(q * (w - 2.35), -d - 1.0, .78); crate(q * (w - .8), -d - 2.6, 0, .6, 12)
     done(n); G and done(n + "_pane", G)
-CRM, BLU, OCH, SAG, WHT = lin(226, 206, 170), lin(178, 192, 204), lin(216, 168, 112), lin(178, 184, 148), lin(222, 218, 208); SLT, SLB, SLR = lin(92, 104, 124), lin(74, 88, 112), lin(124, 104, 96)
+CRM, BLU, OCH, SAG, WHT = lin(224, 212, 190), lin(178, 192, 204), lin(216, 168, 112), lin(178, 184, 148), lin(222, 218, 208); SLT, SLB, SLR = lin(92, 104, 124), lin(74, 88, 112), lin(124, 104, 96)
 def sheet(x0, x1, y0, y1, f, c, tag, st=1.2, dirt=.25):                             # ground with a shape: z = f(x, y), darker where feet and water leave dirt
     u, w = np.linspace(x0, x1, max(2, int((x1 - x0) / st) + 1)), np.linspace(y0, y1, max(2, int((y1 - y0) / st) + 1)); X, Y = np.meshgrid(u, w); v = np.c_[X.ravel(), Y.ravel(), f(X, Y).ravel()]; n = len(u)
     k = 1 - dirt * (.5 + .5 * np.sin(v[:, 0] * .9 + 1.7 * np.sin(v[:, 1] * math.pi / 14)) * np.cos(v[:, 1] * math.pi / 7 + v[:, 0] * .17)); L.append((v, [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(len(w) - 1) for i in range(n - 1)], c * k[:, None], tag))

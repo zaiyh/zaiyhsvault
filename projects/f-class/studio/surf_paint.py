@@ -30,7 +30,7 @@ def ashlar():                                                                   
     h = .35 + .45 * j + .035 * g(14, s=2) + .02 * g(3, s=3) + .05 * R.uniform(-1, 1, (ny, nx))[r, i]; drip = ss(.6, 2, g(8, 120, 5)); save("ashlar", h, (.6 + .3 * j) * tone * (1 - .12 * drip) + .02 * g(5, s=6), .7 + .05 * g(20, s=7), 8)
 def cobble():
     e, k, R = cells(10, 10, .16, 6); t = ss(.02, .34, e); dome = ss(0, .9, e); tone = R.uniform(.66, 1.02, 100)[k]; hue = R.uniform(-1, 1, 100)[k]; moss = ss(.5, 1.5, g(70, s=8)) * (1 - t); h = .15 + .5 * t + .2 * dome + .05 * g(5, s=4) + .025 * g(2, s=5)
-    c = (.3 + .6 * t) * tone * (1 + .05 * g(6, s=7)); save("cobble", h, np.stack([c * (1 + .05 * hue), c, c * (1 - .06 * hue)], 2) * (1 - moss[:, :, None] * .7) + moss[:, :, None] * .7 * np.array([.3, .36, .2]), .82 - .32 * dome + .05 * g(9, s=9), 13)
+    c = (.46 + .46 * t) * tone * (1 + .05 * g(6, s=7)); save("cobble", h, np.stack([c * (1 + .05 * hue), c, c * (1 - .06 * hue)], 2) * (1 - moss[:, :, None] * .7) + moss[:, :, None] * .7 * np.array([.3, .36, .2]), .82 - .32 * dome + .05 * g(9, s=9), 13)
 def flag():                                                                     # plaza flagstones
     e, k, R = cells(5, 5, .2, 12, 5.); t = ss(.015, .07, e); tone = R.uniform(.76, 1., 25)[k]; h = .3 + .45 * t + .06 * g(22, s=4) + .03 * g(3, s=5) + .05 * R.uniform(-1, 1, 25)[k]; save("flag", h, (.42 + .5 * t) * tone * (1 + .04 * g(14, s=6)), .74 - .06 * g(22, s=4), 10)
 for n in sys.argv[1:] or ("wood", "plaster", "slate", "stone", "ashlar", "cobble", "flag"): globals()[n]()
