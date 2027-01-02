@@ -102,7 +102,7 @@ To undo: NVIDIA Control Panel → Change resolution → 1920 x 1080. Desktop tex
 - **Shot start times are snapped to the 30 fps grid** in `shot()`, so cuts land on the frame the driver switches.
 - **Before the full recording**, run `scripts/roblox/cut_scan.py` on frames f0-2..f0+9 of every shot (no grade). It must
   report 0 faults. Never splice re-records after shot times change: re-record the whole video.
-- **Remotion encode:** `--image-format=png --crf=15 --color-space=bt709`.
+- **Remotion encode:** `.venv/Scripts/python.exe scripts/final_render.py <out.mp4> <props.json> --image-format=png --crf=15 --color-space=bt709`. Never a bare `npx remotion render`: it leaves 1 to 3 GB on drive C each time; the script removes its own copies.
   - The file must be tagged bt709 tv, not yuvj420p bt470bg.
   - Final: send the full 1080p through Google Drive, never only a 1.5 Mb/s phone copy. Progress clips and drafts may be low quality (`decisions.md`, 2026-12-30).
 - **Bursts and flashes** ramp in over 2-3 frames (never full on in one frame).

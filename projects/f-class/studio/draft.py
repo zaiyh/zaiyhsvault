@@ -36,4 +36,4 @@ wav = "public/audio/f-class-draft.wav"
 run("scripts/mix_audio.py", "audio/f-class/narration.wav", "projects/f-class/words.json", wav, "--sounds", "projects/f-class/sounds.json", "--length", str(N / 30), "--stems", "out/f-class/mix/stem", *(["--music", song, "--bed-db", "5"] if song else []))
 P = json.load(open("projects/f-class/blender_final.json", encoding="utf-8")); P.update(frames="blender/f-class-draft", audio="audio/f-class-draft.wav", count=N)
 json.dump(P, open("out/f-class/draft_props.json", "w", encoding="utf-8"))
-print("npx remotion render src/index.ts BlenderFinal 'renders/f-class/DRAFT.mp4' --props=out/f-class/draft_props.json --scale=0.6666666666666666 --crf=22")
+print("python scripts/final_render.py renders/f-class/DRAFT.mp4 out/f-class/draft_props.json --scale=0.6666666666666666 --crf=22")
