@@ -35,3 +35,4 @@
 - After the 14 finished places: "And have you put these next to the reference clips?" (honest answer: only the first street before; then done for 12 of 14. Reading: do this before every send)
 - After I named ways to make videos faster (reuse the town, fewer places, one video at a time): "Nope we will not ruin quality to push content faster that will not help me grow proceed as normal around 11 pm to 12am I shouldy other pc with 32 gb of ram so we can swap production to that"
   Quality before speed. The move to the 32 GB PC comes when zaiyh says it is there.
+- On the first clip, Asleep First V1.mp4 (asked: a yes, or what should change? I had named s5 s6 s8 s9 s11 s12 as weak): "Fix all the weak spots." (not a yes yet; `v1_yes` stays empty)
