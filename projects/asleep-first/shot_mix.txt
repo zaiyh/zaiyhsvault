@@ -13,3 +13,4 @@ s11 0.34 wide
 s12 0.72 full
 s13 0.00 insert
 s14 0.53 full
+s15 0.78 waist
