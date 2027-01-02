@@ -49,3 +49,4 @@
 - On V3 (the hook of the video): "the quality doesn't look acceptable. Some stuff needs to get changed in that first." Then: "You have all the quality you need in the reference images. I'm asking you to redo it." (a NO: redo s1 to s14 to the level of the references)
 - "Why do I have to keep waiving everything? Why aren't these coming out acceptable?" Typed after that: "waive rules: look_check still runs and is reported, but a fail no longer blocks a send" (the lock is not changed yet)
 - Right after: "You don't have to remake the whole entire scene. Just do what you can to fix it." (so: keep the scenes, fix them as far as they go toward the references)
+- While s1 and s4 were being reworked: "And it's really just the first two frames that look bad. Well, most of those first and second. Show off the beauty bill." (read as: shots s1 and s2 are the bad ones; show off the beautiful build. s3 to s14 stay as in V3)
