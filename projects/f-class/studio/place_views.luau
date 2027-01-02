@@ -41,6 +41,17 @@ local VIEWS = { HOUSE = {
 }, YDUSK = {
 	gate = { eye = V(1.2, 3, -52), at = V(0, 18, -100), fov = 64, who = { { "Toby", -1.4, -66, 0, "prim" } } },
 	row = { eye = V(-3, 3.6, -74), at = V(-10.5, 4.4, -86), fov = 60, who = { { "Toby", -6.3, -80.5, 200, "prim" } } },
+}, DUNGEON = {
+	giant = { eye = V(3.2, 1.7, 2.6), at = V(-1.3, 8.2, -15), fov = 70, troll = true, lamp = V(2.4, 3.8, -5.4), who = { { "Toby", 3.5, -5.6, 205, "worried" } } },
+	face = { eye = V(3.4, 4.6, .5), at = V(-3.1, 9.6, -14), fov = 60, troll = true, lamp = V(4, 2.6, -4), who = {} },
+	bones = { eye = V(-1.2, 3.4, 1.4), at = V(-9.4, 2.9, -11), fov = 56, lamp = V(-3, 5.4, -2.6), who = {} },
+	nest = { eye = V(6, 3.6, -3.4), at = V(11.8, .8, -9.4), fov = 54, lamp = V(7.4, 4.6, -5), who = {} },
+	eyes = { eye = V(1.6, 2.6, -25), at = V(-.4, 6.2, 2), fov = 62, lamp = V(.2, 3.4, -6.4), who = { { "Toby", 0, -4.5, 4, "worried" } } },
+	empty = { eye = V(10, 14, 11), at = V(-1, 2, -13), fov = 64, lamp = V(1.6, 5.6, -5.6), who = { { "Toby", -.5, -8, 205, "worried" } } },
+	stick = { eye = V(-9.4, 1.5, -24.6), at = V(-11.2, .9, -32), fov = 46, lamp = V(-8.4, 3.6, -27.6), who = {} },
+	hole = { eye = V(-8.3, 2.1, -23), at = V(-9.7, 2.3, -35), fov = 56, lamp = V(-9.2, 4, -27.5), who = { { "Toby", -7.3, -31.6, 330, "worried" } } },
 }, } local v = VIEWS["@SET@"]["@VIEW@"]
 for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end
+for _, p in WS:GetDescendants() do if p.Name == "TROLL_" then p.Transparency = v.troll and 0 or 1 p.CastShadow = v.troll or false elseif p.Name:sub(1, 7) == "TROLL_L" then p.KL.Enabled = v.troll or false elseif v.troll and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.Z < -5 and q.X > -15 and q.X < 12 and q.Y < 19 then p.Transparency = 1 end end end
+if v.lamp then for _, p in WS:GetDescendants() do if p.Name == "HIS_Light" then p.CFrame = CF(O + v.lamp) end end end
 local c = WS.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = v.fov c.CFrame = CFrame.lookAt(O + v.eye, O + v.at) c.Focus = CF(O + v.at) return #o:GetChildren()

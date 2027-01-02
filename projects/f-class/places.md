@@ -73,3 +73,17 @@ Plan: yard x -17..17, z -16..16. Stable left, scorched white wall right, low wal
 | Name list on a post | the teacher | s17, s18 |
 | Warning post, row of helmets, collars, one shoe, lamps | the families of those who went in | s27, s55: they swing |
 | Washing line, lantern over the opening | the yard's people | something overhead, near the lens |
+
+## DUNGEON (s66-s71)
+**One line:** the monsters' home, and they are scared of him. **The big shape:** a black cave hall full of eyes round one small violet-white light. References: R37 (mostly black, faces lit), R23 (huge near the lens, tiny lit boy), R25 (alone), R30 (small thing close), R14 (through an opening).
+Plan: hall x -28..28, z -58..26. He comes in at z 22 and walks toward z -35; x -9..9 is flat and free. The hole is at the back left (-10.6, -35), the stick just before it.
+| Object | Who put it there, why | What it does in the shots |
+|---|---|---|
+| 170 pairs of eyes | the monsters | s66: a thousand of them; s68: they shut one by one |
+| Giant (zaiyh picks the design) | lives here | s67 teeth over him, s68 hides behind the thin pillar |
+| Thin pillar | the rock | s68: far too thin to hide anyone |
+| Nests, a checked blanket | the monsters sleep here | the joke: this is a home |
+| Ribs, skulls, bones, lost helmets | what they ate | fear before the joke; a helmet rolls |
+| Glowing mushrooms | grow in the wet | teal edges, a reason to see the walls |
+| Hole with cream fur, honey light | Baron dug on | s71: the only warm thing here |
+| Baron's stick | dropped by Baron | s70 |

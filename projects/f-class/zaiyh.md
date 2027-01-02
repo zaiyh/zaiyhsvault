@@ -25,3 +25,5 @@
 - 2027-01-01: "Remember, it's a different lighted scene, so we got to make sure." (light is judged only against a reference with the same kind of light; others count for layout)
 - 2027-01-01, NO to the parents' house as sent: "You need to add more detail and lighting, and out the window in the royal house needs to be fixed with the 2 A-class siblings, it looks like, in that picture, or those are parents probably, in that picture on the wall. Look at the models on the wall. Come on now. You know that's not acceptable quality."
 - 2027-01-01, after the rebuilt parents' house was sent (nothing said about the room itself): "Yep, you can stop it. Then continue on. Get these videos done, but don't rush." (the first part: a stuck file search on the PC)
+- 2027-01-01, on the three monster designs (A horned brute, B rock troll, C cave lizard): "We can do the rock troll, just make them a lot more detailed."
+- 2027-01-01, while the detailed rock troll was being made: "Put it against old souls to improve the prop quality"

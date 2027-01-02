@@ -17,6 +17,7 @@ Read before choosing, building or buying a model, prop, face, hair or set. The o
 | Bare block people, no hair, printed faces (Three Words) | "it doesn't look good at all" | catalog hair, shirt, trousers and drawn faces from the first test on |
 | Blank clothes, flat-box town hall, plain hero suit (Monster Dad) | "the clothing on some of the characters is all just blank"; "not detailed enough" | catalog clothes on everyone; frames, stone and trim on buildings |
 | Round puppet monster with huge shiny eyes (Monster Dad) | "too goofy and the model is like super undetailed" | a detailed design picture zaiyh picks first, then the model beside it |
+| First Studio version of the rock troll: hundreds of pebbles, fine cracks, grit (F Class; my own test, not sent) | zaiyh: "Put it against old souls to improve the prop quality". Beside it he dissolved into the cave | "more detailed" = more carved pieces, each with its own tone, clear edges and one light on it; never more grit. `rock_troll.py`, `sdf_kit.py` |
 | Clock of bars on a white disc (Monster Dad) | "The clock model's kind of trash" | a modelled face, hands, rim and slate roof (`town_kit.py`) |
 | Trees as balls on a stick (Monster Dad) | "Those trees aren't going to cut it" | `library/nature/real_*`, grown leaves |
 | Shoes with no detail, a prop that does not read as a shoe (Back Row) | "the shoes and other models have 0 detail to them" | a close still at shot distance beside a real picture, before the scene |
