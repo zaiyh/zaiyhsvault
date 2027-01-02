@@ -13,3 +13,4 @@
 **Now, toward STOP 3 (first clip = s1 to s14, 0 to 15.6 s):** (a) the four shots repaired in Studio; (b) at the same time, Blender props for s1-s14; then (c) the real cast, (d) the clip's sets with real materials and light (STREET, OTHER sofa and breakfast, HALL, HILL, LIVING, STAIRS wall), (e) acting, recording. One chat in Studio at a time.
 **Cast dressed (2027-01-01):** all 20 people finished in `studio/cast.luau`, place saved; pictures in `out/asleep-first/cast/` (01 is Max, Gus and Mom side by side). Not seen by zaiyh yet.
 After a Studio restart run `build_world.py HILL SQUARE LAKE` first.
+**Places started (2027-01-01, evening):** one helper in Studio on `briefs/sets_places_s1-s14.md`, street s1 and stairs wall s12 first. It also repairs the pale blotches on Mom's trousers. Cast picture sent to zaiyh for a look.
