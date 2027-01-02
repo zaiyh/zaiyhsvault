@@ -2,8 +2,8 @@
 
 1. The file opened end to end on the real frames, and every open fault known. A known fault is fixed, or it is the first thing the message says.
 2. I looked at this exact file myself, first as a stranger, then against the plan. No reviewer agent unless zaiyh asks (2026-12-29).
-3. The technical scripts for this stage are fresh passes (`stages/08-technical.md`). The send hook also needs `look_check`; it can block a send, it never
-   proves a picture is good.
+3. The technical scripts for this stage are fresh passes (`stages/08-technical.md`). `look_check` must have run since the last change too. Its fail
+   no longer blocks a send (zaiyh, 2027-01-02), but the `sent` note and the message must say it failed and on what.
 4. What was looked at, written in the video's `gates.json` under `"sent": {"<file name>": "what I saw"}`. Only what was really seen.
 5. A blocked file stays unsent. No path or link instead. Test clips (`lab/`, `out/<name>-test/`) and the rough cut need only point 4.
 

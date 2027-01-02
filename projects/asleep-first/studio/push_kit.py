@@ -44,6 +44,7 @@ try:
         else: dog(s, n, g)
         s.luau(f'_G.KITLIVE["{n}"]=true return 1'); print("==", n, flush=True)
     if 'GRASS' not in s.luau('return _G.KITLIVE.GRASS and "GRASS" or ""') or FORCE: print(s.luau((Path(__file__).parent / 'grass.luau').read_text(encoding='utf8')))
+    if 'EYE' not in s.luau('return _G.KITLIVE.EYE and "EYE" or ""') or FORCE: import push_eye; push_eye.push(s)   # the painted eye of s7
 finally: shut()
 if not a:
     import subprocess; s = find("asleep-first"); need = s.luau('return _G.KITLIVE.COATS and "" or "need"').strip('"') or FORCE; s.close()
