@@ -39,3 +39,5 @@
 - 2027-01-02, on the new city: "all the other houses need to be lit up too." (at night every house has lit windows; this replaces "one honey window" on s102 and s104: Poppy's is only the brightest)
 - 2027-01-02, asked whether F Class should move to the other PC: "Go / Why are u asking just do it". It stays here; no more questions of that kind, keep building until the rough cut.
 - 2027-01-02, while the rough stills were being staged: "Are you putting these frame against old souls" and "Some of the quality looks meek"
+- 2027-01-02, on the rough cut: "I don't like the beginning where it shows him under the table eating the dog. Throw him into the action, like maybe it shows him, shows someone with a two people with a class, a F and a S next to each other. The F looking all grand and happy, and then the F looking all sad and below the other one. With some nice animations, maybe some pop-up props and stuff to keep attention." (my reading: the grand one is the S; no yes on the rest of the rough cut yet)
+- 2027-01-02, while the new opening was being filmed: "Use multiple studio tabs to finish this work"

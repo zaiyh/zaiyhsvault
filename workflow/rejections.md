@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-02, F Class, rough cut, the opening (s1): under the table with the dog
+**zaiyh:** "I don't like the beginning where it shows him under the table eating the dog. Throw him into the action, like maybe it shows him, shows someone with a two people with a class, a F and a S next to each other. The F looking all grand and happy, and then the F looking all sad and below the other one. With some nice animations, maybe some pop-up props and stuff to keep attention."
+**Wrong, my reading:** the first picture is a quiet, dark corner. It does not show the class rule, nobody is above anybody, and nothing happens.
+**Cause:** frame 0 was chosen for mood and for the dog, not for the rule the first line says.
+**Change:** open on S and F side by side, S high and grand, F low and sad, props popping up on the words. The table and dog come later, if at all.
+**Tested:** built and filmed as a 5.4 s test clip 2027-01-02 (`projects/f-class/studio/opening.luau`), sent, waiting for zaiyh.
+
 ## 2027-01-02, F Class, rough stills: "meek"
 **zaiyh:** "Are you putting these frame against old souls" / "Some of the quality looks meek" (no single shot named)
 **Wrong, my reading beside R15 R16 R19 R21 R22 R23 R25 R27 R29 R30 R32:** people stand straight, front-on, arms hanging, while his lean, stride, twist, grab and sit with legs out; lens square to the chest; skin burnt white at the gate; fewer dark areas (about 9% near-black against 15% over twelve pairs); plain stand-ins (irons, string).
