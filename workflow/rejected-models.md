@@ -4,6 +4,7 @@ Read before choosing, building or buying a model, prop, face, hair or set. The o
 
 | What | zaiyh's words | Do this instead |
 |---|---|---|
+| Whole city of smooth painted houses, toy castle, doll crowd (F Class, first city) | "Fix the whole entire city." | one house to reference quality first: real stone, wood and slate surfaces, deep shadows, real characters near the lens |
 | People in a painting made by hand from simple shapes (F Class, parents' portrait) | "Look at the models on the wall. Come on now. You know that's not acceptable quality." | photograph the real cast figures in Studio and turn that into the painting |
 | Window with a flat blue sky and ball bushes (F Class) | "out the window in the royal house needs to be fixed" | real trees, a garden with a middle and a far end, clouds, sun coming in |
 | Mittens from stacked Studio parts (Scaredy-Cat) | "look completely terrible" | sculpted in Blender from photos: one skin, ribbed cuff, stitches (`library/props/mitten`) |
