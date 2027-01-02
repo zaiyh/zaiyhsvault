@@ -71,15 +71,17 @@ local VIEWS = { HOUSE = {
 }, JPORTRAIT = {
 	s21 = { eye = V(-8.2, 6.0, -16.5), at = V(.2, 6.0, 3), fov = 60, who = { { "Toby", 3.1, 2.6, -20, "happy", y = 1.2 } } },
 }, JOFFICE = {
-	s35 = { eye = V(-3.9, 3.1, -7.6), at = V(.3, 3.7, 2), fov = 56, who = { { "Toby", 0, 1.7, 0, "sad", sit = 1.1 } } },
+	s35 = { eye = V(-3.9, 3.1, -7.6), at = V(.3, 3.7, 2), fov = 56, who = { { "Toby", 0, 1.7, 0, "sad", sit = 1.1 } }, dogs = function() return { { "baron", CF(-2.6, 0, -1.7) * A(0, rad(-12), 0), 1.05, "sit", tie = true } } end },
 }, JHILL = {
-	s38 = { eye = V(9.6, 7.6, -9.5), at = V(-1.6, 3.2, 4.5), fov = 62, who = { { "Toby", 0, 0, 0, "sad", lie = 78, y = 3.3 } } },
+	s38 = { eye = V(9.6, 7.6, -9.5), at = V(-1.6, 3.2, 4.5), fov = 62, who = { { "Toby", 0, 0, 0, "sad", lie = 78, y = 3.3 } }, dogs = function() return { { "baron", CF(5.6, 1.29, -.6) * A(0, rad(62), 0), 1.2, "howl", wear = { "jk_b", "veil", "head", CF(0, .38, .12) * A(rad(28), math.pi, 0), .46 } } } end },
 }, JSKY = {
 	s64 = { eye = V(-16, 139, -32), at = V(2, 133, 34), fov = 66, who = {} },
 }, JTERRACE = {
-	s65 = { eye = V(3.2, 5.6, -20), at = V(-.9, 8.6, 4), fov = 66, who = {} },
+	s65 = { eye = V(3.2, 5.6, -20), at = V(-.9, 8.6, 4), fov = 66, who = { { "King2", 1.2, -6.4, 24, "calm", sit = 1.45, arms = { 20, 96 } } } },
 }, JDOGS = {
-	s83 = { eye = V(-6.5, 2.0, -16), at = V(.8, 10.5, 12), fov = 66, who = {} },
+	s83 = { eye = V(-6.5, 2.0, -16), at = V(.8, 10.5, 12), fov = 66, who = { { "Butler", 0, 0, 0, "yell", cf = CF(1.4, 6.2, 4.6) * A(0, rad(10), 0) * A(rad(38), 0, rad(-8)), arms = { 168, 150 } } }, dogs = function() local R, L = Random.new(8), {} local y = function(z) return math.max(0, math.ceil(z / 1.5)) * .95 end local P = { "run", "gather", "leap", "run" }
+		for row = 0, 8 do for i = -3, 3 do local z, x = row * 3.1 - 1.5 + R:NextNumber(-.9, .9), i * 2.5 + R:NextNumber(-.8, .8) if not (math.abs(x - 1.4) < 1.9 and z > -.6 and z < 8) and R:NextNumber() < .86 then L[#L + 1] = { "pack_dog_" .. R:NextInteger(0, 2), CF(x, y(z) + .1, z) * A(0, rad(R:NextNumber(-24, 24)), 0) * A(z > 0 and rad(-27) or 0, 0, 0), R:NextNumber(.95, 1.35), P[R:NextInteger(1, 4)] } end end end
+		for _, q in { { 0, -.4, 5.9, 2.6, 30, "leap" }, { 1, 3.6, 6.4, 3.4, -28, "leap" }, { 2, 1.7, 8.6, 6.4, 6, "leap" }, { 0, 4.6, .2, -7.4, 20, "run" }, { 1, -4.0, .1, -6.2, -12, "gather" }, { 2, .4, .1, -4.4, 4, "run" } } do L[#L + 1] = { "pack_dog_" .. q[1], CF(q[2], q[3], q[4]) * A(0, rad(q[5]), 0), 1.2, q[6] } end return L end },
 }, GDAWN = {
 	s72 = { eye = V(-5.5, 1.9, -61), at = V(1, 13.4, -100), fov = 72, who = { { "Toby", -.6, -75, 180, "worried" } } },
 }, OEVE = {
@@ -95,7 +97,11 @@ local VIEWS = { HOUSE = {
 	street = { eye = V(3.2, 3, 21), at = V(-2.4, 6, -12), fov = 60, who = { { "Toby", .6, 9.5, 170, "hopeful" } } },
 	close = { eye = V(-4.6, 4.4, 5.4), at = V(-10.4, 4.6, -1), fov = 50, who = {} },
 }, } local v = VIEWS["@SET@"]["@VIEW@"]
-for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) if q.sit then for _, j in r:GetDescendants() do if j:IsA("Motor6D") and j.Name:match("Hip$") then j.C0 *= A(0, 0, rad(j.Name:match("^Right") and 84 or -84)) end end end local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low + (q.sit or q.y or 0), q[3])) * A(0, rad(q[4]), 0) * off) if q.lie then hrp.CFrame = CF(O + V(q[2], q.y, q[3])) * A(0, rad(q.lie), 0) * A(rad(-90), 0, 0) end end
+for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) if q.sit then for _, j in r:GetDescendants() do if j:IsA("Motor6D") and j.Name:match("Hip$") then j.C0 *= A(0, 0, rad(j.Name:match("^Right") and 84 or -84)) end end end local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low + (q.sit or q.y or 0), q[3])) * A(0, rad(q[4]), 0) * off) if q.lie then hrp.CFrame = CF(O + V(q[2], q.y, q[3])) * A(0, rad(q.lie), 0) * A(rad(-90), 0, 0) end if q.cf then hrp.CFrame = CF(O) * q.cf end
+	if q.arms then for i, n in { "Left Shoulder", "Right Shoulder" } do local j = r.Torso[n] j.C0 *= A(0, 0, rad(q.arms[i] * (i == 1 and -1 or 1))) end end
+	for _, x in q.hold or {} do local lib = require(SS.Surface:Clone()).build(SS.MeshData[x[1]], r) for k, L in lib do for _, p in L do if k == x[2] then p.Name = "Hold" p.Size *= x[5] or 1 p.CFrame = r[x[3]].CFrame * x[4] * CF(p:GetAttribute("Mid") * (x[5] or 1)) else p:Destroy() end end end end end
+if v.dogs then local D = require(SS.Dog:Clone()) for _, d in v.dogs() do local m, at = D.put(d[1], o, CF(O) * d[2], d[3], d[4]) if d.wear then local lib = require(SS.Surface:Clone()).build(SS.MeshData[d.wear[1]], m) for k, L in lib do for _, p in L do if k == d.wear[2] then p.Name = "Wear" p.Size *= d.wear[5] p.CFrame = at(d.wear[3]) * d.wear[4] * CF(p:GetAttribute("Mid") * d.wear[5]) else p:Destroy() end end end end
+	if d.tie then for i, z in { { .16, .13, 0 }, { .2, .46, -.28 }, { .12, .12, -.55 } } do local p = Instance.new("Part") p.Anchored = true p.Name = "Tie" p.Color = Color3.fromRGB(66, 92, 150) p.Material = Enum.Material.Fabric p.Size = V(z[1], z[2], .06) * d[3] p.CFrame = at("body") * CF(V(0, .02 + z[3] * .9, 1.02 - z[3] * .1) * d[3]) * A(rad(28), 0, i == 3 and rad(45) or 0) p.Parent = m end end end end
 for _, p in WS:GetDescendants() do if p.Name == "TROLL_" then p.Transparency = v.troll and 0 or 1 p.CastShadow = v.troll or false elseif p.Name:sub(1, 7) == "TROLL_L" then p.KL.Enabled = v.troll or false elseif p.Name == "HIDE_" then p.Transparency = v.hide and 0 or 1 p.CastShadow = v.hide or false elseif p.Name:sub(1, 6) == "HIDE_L" then p.KL.Enabled = v.hide or false elseif v.hide and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.X > -2 and q.Z < 6 then p.Transparency = 1 end elseif v.troll and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.Z < -5 and q.X > -15 and q.X < 12 and q.Y < 19 then p.Transparency = 1 end end end
 for _, p in WS:GetDescendants() do if p.Name:sub(1, 5) == "LEFT_" and p:IsA("BasePart") then p.Transparency = v.left and 0 or 1 p.CastShadow = v.left or false end end
 for _, p in WS:GetDescendants() do local k = p:IsA("BasePart") and p.Name:match("^P%u+_") if k == "PWIN_" or k == "PHOLE_" then local on = v.show == k local l = p:FindFirstChild("KL") if l then l.Enabled = on else p.Transparency = on and 0 or 1 p.CastShadow = on end end end
