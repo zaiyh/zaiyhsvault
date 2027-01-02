@@ -1,7 +1,7 @@
 """F Class town, second build (the first, city_kit.py, was rejected: "Fix the whole entire city"). Every part carries its surface (wood, stone, slate, plaster ...: surf_paint.py) and its own texture place, grain along the beam.
 blender -b -P scripts/blender/props/old_town.py -- <out.json> [names]   Front -Y, floor z 0, people 5 high, doors 6. Glass is its own piece <name>_pane."""
 import sys, json, base64; from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent)); from fclass_kit import *   # noqa
-A = sys.argv[sys.argv.index("--") + 1:]; L, G, OUT = [], [], {}; R = np.random.RandomState(4); SC = dict(wood=(5., 2.6), plaster=(9, 9), slate=(3.2, 3.2), stone=(5, 5), ashlar=(22, 22), marble=(9, 9), iron=(4, 4), leaf=(4, 4), cloth=(4, 4), glass=(4, 4), clay=(4, 4), cobble=(7, 7), flag=(7, 7), tiles=(7, 7), rubble=(8, 8), gold=(4, 4))
+A = sys.argv[sys.argv.index("--") + 1:]; L, G, OUT = [], [], {}; R = np.random.RandomState(4); SC = dict(wood=(5., 2.6), plaster=(9, 9), slate=(3.2, 3.2), stone=(5, 5), ashlar=(22, 22), marble=(9, 9), iron=(4, 4), leaf=(4, 4), cloth=(4, 4), glass=(4, 4), glass0=(4, 4), clay=(4, 4), cobble=(7, 7), flag=(7, 7), tiles=(7, 7), rubble=(8, 8), gold=(4, 4))
 BQ = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
 def put(m, c, tag, k=.08, to=None): (L if to is None else to).append((np.array(m[0], float), m[1], np.clip(np.array(c, float) * (1 + R.uniform(-k, k)), 0, 1), tag))
 def rot(v, r):
@@ -109,10 +109,16 @@ def timbers(w, z0, z1, y, posts, ang=0, at=(0, 0, 0), brace=(0, -1)):
     for i, X in enumerate(xs): beam((X, y - .08, z0 + .3), (X + R.uniform(-.08, .08), y - .08, z1 - .2), .25 if i in (0, posts) else .2, .22, c, 5, .05)
     for b in brace: i = b % posts; a, e = (xs[i], xs[i + 1]) if b >= 0 else (xs[i + 1], xs[i]); beam((a, y - .05, z1 - .5), (e, y - .05, z0 + .5), .17, .17, c, 5, .1)
     L[i0:] = [(turn(v, 2, ang) + np.array(at), q, k, t) for v, q, k, t in L[i0:]]
-def door(x, y, c, h=3.05, w=1.35):
+BROKEN = [False]
+def leaf(x, y, c, h, w, tag=None):                                              # the door itself; broken = two stumps on the hinges
     for i in range(5): put(bx((x - w + (i + .5) * w / 2.5, y - .02, h), (w / 5 - .025, .09, h)), c, "wood", .14)
     for e in (.45, 1.55): put(bx((x - .1, y - .14, h * e), (w * .86, .03, .09)), IRON, "iron")
     put(lathe([(.01, -.05), (.17, -.05), (.17, .05), (.1, .05), (.1, 0)], 12), IRON, "iron"); v, q, k, t = L.pop(); L.append((turn(v, 0, 90) + np.array([x + w * .66, y - .16, h]), q, k, t))
+def door(x, y, c, h=3.05, w=1.35):
+    if not BROKEN[0]: leaf(x, y, c, h, w)
+    else:
+        put(bx((x, y - .15, h), (w + .1, .03, h + .05)), (.012, .01, .014), "glass0", 0); y -= .14
+        for i, a, b in ((0, 0, 4.6), (0, 5.1, 6.0), (1, 0, 2.2), (1, 5.4, 6.0), (4, 5.5, 6.05), (3, 5.7, 6.05)): put(bx((x - w + (i + .5) * w / 2.5, y - .02, (a + b) / 2), (w / 5 - .03, .08, (b - a) / 2), (0, R.uniform(-3, 3), 0), .5), c, "wood", .14)
     for s in (-1, 1): beam((x + s * (w + .22), y - .06, 0), (x + s * (w + .22), y - .06, h * 2 + .2), .24, .3, TIM * .85, 5, .03)
     beam((x - w - .6, y - .1, h * 2 + .22), (x + w + .6, y - .1, h * 2 + .22), .28, .34, TIM * .85, 5, .03); put(block((x, y - .75, .16), (w + .6, .75, .17), .07), STN * 1.05, "stone"); put(block((x, y - 1.35, .06), (w + .95, .8, .1), .05), STN, "stone")
 def lantern(x, y, z, arm=.9):
@@ -263,7 +269,79 @@ def lamp(n):
     put(block((0, 0, .35), (.5, .5, .35), .1), STN, "stone"); beam((0, 0, .6), (0, 0, 8.2), .17, .17, TIM * .8, 5, .02); beam((0, 0, 7.6), (0, -1.5, 7.6), .1, .1, TIM * .8, 3, 0, up=(0, 0, 1)); beam((0, 0, 6.5), (0, -1.0, 7.5), .08, .08, TIM * .8, 3, 0, up=(0, 0, 1)); lantern(0, -.5, 6.75, .9); done(n); panes(n)
 def crooked(n):                                                                  # Poppy's grandma: small, leaning, patched, its back to the end of the street
     house(n, 5.4, 5, 7.4, 5.4, 9.6, lin(226, 196, 150), lin(120, 74, 60), lin(108, 92, 86), .35, 3, 1.1, dorm=(-.3,), iv=-1, junk=1)
+def smashed(n): BROKEN[0] = True; crooked(n); BROKEN[0] = False
+def doorleaf(n):                                                                # the door after the guards: lies on its back, cracked across, splinters
+    c = lin(120, 74, 60) * .9
+    for i in range(1, 5):
+        k = R.uniform(-.5, .5); a = R.uniform(-4, 4)
+        for z0, z1, b in ((-3 + (i == 1) * 1.1, k - .05, 0), (k + .1, 3 - (i == 4) * .9, a)): put(bx((-1.35 + (i + .5) * .54, (z0 + z1) / 2, .2 + .05 * (b != 0)), (.25, (z1 - z0) / 2, .08), (R.uniform(-2, 2), 0, b), 1), c, "wood", .14)
+    for e in (-1.5, 1.5): put(bx((.1, e, .33), (1.15, .09, .03), (0, 0, R.uniform(-5, 5))), IRON, "iron")
+    for i in range(16): put(bx((R.uniform(-3, 3), R.uniform(-4, 4), .1), (.05, R.uniform(.25, .7), .04), (R.uniform(-8, 8), 0, R.uniform(0, 180)), .3), c * 1.3, "wood", .2)
+    done(n)
+def wallseg(n):                                                                 # the city wall from its foot: battered base, buttress, string course, slits, stains, walk on top
+    pblock(-12, 12, 0, 4, -2, 46); put(bx((0, .2, 1.5), (12, 1.7, 3.5), (0, 0, 0), .55), WHI * .92, "ashlar", .02); put(bx((0, -.25, 22), (12, .3, .45)), WHI * 1.04, "marble", 0); put(bx((0, -.2, 39), (12, .25, .35)), WHI * 1.04, "marble", 0)
+    put(bx((-8, -1.1, 14), (1.5, 2.1, 16), (0, 0, 0), .55), WHI * .96, "ashlar", .02); put(block((-8, -1.0, 30.3), (1.1, 1.3, .4), .1), WHI * 1.05, "marble")
+    for x in (-3, 5): put(bx((x, -.02, 30), (.2, .05, 1.7)), WHI * .22, "marble", 0); [put(bx((x + e * .38, -.1, 30), (.14, .16, 1.95)), WHI * 1.02, "marble", 0) for e in (-1, 1)]; put(bx((x, -.06, 27.8), (.75, .16, .16)), WHI, "marble", 0); put(bx((x, -.06, 32.1), (.75, .16, .16)), WHI, "marble", 0)
+    for x in (1, 9): put(block((x, -.6, 19), (.5, .8, .5), .12), WHI * .9, "marble"); put(bx((x, -.02, 13), (.42, .03, 5.6), (0, 0, 0), 1.8), WHI * .6, "plaster", 0)
+    crest(-12, 12, 0, 46); ivy(4, -1.1, 0, 21, 5, 9); ivy(-3.5, -1.0, 0, 12, 3.2, 6); done(n)
+def wtower(n): tower(0, 0, -2, 54, 6, 1.9, 3, 26, True, (.42, .8)); done(n); panes(n)
+def gatehouse(n):                                                               # top of the long stair: two towers, a pointed gate half shut, gold over the arch
+    for s in (-1, 1): tower(s * 9.5, 1, -8, 27, 3.4, 2.4, 3); pblock(min(s * 4.2, s * 9), max(s * 4.2, s * 9), 0, 4, -6, 16)
+    pblock(-4.2, 4.2, 0, 4, 11, 16); crest(-7, 7, 0, 16); V_ = [(4.2 * math.cos(a), 7 + 4 * math.sin(a)) for a in np.linspace(0, math.pi, 15)]; put(skin([[(a, -.3, b) for a, b in V_], [(a * 1.2, -.3, 7 + (b - 7) * 1.18) for a, b in V_], [(a * 1.2, .2, 7 + (b - 7) * 1.18) for a, b in V_]], False, False), GLD, "gold", 0); put(skin([[(a, -.1, b) for a, b in V_], [(a, 4, b) for a, b in V_]], False, False), WHI * .7, "marble", 0)
+    for i in range(7): put(bx((-3.6 + i * 1.2, 2, 9.2), (.13, .13, 2.6)), IRON, "iron"); put(lathe([(.16, 0), (.01, -.6)], 6, (-3.6 + i * 1.2, 2, 6.6)), IRON, "iron")
+    for z in (8, 9.6, 11): put(bx((0, 2, z), (4.1, .1, .1)), IRON, "iron")
+    for s in (-1, 1): banner(s * 6.3, -.4, 13.6, 1.1, 8)
+    done(n); panes(n)
+def porch(n):                                                                   # she lives above the flood line: worn slabs, three steps to the door (door at x 1.9)
+    for y in np.arange(-8.2, -4.2, 1.35):
+        x = -6.6
+        while x < 6.6: w = min(R.uniform(1.6, 2.6), 6.6 - x); put(block((x + w / 2, y + .67, .76 + R.uniform(-.02, .02)), (w / 2 - .03, .64, .74), .1), STN * R.uniform(.86, 1.1), "stone", .05); x += w
+    put(bx((0, 1, .7), (6.5, 5.4, .7)), STN * .8, "stone", 0)
+    for i in range(3):
+        y = -8.9 - i * 1.15; z = 1.1 - i * .38; x = -.7
+        while x < 4.5: w = min(R.uniform(1.5, 2.3), 4.5 - x); w = 4.5 - x if 4.5 - x - w < .6 else w; put(block((x + w / 2, y, z / 2), (w / 2 - .025, .62, z / 2), .1), STN * R.uniform(.92, 1.12), "stone", .05); x += w
+    leaves([(R.uniform(-6.5, 6.5), -8.35 - abs(R.normal(0, .12)), R.uniform(.05, .5)) for _ in range(160)], lin(84, 112, 56), .14, True); done(n)
+def cloth(n, w, h, c, shape=None, patch=None):                                  # one piece on the line: hangs from y 0 z 0 down, folds grow to the hem
+    a, b = 15, 17; U, V_ = np.linspace(-1, 1, a), np.linspace(0, 1, b); P = []; K = []
+    for t in V_:
+        k = shape(t) if shape else 1
+        for u in U: P.append((u * w * k, .1 * math.sin(u * 7 + t * 2.5) * (.3 + t), -h * t - .12 * (1 - u * u) * (1 - t) * .8)); d = patch and abs(u - patch[0]) < .3 and abs(t - patch[1]) < .16; K.append(np.array(patch[2] if d else c) * (.84 + .2 * math.sin(u * 7 + t * 2.5 + 1)))
+    q = [(j * a + i, j * a + i + 1, (j + 1) * a + i + 1, (j + 1) * a + i) for j in range(b - 1) for i in range(a - 1)]; P = np.array(P); L.append((P, q, np.array(K), "cloth")); L.append((P + (0, .035, 0), [f[::-1] for f in q], np.array(K) * .9, "cloth"))
+    for s in (-.8, .8): put(block((s * w * (shape(0) if shape else 1), 0, .05), (.05, .1, .2), .02), TIM * 2, "wood")
+    done(n, out=False)
+def shirt(n): cloth(n, 1.45, 2.3, lin(150, 166, 184), lambda t: 1 if t < .34 else .62, (.2, .62, lin(178, 128, 84)))
+def sheetw(n): cloth(n, 2.3, 3.5, lin(226, 218, 200), None, (-.45, .7, lin(126, 150, 176)))
+def sock(n): cloth(n, .3, 1.2, lin(204, 164, 84), lambda t: 1 if t < .7 else 1.35)
+def apron(n): cloth(n, 1.0, 2.1, lin(112, 132, 96), lambda t: .6 + .4 * min(1, t * 2), (.3, .6, lin(214, 200, 168)))
+def heap(n):                                                                    # washing torn off and walked over
+    for i, (x, y, c, s) in enumerate(((0, 0, lin(226, 218, 200), 1.5), (1.5, .6, lin(150, 166, 184), .9), (-1.3, .9, lin(112, 132, 96), .8))):
+        a, b = np.linspace(0, 2 * math.pi, 25)[:-1], np.linspace(.02, 1, 8); v = np.array([(x + s * r * (1 + .22 * math.sin(q * 3 + i)) * math.cos(q), y + s * .7 * r * (1 + .2 * math.sin(q * 4 + i)) * math.sin(q), .05 + .32 * s * (1 - r ** 1.5) * (1 + .5 * math.sin(q * 5 + r * 6))) for r in b for q in a]); f = [(j * 24 + k, j * 24 + (k + 1) % 24, (j + 1) * 24 + (k + 1) % 24, (j + 1) * 24 + k) for j in range(7) for k in range(24)]; put((v, f), c, "cloth", 0)
+    done(n, out=False)
+def post(n): beam((0, 0, -.3), (0, 0, 7), .15, .15, TIM * 1.1, 5, .03); beam((0, -.7, 6.6), (0, .7, 6.6), .09, .09, TIM * 1.1, 3, .01, up=(0, 0, 1)); done(n)
+def bed(n):                                                                     # cabbages behind a string fence
+    put(block((0, 0, .14), (2.5, 1.3, .2), .12), lin(86, 62, 44), "rubble")
+    for i in range(8):
+        x, y = -1.9 + (i % 4) * 1.25 + R.uniform(-.1, .1), -.6 + (i // 4) * 1.2
+        for k in range(9): a = k * 137.5; r = .16 + k * .045; v = np.array([(u * .3 * (1 - t * .35), -t * .44, .1 + .5 * t - .34 * t * t * (k / 8)) for t in (0, .5, 1) for u in (-1, 0, 1)]); q = [(0, 1, 4, 3), (1, 2, 5, 4), (3, 4, 7, 6), (4, 5, 8, 7)]; v = turn(v, 2, a) + np.array([x - r * .4 * math.sin(math.radians(-a)), y - r * .4 * math.cos(math.radians(a)), .28]); cc = lin(120, 158, 96) * (1.2 - k * .05); put((v, q + [f[::-1] for f in q]), cc, "leaf", .06)
+    for x in (-2.7, 0, 2.7): put(bx((x, -1.5, .6), (.07, .07, .7)), TIM * 1.4, "wood")
+    for z in (.7, 1.1): put(bx((0, -1.5, z), (2.7, .02, .02)), lin(190, 170, 130), "wood", 0)
+    done(n)
+GWH, GST = lin(222, 222, 226), lin(150, 156, 170)
+def g_torch(n):                                                                 # a long guard torch, spiked into the ground; flame sits at z 6.5
+    beam((0, 0, -.2), (0, 0, 5.7), .1, .1, TIM * .9, 6, .015); put(lathe([(.1, 5.3), (.17, 5.5), (.3, 6.1), (.34, 6.5), (.28, 6.5), (.2, 6.1)], 12), IRON * 1.3, "iron"); [put(bx((.3 * math.cos(a), .3 * math.sin(a), 6.55), (.03, .03, .34)), IRON * 1.3, "iron") for a in np.arange(5) * 1.2566]; put(lathe([(.01, 6.2), (.24, 6.2), (.2, 6.6), (.01, 6.7)], 10), lin(60, 44, 36), "wood"); done(n)
+def g_helm(n):                                                                  # kingdom helmet on its side: white steel, gold rim and crest, dark eye slit
+    put(lathe([(.66, 0), (.7, .06), (.67, .45), (.66, .8), (.5, 1.16), (.22, 1.36), (.01, 1.4)], 24), GWH, "iron"); put(lathe([(.68, -.03), (.75, .05), (.68, .14)], 24), GLD, "gold"); put(lathe([(.01, .02), (.64, .02), (.64, .04), (.01, .05)], 20), (.03, .03, .04), "plaster", 0)
+    put(bx((0, -.63, .62), (.42, .08, .05)), (.02, .02, .03), "plaster", 0); put(bx((0, -.67, .38), (.05, .05, .3)), GLD, "gold")
+    for i in range(9): a = -40 + i * 18; put(bx((0, .66 * math.sin(math.radians(a - 20)), .72 + .72 * math.cos(math.radians(a - 20))), (.05, .12, .17), (a - 20, 0, 0), .7), lin(64, 92, 150), "cloth", .12)
+    for k in (L,): k[:] = [(turn(v, 0, 84) + np.array([0, 0, .68]), q, c, t) for v, q, c, t in k]
+    done(n)
+def g_spear(n):                                                                 # lies along y
+    beam((0, -3.6, .12), (0, 3.4, .12), .07, .07, TIM * 1.5, 7, .01, up=(0, 0, 1)); put(bx((0, 4.1, .12), (.2, .7, .035), (0, 0, 0)), GST, "iron"); v, q, c, t = L.pop(); v = v.copy(); m = v[:, 1] > 4.1; v[m, 0] *= .04; L.append((v, q, c, t)); put(bx((0, 3.4, .12), (.13, .16, .13)), GLD, "gold"); put(bx((0, 2.9, .1), (.3, .34, .03), (0, 0, 8)), lin(64, 92, 150), "cloth"); done(n)
+def g_boot(n):
+    put(lathe([(.34, .28), (.33, .9), (.4, 1.5), (.43, 1.6), (.37, 1.6), (.3, .9)], 16), lin(92, 74, 62), "wood", .03); put(block((0, -.24, .26), (.33, .66, .25), .14), lin(92, 74, 62), "wood"); put(block((0, -.24, .05), (.37, .72, .07), .03), lin(48, 40, 38), "wood"); put(lathe([(.42, 1.42), (.47, 1.5), (.42, 1.6)], 16), GLD, "gold"); done(n)
+OUTS = dict(smashed=smashed, doorleaf=doorleaf, wallseg=wallseg, wtower=wtower, gatehouse=gatehouse, porch=porch, shirt=shirt, sheetw=sheetw, sock=sock, apron=apron, heap=heap, post=post, bed=bed, g_torch=g_torch, g_helm=g_helm, g_spear=g_spear, g_boot=g_boot)
 HOUSES = dict(h_b=lambda n: house(n, 6.2, 5.6, 7.6, 7.4, 9.6, BLU, lin(112, 74, 62), SLB, .5, 3, .9, dorm=(0,), sg=lin(112, 52, 60) * 0 + lin(64, 92, 70), kind=1), h_c=lambda n: house(n, 7.6, 5.6, 8.4, 5.8, 7.6, OCH, lin(74, 92, 66), SLR, -.45, 4, .7, dorm=(-.4, .4), iv=1), h_d=lambda n: house(n, 5.6, 5.4, 8, 8.6, 9, SAG, lin(70, 78, 104), SLT, -.35, 3, 1.0, dorm=(.0,), sg=lin(150, 104, 52)), h_e=lambda n: house(n, 7, 5.6, 7.8, 6.8, 9.2, WHT, lin(96, 112, 104), SLB, .5, 4, .8, dorm=(.45,), iv=-1),
  f_a=lambda n: far(n, 7, 5.6, 7.6, 6.6, 8.4, CRM, SLT), f_b=lambda n: far(n, 6, 5.4, 7.6, 8, 9, BLU, SLB), f_c=lambda n: far(n, 7.4, 5.6, 7.6, 6, 7.6, OCH, SLR), f_d=lambda n: far(n, 6.4, 5.6, 8, 7, 9.4, WHT, SLB), palace=palace, cliff=cliff, plaza=plaza, stair=stair, lamp=lamp, flame=flame, crooked=crooked, street=lambda n: street(n), h_a=lambda n: house(n, 7, 5.6, 8, 6.6, 8.6, CRM, lin(64, 96, 112), SLT, -.5, 4, .8, sg=lin(54, 78, 112), iv=1))
+HOUSES.update(OUTS)
 for n in (A[1].split(",") if len(A) > 1 else HOUSES): HOUSES[n](n)
 json.dump(OUT, open(A[0], "w"))

@@ -99,3 +99,19 @@ One line says it: everything in this town points up at a gold S. So it is one st
 | Crooked house, alone at the far end | Poppy's grandma, where the street stops | the one honey window in the night |
 | Strings of pennants, lamps, stalls, flower boxes | the town, for the class day | life overhead and at the edges, the middle free |
 | Gulls round the S | they like high things | show its size |
+
+## OUTSIDE, Grandma's house (evening s28, night s46, raid s107 s116)
+**One line:** the last house in the kingdom, pushed against the foot of the city wall, and the only one where somebody waits for him. **The big shape:** the white wall, nine people high, with the small leaning house and its honey window under it. References: R17 (boy low on warm stone steps, the lit house right behind him), R32 (a bright ring, dark shapes round it), R24 (the goal is the brightest thing).
+Plan: house at 0, front to -z, on a stone porch with three steps. Wall behind it from z 12. Lane z -2..-30, long stair z -30..-82 up to a gatehouse, palace and gold S above that. Neighbours both sides. Middle of the lane free: he lands there.
+| Object | Who put it there, why | What it does in the shots |
+|---|---|---|
+| City wall, towers | the kings, to keep the dungeon out; F class lives in its shadow | how small they are; fills the frame top |
+| Porch and steps | the first owner, the lane floods | s46: they sit there, warm stone under them |
+| Half-made chair, planks, chair legs in a barrel | Grandma, she mends chairs to eat | who lives here; s116 a chair lies kicked over |
+| Washing line: his shirt, her sheet, one odd sock | Grandma, every evening | moves in every shot, slides past the lens in s28; torn down in the raid |
+| Cabbage bed with a string fence | Grandma, food | green by the steps; trampled in the raid |
+| Long stair, gatehouse, palace | the kingdom | s28 he comes down it, s116 the guards flee up it |
+| Neighbours with small lights | other F families (every house lit, zaiyh) | dimmer than hers, so hers wins |
+| Torches stuck in the lane, in a ring | the guards, so nobody slips out | s107: the ring of fire |
+| Smashed door, red sheet in the lane | the guards | s107: what happened, in one look |
+| Helmets, spears, one boot | the guards, leaving | s116: the joke |
