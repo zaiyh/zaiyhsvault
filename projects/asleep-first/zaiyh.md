@@ -28,3 +28,4 @@
   (That chat then showed three unfinished tests: cast try-on, badge, dog face. Nothing approved. Reading: detail in the places is the thing to win; "already pushed" is probably the craft teardown study of this day, a guess.)
 - After the finished cast pictures: "show me the stills so far" (sent: 12 stills of the clip, new cast in the old stand-in sets)
 - After those 12 stills and my list of what is wrong in them: "Okay, let's get it done." (go on; not a yes to a look)
+- "show me the finished street" (sent: s1 street and s12 chalk wall, still being worked on)
