@@ -1,0 +1,5 @@
+[
+  {"type": "soft_thud", "t": 2.82, "gain": 4},
+  {"type": "soft_thud", "t": 4.75, "gain": 2},
+  {"type": "metal_clatter", "t": 4.76, "len": 0.35, "fade": 0.2, "gain": -16}
+]
