@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-02, Asleep First, first clip V2 (s1 s3 s5 s6 s8 s9 s10 s14, and the eye in s7): too dark, and a flat eye
+**zaiyh:** "Brighten and fix those clips. Also, the neighbors with his eyes open, make the eyes more detailed." (I had named s5 s8 as too dark, s1 s3 s6 s14 darker than before, s9 faces going dark, s10 arms and dark hill, s6 sleeve, s14 cut arm)
+**Wrong:** light taken out until jumpers, lawn and drum were black; faces in s9 lose their light as Mom stands. The s7 eye fills the frame but is a white disc, a black dot and straight red sticks: no iris, no shine, no wet rim.
+**Cause:** 4 and 8. I matched the darkness of the references round after round on stills and never measured against the version before; look_check ran only after the recording. For s7 "hold" was written in the list: a shape that reads was taken for a finished one.
+**Change:** after each light round measure brightness and black against the last version, per shot. In a close-up the thing that fills the frame gets the most detail of the video, judged at full size.
+**Tested:** not yet.
+
 ## 2027-01-01, F Class, the whole city (s23, s73 to s79, s104): a toy town
 **zaiyh:** "Fix the whole entire city." (sent: `F Class the city.jpg`; no single part named, so everything is open)
 **Wrong, my reading beside R03 R11 R17 R19 R21:** every wall, roof and stone is smooth painted plastic with no grain; five toy houses repeated in rows; pale light with hardly a shadow; a bare plaza; a toy castle; 242 dolls with one face, right at the lens.
