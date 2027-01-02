@@ -1,7 +1,7 @@
 """Stills of acted shots, never clips (clips go through the vault recorder).   take.py <out name> shot:t shot:t ...   -> out/f-class/look/<name>.jpg, 4 or more to a row"""
 import sys, time, subprocess, queue; from pathlib import Path
 V = Path(__file__).resolve().parents[3]; D = V / "projects/f-class/studio"; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]; from push import find
-name, *q = sys.argv[1:]; s = find("f-class"); s.timeout = 15; O = V / "out/f-class/clip1"
+name, *q = sys.argv[1:]; s = find("f-class"); s.timeout = 45; O = V / "out/f-class/clip1"
 from scenes import MODS, SCENES, src
 def again(f):   # a lost reply once cost 5 minutes (2026-12-29): give up after 40 s, open a new connection, ask once more. Posing is safe to repeat
     global s
