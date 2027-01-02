@@ -12,7 +12,7 @@ def bx(c, h, rot=(0, 0, 0), taper=1.):                                         #
     x, y, z = h; v = np.array([(a * x * t, b * y * t, s * z) for s, t in ((-1, 1), (1, taper)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], float)
     for i, r in enumerate(rot): v = turn(v, i, r) if r else v
     v = np.array([v[j] for f in BQ for j in f]); return v + np.array(c, float), np.arange(24).reshape(-1, 4)
-STONE, PLAST, TIMB, SLATE, WHITE, GOLD, PANE = lin(150, 150, 156), lin(232, 222, 202), lin(92, 64, 46), lin(84, 108, 138), lin(232, 232, 236), lin(232, 184, 74), lin(255, 214, 140)
+STONE, PLAST, TIMB, SLATE, WHITE, GOLD, PANE = lin(150, 150, 156), lin(232, 222, 202), lin(92, 64, 46), lin(84, 108, 138), lin(216, 217, 224), lin(226, 176, 70), lin(255, 214, 140)
 def plate(x0, x1, z0, z1, y, c, seed, n=9):                                    # plaster with soft stains, darker at the foot
     u, w = np.linspace(x0, x1, n), np.linspace(z0, z1, n); v = np.array([(a, y, b) for b in w for a in u]); q = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(n - 1) for i in range(n - 1)]; k = 1 + .09 * nz(v[:, 0], v[:, 1], v[:, 2], 2.1, seed) + .05 * nz(v[:, 0], v[:, 1], v[:, 2], .8, seed + 1); return v, q, c * k[:, None]
 def walls(w, d, z0, z1, c, seed, dx=0, dy=0):
@@ -31,7 +31,7 @@ def roof(w, d, z, rise, over, c, seed, rows=10, gab=PLAST):                    #
     for s in (-1, 1):
         for r in range(rows):
             t = (r + .5) / rows
-            for i in range(n + 1): x = -w - .7 + (i + .5 * (r % 2)) * .95 + R.uniform(-.04, .04); k = R.uniform(.72, 1.22); put(bx((x, s * (D * (1 - t)), z + rise * t + .12 + R.uniform(0, .05)), (.46, ln / rows * .62, .07), (s * (-sl + 5) * -1 if s > 0 else -(-sl + 5), R.uniform(-1.5, 1.5), 0)), c * k if R.rand() > .06 else lin(120, 130, 96), 0)
+            for i in range(n + 1): x = -w - .7 + (i + .5 * (r % 2)) * .95 + R.uniform(-.04, .04); k = R.uniform(.72, 1.22); put(bx((x, s * (D * (1 - t)), z + rise * t + .12 + R.uniform(0, .05)), (.46, ln / rows * .62, .07), (s * (-sl + 5) * -1 if s > 0 else -(-sl + 5), R.uniform(-1.5, 1.5), 0)), c * k if R.rand() > .05 else c * .6 + lin(84, 104, 78) * .4, 0)
     for i in range(int(w * 2 / 1.1) + 2): put(bx((-w - .6 + i * 1.1, 0, z + rise + .2), (.52, .32, .2), (0, 0, 0), .6), c * .8)
     for s in (-1, 1):
         x = s * w; L.append((np.array([(x, -d - .1, z - .1), (x, d + .1, z - .1), (x, 0, z + rise * .98), (x, 0, z + rise * .98)]), [(0, 1, 2, 3)], gab))
@@ -75,19 +75,23 @@ house("z", 4.6, 4.4, 7, 5, 8.5, lin(214, 196, 168), lin(120, 84, 56), lin(108, 9
 f = lambda v: np.c_[v[:, 0] + .012 * np.clip(v[:, 2], 0, 99) ** 1.9 * .5, v[:, 1], v[:, 2] - .035 * v[:, 0] * np.clip(v[:, 2] / 8, 0, 1.5)]; L[:] = [(f(v), q, c) for v, q, c in L]; G[:] = [(f(v), q, c) for v, q, c in G]; done("crooked")
 # PALACE, white with slate-blue cones and gold edges; pieces to be repeated
 def ring(r, z, n, h, c, gap=.5): [put((turn(m[0], 2, 360 * i / n), m[1]), c, .04) for i in range(n) for m in (bx((0, -r, z), (math.pi * r / n * gap, .45, h)),)]
-def shaft(r0, r1, z0, z1, n=28, c=WHITE):
-    zs = np.arange(z0, z1 + .1, 1.6)
-    for i in range(len(zs) - 1): t = (zs[i] - z0) / (z1 - z0); r = r0 + (r1 - r0) * t; R = lathe([(r + .05, zs[i] + .04), (r + .05, zs[i + 1] - .05), (r - .08, zs[i + 1] - .02), (r - .08, zs[i + 1] + .04)], n); col = c * (1 + .05 * np.sin(np.repeat(1, len(R[0])) * i * 2.1))[:, None] * (1 + .07 * nz(*R[0].T, 1.6, i))[:, None]; L.append((R[0], R[1], col))
+def shaft(r0, r1, z0, z1, n=22, c=WHITE):                                      # laid stones, every row turned half a stone
+    m = lathe([(r0 - .12, z0), (r1 - .12, z1)], n); L.append((m[0], m[1], c * .62)); k = max(1, round((z1 - z0) / 1.5)); h = (z1 - z0) / k
+    for i in range(k):
+        r = r0 + (r1 - r0) * (i + .5) / k
+        for a in range(n): m = bx((0, -r + .1, z0 + (i + .5) * h), (math.pi * r / n - .035, .2, h / 2 - .035)); L.append((turn(m[0], 2, 360 * (a + .5 * (i % 2)) / n), m[1], c * rg.uniform(.86, 1.06)))
 def slits(r, z, n, off=0, h=1.5, w=.5):
     for i in range(n):
         a = 360 * i / n + off; m = bx((0, -r - .03, z), (w + .22, .16, h + .2)); L.append((turn(m[0], 2, a), m[1], WHITE * 1.05)); g = bx((0, -r - .12, z), (w, .14, h)); G.append((turn(g[0], 2, a), g[1], PANE)); m = lathe([(.01, -.16), (w + .22, -.16), (w + .22, .16), (.01, .16)], 12); v = turn(turn(m[0], 0, 90) + np.array([0, -r - .03, z + h + .1]), 2, a); L.append((v, m[1], WHITE * 1.05)); m = lathe([(.01, -.14), (w, -.14), (w, .14), (.01, .14)], 12); G.append((turn(turn(m[0], 0, 90) + np.array([0, -r - .14, z + h + .05]), 2, a), m[1], PANE))
-def cone(r, z, h, rows, n):                                                    # slate cone, each row of slates a step, gold tip
+def cone(r, z, h, rows, n):                                                    # pointed roof of single slates, gold tip
+    f = lambda t: r * (1 - t) ** 1.12 + .12; m = lathe([(f(t_) - .12, z + h * t_) for t_ in np.linspace(0, 1, 9)], 24); L.append((m[0], m[1], SLATE * .5))
     for i in range(rows):
-        t0, t1 = i / rows, (i + 1) / rows; f = lambda t: r * (1 - t) ** 1.12 + .12; m = lathe([(f(t0) + .16, z + h * t0 - .12), (f(t0) + .2, z + h * t0), (f(t1) + .02, z + h * t1)], n); k = np.tile(np.random.RandomState(i).uniform(.78, 1.16, n), 4)[:len(m[0])]; k = np.r_[k, np.ones(len(m[0]) - len(k))]; L.append((m[0], m[1], SLATE * k[:, None]))
+        t0, t1 = i / rows, (i + 1) / rows; a, b = f(t0), f(t1); q = max(7, int(2 * math.pi * a / 1.05)); g = math.degrees(math.atan2(a - b, h / rows))
+        for s in range(q): v, e = bx((0, 0, 0), (math.pi * a / q * .97, .07, math.hypot(a - b, h / rows) * .6), (-g - 4, 0, 0)); L.append((turn(v + np.array([0, -(a + b) / 2 - .06, z + h * (t0 + t1) / 2]), 2, 360 * (s + .5 * (i % 2)) / q), e, SLATE * rg.uniform(.72, 1.2)))
     put(lathe([(.28, 0), (.5, .4), (.2, .8), (.34, 1.2), (.1, 1.6), (.02, 3.2)], 10, (0, 0, z + h - .3)), GOLD)
 def tower(n, r, h, roofh, k):
     shaft(r * 1.06, r * .94, 0, h); [put(lathe([(r * .9, z), (r + .5, z + .1), (r + .6, z + .5), (r * .9, z + .7)], 28), c) for z, c in ((h * .34, WHITE * .95), (h * .67, GOLD), (0, STONE))]
-    slits(r * .98, h * .2, k); slits(r * .96, h * .5, k, 180 / k, 1.8); slits(r * .95, h * .82, k, 0, 1.6)
+    slits(r * 1.045, h * .2, k); slits(r * 1.01, h * .5, k, 180 / k, 1.8); slits(r * .97, h * .82, k, 0, 1.6)
     put(lathe([(r * .9, h - 1.4), (r + 1.3, h), (r + 1.3, h + .8), (r * .8, h + .8)], 28), WHITE); ring(r + 1, h + 1.4, int(r * 4), .75, WHITE); shaft(r * .78, r * .76, h + .6, h + 4.4, 24); slits(r * .78, h + 2.3, k, 0, .9, .4); cone(r * 1.02, h + 4.3, roofh, int(roofh / 1.1), 28); done(n)
 tower("tower_a", 5, 34, 17, 6); tower("tower_b", 2.7, 30, 13, 4)
 def face(w, h, y, t, rows, cols):                                              # one side of a big wall: stone courses, pillars, tall windows
@@ -97,16 +101,16 @@ def face(w, h, y, t, rows, cols):                                              #
     for j in range(rows):
         for i in range(cols):
             x = -w + 2 * w * (i + .5) / cols; z = h * (j + .46) / rows; a, b = w / cols * .42, h / rows * .26; f(bx((x, y - .1, z), (a + .25, .2, b + .25)), WHITE * 1.06); m = lathe([(.01, -.2), (a + .25, -.2), (a + .25, .2), (.01, .2)], 16); f((turn(m[0], 0, 90) + np.array([x, y - .1, z + b]), m[1]), WHITE * 1.06)
-            g = bx((x, y - .22, z), (a, .16, b)); G.append((turn(g[0], 2, t), g[1], PANE)); m = lathe([(.01, -.16), (a, -.16), (a, .16), (.01, .16)], 16); G.append((turn(turn(m[0], 0, 90) + np.array([x, y - .22, z + b]), 2, t), m[1], PANE)); f(bx((x, y - .36, z + b * .3), (.07, .08, b * 1.3)), GOLD); f(bx((x, y - .36, z), (a, .08, .07)), GOLD)
+            g = bx((x, y - .22, z), (a, .16, b)); G.append((turn(g[0], 2, t), g[1], PANE)); m = lathe([(.01, -.16), (a, -.16), (a, .16), (.01, .16)], 16); G.append((turn(turn(m[0], 0, 90) + np.array([x, y - .18, z + b]), 2, t), m[1], PANE)); f(bx((x, y - .36, z + b * .3), (.07, .08, b * 1.3)), GOLD); f(bx((x, y - .36, z), (a, .08, .07)), GOLD)
 def battl(w, d, z): [[put((turn(m[0], 2, s * 90), m[1]), WHITE, .04) for i in range(int(a / 1.1)) for m in (bx((-a + 1.1 + i * 2.2, -b, z + .7), (.7, .45, .8)),)] for s, (a, b) in enumerate(((w, d), (d, w), (w, d), (d, w)))]
 def bigroof(w, d, z, rise):
-    k = len(L); roof(w, d, z, rise, .8, SLATE, 71, 12, WHITE); [put(lathe([(.3, 0), (.5, .4), (.1, 1), (.02, 2.6)], 8, (s * w, 0, z + rise + .2)), GOLD) for s in (-1, 1)]
+    global TIMB; o = TIMB; TIMB = WHITE * .9; roof(w, d, z, rise, .8, SLATE, 71, 12, WHITE); TIMB = o; [put(lathe([(.3, 0), (.5, .4), (.1, 1), (.02, 2.6)], 8, (s * w, 0, z + rise + .2)), GOLD) for s in (-1, 1)]
 [face(11, 26, -9, 0, 3, 5), face(9, 26, -11, 90, 3, 4), face(11, 26, -9, 180, 2, 3), face(9, 26, -11, 270, 3, 4)]; put(bx((0, 0, 26.2), (11.6, 9.6, .3)), WHITE); battl(11.3, 9.3, 26.4); bigroof(9, 7, 27, 11); done("keep")
 [face(9, 14, -6, 0, 2, 5), face(6, 14, -9, 90, 2, 3), face(9, 14, -6, 180, 1, 2), face(6, 14, -9, 270, 2, 3)]; bigroof(9.4, 6.4, 14.2, 7.5); done("hall_wing")
 face(9, 9, -1.2, 0, 1, 6); face(9, 9, -1.2, 180, 1, 3); put(bx((0, 0, 9.2), (9.2, 1.6, .25)), WHITE); [put(bx((-8.4 + i * 1.68, s * 1.4, 10), (.5, .25, .7)), WHITE, .04) for i in range(11) for s in (-1, 1)]; done("wall_seg")
 [face(6, 15, -3, 180, 1, 2), face(3, 15, -6, 90, 2, 1), face(3, 15, -6, 270, 2, 1)]
 for s in (-1, 1): put(bx((s * 4.6, 0, 7.5), (1.5, 3, 7.5)), WHITE); put(bx((s * 4.6, -3.2, 7.5), (1.7, .4, .3)), GOLD)
-put(bx((0, 0, 12.6), (6, 3, 2.4)), WHITE); m = [[(3.1 * math.cos(a) * k, -3.2 * o, 7 + 3.1 * math.sin(a) * k) for k, o in ((1, 1), (1.3, 1), (1.3, .6), (1, .6))] for a in np.linspace(0, np.pi, 17)]; put(skin(m), GOLD); put(bx((0, 2.2, 5.5), (3.1, .3, 5.5)), lin(66, 70, 92)); battl(6, 3, 15); done("gatehouse")
+put(bx((0, 0, 12.6), (5.9, 2.9, 2.3)), WHITE); m = [[(3.1 * math.cos(a) * k, -3.2 * o, 7 + 3.1 * math.sin(a) * k) for k, o in ((1, 1), (1.3, 1), (1.3, .6), (1, .6))] for a in np.linspace(0, np.pi, 17)]; put(skin(m), GOLD); put(bx((0, 2.2, 5.5), (3.1, .3, 5.5)), lin(66, 70, 92)); battl(6, 3, 15); done("gatehouse")
 def s_path(r, th):                                                             # the S: two arcs, a fat bevelled bar swept along
     pts = [(r * math.cos(math.radians(a)), r * math.sin(math.radians(a)) + r) for a in np.linspace(20, 270, 26)] + [(r * 1.08 * math.cos(math.radians(a)), r * 1.08 * math.sin(math.radians(a)) - r * 1.08) for a in np.linspace(90, -160, 26)][1:]; p = np.array(pts); d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]; nn = np.c_[-d[:, 1], d[:, 0]]; u = np.linspace(-1, 1, len(p)); wd = th * (1.05 - .35 * np.abs(u) ** 4); return [[(p[i, 0] + nn[i, 0] * a * wd[i], y * th * .8, p[i, 1] + nn[i, 1] * a * wd[i]) for a, y in ((-1, -.55), (-.7, -1), (.7, -1), (1, -.55), (1, .55), (.7, 1), (-.7, 1), (-1, .55))] for i in range(len(p))]
 m = skin(s_path(3.4, 1.15)); m = (m[0] + np.array([0, 0, 7.2 + 1.2]), m[1]); L.append((m[0], m[1], GOLD * (1.0 + .12 * nz(*m[0].T, 1.2, 3))[:, None])); put(bx((0, 0, .55), (2.4, 1.5, .55)), WHITE); put(bx((0, 0, 1.2), (1.5, .9, .3)), GOLD); done("gold_s")

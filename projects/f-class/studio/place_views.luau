@@ -51,6 +51,17 @@ local VIEWS = { HOUSE = {
 	empty = { eye = V(10, 14, 11), at = V(-1, 2, -13), fov = 64, lamp = V(1.6, 5.6, -5.6), who = { { "Toby", -.5, -8, 205, "worried" } } },
 	stick = { eye = V(-9.4, 1.5, -24.6), at = V(-11.2, .9, -32), fov = 46, lamp = V(-8.4, 3.6, -27.6), who = {} },
 	hole = { eye = V(-8.3, 2.1, -23), at = V(-9.7, 2.3, -35), fov = 56, lamp = V(-9.2, 4, -27.5), who = { { "Toby", -7.3, -31.6, 330, "worried" } } },
+}, CITY = {
+	s23 = { eye = V(-7, 25, 121), at = V(0, 50, -150), fov = 50, who = {} },
+	street = { eye = V(2.4, 3.2, 74), at = V(0, 22, -150), fov = 60, who = { { "Toby", -1.2, 64, 0, "hopeful" } } },
+}, CDAWN = {
+	s73 = { eye = V(3.4, 9.5, 41), at = V(-.6, 14, -90), fov = 62, who = { { "Toby", 0, 30, 4, "worried" } } },
+	s74 = { eye = V(-12, 2.6, 52), at = V(0, 3.2, 22), fov = 50, who = { { "Toby", 0, 30, 200, "worried" } } },
+	s78 = { eye = V(-1.6, 2.4, 36.5), at = V(.4, 5.6, 20), fov = 62, who = { { "Toby", 0, 30, 190, "worried" } } },
+	s79 = { eye = V(0, 31, 55), at = V(0, 0, 27), fov = 60, who = { { "Toby", 0, 30, 170, "worried" } } },
+}, CNIGHT = {
+	s104 = { eye = V(2.5, 47, -121), at = V(0, 3, 70), fov = 58, who = {} },
+	lane = { eye = V(-3, 2.8, 84), at = V(1.2, 7, 127), fov = 58, who = {} },
 }, } local v = VIEWS["@SET@"]["@VIEW@"]
 for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end
 for _, p in WS:GetDescendants() do if p.Name == "TROLL_" then p.Transparency = v.troll and 0 or 1 p.CastShadow = v.troll or false elseif p.Name:sub(1, 7) == "TROLL_L" then p.KL.Enabled = v.troll or false elseif p.Name == "HIDE_" then p.Transparency = v.hide and 0 or 1 p.CastShadow = v.hide or false elseif p.Name:sub(1, 6) == "HIDE_L" then p.KL.Enabled = v.hide or false elseif v.hide and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.X > -2 and q.Z < 6 then p.Transparency = 1 end elseif v.troll and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.Z < -5 and q.X > -15 and q.X < 12 and q.Y < 19 then p.Transparency = 1 end end end

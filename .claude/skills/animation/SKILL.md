@@ -56,6 +56,16 @@ Tools: `plant`, `tread`, `flow`, `trail` in `projects/scaredy-cat/studio/acting.
 - **A run is `sprint(r, x, z, yaw, v, t, y, lean, phase)`** (`acting.luau`; x, z = the START place), not the library's `R.run` under a moving body: that one skated up to 1.6 studs in a single frame (five night runs, the bus run, the carry on the bridge; found with `feet.py` 2027-01-01). Each shoe lands, grips while the body passes over it, pushes off, and both are in the air between steps; measured slide .00-.03. `kicks(colour)` throws up grit at each landing. A stop is a planted heel, a lean back over it, then the other shoe steps up beside it (s70), never a glide.
 - Somebody carried, or riding a bus roof, always shows a slide in `feet.py`: that is the ride, not skating.
 
+## Big creatures
+Read frame by frame from the three monster Shorts zaiyh sent ("figure out how to make the monster move quickly", 2027-01-01). Zaiyh has not judged our version yet.
+1. **Stiff pieces, never bending skin.** Head, jaw, lids, neck, arms, fingers turn at their joints. Nothing squashes.
+2. **The strike is 0.2 to 0.35 s**, three or four drawn frames with real blur. Before it a short pull back the other way (about 0.3 s). After it a small overshoot, then almost still for about a second. The stillness is what makes the strike feel fast.
+3. **Jaw: slow open, instant shut.** It opens over about a second in pulses, each a little wider, and shuts in 0.1 to 0.2 s. When he talks, the whole head lifts a little with each opening.
+4. **While he holds, one small thing lives:** a blink (0.15 s, every second or two), breath, a slow head tilt, drool, a bubble, splinters.
+5. **The world takes the hit:** chips fly, the lens shakes and dies in 0.3 s, the person jolts back on the same frame.
+6. Show part of him, with a small person beside him for size.
+Code: `projects/f-class/studio/Troll.luau` (joints, lids, `key` and `ring` for timing), worked example `troll_move.luau`, filmed by `troll_move.py`.
+
 ## Examples
 | | Entry | Why |
 |---|---|---|

@@ -87,3 +87,15 @@ Plan: hall x -28..28, z -58..26. He comes in at z 22 and walks toward z -35; x -
 | Glowing mushrooms | grow in the wet | teal edges, a reason to see the walls |
 | Hole with cream fur, honey light | Baron dug on | s71: the only warm thing here |
 | Baron's stick | dropped by Baron | s70 |
+
+## CITY (s23 day · s73 s74 s78 s79 dawn · s104 night)
+One line says it: everything in this town points up at a gold S. So it is one straight line: the crooked house (z 124), the south street, the round plaza (z 30), the road, the long stair, the palace on its rock (z -150).
+| Object | Who put it there, why | What it does in the shot |
+|---|---|---|
+| Gold S on the keep | the king, so nobody forgets their class | the one bright thing at the end of every line |
+| Round plaza with a gold ring stone | where classes are read out | the empty ring round him (s79) |
+| Long stair with stepped walls and flags | so that going up takes effort | the torches run down it (s104) |
+| Houses: cream, blue, pink, sage, grey, slate roofs | ordinary people | one pale family, so the people stand out |
+| Crooked house, alone at the far end | Poppy's grandma, where the street stops | the one honey window in the night |
+| Strings of pennants, lamps, stalls, flower boxes | the town, for the class day | life overhead and at the edges, the middle free |
+| Gulls round the S | they like high things | show its size |
