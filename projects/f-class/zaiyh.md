@@ -51,3 +51,4 @@
 - 2027-01-02, the goal for all our work: "I want our quality to get so good that our own work will be in the reference folder"
 - 2027-01-02, right after: "show me the chapel shot beside the reference" (sent before and after; nothing said about them yet)
 - 2027-01-02, asked whether to send the first clip although the look check fails: "Send it" (permission to send, not a yes to the clip)
+- 2027-01-02, on the first clip, version 7 (not a yes, a change): "Even tho we had enough cuts it was still the same scene throughout the first few seconds"

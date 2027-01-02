@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-02, F Class, first clip (version 7): the opening stays in one place
+**zaiyh:** "Even tho we had enough cuts it was still the same scene throughout the first few seconds"
+**Wrong, my reading:** s1 to s4, 5.4 s and five pictures, all in the white and gold hall with the same two people. The cuts change the angle, never the place, so it reads as one scene.
+**Cause:** the plan asked for a "new look by 5 seconds" and counted cuts. Nobody asked how long one place stays on screen at the start.
+**Change:** the opening lines jump between places already built: city, hall, yard, hall floor, chapel. No place longer than about 2 s before the chapel. S above and F below stays (zaiyh's own opening). Stills beside references first, then only the changed shots are filmed.
+**Tested:** not yet.
+
 ## 2027-01-02, F Class, first clip: filmed before it was matched (clip not sent)
 **zaiyh:** "A lot of this could have been solved if the reference images were used correctly it seems a lot of stuff you push out is just you trying to get work to me instead of sending out a quality project"
 **Wrong, my reading, ten frames under R16 R20 R21 R22 R24 R26 R30 R33 R36:** the hall holds. The chapel does not: pale blue people in a blue-violet room, violet skin, contrast .17 to .18 in the wides where his cold rooms have .20 to .37; 88 to 96% of those pictures is one cold colour. His people are dark or warm against the cold.
