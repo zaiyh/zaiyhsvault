@@ -18,3 +18,5 @@
 - On the carved base, the chair and the cast of six, with the weak spots named (asked: anyone to change?): "Fix what's needed."
 - On the fixed cast and mirror, with the last small seams named and the house and hall next: "fix then continue"
 - While the house was being built: "Please use the reference photos while making these. And remember, detailed and every scene should have nice props around." (every place: reference picture beside ours before it is sent, props with a reason in every shot)
+- 2027-01-01: "I have you guys both running on right now." (both chats and both Studio windows stay open)
+- 2027-01-01: "Can I have a ETA on this?"

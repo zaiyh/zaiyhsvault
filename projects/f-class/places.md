@@ -33,3 +33,18 @@ Plan: x -19..19, z -52 (throne) .. 44 (doors), ceiling 27. Two tables at x -9 an
 No red anywhere.
 | Coats over chairs, leftovers, napkins, tipped cups | the guests: they eat, drop things, never clean up | proof of people before any are seen |
 | Dark version: shutters, padlock and chain on the doors, one torch, giant key | the king, to keep the boy | s94 to s105; one shaft falls on the boy's old place |
+
+## MIRROR CHAPEL
+**One line:** a holy place run like a shop counter: babies in a row, read, labelled, next. **The big shape:** the silver mirror over one tiny cradle. References: R04 (the row of cradles shows the rule), R16 (great shape behind a small figure), R33 (cold blue, light pours from one point), R35 (one hue for the memory, s75 to s77).
+Plan: x -9..9, z -20 (mirror) .. 26, pointed ribs every 8, 22 high. Cradles in a row on the left, parents queue on the right, middle free.
+| Object | Who put it there, why | What it does in the shots |
+|---|---|---|
+| Row of cradles, a badge on each | the clerk: the next ones to be read | s2 runs into the dark; s7 behind the queue |
+| One gold cradle | rich parents, S baby | s2: the rule in one look |
+| Letter ribbons overhead | the chapel: F low, S high | something moves above in every wide |
+| Mirror on three steps, one cradle before it | | s5 to s10 |
+| Lectern, ledger, quill, tray of spare badges | the clerk writes each class down | s7, s11, s12 |
+| Rope posts | it is a queue | s7, leads to the mirror |
+| Bell on a bracket | rung for every class read | s2, s7 |
+| Tall candle stands with blue-white flames | old chapel | small lights that give depth (R13) |
+| Letter board, F to S | the clerk | s75, runs out of board |
