@@ -31,3 +31,5 @@
 - "show me the finished street" (sent: s1 street and s12 chalk wall, still being worked on)
 - On the new street (s1) and chalk wall (s12) (asked: is this the level of detail you want for the rest of the places?): "Yeah, I like this detail. Continue."
   This sets the detail for every place. It is not the yes to the first clip.
+- "Can I get ETA for the clip?" (said: about 11 PM, midnight if something is redone)
+- After the 14 finished places: "And have you put these next to the reference clips?" (honest answer: only the first street before; then done for 12 of 14. Reading: do this before every send)
