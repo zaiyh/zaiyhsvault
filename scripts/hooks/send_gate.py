@@ -13,6 +13,8 @@ Videos started after 2026-12-26 (checklog.strict; zaiyh's directive, lab/DIRECTI
   6. for his look approval (a file with V1 in its name, before v1_yes): look_stills = the stills of EVERY set and main
      character that go with it (zaiyh 2026-12-26: three approvals; the look is approved whole, not one scene of it).
   7. camera_move (record.py: no still shots, the planned zooms are there), on videos with the rough cut stop.
+A FAIL of look_check no longer blocks (zaiyh 2027-01-02: "waive rules: look_check still runs and is reported, but a fail no
+longer blocks a send"). It must still have run since the last change to the shots, and the file's "sent" note must name look_check.
 Two kinds of video are not the live video's footage (zaiyh 2026-12-31, "waive rules: set up the new workflow"; test clips he had
 asked for were blocked). They need the eyes note only:
   - a TEST: a file under lab/ or library/, or in an out/ folder whose name has "test" in it;
@@ -22,7 +24,7 @@ Older videos' stills, and all documents, pass freely."""
 import glob, hashlib, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, "..", "roblox"))
-from checklog import missing, video_for, strict
+from checklog import missing, shots_files, video_for, strict
 import waivers
 
 
@@ -35,6 +37,16 @@ def part_only(root, v):
         return []
     past_v1 = isinstance(g.get("v1_yes"), str) and g["v1_yes"].strip() != ""
     return [k for k in ("shot_mix", "camera_move", "overlap_check") if past_v1 and str((c.get(k) or {}).get("summary", "")).endswith(", part")]
+
+
+def look_told(root, v, f):
+    """look_check ran on the code as it is now, failed, and the file's own note says so: reported, not blocking"""
+    try:
+        e = json.load(open(os.path.join(root, "projects", v, "checks.json"), encoding="utf-8-sig"))["look_check"]
+        note = json.load(open(os.path.join(root, "projects", v, "gates.json"), encoding="utf-8-sig"))["sent"][os.path.basename(f)]
+        return e["result"] == "FAIL" and "look_check" in note and e["unix"] >= max((os.path.getmtime(s) for s in shots_files(v, root)), default=0)
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
 
 
 def is_test(f):
@@ -109,6 +121,8 @@ def decide(files, root):
         bad = missing(v, need, root) if v else ["no video folder with a gates.json"]
         bad += [f"{k} (only one scene was checked: run record.py on the whole video)" for k in (part_only(root, v) if v else []) if not any(b.startswith(k) for b in bad)]
         bad = [b for b in bad if not (v and waivers.active(root, b.split(" ")[0], v))]
+        if v and look_told(root, v, f):
+            bad = [b for b in bad if not b.startswith("look_check ")]
         if v and look_part(root, v, f):
             why.append(f"{os.path.basename(f)}: the look approval needs a still of every set and main character with it "
                        '(gates.json "look_stills": their file names)')
@@ -144,6 +158,16 @@ def _selfcheck():
     d = world("class-photo", {"v1_yes": "x", "sent": sent}, NEED, shot_mix={"summary": "W0 F1 M1 C1 I0, 0 closer, part"})
     assert "only one scene" in decide(["renders/class-photo/a.mp4"], d)
     waivers.add(d, ["shot_mix"], "class-photo", "waive shot_mix: test"); assert decide(["renders/class-photo/a.mp4"], d) is None
+    # a look_check fail passes only when it is fresh and named in the file's note; nothing else is let through with it
+    told, fail = {"sent": {"a.mp4": "look_check FAIL: sharpness"}}, {"look_check": {"result": "FAIL"}}
+    a = ["renders/v/a.mp4"]; ok = NEED + ["zfight"]
+    assert decide(a, world("v", told, ok, **fail)) is None
+    assert "look_check" in decide(a, world("v", {"sent": sent}, ok, **fail))
+    assert "never run" in decide(a, world("v", told, ok[1:]))
+    assert "video_check" in decide(a, world("v", told, ok, **fail, video_check={"result": "FAIL"}))
+    d = world("v", told, ok, **fail); os.makedirs(os.path.join(d, "projects", "v", "studio"))
+    s = os.path.join(d, "projects", "v", "studio", "Shots.lua"); open(s, "w").close(); os.utime(s, (now + 60, now + 60))
+    assert "look_check" in decide(a, d)
     # a new video: each new check is needed, at its own stage
     r = decide(["renders/v/a.mp4"], world("v", {"sent": sent}, NEED)); assert "zfight" in r and "review" not in r and "approved_check" not in r, r
     d = world("v", {"sent": sent}, NEED + ["zfight"])
