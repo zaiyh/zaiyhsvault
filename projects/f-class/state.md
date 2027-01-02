@@ -1,9 +1,12 @@
 # F Class: state
 
-**NEWEST, 2027-01-02, CLIP 1 V7 JOINED.** `out/f-class/clip1/clip1_v7.mp4` (s1 to s12, 14.4 s, low quality, with the voice). Frames: `clip1/rec11` as filmed, `clip1/rec11g` with deeper shadows (the clip uses these). zaiyh has not seen it.
+**NEWEST, 2027-01-02, NEW OPENING, STILLS ONLY (not filmed).** zaiyh saw clip 1 v7: "Even tho we had enough cuts it was still the same scene throughout the first few seconds". s1 is now the CITY by day (Bram carried on a litter over the crowd, Toby on his knees in the paper), s3b the YARD (Toby where Bram stood, only the F). s2, s3, s4 stay in the HALL. Stills: `out/f-class/clip1/open2/`. s12: Dad stands .45 further right, his hand stays whole on the last frame. poses PASS; feet: crowd under .13, litter bearers .24 to .44 (limit about .3). Next: main chat looks, then film s1+s2, s3+s3b+s4 and s12. The first stills in CITY freeze Studio for up to a minute: wait, do not restart it.
+
+**2027-01-02, CLIP 1 V7 JOINED.** `out/f-class/clip1/clip1_v7.mp4` (s1 to s12, 14.4 s, low quality, with the voice). Frames: `clip1/rec11` as filmed, `clip1/rec11g` with deeper shadows (the clip uses these). zaiyh saw it and asked for the opening change above.
 New since v6: s6 thin white core and small pen tip (white 6.7% at most), s7 Mum's head clear of the baby, s11 no smudge on the cheek, s12 Dad's head, body and badge whole on the last frame (his left hand still goes out of the picture), slide kept at 9.6% a second.
 Shadows: `studio/shadows.py <frames> <out>` darkens only what is under .36, skin and whites stay as filmed. `grade_frames.py` was tried and dropped: pink hall floor, skin moved.
 Checks: every filmed range passed record.py's own checks; on the joined frames video_check PASS, flicker_check LOOK (its crops looked at: moving edges, the glass's shine), **look_check FAIL** (black 3.5%, was .8; against daytime references 8.1, brightness .88 passes there, detail 2.08 and sharpness 2.17 times, median white 2.8%).
+**BOTH STUDIO PLACES STILL UNSAVED since 00:17:** `save_place.ps1` could not bring Studio to the front at 13:30 and pressed nothing. Press Ctrl+S in `f-class` and in `f-class-b` (the joke scenes are in no saved file). Studio's own recovery copies: `f-class` 13:15, `f-class-b` 09:15. Do not close Studio before.
 Film s6 or s12 with a neighbour, never alone: the camera check misreads s6 by itself (12% for a 21% push).
 
 **2027-01-02, CLIP 1 V6 RECORDED** (its two open fixes and the recorder block are solved in v7). `out/f-class/clip1/clip1_v6.mp4` (s1 to s12, 14.4 s, low quality, with the voice; frames in `clip1/rec7`). zaiyh has not seen it.
