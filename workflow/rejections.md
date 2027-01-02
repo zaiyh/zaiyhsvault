@@ -8,6 +8,13 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Cause:** I staged about 110 stills from the cards without putting one beside a reference. The still tool could only move arms.
 **Change:** whole-body stances in the still tool (lean, stride, twist, spread, head), one per feeling, big actions set by hand; every set's stills go under references with `beside.py ROUGH` before the next set is staged.
 **Tested:** not yet.
+## 2027-01-02, Asleep First, first clip V3 (the whole hook, s1 to s14): quality not acceptable, redo it
+**zaiyh:** "the quality doesn't look acceptable. Some stuff needs to get changed in that first." Then: "You have all the quality you need in the reference images. I'm asking you to redo it."
+**Wrong:** the clip as a whole does not hold beside the references. No single shot was named, so every shot is open.
+**Cause:** 4 and 8. Three rounds of small fixes on the same staging, each judged against our own last version and by lists of faults. Nearly every send said "not every shot holds beside the reference" and was sent anyway.
+**Change:** redo, not repair. Each shot is taken apart beside its reference (lens, size in frame, light, colour, depth, surfaces) and rebuilt from that; one shot must hold first, then the rest. No send while I can still say it does not hold.
+**Tested:** not yet.
+
 ## 2027-01-02, Asleep First, first clip V2 (s1 s3 s5 s6 s8 s9 s10 s14, and the eye in s7): too dark, and a flat eye
 **zaiyh:** "Brighten and fix those clips. Also, the neighbors with his eyes open, make the eyes more detailed." (I had named s5 s8 as too dark, s1 s3 s6 s14 darker than before, s9 faces going dark, s10 arms and dark hill, s6 sleeve, s14 cut arm)
 **Wrong:** light taken out until jumpers, lawn and drum were black; faces in s9 lose their light as Mom stands. The s7 eye fills the frame but is a white disc, a black dot and straight red sticks: no iris, no shine, no wet rim.
