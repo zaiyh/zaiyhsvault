@@ -27,3 +27,4 @@
 - In the s1-s18 chat, 2027-01-01 (checked in that chat's log): "So can you send me what the new pictures look like with the new Roblox Studio? Because right now it still looks like everything is like bland." Then: "Because it looks like you're just building everything in Blender. It doesn't really look like the detailed stuff I want in Roblox Studio. I thought I already pushed everything else."
   (That chat then showed three unfinished tests: cast try-on, badge, dog face. Nothing approved. Reading: detail in the places is the thing to win; "already pushed" is probably the craft teardown study of this day, a guess.)
 - After the finished cast pictures: "show me the stills so far" (sent: 12 stills of the clip, new cast in the old stand-in sets)
+- After those 12 stills and my list of what is wrong in them: "Okay, let's get it done." (go on; not a yes to a look)
