@@ -263,31 +263,35 @@ function S.s15() local f = begin("HOUSE") away(f, "KitOut", "BackWall", "PENDANT
 		face(g, k > .8 and u > .5 and "sip" or k > .5 and "blinkflat" or y > .45 and "milkyawn" or "milkhappy") st(p + V(-.16, .3, .12), t) st2(V(21.4, 3.28, 3.15), t + 3)
 		lens("s15", t, { c = V(21.1, 4.05, 1), a0 = 34, a1 = 22, sl = .25, v0 = 1.35, v1 = 1.35, h = .1, fov = 40 }) end end
 
--- the house seen from the chalk-wall side, for s16 and s18: that wall is lifted away, the living room behind is two floors high with a tall window on the night, the stairs have white panels on this side too (from step lo up)
-local function nightroom(lo)
-	-- the living room's upper half: paper in the dark and a high window on the night
-	local function hi(x0, x1, y0, y1, z, c, m) local p = part("HighWall", V(x1 - x0, y1 - y0, .3), CF(o + V((x0 + x1) / 2, (y0 + y1) / 2, z)), c, m) return p end
-	for i = -12, 17 do hi(i, i + 1, 11, 26, 14.2, i % 2 == 0 and C(78, 96, 128) or C(70, 87, 118)) end
-	hi(3, 10.6, 12.4, 22, 14, C(42, 36, 74), MT.Neon) for _, x in { 2.9, 5.5, 8.1, 10.7 } do hi(x - .14, x + .14, 12.2, 22.2, 13.8, C(170, 176, 200)) end for _, y in { 12.3, 15.5, 18.7, 22 } do hi(2.8, 10.8, y - .14, y + .14, 13.79, C(170, 176, 200)) end
-	local mo = part("HighMoon", V(.2, 1.7, 1.7), CF(o + V(6.8, 17.1, 13.84)) * A(0, pi / 2, 0), C(168, 164, 186), MT.Neon, CYL) for i, x in { 3.4, 3.9, 4.7, 6, 6.6, 7.4, 8.6, 9.2, 9.9 } do local h = 1 + i * 7 % 4 * .32 hi(x - .32, x + .32, 12.4, 12.4 + h, 13.85, C(24, 20, 48)) hi(x - .1, x + .1, 12.2 + h * .7, 12.4 + h * .7, 13.83, C(200, 130, 66), MT.Neon) end
-	-- the open side of the stairs, closed with white panels like its other side
-	for i = lo, 12 do local x0, x1 = 2 + 1.2 * (i - 1), i == 12 and 17.1 or 2 + 1.2 * i local function b(a0, a1, y0, y1, z, c) part("StairPanel", V(a1 - a0, y1 - y0, .06), CF(o + V((a0 + a1) / 2, (y0 + y1) / 2, z)), c) end b(x0, x1, 0, i - .17, -9.97, C(150, 158, 170)) b(x0, x1, i - .56, i - .17, -10.01, C(196, 194, 198)) if i < 12 then b(x0 + .16, x1 - .16, i - 3.4, i - .9, -10.0, C(132, 140, 156)) end end
-end
--- s16: up the last two steps with the mask down, into the door frame. Lens on the chalk-wall side (that wall lifted away), looking past him over the rail into the big dark living room: its lamp below, the moon in its high window, the bedroom's gold on his face
-function S.s16() local f = begin("HOUSE") away(f, "StairNear", "Ceil") lift(f, function(p, n) return (p.Z < -9.7 or n == "STAIR_Light") and CF(0, -900, 0) or nil end) nightroom(4) local g, dg = who("Gus", "calm"), dog(.62) local mk = sleepmask(g)
-	mood { amb = C(34, 31, 54) } for _, q in named(f, "LAMP_") do q[1].CFrame = q[2] + V(3.6, 0, 11.2) end
-	lamp("SpotLight", V(21, 16.2, -7.6), V(16, 13.2, -9.2), 1.15, 14, GOLD, 60, true) lamp("PointLight", V(19.4, 15.4, -5.8), nil, .9, 9, GOLD) lamp("PointLight", V(14, 15, 9), nil, .6, 14, C(120, 130, 200)) lamp("SpotLight", V(12, 17.5, -4), V(15.8, 13.4, -9.2), 2, 11, C(140, 120, 240), 50)
-	lamp("SpotLight", V(18.5, 16, -15), V(16.6, 13, -9.5), .75, 11, C(255, 214, 170), 60) lamp("SpotLight", V(2, 9, 6), V(-6, 6, 14), 1, 22, C(255, 214, 160), 100)
-	local po = {} for _, q in named(f, "BEDDOOR") do if q[2].Z - o.Z < -9 and q[1].Size.Y > 3 then q[1].Size = V(.42, q[1].Size.Y, q[1].Size.Z) q[2] += V(-.19, 0, 0) po[#po + 1] = q q[1].CFrame = q[2] end end   -- a slimmer post here, or it hides him
-	local Z = -9.2 local pg = plant(g, { { 15.35, Z - .25, 12 }, { .28, .12, 15.86, Z - .25, 12, .2 }, { .8, .2, 17.3, Z + .62, 12 } }, { { 14.75, Z + .24, 12 }, { .13, .2, 16.46, Z + .24, 12, .4 } }, 12)
-	for i = 0, 7 do part("BedPlank", V(4.2, .03, .68), CF(o + V(19.25, 12.012, -9.66 + i * .7)), C(168, 120, 88):Lerp(C(140, 96, 72), i * 3 % 5 / 5), MT.Wood) end part("BedEdge", V(4, .5, .06), CF(o + V(19.15, 11.72, -10.02)), C(196, 194, 198)) for _, q in named(f, "LAMP_Shade") do q[1].Color = C(255, 214, 150) end
-	return function(t) for _, q in po do q[1].CFrame = q[2] + V(t > .41 and .05 * math.exp(-9 * (t - .41)) * cos((t - .41) * 60) or 0, 0, 0) end local pt = bump(.6, .64, .7, t) + bump(.71, .75, .81, t) local rd = sm(.82, 1.0, t)
+-- Gus's own star mask, pulled from the forehead over both eyes: maskdown(Gus) -> move(u), 0 on the eyes, 1 up on the forehead. Also for s48 and s65
+for _, n in { "calm", "strain", "happy" } do F.SETS["m" .. n] = { function() end, F.SETS[n][2] } end   -- under the mask only the mouth is drawn
+local function maskdown(g) local w = g.Mask.Weld local up, dn = w.C0, CF(0, .005, -.05) return function(u) w.C0 = dn:Lerp(up, u or 0) end end
+
+-- s16: seen from inside the bedroom. Gus comes up the last steps with the mask over his eyes and walks into the door post, pats it, goes round it. Gold from the bedroom on him; behind him over the rail the whole dark living room, two floors high: lamp, fort, hall, and the moon over the lit town in a tall window
+function S.s16() local f = begin("HOUSE") away(f, "StairNear", "StairLeft", "Ceil", "STAIR_Light", "BED_", "BedBack") local g, dg = who("Gus", "calm"), dog(.62) local mk = maskdown(g)
+	for _, q in borrow(f, function(n) return n == "Paper" or n == "Runner" or n == "Crown" or n == "NearWall" or n == "HallRight" end) do q[1].Color = q[1].Color:Lerp(C(22, 22, 48), .5) end
+	mood { amb = C(34, 31, 54) } for _, q in named(f, "LAMP_") do q[1].CFrame = q[2] + V(-4.2, 0, .6) end for _, q in named(f, "LAMP_Shade") do q[1].Color = C(168, 112, 58) end
+	-- the living room's upper half: paper in the dark, and the tall window on its far side
+	local function hi(x0, x1, y0, y1, z0, z1, c, m) return part("HighWall", V(x1 - x0, y1 - y0, z1 - z0), CF(o + V((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)), c, m) end
+	local P1, P2, TR, W0, W1 = C(58, 70, 104), C(52, 63, 95), C(150, 150, 176), 1.6, 9.2 for i = -10, 13 do local c, z = i % 2 == 0 and P1 or P2, i if z + 1 <= W0 or z >= W1 then hi(-12.7, -12.4, 11, 24, z, z + 1, c) else hi(-12.7, -12.4, 11, 12.2, z, z + 1, c) hi(-12.7, -12.4, 21.6, 24, z, z + 1, c) end end
+	hi(-12.7, -12.4, 12.2, 21.6, 1, W0, P2) hi(-12.7, -12.4, 12.2, 21.6, W1, 10, P2) for i = -13, 17 do hi(i, i + 1, 11, 24, 14, 14.3, i % 2 == 0 and P1 or P2) end hi(-12.4, -12.2, 10.8, 11.3, -10, 14, TR) hi(-12.2, 17.6, 10.8, 11.3, 13.8, 14, TR)
+	hi(-12.7, 17.6, 24, 24.3, -4.7, 14.3, C(40, 42, 66))
+	for _, z in { W0, 4.1, 6.7, W1 } do hi(-12.6, -12.2, 12, 21.8, z - .14, z + .14, TR) end for _, y in { 12.2, 15.3, 18.5, 21.6 } do hi(-12.58, -12.18, y - .13, y + .13, W0 - .2, W1 + .2, TR) end hi(-12.6, -11.9, 11.9, 12.1, W0 - .5, W1 + .5, TR)
+	-- outside: the lit town from the hill set and its moon, as in s15, turned to this window
+	local E = CF(o + V(21.9, 15.4, -9.6)) * A(0, rad(114), 0)
+	for _, p in W.folder("HILL"):GetChildren() do if p:IsA("BasePart") then local q, n = p.Position - W.AT.HILL, p.Name if (n == "House" or n == "Roof" or n == "Gable" or n == "TownWin" or n == "TWB" or n == "TownTower" or n == "TownClock" or n == "TownSpire" or n == "TownLamp" or n == "TownBar" or n == "TownTrim") and q.Z < -106 and q.Z > -180 and math.abs(q.X) < 90 then local c = p:Clone() c.CFrame = E * (p.CFrame - W.AT.HILL + V((n:find("Tower") or n == "TownClock" or n == "TownSpire") and -88 or -66, 21 + math.max(0, -q.Z - 100) * .3, -34)) if n:find("Win") or n == "TWB" then c.Color = C(150, 98, 54) for _, z in { V(.22, p.Size.Y, .1), V(p.Size.X, .22, .1) } do part("TownCross", z, c.CFrame * CF(0, 0, .16), C(64, 46, 70)).CastShadow = false end elseif n == "Roof" then c.Color = p.Color:Lerp(C(150, 130, 200), .3) end c.CastShadow = false c.Parent = Pr elseif n == "MOON" then local c = p:Clone() c.Size = V(19, 19, .5) local b = E * V(13, 27, -225) c.CFrame = CFrame.lookAt(b, E.Position) c.Parent = Pr end end end
+	part("TownSkyX", V(420, 240, .4), E * CF(0, 20, -262), C(26, 26, 74), MT.Neon).CastShadow = false for x = -1, 1, 2 do lamp("PointLight", (E * CF(x * 22, 6, -118)).Position - o, nil, 2, 60, C(255, 190, 120)) end
+	lamp("SpotLight", V(21.4, 16.4, -5.2), V(15.8, 13.4, -6.5), 1.5, 13, C(255, 204, 138), 60, true) lamp("PointLight", V(20, 15, -8), nil, .35, 8, GOLD) lamp("SpotLight", V(11, 18, -3), V(15.8, 13.4, -6.6), 1.5, 11, C(140, 120, 240), 30) lamp("PointLight", V(-5, 7, 3), nil, .6, 22, C(255, 190, 120)) lamp("PointLight", V(12, 9, -2), nil, .5, 10, C(120, 110, 200))
+	for i = 0, 8 do part("BedPlank", V(5.4, .03, .68), CF(o + V(19.85, 12.012, -9.66 + i * .7)), C(132, 92, 72):Lerp(C(104, 70, 60), i * 3 % 5 / 5), MT.Wood) end lamp("PointLight", V(11.5, 12.5, -8.5), nil, .6, 9, C(130, 120, 210))
+	local po = {} for _, q in named(f, "BEDDOOR") do if q[2].Z - o.Z > -7 and q[1].Size.Y > 3 then q[1].Size = V(.42, q[1].Size.Y, q[1].Size.Z) q[2] += V(-.19, 0, 0) po[#po + 1] = q q[1].CFrame = q[2] end end
+	local Z = -6.42 local pg = plant(g, { { 15.35, Z - .25, 12 }, { .8, .2, 17.0, Z - 1.1, 12 } }, { { 14.75, Z + .24, 12 }, { .13, .2, 16.38, Z + .24, 12, .4 } }, 12)
+	return function(t) for _, q in po do q[1].CFrame = q[2] + V(t > .45 and .05 * math.exp(-9 * (t - .45)) * cos((t - .45) * 60) or 0, 0, 0) end local pt = bump(.6, .6667, .71, t) + bump(.72, .7667, .82, t) local rd = sm(.82, 1.0, t)
 		if t < .14 then local th = rad(80 - 63 * sm(-.03, .15, t)) at(g, 15.35 - 1.04 * sin(th), Z, 270, 10, -2, 10.96 + 1.04 * cos(th) + .26 * sin(th)) legs(g, -20, math.deg(th) + 6)   -- up over the front shoe, which already stands on the top step
-		else pg(t, 270 - 6 * rd, flow(t, 10, { { .4, -9, .1, .2 }, { .58, 3, .18 }, { .82, 10, .16 } }), flow(t, -2, { { .04, 3, .2 }, { .24, -3, .2 }, { .46, 0, .16 }, { .88, -9, .2 } }), 0, flow(t, 0, { { .15, .2, .2 }, { .4, -.04, .1 }, { .8, .34, .24 } })) end
-		head(g, flow(t, 2, { { .4, 30, .08, .25 }, { .54, 4, .2 } }), flow(t, 0, { { .84, -8, .16 } }), flow(t, 0, { { .41, 9, .1, .2 }, { .84, -6, .2 } })) mk(32 * (1 - sm(0, .1, t)))
-		arms(g, flow(t, 150, { { .1, 20, .2 } }), 4, flow(t, 10, { { .05, 26, .2 }, { .25, -14, .2 }, { .41, 50, .1, .2 }, { .56, 8, .2 } }), 8) local on = sm(.5, .6, t) * (1 - sm(.86, .98, t)) if on > 0 then local h = fist(g, "LA").Position - o reach(g, "LA", h:Lerp(V(16.9 - .16 * (1 - pt), 13.7, -9.45), on)) end
-		face(g, t > .4 and t < .58 and "strain" or "calm") dg(18.62 - .34 * sm(.5, .8, t) + .2 * sm(.9, 1.05, t), -7.7, 70, { y = 12, u = 22, l = 12 * sin(t * 5), tail = 30 * sin(t * 14) })
-		shot("s16", t, { c0 = V(15.3, 13.7, -8.9), c1 = V(16.6, 14.15, -8.9), a0 = 160, a1 = 156, v0 = .76, v1 = .76, p = -10, fov = 55 }) end end
+		else pg(t, 270 + 6 * rd, flow(t, 10, { { .34, 14, .14 }, { .45, -9, .08, .2 }, { .52, 6, .1, .004 }, { .82, 10, .16 } }), flow(t, -2, { { .04, 3, .2 }, { .24, -3, .2 }, { .46, 0, .16 }, { .88, 9, .2 } }), 0, flow(t, 0, { { .3, .75, .2 }, { .45, -.1, .08 }, { .52, .95, .11, .004 }, { .84, .3, .24 } })) end
+		head(g, flow(t, 2, { { .44, 26, .08, .25 }, { .54, 4, .2 }, { .84, 14, .18 } }), flow(t, 0, { { .84, -8, .16 } }), flow(t, 0, { { .41, 9, .1, .2 }, { .84, 6, .2 } })) mk(1 - sm(0, .1, t))
+		arms(g, 8, 4, flow(t, 150, { { .1, 20, .2 }, { .25, -14, .2 }, { .41, 50, .1, .2 }, { .56, 8, .2 } }), 8) local on = sm(.5, .58, t) * (1 - sm(.86, .98, t)) if on > 0 then local h = fist(g, "LA").Position - o reach(g, "LA", h:Lerp(V(16.95 - .4 * (1 - pt), 13.55 + .1 * (1 - pt), -6.2 - .7 * (1 - pt)), on)) end
+		face(g, t > .4 and t < .58 and "mstrain" or t > .09 and "mcalm" or "calm") dg(18.7 + .2 * sm(.9, 1.05, t), -6.55, 80, { y = 12, u = 22, l = 12 * sin(t * 5), tail = 30 * sin(t * 14) })
+		shot("s16", t, { c0 = V(15.6, 14.0, -6.5), c1 = V(16.7, 14.1, -6.8), a0 = 120, a1 = 116, v0 = .78, v1 = .8, p = -10, fov = 55 }) end end
 
 -- s17: the town clock reaches seven while the sun is still on the square
 function S.s17() local f = begin("SQUARE") local a, b, c, d = who("Girl", "delight"), who("Kid1", "grin"), who("Kid2", "delight"), who("Friend", "grin")
@@ -307,19 +311,19 @@ function S.s17() local f = begin("SQUARE") local a, b, c, d = who("Girl", "delig
 		for i, p in DR do local u = (t * 1.6 + i * .137) % 1 local an = i * 2.4 p.CFrame = CF(o + V(-6 + cos(an) * 1.7 * u, 4.6 + 2.2 * u - 4.6 * u * u, -17.5 + sin(an) * 1.7 * u)) end
 		shot("s17", t, { c0 = V(-.8, 12.0, -21), c1 = V(0, 11.2, -21), a0 = 20, a1 = 18, v0 = .142, v1 = .18, p0 = 20, p1 = 24, fov = 66 }) end end
 
--- s18: Max at the foot of the stairs calls up, Gus in his mask waves the other way, to the coat and hat behind the rail. Same side of the house as s16
-function S.s18() local f = begin("HOUSE") away(f, "StairNear", "Ceil") lift(f, function(p, n) return (p.Z < -9.7 or n == "STAIR_Light") and CF(0, -900, 0) or nil end) nightroom(1) dim(f, "LAMP_Light", .6)
-	local m, g = who("Max", "grin"), who("Gus", "happy") local mk, K1 = sleepmask(g), m:GetScale()
-	mood { amb = C(36, 32, 56) } for _, q in named(f, "LAMP_") do q[1].CFrame = q[2] + V(3.0, 0, 9.4) end for _, q in named(f, "LAMP_Shade") do q[1].Color = C(255, 214, 150) end
-	for i = 0, 11 do part("FloorPlank", V(26, .1, .76), CF(o + V(2, -.05, -10.35 - i * .78)), C(150, 104, 80):Lerp(C(122, 82, 66), i * 3 % 5 / 5), MT.Wood) end
-	local RK = V(6.5, .7, -4.2) local ct = named(f, "RACK_")
-	lamp("SpotLight", V(5.5, 7.5, -15), V(1, 2.4, -8), 2, 20, C(255, 244, 228), 44, true) lamp("SpotLight", V(10, 9, -12), V(3.7, 3.6, -7.4), 2, 16, GOLD, 40, true) lamp("SpotLight", V(-3, 9, -2), V(2, 3, -8.6), 1.8, 16, C(140, 120, 240), 50) lamp("SpotLight", V(3, 10, -12), V(6.5, 6, -4.2), .9, 16, C(236, 226, 220), 30)
-	local L, R_ = stance(.72, -6.5, 295, K1, .3) local pm = plant(m, { L }, { R_ }, 0) local GL, GR = stance(3.7, -7.3, 285, .52, .4) local pg = plant(g, { GL }, { GR }, 2)
-	return function(t) local sl = flow(t, 0, { { .5, 1, .2, .06, .15 }, { .9, 0, .2, .2 } }) local lf = flow(t, 0, { { 1.0, 1, .24 } })
-		pm(t, 295, flow(t, -2, { { 0, 5, .2 }, { .9, -5, .24 } }), flow(t, 6, { { .9, -4, .24 } }), flow(t, .1, { { .9, -.12, .24 } }), 0) head(m, flow(t, 14, { { 0, 24, .18 }, { .62, 16, .2 } }) + 3 * bump(0, .06, .16, t) + 3 * bump(.26, .34, .46, t), flow(t, 6, { { 1.0, 20, .24 } }), flow(t, 0, { { .26, 6, .2 }, { 1.0, -7, .24 } }))
-		R.j(m, "RA", 14 + 128 * sl, 6 - 20 * sl) R.j(m, "LA", flow(t, 10, { { .2, 16, .24 } }), 7)
+-- s18: seen through the stair rail from the living room. Max at the foot calls up, his hand on the newel; Gus on the third step under his chalk name, mask over his eyes, waves the wrong way, to the coat stand. One lamp beside Max, gold from upstairs on Gus
+function S.s18() local f = begin("HOUSE") dim(f, "LAMP_Light", .9) dim(f, "STAIR_Light", .25) lift(f, function(p, n) return n == "Baluster" and math.abs(p.X - 6.2) < .1 and CF(0, -900, 0) or n == "DOGBED" and CF(5, 0, 2) or nil end)
+	for _, q in borrow(f, function(n) return n == "Paper" or n == "BackWall" or n == "Ceil" or n == "RUG" end) do if q[1].Name == "RUG" or q[1].Position.Y - o.Y > 8 then q[1].Color = q[1].Color:Lerp(C(20, 20, 46), q[1].Name == "RUG" and .62 or .55) end end   -- the room falls into the dark above the lamp
+	local m, g = who("Max", "grin"), who("Gus", "mhappy") local mk, K1 = maskdown(g), m:GetScale()
+	local LP = V(1.05, 0, -6.2) mood { amb = C(34, 31, 52) } for _, q in named(f, "LAMP_") do q[1].CFrame = q[2] + LP - V(-1, 0, -3.4) end for _, q in named(f, "LAMP_Shade") do q[1].Color = C(168, 112, 58) end
+	local RK = V(8.2, 0, -3.9) local ct = named(f, "RACK_")
+	lamp("SpotLight", V(5, 7.5, 3), V(3.1, 3.4, -4.2), 2.4, 14, C(255, 212, 160), 40, true) lamp("PointLight", V(1.5, 6.5, .5), nil, .4, 17, C(255, 190, 120)) lamp("SpotLight", V(-5, 8, -7), V(1, 4, -4.5), 1.6, 12, C(140, 120, 240), 26) lamp("SpotLight", V(9.6, 8.2, -4.4), V(6.1, 6, -6.6), 1.5, 9, GOLD, 50) lamp("SpotLight", V(5.5, 6.5, 1.5), V(7.5, 5, -3.8), .7, 10, C(255, 214, 180), 50)
+	local L, R_ = stance(3.5, -3.8, 262, K1, .3) local pm = plant(m, { L }, { R_ }, 0) local GL, GR = stance(6.1, -6.5, 225, .52, .4) local pg = plant(g, { GL }, { GR }, 4)
+	return function(t) local sl = flow(t, 0, { { .55, 1, .2, .06, .15 }, { .95, 0, .2, .2 } })
+		pm(t, 262, flow(t, -2, { { 0, 6, .2 }, { .95, -4, .24 } }), flow(t, -5, { { .9, 2, .24 } }), flow(t, .1, { { .9, -.08, .24 } }), 0) head(m, flow(t, 12, { { 0, 22, .18 }, { .62, 15, .2 } }) + 3 * bump(0, .06, .16, t) + 3 * bump(.26, .34, .46, t), flow(t, -30, { { 1.0, -24, .24 } }), flow(t, 0, { { .26, 6, .2 }, { 1.0, -7, .24 } }))
+		R.j(m, "LA", 10 + 100 * sl, 6 - 12 * sl) R.j(m, "RA", 14, 2)
 		face(m, (t < .1 or t > .17 and t < .2 or t > .28 and t < .41 or t > .46 and t < .55) and "talk" or "grin")
-		local w = flow(t, 0, { { .28, 1, .2, .06, .1 } }) pg(t, flow(t, 285, { { .12, 292, .24 } }), flow(t, 4, { { .12, -3, .2 } }), 3 * sin(t * 13) * w, 0, 0) head(g, flow(t, 0, { { .14, 8, .2 } }), 4, 6 * sin(t * 13 - .6) * w) mk(0)
-		R.j(g, "RA", 8 + (112 + 13 * sin(t * 13)) * w, 8 + 9 * sin(t * 13 + .8) * w) R.j(g, "LA", 8, 8)
-		for _, q in ct do local hang = q[1].Name == "RACK_Coat" local s0 = CF(o + V(10, 6.4, -3.6)) q[1].CFrame = CF(RK - V(10, 0, -3.6)) * (hang and s0 * A(0, 0, rad(4 * sin(t * 5))) * s0:Inverse() or CF()) * q[2] end
-		shot("s18", t, { c0 = V(1.7, 3.9, -7), c1 = V(2.8, 3.7, -7), a0 = 181, a1 = 181, v0 = .53, v1 = .575, p = -4, fov = 62 }) end end
+		local w = flow(t, 0, { { .28, 1, .2, .06, .1 } }) pg(t, flow(t, 225, { { .12, 218, .24 } }), flow(t, 4, { { .12, -3, .2 } }), 3 * sin(t * 13) * w, 0, 0) head(g, flow(t, -8, { { .14, -14, .2 } }), 4, 6 * sin(t * 13 - .6) * w) mk(0)
+		R.j(g, "LA", 8 + (118 + 13 * sin(t * 13)) * w, 8 + 9 * sin(t * 13 + .8) * w) R.j(g, "RA", 8, 8)
+		for _, q in ct do local hang = q[1].Name == "RACK_Coat" local s0 = CF(o + V(10, 6.4, -3.6)) q[1].CFrame = CF(o + RK) * A(0, rad(70), 0) * CF(-o - V(10, 0, -3.6)) * (hang and s0 * A(0, 0, rad(4 * sin(t * 5))) * s0:Inverse() or CF()) * q[2] end
+		shot("s18", t, { c0 = V(5.85, 4.3, -5.2), c1 = V(4.8, 4.3, -5.2), a0 = 2, a1 = 2, v0 = .355, v1 = .385, p = 6, fov = 50 }) end end
