@@ -40,5 +40,12 @@
   "at": "2027-01-02 06:50:29",
   "target": "out/asleep-first/clip/rec6 --cuts out\\asleep-first\\clip\\rec6\\cuts.txt",
   "summary": ""
+ },
+ "look_check": {
+  "result": "FAIL",
+  "unix": 1798890734.7683966,
+  "at": "2027-01-02 06:52:14",
+  "target": "out/asleep-first/clip/rec6",
+  "summary": "blown 0.18%"
  }
 }

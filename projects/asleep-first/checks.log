@@ -161,3 +161,4 @@
 2027-01-02 06:47:51 overlap_check PASS projects/asleep-first/studio | frames 0-467, part
 2027-01-02 06:47:54 tech_check PASS projects/asleep-first | tech_check: 91 shots, 50 actors, 0 images (0 warned), 0 faults
 2027-01-02 06:50:29 video_check PASS out/asleep-first/clip/rec6 --cuts out\asleep-first\clip\rec6\cuts.txt | 
+2027-01-02 06:52:14 look_check FAIL out/asleep-first/clip/rec6 | blown 0.18%
