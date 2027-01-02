@@ -49,6 +49,12 @@ def skin(rings, closed=True, caps=True):                                       #
     if caps:
         for b in (0, (len(rings) - 1) * n): c = len(v); v.append(np.mean(v[b:b + n], 0)); q += [(b + j, b + (j + 1) % n, c, c) for j in range(n)]
     return np.array(v, float), q
+def shell(v, nu, d):                                                            # a grid of points (rows of nu) as a thin closed sheet: open curved sheets get turned round at random by obj()
+    v = np.asarray(v, float); n = len(v); R_ = n // nu; q = []
+    for j in range(R_ - 1):
+        for i in range(nu - 1): a = j * nu + i; q += [(a, a + 1, a + nu + 1, a + nu), (n + a + nu, n + a + nu + 1, n + a + 1, n + a)]
+    e = list(range(nu)) + [j * nu + nu - 1 for j in range(1, R_)] + [(R_ - 1) * nu + i for i in range(nu - 2, -1, -1)] + [j * nu for j in range(R_ - 2, 0, -1)]
+    return np.r_[v, v + np.array(d, float)], q + [(b, a, a + n, b + n) for a, b in zip(e, e[1:] + e[:1])]
 def lathe(pr, n=32, at=(0, 0, 0)): T = np.linspace(0, 2 * np.pi, n, endpoint=False); v, q = skin([[(r * math.cos(t), r * math.sin(t), z) for t in T] for r, z in pr]); return v + at, q
 def tube(pts, r, n=10):
     p = np.array(pts, float); r = np.broadcast_to(r, len(p)); d = np.gradient(p, axis=0); d /= np.linalg.norm(d, axis=1)[:, None] + 1e-9; u = np.cross(d[0], (.31, .9, .2)); R = []
