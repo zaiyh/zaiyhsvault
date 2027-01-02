@@ -7,7 +7,7 @@ def add(m, c, s=0, k=.08): L.append((m[0], m[1], metal(m[0], c, s, k)))
 def done(name, mat="paint"): obj(name, L, mat); L.clear()
 def curl(c, r, turns, a0, w, y, s=1, d=1, n=26): T = np.linspace(0, 1, n); return tube([(s * (c[0] + r * (1 - .86 * t) * math.cos(a0 + d * turns * 2 * np.pi * t)), y, c[1] + r * (1 - .86 * t) * math.sin(a0 + d * turns * 2 * np.pi * t)) for t in T], w * (1 - .45 * T), 7)
 # CRADLE, 3.2 long (along y), 2 wide, on rockers; head end at +y with a hood. Slats, turned corner posts, carved ends
-def cradle(name, wood, trim, cloth, mat):
+def cradle(name, wood, trim, cloth, mat, hood=True):
     for y in (-1.25, 1.25):
         add(tube([(1.25 * math.sin(a), y, 1.55 - 1.45 * math.cos(a)) for a in np.linspace(-.95, .95, 17)], .1, 8), wood, 1)
         for s in (-1, 1): add(curl((1.22, .86), .2, 1.2, -1.2, .07, y, s), trim, 2)
@@ -18,10 +18,11 @@ def cradle(name, wood, trim, cloth, mat):
         for i in range(9): add(tube([(s * .92, -1.0 + i * .25, .8), (s * .92, -1.0 + i * .25, 1.54)], .04, 7), wood, 7)
     add(block((0, 0, .76), (.88, 1.2, .05), .02), wood, 8)
     m = block((0, 0, 1.0), (.8, 1.14, .2), .14); put(m, cloth)
-    A_ = np.linspace(0, np.pi, 19); m = skin([[(.95 * math.cos(a) * k, y, 1.6 + 1.05 * math.sin(a) * k) for a in A_] + [(.88 * math.cos(a) * k, y, 1.6 + .98 * math.sin(a) * k) for a in A_[::-1]] for y, k in ((.2, 1), (.6, 1.02), (1.0, 1.0), (1.3, .9))]); put(m, cloth * .9); add(tube([(.97 * math.cos(a), .2, 1.6 + 1.07 * math.sin(a)) for a in A_], .07, 8), trim, 9)
+    A_ = np.linspace(0, np.pi, 19)
+    if hood: m = skin([[(.95 * math.cos(a) * k, y, 1.6 + 1.05 * math.sin(a) * k) for a in A_] + [(.88 * math.cos(a) * k, y, 1.6 + .98 * math.sin(a) * k) for a in A_[::-1]] for y, k in ((.2, 1), (.6, 1.02), (1.0, 1.0), (1.3, .9))]); put(m, cloth * .9); add(tube([(.97 * math.cos(a), .2, 1.6 + 1.07 * math.sin(a)) for a in A_], .07, 8), trim, 9)
     U = np.linspace(0, 2 * np.pi, 73); m = skin([[((1.05 + .05 * math.sin(u * 18) * z_) * np.sign(math.cos(u)) * abs(math.cos(u)) ** .35, (1.4 + .05 * math.sin(u * 18) * z_) * np.sign(math.sin(u)) * abs(math.sin(u)) ** .35, 1.52 - .42 * z_) for u in U[:-1]] for z_ in (0, .5, 1)], caps=False); put(m, cloth)
     done(name, mat)
-cradle("cradle", ASH, SIL * .8, WHITE * .95, "paint"); cradle("cradle_gold", GOLD * .8, GOLD * 1.15, lin(120, 148, 196), "silver")
+cradle("cradle", ASH, SIL * .8, WHITE * .95, "paint"); cradle("cradle_gold", GOLD * .8, GOLD * 1.15, lin(120, 148, 196), "silver"); cradle("cradle_open", ASH, SIL * .8, WHITE * .95, "paint", False)
 # BABY: big Roblox head, sleeping, in a wrapped blanket with a knot; lies with its head toward +y, face up (z)
 SK = lin(238, 196, 160); m = lathe([(.02, -.44), (.36, -.44), (.48, -.3), (.5, 0), (.48, .3), (.36, .44), (.02, .44)], 32); L.append((m[0] + np.array([0, .52, .5]), m[1], SK))
 m = tube([(0, .2, .42), (0, -.1, .44), (0, -.6, .4), (0, -1.0, .32), (0, -1.16, .28)], [.5, .56, .48, .3, .1], 20); v = m[0]; v += (.03 * np.sin(v[:, 1] * 16 + v[:, 0] * 5))[:, None] * np.array([1, 0, 1]); L.append((v, m[1], WHITE * (.86 + .14 * np.sin(v[:, 1] * 16 + v[:, 0] * 5))[:, None]))
