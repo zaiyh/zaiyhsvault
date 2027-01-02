@@ -29,3 +29,5 @@
 - After the finished cast pictures: "show me the stills so far" (sent: 12 stills of the clip, new cast in the old stand-in sets)
 - After those 12 stills and my list of what is wrong in them: "Okay, let's get it done." (go on; not a yes to a look)
 - "show me the finished street" (sent: s1 street and s12 chalk wall, still being worked on)
+- On the new street (s1) and chalk wall (s12) (asked: is this the level of detail you want for the rest of the places?): "Yeah, I like this detail. Continue."
+  This sets the detail for every place. It is not the yes to the first clip.

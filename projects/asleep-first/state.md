@@ -14,3 +14,4 @@
 **Cast dressed (2027-01-01):** all 20 people finished in `studio/cast.luau`, place saved; pictures in `out/asleep-first/cast/` (01 is Max, Gus and Mom side by side). Not seen by zaiyh yet.
 After a Studio restart run `build_world.py HILL SQUARE LAKE` first.
 **Places started (2027-01-01, evening):** one helper in Studio on `briefs/sets_places_s1-s14.md`, street s1 and stairs wall s12 first. It also repairs the pale blotches on Mom's trousers. Cast picture sent to zaiyh for a look.
+**Detail level approved (2027-01-01):** `out/asleep-first/places/01_street_s1.jpg` and `02_stairs_s12.jpg`: "Yeah, I like this detail. Continue." Every other place is built to it. Still to fix there: s1 light too even, mailbox too big, left house black; s12 chalk too long. For the acting job: hands over faces in s1 and s12, arm like a box beside Mom in s9.
