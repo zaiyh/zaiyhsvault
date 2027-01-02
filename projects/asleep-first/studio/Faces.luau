@@ -22,6 +22,8 @@ local function wavy(g) local p = {} for i = 0, 16 do p[i + 1] = { c + (i / 16 - 
 -- pie: wide white eyes, dark rings under tired eyes, a mouth opened to bite, cheeks full
 local WHITE, RING = RGB(255, 253, 246), RGB(150, 96, 112)
 local function wide(k) return function(g) fr(g, c, c, .235 * U, .27 * U, D, 0, .12 * U) fr(g, c, c, .2 * U, .235 * U, WHITE, 0, .1 * U, 2) fr(g, c, c + .005 * U, k * U, k * 1.25 * U, D, 0, k * U / 2, 3) end end
+-- asleep-first: the same wide eye with an iris and a shine, as the neighbour's big painted eye has them (s1 to s3)
+local function awake(k) return function(g) wide(k)(g) fr(g, c, c + .005 * U, k * 1.75 * U, k * 2 * U, RGB(10, 62, 92), 0, k * U, 2) fr(g, c, c + .008 * U, k * 1.5 * U, k * 1.75 * U, RGB(64, 190, 196), 0, k * U, 2) fr(g, c - .028 * U, c - .034 * U, .036 * U, .036 * U, WHITE, 0, .018 * U, 4) end end
 local function ring(eye, y) return function(g, s) eye(g, s) for i = 0, 8 do local u = i / 8 * 2 - 1 fr(g, c + u * .085 * U, c + (y or .125) * U + .03 * U * (1 - u * u), .036 * U, .026 * U, RING, 0, .013 * U) end end end
 local function yell(w, h) return function(g) fr(g, c, c + .05 * U, w * U, h * U, D, 0, math.min(w, h) * U * .46) fr(g, c, c + .075 * U, w * .72 * U, h * .6 * U, RED, 0, math.min(w, h) * .28 * U, 2) end end
 local function cheeks(k, m) return function(g) m(g) for _, s in { -1, 1 } do local p = {} for i = 0, 8 do local a = (i / 8 - .5) * 2.2 p[i + 1] = { c + s * (.13 + k + .05 * math.cos(a)) * U, c + (.02 + .085 * math.sin(a)) * U } end line(g, p, .028 * U) end end end
@@ -44,6 +46,7 @@ F.SETS = {
 	smug = { half, curve(.25, .07) }, chew = { OPEN, oh(.15, .08) }, daze = { low, curve(.18, -.03) }, tiny = { brow(TINY, .15, .02), oh(.2, .2) },
 }
 F.SETS.stuck = { brow(wide(.07), .2, .03), wavy }   -- frozen: only the pupils move (night.luau gaze)
+F.SETS.awake, F.SETS.fullawake = { awake(.075), oh(.1, .1) }, { awake(.075), full }
 F.SETS.sleep = { low, oh(.11, .1) }
 do local st = game.ServerStorage:FindFirstChild("Strong") if st then require(st:Clone()).add(F) end end   -- fear, screaming, pain, grief: library/faces/Strong.luau
 function F.add(rig, o) o = o or {} for _, q in rig:GetChildren() do if q.Name == "FacePlate" then q:Destroy() end end

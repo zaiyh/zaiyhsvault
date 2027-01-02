@@ -23,6 +23,20 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Change:** whole-body stances in the still tool (lean, stride, twist, spread, head), one per feeling, big actions set by hand; every set's stills go under references with `beside.py ROUGH` before the next set is staged.
 **Tested:** all staged stills shot again 2027-01-02 with the stances, six held against references again: gate skin 0% burnt (was 3% in s58), bodies lean and stride. Rough cut made from them, waiting for zaiyh.
 
+## 2027-01-02, Asleep First, first clip V3 (the whole hook, s1 to s14): quality not acceptable, redo it
+**zaiyh:** "the quality doesn't look acceptable. Some stuff needs to get changed in that first." Then: "You have all the quality you need in the reference images. I'm asking you to redo it."
+**Wrong:** the clip as a whole does not hold beside the references. No single shot was named, so every shot is open.
+**Cause:** 4 and 8. Three rounds of small fixes on the same staging, each judged against our own last version and by lists of faults. Nearly every send said "not every shot holds beside the reference" and was sent anyway.
+**Change:** redo, not repair. Each shot is taken apart beside its reference (lens, size in frame, light, colour, depth, surfaces) and rebuilt from that; one shot must hold first, then the rest. No send while I can still say it does not hold.
+**Tested:** zaiyh narrowed it to s1 and s2. Both rebuilt from the reference (distance, one warm light, people turned), recorded as V4 2027-01-02: "V4 is a yes".
+
+## 2027-01-02, Asleep First, first clip V2 (s1 s3 s5 s6 s8 s9 s10 s14, and the eye in s7): too dark, and a flat eye
+**zaiyh:** "Brighten and fix those clips. Also, the neighbors with his eyes open, make the eyes more detailed." (I had named s5 s8 as too dark, s1 s3 s6 s14 darker than before, s9 faces going dark, s10 arms and dark hill, s6 sleeve, s14 cut arm)
+**Wrong:** light taken out until jumpers, lawn and drum were black; faces in s9 lose their light as Mom stands. The s7 eye fills the frame but is a white disc, a black dot and straight red sticks: no iris, no shine, no wet rim.
+**Cause:** 4 and 8. I matched the darkness of the references round after round on stills and never measured against the version before; look_check ran only after the recording. For s7 "hold" was written in the list: a shape that reads was taken for a finished one.
+**Change:** after each light round measure brightness and black against the last version, per shot. In a close-up the thing that fills the frame gets the most detail of the video, judged at full size.
+**Tested:** 2027-01-02, V3 recorded: black areas 36% to 20%, brightness .74 to .85 of Old Souls, no pops. Not seen by zaiyh yet.
+
 ## 2027-01-01, F Class, the whole city (s23, s73 to s79, s104): a toy town
 **zaiyh:** "Fix the whole entire city." (sent: `F Class the city.jpg`; no single part named, so everything is open)
 **Wrong, my reading beside R03 R11 R17 R19 R21:** every wall, roof and stone is smooth painted plastic with no grain; five toy houses repeated in rows; pale light with hardly a shadow; a bare plaza; a toy castle; 242 dolls with one face, right at the lens.
