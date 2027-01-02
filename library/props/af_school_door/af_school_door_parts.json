@@ -1,0 +1,138 @@
+{
+ "meshes": {
+  "body__frameW": [
+   "SmoothPlastic",
+   [
+    238,
+    240,
+    242
+   ],
+   "body"
+  ],
+  "body__framed": [
+   "SmoothPlastic",
+   [
+    198,
+    206,
+    214
+   ],
+   "body"
+  ],
+  "doorL__doorb": [
+   "SmoothPlastic",
+   [
+    74,
+    116,
+    160
+   ],
+   "doorL"
+  ],
+  "doorL__paneglow": [
+   "Neon",
+   [
+    206,
+    230,
+    246
+   ],
+   "doorL"
+  ],
+  "doorL__frameW": [
+   "SmoothPlastic",
+   [
+    238,
+    240,
+    242
+   ],
+   "doorL"
+  ],
+  "doorL__steeld": [
+   "Metal",
+   [
+    92,
+    98,
+    112
+   ],
+   "doorL"
+  ],
+  "doorL__zsteel": [
+   "Metal",
+   [
+    186,
+    194,
+    206
+   ],
+   "doorL"
+  ],
+  "doorR__doorb": [
+   "SmoothPlastic",
+   [
+    74,
+    116,
+    160
+   ],
+   "doorR"
+  ],
+  "doorR__paneglow": [
+   "Neon",
+   [
+    206,
+    230,
+    246
+   ],
+   "doorR"
+  ],
+  "doorR__frameW": [
+   "SmoothPlastic",
+   [
+    238,
+    240,
+    242
+   ],
+   "doorR"
+  ],
+  "doorR__steeld": [
+   "Metal",
+   [
+    92,
+    98,
+    112
+   ],
+   "doorR"
+  ],
+  "doorR__zsteel": [
+   "Metal",
+   [
+    186,
+    194,
+    206
+   ],
+   "doorR"
+  ]
+ },
+ "pivots": {
+  "doorL": {
+   "at": [
+    -3.42,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  },
+  "doorR": {
+   "at": [
+    3.42,
+    0,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  }
+ }
+}

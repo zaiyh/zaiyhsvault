@@ -248,6 +248,7 @@ def badge(k):     # 2.06 x 1.46, .2 deep
     slab(k, [(-.84, -.62), (.84, -.62), (.84, .02), (.5, .06), (0, -.02), (-.5, .06), (-.84, .02)], .02, "badgeback", T(0, .006, 0) @ UPR, .08, .008, "back")                                     # the pocket
     stitches(k, [(-.79, -.57), (.79, -.57), (.79, .0), (.5, .02), (0, -.06), (-.5, .02), (-.79, .0)], -.013, "badgethread", "back")
     slab(k, rect(1.99, 1.39), .085, "badge", T(0, -.022, 0) @ UPR, .16, .035, "flap"); stitches(k, rect(1.86, 1.26), -.108, "badgethread", "flap")
+    stitches(k, rect(1.86, 1.26), .0915, "badgethread", "back", r=-.0135); slab(k, rect(.62, .34), .012, "badgelining", T(.52, .098, -.38) @ R("X", -90) , .05, .004, "back")     # seen when he turns it over (s30)
     for ch, x, w, a, z in (("M", -.575, .60, 2, -.075), ("A", .035, .54, -2, -.06), ("X", .615, .50, 3, -.075)):                                                     # huge, a finger of orange between them
         words(k, ch, .88, .07, "badgeink", part="flap", bev=.02, res=6); o = k.pieces[-1]; X = [v.co.x for v in o.data.vertices]; o.matrix_world = T(x, -.118, z) @ R("Y", a) @ UPR @ Matrix.Diagonal((w / (max(X) - min(X)), 1, 1, 1))
     for s in (-1, 1): turn(k, [(.01, .0), (.075, .0), (.06, .03), (.01, .045)], "badgeclip", T(s * .78, -.106, .585) @ UPR, segs=20, r=.012, part="flap")
@@ -718,6 +719,283 @@ def wbasket(k):                                      # 1.7 across, .95 high, wov
     turn(k, [(.01, 0), (.62, 0), (.62, .06), (.01, .06)], "wicker2"); ring(k, .84, .075, "wicker", T(0, 0, .95), 44, 8); pipe(k, [(-.84, 0, .95), (-.7, 0, 1.6), (0, 0, 1.95), (.7, 0, 1.6), (.84, 0, .95)], .06, "wicker", sub=7)
     for x, y, c in ((-.32, -.1, "wool"), (.3, .2, "qcream"), (.18, -.36, "qblue")): ball(k, .36, c, T(x, y, .82)); [ring(k, .36, .03, c, T(x, y, .82) @ R("X", i * 37) @ R("Y", i * 61), 26, 6) for i in range(6)]
     for s in (-1, 1): rod(k, (s * .5, .1, 1.5), (-s * .1, -.15, .8), .025, "needle"); ball(k, .05, "needle", T(s * .5, .1, 1.5))
+
+# ---------- SCHOOL, BATH, LAKE, MAX (s25 to s31). No orange here either: the badge is the only one
+colours({"lock": (P, (128, 172, 208)), "lockd": (P, (92, 134, 174)), "lockin": (P, (52, 74, 104)), "zsteel": (M_, (186, 194, 206)), "steeld": (M_, (92, 98, 112)), "zplate": (P, (244, 246, 248)), "bookr": (P, (176, 62, 78)), "bookg": (P, (70, 132, 112)), "booky": (P, (232, 200, 104)), "jacket": (P, (96, 72, 132)), "pail": (P, (236, 206, 72)), "paild": (P, (196, 160, 46)), "moppy": (P, (222, 220, 210)), "mopd": (P, (176, 176, 172)), "greyw": (P, (126, 140, 146)), "rubberk": (P, (40, 42, 52)), "ashpole": ("Wood", (196, 160, 116)),
+    "bannerb": (P, (62, 98, 178)), "bannerl": (P, (40, 68, 138)), "zcream": (P, (250, 244, 226)), "rope": (P, (206, 186, 150)), "doorb": (P, (74, 116, 160)), "doord": (P, (50, 84, 124)), "paneglow": (N_, (206, 230, 246)), "frameW": (P, (238, 240, 242)), "framed": (P, (198, 206, 214)), "cork": (P, (188, 146, 104)), "oakf": ("Wood", (150, 106, 74)), "note1": (P, (250, 246, 232)), "note2": (P, (252, 226, 120)), "note3": (P, (160, 210, 236)), "note4": (P, (244, 170, 186)), "pinr": (P, (206, 48, 66)), "tongue": (P, (226, 104, 118)), "rad": (P, (226, 230, 232)),
+    "porc": (P, (248, 250, 252)), "porcin": (P, (226, 236, 242)), "claw": (M_, (206, 184, 128)), "foamw": (P, (252, 253, 255)), "foamb": (P, (214, 232, 248)), "bubble": (P, (232, 244, 255)), "duckyel": (P, (252, 218, 62)), "duckbill": (P, (222, 82, 96)), "sponge": (P, (246, 206, 120)), "sponged": (P, (206, 158, 78)), "soap": (P, (236, 170, 196)), "bottle": (P, (96, 186, 176)),
+    "deck": ("Wood", (150, 116, 90)), "deckd": ("Wood", (112, 84, 68)), "railw": ("Wood", (168, 128, 96)), "ironk": (M_, (62, 62, 74)), "reed": (P, (112, 138, 72)), "reedd": (P, (76, 104, 62)), "cattail": (P, (104, 66, 46)), "rocka": ("Slate", (142, 140, 146)), "rockb": ("Slate", (108, 108, 118)), "moss": (P, (98, 122, 66)), "mbody": (P, (172, 160, 148)), "mback": (P, (112, 92, 78)), "mhead": (P, (28, 104, 76)), "mring": (P, (246, 246, 240)), "mbreast": (P, (112, 62, 46)), "mbill": (P, (214, 190, 78)), "mtail": (P, (44, 44, 56)),
+    "leafr": (P, (176, 36, 46)), "leafv": (P, (122, 20, 36)), "wool1": (P, (48, 82, 146)), "zwool2": (P, (78, 116, 184)), "wool3": (P, (28, 50, 98)), "packg": (P, (74, 110, 96)), "packd": (P, (48, 76, 68)), "packt": (P, (202, 168, 116)), "cord": (P, (236, 238, 244)), "bedcord": (P, (122, 94, 160)), "bedcordd": (P, (84, 62, 118)), "bedfleece": (P, (240, 228, 206)), "bedfleeced": (P, (214, 196, 170))})
+def se(a, rx, ry, p=4): c, s = math.cos(a), math.sin(a); return V((rx * math.copysign(abs(c) ** (2 / p), c), ry * math.copysign(abs(s) ** (2 / p), s)))
+def loft(k, secs, mat, M=Matrix(), p=4, n=64, part=None, push=None, caps=(True, True), angle=38):
+    """a round-cornered tub through sections (half x, half y, z[, middle x, middle y]); go up the outside and down the inside for a hollow one"""
+    bm = bmesh.new(); rows = []
+    for s in secs:
+        row = []
+        for i in range(n): q = se(i / n * TAU, s[0], s[1], p); v = V((q.x + (s[3] if len(s) > 3 else 0), q.y + (s[4] if len(s) > 4 else 0), s[2])); row.append(bm.verts.new(push(v) if push else v))
+        rows.append(row)
+    for a, b in zip(rows, rows[1:]): [bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i])) for i in range(n)]
+    if caps[0]: bm.faces.new(rows[0][::-1])
+    if caps[1]: bm.faces.new(rows[-1])
+    return fin(k, bm, mat, M, angle, part)
+def melt(k, balls, mat, M=Matrix(), vox=.05, it=4, tris=6000, part=None):
+    """balls (x, y, z, r[, sx, sy, sz]) melted into one skin"""
+    import biscuit_fur as BF
+    return fin(k, BF.flesh(balls, vox, it, tris), mat, M, 180, part)
+def bend(k, n0, f):
+    """moves every corner of the pieces made since n0, in prop space"""
+    for o in k.pieces[n0:]:
+        W = o.matrix_world.copy(); o.data.transform(W); o.matrix_world = Matrix()
+        for v in o.data.vertices: v.co = f(v.co)
+
+# ---- lockers: 1.94 wide, 7.4 high, 1.35 deep, back on y = 0, front to -Y. "door" swings on its left edge; "stuff" is what is inside
+def locker(k, num, seed):
+    q = random.Random(seed); w, h, d, z0 = 1.94, 7.4, 1.3, .3
+    block(k, (w, .06, h - z0), "lockin", T(0, -.05, (h + z0) / 2), .01, "body", 1)
+    for s in (-1, 1): block(k, (.07, d - .02, h - z0), "lockd", T(s * (w / 2 - .035), -d / 2 - .01, (h + z0) / 2), .018, "body", 2)
+    for z in (z0 + .035, h - .035): block(k, (w, d, .07), "lockd", T(0, -d / 2, z), .018, "body", 2)
+    block(k, (w - .14, d - .12, .05), "lockd", T(0, -d / 2, 5.75), .012, "body", 1); block(k, (w - .06, d - .1, z0), "rubberk", T(0, -d / 2 + .03, z0 / 2), .02, "body", 1)
+    M = T(0, -d - .035, 0); dw, dh = w - .09, h - z0 - .1; zc = (h + z0) / 2
+    block(k, (dw, .07, dh), "lock", M @ T(0, 0, zc), .025, "door", 3)                                    # the door, a pressed panel on it, louvres, latch, dial, number, hinges
+    for (cx, cz, a, b) in ((0, 3.05, 1.42, 4.3),):
+        L = [(cx - a / 2, cz - b / 2), (cx + a / 2, cz - b / 2), (cx + a / 2, cz + b / 2), (cx - a / 2, cz + b / 2)]; pipe(k, [(x, -.03, z) for x, z in soft(L, .14, 5, True)], .035, "lock", M, True, 6, "door", flat=.8)
+    for zz in (6.55, 6.35, 6.15, 1.95, 1.75, 1.55): block(k, (1.02, .09, .10), "lockd", M @ T(0, -.035, zz) @ R("X", -32), .025, "door", 2); block(k, (1.0, .02, .05), "lockin", M @ T(0, -.037, zz - .07), .005, "door", 1)
+    slab(k, rect(.34, .92), .03, "steeld", M @ T(.60, -.035, 3.75) @ UPR, .08, .01, "door"); block(k, (.13, .13, .46), "zsteel", M @ T(.60, -.11, 3.66), .05, "door"); turn(k, [(.01, 0), (.135, 0), (.135, .05), (.10, .07), (.09, .12), (.01, .12)], "rubberk", M @ T(.60, -.06, 4.05) @ UPR, 28, .012, 2, part="door"); block(k, (.018, .02, .07), "zplate", M @ T(.60, -.185, 4.09), .004, "door", 1)
+    slab(k, rect(.62, .34), .025, "zplate", M @ T(-.12, -.035, 5.72) @ UPR, .05, .008, "door"); words(k, str(num), .21, .018, "ink", M @ T(-.12, -.066, 5.72) @ UPR, part="door", bev=.003, res=3)
+    for z in (1.1, 3.8, 6.6): rod(k, (-dw / 2 - .01, -d - .065, z - .16), (-dw / 2 - .01, -d - .065, z + .16), .035, "steeld", "door", 10)
+    if seed % 3 == 1: puff(k, [(.25 * (1 if i % 2 == 0 else .45) * math.sin(i * math.pi / 5), .25 * (1 if i % 2 == 0 else .45) * math.cos(i * math.pi / 5)) for i in range(10)], .03, "booky", M @ T(-.45, -.036, 4.72) @ R("Y", 12) @ UPR, "door", 3)
+    if seed % 3 == 2: slab(k, rect(.5, .62), .012, "note1", M @ T(-.3, -.036, 4.6) @ R("Y", -6) @ UPR, .02, .004, "door"); slab(k, rect(.42, .40), .006, "note3", M @ T(-.3, -.05, 4.66) @ R("Y", -6) @ UPR, .02, .002, "door"); ball(k, .05, "pinr", M @ T(-.3, -.06, 4.92), (1, .5, 1), 2, "door")
+    for i, (c, t_) in enumerate((("bookr", .2), ("bookg", .26), ("booky", .16), ("note3", .22))): x = -.72 + sum((.2, .26, .16, .22)[:i]) + t_ / 2 + .02 * i; hh = 1.1 - .12 * ((i + seed) % 3); block(k, (t_, .8, hh), c, T(x, -.62, 5.78 + hh / 2) @ R("Y", 0 if i < 3 else 9), .025, "stuff", 2)
+    cushion(k, (1.1, .5, 2.5), "jacket", T(.0, -.5, 3.7), n=12, power=3, wrinkle=.09); k.pieces[-1]["part"] = "stuff"; rod(k, (0, -.5, 5.72), (0, -.5, 4.95), .025, "zsteel", "stuff", 8); block(k, (1.3, .9, .5), "bookg", T(.05, -.65, .65), .06, "stuff"); block(k, (1.1, .8, .16), "bookr", T(-.05, -.65, .98) @ R("Z", 9), .03, "stuff")
+    k.pivots = {"door": {"at": [-dw / 2, -d, 0], "axis": [0, 0, 1]}}
+for i_, nm in enumerate("abc"): MAKE["af_locker_" + nm] = lambda k, i_=i_: locker(k, (14, 27, 31)[i_], i_); PARTS.add("af_locker_" + nm)
+
+@prop("af_mop_bucket")
+def bucket(k):    # the janitor's pail on wheels with its wringer: 2.0 x 2.9 x 2.9, long side along y
+    S_ = [(.78, 1.08, .36), (.84, 1.16, .46), (.98, 1.34, 1.7), (1.06, 1.42, 1.74), (1.06, 1.42, 1.84), (.97, 1.33, 1.84), (.95, 1.30, 1.66), (.80, 1.10, .52)]
+    loft(k, S_, "pail", p=5, n=72, caps=(True, True)); loft(k, [(.99, 1.355, 1.35), (1.005, 1.375, 1.38), (1.01, 1.385, 1.46), (.995, 1.37, 1.5)], "paild", p=5, n=72, caps=(True, True)); loft(k, [(.90, 1.24, 1.2), (.925, 1.265, 1.42)], "greyw", p=5, n=48)
+    for sx in (-1, 1):
+        for sy in (-1, 1): M = T(sx * .66, sy * .92, 0); turn(k, [(.01, -.09), (.17, -.09), (.19, -.05), (.19, .05), (.17, .09), (.01, .09)], "rubberk", M @ T(0, 0, .19) @ R("Z", 25 * sx * sy) @ R("Y", 90), 28, .02, 3); block(k, (.3, .2, .1), "steeld", M @ T(0, 0, .42), .03); rod(k, tuple(M @ V((-.13, 0, .19))), tuple(M @ V((.13, 0, .19))), .035, "zsteel")
+    W = T(0, .62, 0)                                                                                    # the wringer hangs on the back rim
+    for s in (-1, 1): block(k, (.09, 1.15, 1.05), "paild", W @ T(s * .84, 0, 2.05), .04)
+    for y in (-.56, .56): block(k, (1.62, .08, 1.05), "paild", W @ T(0, y, 2.05), .03)
+    for i in range(6): block(k, (.10, .06, .9), "pail", W @ T(-.62 + i * .25, -.61, 2.03), .02, seg=2)
+    for i in range(5): rod(k, (-.8, .62 - .42 + i * .21, 1.62), (.8, .62 - .42 + i * .21, 1.62), .05, "steeld", seg=8)
+    turn(k, [(.01, -.06), (.2, -.06), (.2, .06), (.01, .06)], "zsteel", W @ T(.95, 0, 2.3) @ R("Y", 90), 24, .02); pipe(k, [(1.0, .62, 2.3), (1.02, .5, 2.8), (1.02, .25, 3.5)], .055, "zsteel", sub=5); turn(k, [(.01, -.26), (.085, -.26), (.1, 0), (.085, .26), (.01, .26)], "pinr", T(1.02, .16, 3.72) @ R("X", 20), 16)
+    slab(k, rect(.92, .62), .02, "zplate", T(0, -1.285, .98) @ R("X", 84), .06, .006); slab(k, [(-.26, -.2), (.26, -.2), (0, .25)], .016, "ink", T(0, -1.31, .97) @ R("X", 84), .05, .005); slab(k, [(-.03, -.08), (.03, -.08), (.045, .1), (-.045, .1)], .012, "pail", T(0, -1.33, .99) @ R("X", 84), .01, .003); ball(k, .035, "pail", T(0, -1.325, .84), (1, .4, 1), 2)
+@prop("af_mop", True)
+def mop(k):       # grip at the origin, pole along z: up .9, down 4.6; "strands" hang from the clamp, so they can keep hanging while the pole points
+    rod(k, (0, 0, .9), (0, 0, -4.35), .085, "ashpole", "pole", 14); ball(k, .1, "ashpole", T(0, 0, .9), part="pole"); turn(k, [(.01, -.05), (.1, -.05), (.1, .5), (.01, .5)], "pinr", T(0, 0, .35), 16, .02, part="pole")
+    block(k, (.9, .22, .28), "steeld", T(0, 0, -4.45), .06, "pole"); block(k, (.98, .1, .1), "zsteel", T(0, 0, -4.56), .03, "pole"); q = random.Random(4)
+    for i in range(64):
+        a = q.random() * TAU; x0 = q.uniform(-.42, .42); r = q.uniform(.1, .62); l = q.uniform(1.0, 1.45); x1, y1 = x0 * 1.5 + math.cos(a) * r * .5, math.sin(a) * r * .8; w = [q.uniform(-.07, .07) for _ in range(4)]
+        pipe(k, [(x0, math.sin(a) * .07, -4.5), (x0 * 1.2 + w[0], y1 * .55, -4.72), (x1 + w[1], y1 * .95, -4.5 - l * .5), (x1 + w[2], y1 + w[3], -4.5 - l * .78), (x1 * 1.05, y1 * 1.05, -4.5 - l)], .05, "moppy" if i % 3 else "mopd", sub=3, seg=6, part="strands")
+    k.pivots = {"strands": {"at": [0, 0, -4.5], "axis": [1, 0, 0]}}
+@prop("af_banner")
+def banner(k):    # 11.4 x 2.5, hangs in folds from a rope; middle of its top edge at the origin
+    n0 = len(k.pieces); bm = bmesh.new(); nx, nz = 120, 24; G = [[bm.verts.new((-5.5 + 11 * i / nx, s_ * .02, -.15 - 2.15 * j / nz)) for i in range(nx + 1)] for s_ in (-1, 1) for j in range(nz + 1)]; G = (G[:nz + 1], G[nz + 1:])
+    for g in G:
+        for j in range(nz): [bm.faces.new((g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i])) for i in range(nx)]
+    for j in range(nz): [bm.faces.new((G[0][j][i], G[0][j + 1][i], G[1][j + 1][i], G[1][j][i])) for i in (0, nx)]
+    for i in range(nx): [bm.faces.new((G[0][j][i], G[0][j][i + 1], G[1][j][i + 1], G[1][j][i])) for j in (0, nz)]
+    fin(k, bm, "bannerb", angle=60)
+    for z in (-.30, -2.15): pipe(k, [(-5.4 + i * .18, -.03, z) for i in range(61)], .035, "zcream", seg=6, flat=.6)
+    words(k, "EYES OPEN!", .96, .05, "zcream", T(0, -.10, -1.24) @ UPR, bev=.012, space=1.0, res=5)
+    for s in (-1, 1): x = s * 4.96; loft(k, [(.40, .24, 0), (.40, .24, .03)], "zplate", T(x, -.06, -1.24) @ UPR, p=2.2, n=32); turn(k, [(.01, 0), (.15, 0), (.13, .04), (.01, .05)], "ink", T(x, -.09, -1.24) @ UPR, 24, .01, 2); ball(k, .04, "zplate", T(x + .05, -.14, -1.17), sub=2)   # a wide open eye at each end
+    sag = lambda x: -.34 * (1 - (x / 5.5) ** 2); bend(k, n0, lambda p: V((p.x, p.y + .07 * math.sin(p.x * 2.3 + .6) * (.35 - p.z * .5) + .05 * math.sin(p.x * 5.1 + p.z), p.z + sag(p.x))))
+    for i in range(12): x = -5.3 + i * 10.6 / 11; ring(k, .09, .022, "zsteel", T(x, -.01, -.24 + sag(x)) @ UPR, 16, 6); ring(k, .13, .024, "rope", T(x, 0, -.13 + sag(x)) @ R("Y", 90) @ R("X", 20), 14, 6)
+    pipe(k, [(x, 0, sag(x)) for x in [-5.5 + i * 11 / 30 for i in range(31)]], .045, "rope", seg=8); [pipe(k, [(s * 5.5, 0, 0), (s * 5.8, 0, .12), (s * 6.1, 0, .3)], .045, "rope", seg=8) for s in (-1, 1)]
+@prop("af_school_door", True)
+def sdoor(k):     # a pair of swing doors in their frame, 7.6 wide, 9 high; leaves "doorL" and "doorR" turn on their outer edges
+    for s in (-1, 1): block(k, (.36, .6, 8.6), "frameW", T(s * 3.6, 0, 4.3), .06, "body")
+    block(k, (7.56, .6, .4), "frameW", T(0, 0, 8.72), .06, "body"); block(k, (7.9, .7, .2), "framed", T(0, 0, 9.0), .05, "body")
+    for s, p_ in ((-1, "doorL"), (1, "doorR")):
+        x = s * 1.71
+        for dx, dz, w, h in ((-1.32, 4.25, .76, 8.4), (1.32, 4.25, .76, 8.4), (0, 7.95, 2.0, 1.0), (0, 2.1, 2.0, 4.1)): block(k, (w, .26, h), "doorb", T(x + dx, 0, dz), .03, p_)
+        block(k, (1.92, .05, 3.34), "paneglow", T(x, .02, 5.8), .005, p_, 1)
+        for a, b, c, d in ((0, 7.42, 2.06, .12), (0, 4.2, 2.06, .12), (-.98, 5.8, .12, 3.3), (.98, 5.8, .12, 3.3)): block(k, (c, .36, d), "frameW", T(x + a, 0, b), .035, p_)
+        for dx in (-.5, 0, .5): rod(k, (x + dx, -.02, 4.2), (x + dx, -.02, 7.4), .016, "steeld", p_, 6)
+        for z in (4.9, 5.5, 6.1, 6.7): rod(k, (x - .95, -.02, z), (x + .95, -.02, z), .016, "steeld", p_, 6)
+        pipe(k, [(x - 1.35, -.16, 3.62), (x - 1.3, -.36, 3.62), (x - 1.1, -.4, 3.62), (x + 1.1, -.4, 3.62), (x + 1.3, -.36, 3.62), (x + 1.35, -.16, 3.62)], .09, "zsteel", part=p_, seg=12); [block(k, (.28, .1, .5), "steeld", T(x + q_ * 1.35, -.16, 3.62), .04, p_) for q_ in (-1, 1)]
+        slab(k, rect(2.9, 1.1), .03, "zsteel", T(x, -.13, .75) @ UPR, .05, .01, p_); [ball(k, .035, "steeld", T(x + a * 1.35, -.165, .75 + b * .45), sub=1, part=p_) for a in (-1, 1) for b in (-1, 1)]
+    k.pivots = {"doorL": {"at": [-3.42, 0, 0], "axis": [0, 0, 1]}, "doorR": {"at": [3.42, 0, 0], "axis": [0, 0, 1]}}
+@prop("af_school_window")
+def swin(k):      # fills a hole 3.6 x 7.6 (bottom at z 0), room side to -Y: deep casing, 2 x 4 panes, a tilted vent at the top, a sill
+    for s in (-1, 1): block(k, (.3, .5, 8.0), "frameW", T(s * 1.86, -.1, 3.8), .05)
+    block(k, (4.2, .55, .34), "frameW", T(0, -.12, 7.72), .05); block(k, (4.5, .95, .2), "frameW", T(0, -.3, -.1), .06); block(k, (4.1, .2, .3), "framed", T(0, -.1, -.34), .04)
+    block(k, (.13, .2, 5.5), "frameW", T(0, .02, 2.75), .035)
+    for z in (1.83, 3.66): block(k, (3.5, .2, .12), "frameW", T(0, .02, z), .035)
+    block(k, (3.5, .26, .18), "frameW", T(0, 0, 5.52), .04); M = T(0, 0, 5.66) @ R("X", 16)                 # the vent leans into the room
+    for a, c, w, h in ((0, .07, 3.4, .14), (0, 1.75, 3.4, .14), (-1.64, .9, .14, 1.7), (1.64, .9, .14, 1.7), (0, .9, .11, 1.7)): block(k, (w, .14, h), "frameW", M @ T(a, 0, c), .035)
+    pipe(k, [(0, -.5, 7.3), (.1, -.52, 6.9), (.1, -.5, 6.0)], .02, "rope", sub=4, seg=6); [block(k, (.34, .1, .09), "zsteel", T(s * .22, -.11, 2.9), .03) for s in (-1, 1)]; block(k, (.1, .14, .3), "steeld", T(0, -.12, 2.9), .03)
+@prop("af_radiator")
+def radiator(k):  # old ribbed iron, 3.4 x .7 x 2.3, wall at y = 0
+    for i in range(10): x = -1.4 + i * .31; cushion(k, (.27, .5, 1.95), "rad", T(x, -.42, 1.2), n=8, power=3.4, wrinkle=0)
+    for z in (.38, 2.0): rod(k, (-1.5, -.42, z), (1.5, -.42, z), .13, "rad")
+    for s in (-1, 1): [pipe(k, [(s * 1.4, -.42 + y, .3), (s * 1.42, -.42 + y * 1.5, 0)], .06, "rad") for y in (-.15, .15)]
+    pipe(k, [(1.5, -.42, .38), (1.75, -.42, .38), (1.8, -.42, 0)], .07, "zsteel", sub=4); turn(k, [(.01, 0), (.14, 0), (.16, .06), (.12, .2), (.01, .2)], "steeld", T(1.72, -.42, .46), 18, .02)
+@prop("af_notice_board")
+def board(k):     # 5.4 x 3.6, back on y = 0, middle at the origin: a cork board in a town where nobody may nap
+    slab(k, rect(5.2, 3.4), .08, "cork", UPR, .03, .01)
+    for a, c, w, h in ((0, 1.72, 5.5, .22), (0, -1.72, 5.5, .22), (-2.66, 0, .22, 3.6), (2.66, 0, .22, 3.6)): block(k, (w, .2, h), "oakf", T(a, -.08, c), .05)
+    def page(x, z, w, h, c, a): M = T(x, -.085, z) @ R("Y", a) @ UPR; slab(k, rect(w, h), .012, c, M, .015, .004); ball(k, .06, "pinr", T(x, -.13, z) @ R("Y", a) @ T(0, 0, h / 2 - .1), (1, .7, 1), 2); return M @ T(0, 0, .014)
+    M = page(-1.55, .25, 1.6, 2.3, "note1", -3); ball(k, .5, "booky", M @ T(0, .28, 0), (1, 1, .03), 3); [pipe(k, [(s * .30, .40, .02), (s * .2, .34, .02), (s * .09, .40, .02)], .028, "ink", M, seg=6, sub=4) for s in (-1, 1)]; ball(k, .17, "ink", M @ T(0, .1, .012), (1, 1.15, .06)); ring(k, .62, .055, "pinr", M @ T(0, .28, .02), 48, 8); rod(k, tuple(M @ V((-.43, .71, .03))), tuple(M @ V((.43, -.15, .03))), .055, "pinr"); words(k, "NO YAWNING", .145, .012, "ink", M @ T(0, -.72, .006), bev=.002, res=3)
+    M = page(.35, .85, 1.5, 1.15, "note3", 4); words(k, "NAP = F", .215, .012, "ink", M @ T(0, .05, .006), bev=.002, res=3); [block(k, (1.1 - i * .25, .035, .008), "ink", M @ T(-.05, -.25 - i * .12, .004), .003, seg=1) for i in range(2)]
+    M = page(.2, -.75, 1.25, 1.5, "note2", -6); words(k, "LOST", .24, .012, "ink", M @ T(0, .42, .006), bev=.002, res=3); cushion(k, (.7, .5, .05), "note1", M @ T(0, -.02, .02), n=8, power=3); [block(k, (.9 - i * .2, .035, .008), "ink", M @ T(0, -.42 - i * .11, .004), .003, seg=1) for i in range(2)]                                                 # somebody lost a pillow
+    M = page(1.8, .2, 1.2, 1.7, "note4", 2); turn(k, [(.01, 0), (.3, 0), (.3, .012), (.01, .012)], "note1", M @ T(0, .25, .002), 32, .004, 1); [rod(k, tuple(M @ V((0, .25, .02))), tuple(M @ V((a, .25 + b, .02))), .018, "ink", seg=6) for a, b in ((0, .2), (.12, .06))]; words(k, "3 AM", .24, .012, "ink", M @ T(0, -.28, .006), bev=.002, res=3); block(k, (.8, .035, .008), "ink", M @ T(0, -.55, .004), .003, seg=1); page(1.75, -1.15, 1.0, .6, "note1", -4)
+@prop("af_paper_plane")
+def plane(k):     # 1 long, nose to -Y
+    def fl(P_, c="note1"): bm = bmesh.new(); a = [bm.verts.new(p) for p in P_]; b = [bm.verts.new(V(p) + V((0, 0, .014))) for p in P_]; bm.faces.new(a[::-1]); bm.faces.new(b); [bm.faces.new((a[i - 1], a[i], b[i], b[i - 1])) for i in range(len(a))]; fin(k, bm, c, angle=20)
+    for s in (-1, 1): fl([(s * .012, -.55, 0), (s * .40, .42, .10), (s * .05, .48, .0)]); fl([(s * .012, -.55, .002), (s * .05, .48, .002), (s * .012, .46, -.2)]); fl([(s * .012, -.50, .02), (s * .20, .05, .068), (s * .06, .40, .018)], "note3")
+
+# ---- bath
+@prop("af_bath")
+def bath(k):      # roll-top tub on claw feet, 4.7 x 8.6, rim at 2.85, inside 3.8 x 7.7 with its floor at .6; long side along y
+    out = [(1.15, 3.0, .42), (1.5, 3.45, .46), (1.85, 3.85, .8), (2.02, 4.02, 1.5), (2.1, 4.08, 2.35), (2.12, 4.1, 2.62)]; rim = [(2.12 + .14 + .13 * math.cos(a), 4.1 + .10 + .13 * math.cos(a), 2.74 + .12 * math.sin(a)) for a in [math.radians(-110 + i * 26) for i in range(12)]]; inn = [(1.95, 3.93, 2.7), (1.9, 3.88, 2.3), (1.78, 3.75, 1.2), (1.5, 3.4, .68), (1.1, 2.9, .6)]
+    loft(k, out + rim + inn, "porc", p=3.2, n=112, angle=70)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            M = T(sx * 1.45, sy * 2.95, 0) @ R("Z", math.degrees(math.atan2(sy, sx)) ); pipe(k, [(-.12, 0, .8), (.2, 0, .72), (.36, 0, .45), (.22, 0, .25), (.34, 0, .14)], lambda u: .17 - .06 * u, "claw", M, sub=5, seg=14); ball(k, .2, "claw", M @ T(.38, 0, .16), (1.1, 1, .8)); [pipe(k, [(.3, y * .5, .28), (.5, y, .24), (.62, y * 1.15, .05)], lambda u: .062 - .03 * u, "claw", M, sub=4, seg=8) for y in (-.13, 0, .13)]
+@prop("af_bath_taps")
+def taps(k):      # stand pipes for the tub's far end, floor at 0, spout to -Y at z 3.9
+    for s in (-1, 1): rod(k, (s * .55, 0, 0), (s * .55, 0, 3.4), .1, "zsteel", seg=16); turn(k, [(.01, 0), (.26, 0), (.24, .07), (.12, .12), (.01, .12)], "zsteel", T(s * .55, 0, 0), 24, .02); M = T(s * .55, 0, 3.55); [rod(k, tuple(M @ V((math.cos(a) * -.3, math.sin(a) * -.3, .12))), tuple(M @ V((math.cos(a) * .3, math.sin(a) * .3, .12))), .05, "zsteel") for a in (.4, .4 + math.pi / 2)]; ball(k, .11, "pinr" if s < 0 else "doorb", M @ T(0, 0, .18), (1, 1, .5)); turn(k, [(.01, -.2), (.17, -.2), (.15, .1), (.01, .12)], "zsteel", M, 20, .03)
+    rod(k, (-.55, 0, 3.1), (.55, 0, 3.1), .1, "zsteel", seg=16); pipe(k, [(0, 0, 3.1), (0, 0, 3.7), (0, -.25, 4.15), (0, -.75, 4.2), (0, -1.0, 3.9)], .11, "zsteel", sub=6, seg=14); turn(k, [(.1, -.06), (.15, -.06), (.15, .06), (.1, .06)], "zsteel", T(0, -1.01, 3.86) @ R("X", -20), 18, .02)
+def froth(seed, boxes, n, r0, r1): q = random.Random(seed); return [(q.uniform(x0, x1), q.uniform(y0, y1), q.uniform(z0, z1), q.uniform(r0, r1)) for (x0, x1, y0, y1, z0, z1), m in zip(boxes, n) for _ in range(m)]
+def bubbles(k, seed, L, n, part=None):
+    q = random.Random(seed)
+    for _ in range(n): x, y, z, r = q.choice(L)[:4]; a = q.random() * TAU; e = q.uniform(.2, .9); ball(k, q.uniform(.05, .13), "bubble" if q.random() < .6 else "foamb", T(x + r * .93 * math.cos(a) * math.sqrt(1 - e * e), y + r * .93 * math.sin(a) * math.sqrt(1 - e * e), z + r * .93 * e), sub=2, part=part)
+@prop("af_foam")
+def foam(k):      # lies in af_bath (same origin), top at 2.75; low round the person who sits at y 1.9, heaped at the foot end and along the sides
+    q = random.Random(3); L = []
+    for _ in range(1100):
+        a = q.random() * TAU; u = math.sqrt(q.random()); x, y = se(a, 1.78 * u, 3.76 * u, 3.2); near = math.hypot(x / 1.3, (y - 1.5) / 1.5); hi = max(0, min(1, (near - .9) / .8)) * (.55 + .45 * noise.noise(V((x * .9, y * .9, 3)))); L.append((x, y, 2.46 + hi * (1.5 if y < -1.6 else .9) * q.uniform(.45, 1), q.choice((.10, .13, .16, .21))))
+    L += [(x * .3, y * .3, 2.28 + .5 * max(0, min(1, (math.hypot(x * .3 / 1.3, (y * .3 - 1.5) / 1.5) - 1) / .8)) * (1.5 if y < -5 else .7) * (.5 + .5 * noise.noise(V((x * .27, y * .27, 3)))), .34) for x in range(-5, 6) for y in range(-12, 13) if abs(x * .3) < 1.6]; melt(k, L, "foamw", vox=.042, it=1, tris=19500); bubbles(k, 5, L[:1100], 90)
+@prop("af_foam_slide")
+def foam2(k):     # a tongue of foam over the tub's rim: top at the origin, hangs 1.5 down -X side... outside is -X
+    L = froth(8, [(-.3, .35, -.6, .6, -.02, .16), (-.42, -.22, -.45, .45, -.7, .05), (-.40, -.26, -.2, .28, -1.35, -.6)], (90, 90, 46), .08, .18) + [(0, 0, .0, .26), (-.3, 0, -.3, .2), (-.33, 0, -.7, .15)]; melt(k, L, "foamw", vox=.028, it=1, tris=8000); bubbles(k, 2, L, 24)
+@prop("af_foam_hat")
+def foam3(k):     # a dollop: on a head, a nose, a duck; 1.1 across, flat underneath at the origin
+    L = froth(4, [(-.34, .34, -.34, .34, .08, .22), (-.16, .18, -.16, .16, .3, .48)], (70, 24), .08, .17) + [(0, 0, .2, .3), (.05, 0, .66, .11), (.11, .02, .78, .06)]; melt(k, L, "foamw", vox=.024, it=1, tris=7000); bubbles(k, 9, L, 14)
+@prop("af_rubber_duck")
+def rduck(k):     # 1.0 long, bill to -Y, waterline at the origin
+    melt(k, [(0, .05, .12, .36, 1, 1.2, .82), (0, -.1, .2, .28), (0, .38, .26, .17, .9, 1, .9), (0, .5, .38, .09), (0, -.2, .42, .2), (0, -.22, .62, .25)], "duckyel", vox=.028, it=5, tris=5000)
+    for s in (-1, 1): melt(k, [(s * .32, .05, .2, .15, .5, 1.3, .8), (s * .33, .22, .27, .1, .5, 1.3, .8)], "duckyel", vox=.025, it=3, tris=900); ball(k, .055, "ink", T(s * .13, -.42, .70), (.8, .5, 1.2)); ball(k, .018, "zplate", T(s * .12, -.452, .725), sub=2)
+    ball(k, .13, "duckbill", T(0, -.50, .60), (1.05, .95, .36)); ball(k, .11, "duckbill", T(0, -.48, .55), (.9, .85, .3))
+@prop("af_bath_rack")
+def rack(k):      # a board across the tub, 5 wide, lies on the rim at z 0: sponge, soap, brush, bottle
+    for y in (-.42, 0, .42): block(k, (5.0, .34, .1), "oak", T(0, y, .05), .035)
+    for x in (-2.0, 2.0): block(k, (.3, 1.3, .1), "oakd", T(x, 0, -.05), .03)
+    bm = melt(k, [(-1.2 + a * .2, -.05 + b * .2, .28 + c * .14, .17) for a in range(-2, 3) for b in (-1, 0, 1) for c in (0, 1)], "sponge", vox=.04, it=3, tris=3000); q = random.Random(2); [ball(k, q.uniform(.03, .06), "sponged", T(-1.2 + q.uniform(-.5, .5), -.05 + q.uniform(-.3, .3), .575), (1, 1, .3), 2) for _ in range(22)]
+    turn(k, [(.01, 0), (.36, 0), (.42, .06), (.38, .1), (.3, .06), (.01, .05)], "zplate", T(.1, .05, .1), 32, .02); cushion(k, (.52, .34, .2), "soap", T(.1, .05, .26) @ R("Z", 20), n=10, power=3.4, wrinkle=0)
+    M = T(1.05, -.05, .1) @ R("Z", 12); turn(k, [(.01, 0), (.25, 0), (.27, .1), (.27, .75), (.12, .95), (.1, 1.05), (.01, 1.05)], "bottle", M, 32, .05, 4); turn(k, [(.01, 1.04), (.12, 1.04), (.12, 1.26), (.01, 1.26)], "zplate", M, 24, .03); loft(k, [(.16, .2, 0), (.16, .2, .02)], "zplate", M @ T(0, -.265, .42) @ UPR, p=2.4, n=28)
+
+# ---- bridge and lake
+@prop("af_bridge_rail")
+def brail(k):     # one bay of the hand rail, 5.9 long along y, post at y 0, deck side to -X, deck top at z 0
+    block(k, (.42, .42, 7.0), "deckd", T(0, 0, -.4), .06); block(k, (.56, .56, .12), "railw", T(0, 0, 3.14), .04); loft(k, [(.24, .24, 3.2), (.22, .22, 3.3), (.02, .02, 3.5)], "railw", p=8, n=32)
+    block(k, (.5, 5.9, .16), "railw", T(0, 2.95, 2.86), .05); block(k, (.16, 5.5, .2), "deckd", T(0, 2.95, 2.62), .04); block(k, (.16, 5.5, .22), "deckd", T(0, 2.95, .45), .04)
+    l = math.hypot(2.72, 1.95); a = math.degrees(math.atan2(1.95, 2.72))
+    for y in (1.58, 4.32):
+        for s in (-1, 1): block(k, (.12, l, .17), "railw", T(.02 * s, y, 1.53) @ R("X", s * a), .03)
+        turn(k, [(.01, -.14), (.09, -.14), (.09, .14), (.01, .14)], "ironk", T(0, y, 1.53) @ R("Y", 90), 12, .02)
+    block(k, (.18, .18, 2.0), "deckd", T(0, 2.95, 1.53), .03)
+    for z in (2.62, .45, -.35): [turn(k, [(.01, 0), (.085, 0), (.07, .05), (.01, .06)], "ironk", T(s * .21, 0, z) @ R("Y", s * 90), 10, .012, 2) for s in (-1, 1)]
+    ring(k, .29, .05, "rope", T(0, 0, 1.95), 28, 8); ring(k, .29, .05, "rope", T(0, 0, 2.05), 28, 8); ring(k, .29, .05, "rope", T(0, 0, 2.15), 28, 8)
+@prop("af_bridge_deck")
+def bdeck(k):     # 6 long (y 0 to 6), 5.4 wide, top at z 0: worn boards with gaps and nails on two beams
+    q = random.Random(6); n = 8; w = 6 / n
+    for i in range(n):
+        y = (i + .5) * w; l = 5.3 + q.uniform(0, .25); M = T(q.uniform(-.06, .06), y, -.13 - q.uniform(0, .025)) @ R("Z", q.uniform(-.5, .5)); block(k, (l, w - .07, .22), "deck" if i % 3 else "railw", M, .045)
+        for s in (-1, 1): [ball(k, .04, "ironk", T(s * 2.05, y + d, -.015), (1, 1, .5), 1) for d in (-.17, .17)]
+        if i % 2: pipe(k, [(-.9 + q.uniform(-.8, 1), y + .03, -.014), (.2 + q.uniform(-.2, .5), y - .02, -.012), (1.1, y + .04, -.014)], .012, "deckd", sub=4, seg=5)
+    for s in (-1, 1): block(k, (.4, 6.0, .55), "deckd", T(s * 2.05, 3, -.52), .05)
+@prop("af_reeds")
+def reeds(k):     # a clump at the water's edge, 3 across, 4.4 high
+    q = random.Random(12)
+    for c, n in (("reed", 46), ("reedd", 30)):
+        for _ in range(n):
+            a, r = q.random() * TAU, 1.3 * math.sqrt(q.random()); x, y = r * math.cos(a), r * math.sin(a); h = q.uniform(1.8, 3.9); b = V((math.cos(a + q.uniform(-.8, .8)), math.sin(a + q.uniform(-.8, .8)), 0)) * h * q.uniform(.08, .32); pipe(k, [(x, y, -.2), (x + b.x * .15, y + b.y * .15, h * .4), (x + b.x * .5, y + b.y * .5, h * .78), (x + b.x, y + b.y, h)], lambda u: .062 * (1 - u) ** .6 + .004, c, sub=3, seg=5, flat=.35)
+    for i in range(9): a, r = i * 2.4, .25 + i * .1; x, y = r * math.cos(a), r * math.sin(a); h = 3.0 + .17 * (i * 5 % 9); rod(k, (x, y, -.2), (x * 1.2, y * 1.2, h), .03, "reedd", seg=6); turn(k, [(.01, 0), (.1, .04), (.115, .3), (.1, .62), (.01, .68)], "cattail", T(x * 1.2, y * 1.2, h), 14, .04, 3); rod(k, (x * 1.2, y * 1.2, h + .6), (x * 1.22, y * 1.22, h + .95), .016, "reed", seg=5)
+@prop("af_lake_rocks")
+def lrocks(k):    # three boulders and small stones, 6 across, water at z 0
+    def rock(x, y, z, r, s, sq, mat):
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1); q = random.Random(s); D = [(V((q.gauss(0, 1), q.gauss(0, 1), q.gauss(0, .8) + .2)).normalized(), q.uniform(.55, .86)) for _ in range(20)]                                 # cut flat by planes: a boulder, not a ball
+        for v in bm.verts:
+            for n_, d in D:
+                e = v.co.dot(n_) - d
+                if e > 0: v.co -= n_ * e * .93
+            v.co *= 1 + .05 * noise.noise(v.co * 2.4 + V((s, 0, 0))); v.co = V((v.co.x * r * sq[0], v.co.y * r * sq[1], v.co.z * r * sq[2]))
+        fin(k, bm, mat, T(x, y, z), 24)
+    rock(-1.2, .2, .35, 1.7, 1, (1.0, .85, 1.25), "rocka"); rock(1.5, .5, .15, 1.3, 2, (1, .9, 1.0), "rockb"); rock(.4, -1.2, .0, .85, 3, (1.2, .9, .6), "rocka")
+    for i in range(7): rock(-2.9 + i * .95, -1.3 - .5 * math.sin(i * 2.1), -.05, .22 + .09 * (i % 3), 5 + i, (1.2, 1, .7), ("rocka", "rockb")[i % 2])
+@prop("af_mallard")
+def mallard(k):   # a drake on the water, 1.9 long, bill to -Y, waterline at the origin
+    melt(k, [(0, .1, .12, .5, .86, 1.45, .72), (0, .55, .22, .34, .8, 1.3, .7)], "mbody", vox=.035, it=5, tris=3500); melt(k, [(0, .28, .36, .38, .78, 1.55, .5), (0, .72, .36, .2, .8, 1.5, .55)], "mback", vox=.03, it=5, tris=2200); melt(k, [(0, -.42, .16, .36, .92, .85, .9), (0, -.5, .36, .24)], "mbreast", vox=.03, it=4, tris=1800)
+    melt(k, [(0, -.52, .62, .155), (0, -.55, .74, .15), (0, -.6, .9, .2, .95, 1.1, 1), (0, -.68, .93, .17)], "mhead", vox=.024, it=4, tris=2400); ring(k, .175, .032, "mring", T(0, -.515, .56) @ R("X", 14), 32, 8)
+    pipe(k, [(0, -.82, .9), (0, -.98, .86), (0, -1.14, .85)], lambda u: .085 + .02 * math.sin(u * 3), "mbill", sub=4, seg=12, flat=.5)
+    for s in (-1, 1):
+        ball(k, .034, "ink", T(s * .165, -.74, .98), (.6, 1, 1), 2); ball(k, .010, "zplate", T(s * .186, -.752, .992), sub=1); melt(k, [(s * .36, .15 + i * .17, .30 + .012 * i, .2 - .025 * i, .35, 1.25, .8) for i in range(5)], "mback", vox=.026, it=3, tris=1400)
+        for j in range(3): pipe(k, [(s * .05 * j, .95, .32), (s * (.06 * j + .03), 1.2, .38 - .05 * j), (s * (.07 * j + .03), 1.38, .44 - .09 * j)], lambda u: .07 * (1 - u) + .012, "mtail" if j < 2 else "mring", sub=3, seg=8, flat=.4)
+@prop("af_maple_leaf")
+def leaf(k):      # .8 across, curled, lies on z 0, stalk to -Y
+    H = [(0, -.28), (.16, -.34), (.13, -.22), (.38, -.20), (.30, -.10), (.46, .06), (.27, .05), (.33, .24), (.15, .14), (.13, .30), (.07, .27), (0, .50)]; L = H + [(-x, y) for x, y in H[-2:0:-1]]; bm = bmesh.new(); bow = lambda x, y: .5 * x * x + .22 * y * y + .05 * math.sin(7 * x + 4 * y)
+    for s_ in (0, .016):
+        c = bm.verts.new((0, 0, s_)); R0 = [bm.verts.new((x * .5, y * .5, bow(x * .5, y * .5) - .012 * (i % 2) + s_)) for i, (x, y) in enumerate(L)]; R1 = [bm.verts.new((x, y, bow(x, y) + s_)) for x, y in L]; m = len(L)
+        for i in range(m): bm.faces.new((c, R0[i], R0[(i + 1) % m])); bm.faces.new((R0[i], R1[i], R1[(i + 1) % m], R0[(i + 1) % m]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); k.finish(k._obj("p", bm), "leafr", Matrix(), 0, 0, "X")
+    for x, y in ((0, .46), (.40, .05), (-.40, .05), (.31, -.17), (-.31, -.17)): pipe(k, [(0, -.24, bow(0, -.24) + .022), (x * .5, (y - .24) * .5 + .0, bow(x * .5, (y - .24) * .5) + .024), (x, y, bow(x, y) + .02)], lambda u: .014 * (1 - u) + .004, "leafv", seg=5)
+    pipe(k, [(0, -.24, .03), (.02, -.42, .05), (.06, -.62, .12)], .014, "leafv", sub=3, seg=6)
+
+# ---- what Max wears and what comes off him
+def curl(q, r, turns, l, d):
+    """one crinkled strand that runs l along d"""
+    d = V(d).normalized(); s = d.orthogonal().normalized(); u = d.cross(s); a0 = q.random() * TAU; n = max(6, int(turns * 7)); return [tuple(d * l * i / n + (s * math.cos(a0 + turns * TAU * i / n) + u * math.sin(a0 + turns * TAU * i / n)) * r * min(1, i / 3)) for i in range(n + 1)]
+@prop("af_wool_tuft")
+def tuft(k):      # the blue wool the badge tears out with it: sits behind the pin (the badge's origin), strands to +Y and up; 1.5 wide
+    q = random.Random(21); melt(k, [(q.uniform(-.5, .5), .22 + q.uniform(-.03, .07), .5 + q.uniform(-.14, .2), q.uniform(.05, .10)) for _ in range(40)], "wool3", vox=.03, it=2, tris=2600)
+    for i in range(720):
+        p = V((q.uniform(-.62, .62), .22 + q.uniform(-.08, .12), .5 + q.uniform(-.22, .28))); d = (p.x * .9 + q.gauss(0, .55), q.uniform(-.1, .9), q.uniform(-.8, 1.1)); pipe(k, curl(q, q.uniform(.010, .034), q.uniform(.5, 1.5), q.uniform(.14, .46), d), lambda u, w_=q.uniform(.006, .010): w_ * (1 - .6 * u), ("wool1", "zwool2", "zwool2", "wool3")[i % 4], T(*p), seg=3)
+    for x, l, a in ((-.5, 1.05, -.3), (.1, 1.35, .1), (.46, .8, .5)): pipe(k, curl(q, .035, 4, l, (a, .3, -1)), .014, "zwool2", T(x, .25, .42), seg=6)                                                          # three long pulled threads
+@prop("af_wool_tear")
+def tear(k):      # the frayed hole left on the hoodie: flat on y = 0, front to -Y, 1.1 x .7
+    q = random.Random(8); L = [(.46 * (1 + q.uniform(-.14, .14)) * math.cos(a), .26 * (1 + q.uniform(-.2, .2)) * math.sin(a)) for a in [i / 18 * TAU for i in range(18)]]; slab(k, L, .012, "wool3", UPR, .03, .004)
+    for i, (x, z) in enumerate(L * 4): n_ = V((x / .46, 0, z / .26)).normalized(); pipe(k, curl(q, .018, q.uniform(.8, 2), q.uniform(.12, .32), (n_.x * (.6 if i % 2 else -.5) + q.gauss(0, .3), -.5, n_.z * (.6 if i % 2 else -.5) - .25)), .009, ("zwool2", "wool1")[i % 2], T(x, -.01, z), seg=5)
+    for i in range(5): x = -.3 + i * .15; pipe(k, [(x, -.02, .2), (x + .02, -.035, 0), (x - .01, -.02, -.2)], .010, "wool1", seg=5)
+@prop("af_hood_up")
+def hoodup(k):    # Max's hood over his head: the head's middle at the origin, face to -Y; opening 1.5 x 1.5, peak at the back
+    n, m = 80, 40; rows_o, rows_i = [], []; bm = bmesh.new()
+    def skin(u, a, off):                                                                                # u 0 at the face edge, 1 at the back; a round the opening, 0 at the top
+        r = (1 - u ** 2.6) ** .5; x = .98 * math.sin(a) * (r * .96 + .04); z = .93 * math.cos(a) * (r * .95 + .05); y = -.60 + 1.72 * u; top = max(0, math.cos(a)); z += .16 * top * (1 - (1 - u) ** 2) + .07; y -= .15 * top * (1 - u); low = max(0, -math.cos(a)) ** 2; z -= .30 * low * (1 - u * .6); x *= 1 + .12 * low
+        f = (.15 * abs(math.sin(a * 2.5 + 5 * u + 1.2 * noise.noise(V((x, y, z))))) ** .5 - .10) * math.sin(math.pi * min(1, u * 1.04)) ** .6 * (.5 + .5 * max(0, .4 - math.cos(a))) + .05 * noise.noise(V((x * 1.7, y * 1.7, z * 1.7))); y -= .22 * max(0, u - .55) * (1 - .5 * top); z -= .30 * max(0, u - .35) ** 1.3; k_ = 1 + f - off; return V((x * k_, y, z * k_))
+    for off, rows in ((0, rows_o), (.075, rows_i)):
+        for i in range(m + 1): rows.append([bm.verts.new(skin(i / m * .985, j / n * TAU, off)) for j in range(n)])
+        for a, b in zip(rows, rows[1:]): [bm.faces.new((a[j], a[(j + 1) % n], b[(j + 1) % n], b[j])) for j in range(n)]
+        bm.faces.new(rows[-1])
+    [bm.faces.new((rows_o[0][j], rows_o[0][(j + 1) % n], rows_i[0][(j + 1) % n], rows_i[0][j])) for j in range(n)]; fin(k, bm, "wool1", angle=180)
+    E = [skin(0, j / 64 * TAU, .03) + V((0, -.02, 0)) for j in range(64)]; pipe(k, E, .062, "wool1", closed=True, seg=10); S2 = [skin(.085, j / 64 * TAU, -.012) for j in range(64)]; pipe(k, S2, .014, "wool3", closed=True, seg=6)      # rolled hem and its stitched line
+    pipe(k, [skin(u / 20 * .97 + .01, 0, -.01) for u in range(21)], .022, "wool3", seg=6)                   # the seam over the top
+    for s in (-1, 1): turn(k, [(.03, 0), (.06, 0), (.06, .03), (.03, .03)], "zsteel", T(s * .34, -.68, -.93) @ UPR, 14, .006, 1); pipe(k, [(s * .34, -.70, -.93), (s * .36, -.78, -1.15), (s * .33, -.76, -1.55)], .032, "cord", sub=5, seg=8); turn(k, [(.01, -.1), (.045, -.1), (.045, .06), (.01, .06)], "zsteel", T(s * .33, -.76, -1.6), 12, .01, 1)
+@prop("af_school_pack", True)
+def pack(k):      # Max's bag: the torso's middle at the origin, his front to -Y; "flap" is the loose strap end that swings
+    cushion(k, (1.72, .82, 1.95), "packg", T(0, .98, .02), n=16, power=4.2, wrinkle=.05); cushion(k, (1.35, .36, .95), "packd", T(0, 1.42, -.38), n=14, power=4, wrinkle=.05); pipe(k, [(-.62, 1.28, .46), (-.3, 1.42, .52), (.3, 1.42, .52), (.62, 1.28, .46)], .035, "zsteel", sub=5, seg=8); pipe(k, [(-.5, 1.62, -.08), (.5, 1.62, -.08)], .028, "zsteel", seg=8); slab(k, [(-.05, 0), (.05, 0), (.035, -.24), (-.035, -.24)], .03, "packt", T(.42, 1.66, -.08) @ UPR, .02, .008)
+    pipe(k, [(-.3, .82, .98), (-.24, .85, 1.28), (.24, .85, 1.28), (.3, .82, .98)], .055, "packt", sub=5, seg=8); cushion(k, (1.5, .9, .2), "packt", T(0, .97, -.93), n=12, power=4, wrinkle=.02)
+    for s in (-1, 1): pipe(k, [(s * .72, .62, .78), (s * .74, .35, 1.06), (s * .76, -.15, 1.09), (s * .77, -.52, .96), (s * .78, -.57, .5), (s * .80, -.57, -.3), (s * .82, -.56, -.72), (s * .80, -.60, -.84)], .125, "packg", sub=6, seg=12, flat=.36); block(k, (.34, .07, .2), "rubberk", T(s * .80, -.60, -.34), .025)
+    pipe(k, [(.80, -.62, -.36), (.84, -.66, -.7), (.80, -.64, -1.1)], .075, "packt", sub=4, seg=8, part="flap", flat=.3); puff(k, [(.2 * (1 if i % 2 == 0 else .45) * math.sin(i * math.pi / 5), .2 * (1 if i % 2 == 0 else .45) * math.cos(i * math.pi / 5)) for i in range(10)], .05, "booky", T(-.42, 1.58, -.3) @ R("Z", 180) @ UPR, None, 3)
+    k.pivots = {"flap": {"at": [.80, -.62, -.36], "axis": [0, 1, 0]}}
+@prop("af_dog_bed_cord")
+def bedcord(k):   # the dog's bed for near shots: same size and place as af_dog_bed, ribbed cord, a fleece that has been slept on, his bone and a chewed corner
+    f = lambda a: .46 - .17 * max(0, -math.sin(a)) ** 3; n = 432; E = lambda a, q=1.0: (1.52 * q * math.copysign(abs(math.cos(a)) ** .85, math.cos(a)), 1.25 * q * math.copysign(abs(math.sin(a)) ** .85, math.sin(a)))
+    bm = bmesh.new(); rows = []
+    for i in range(n):
+        a = i / n * TAU; x, y = E(a); nx_ = V((x / 1.52 ** 2, y / 1.25 ** 2, 0)).normalized(); r = f(a); row = []
+        for j in range(20): t = j / 20 * TAU; e_ = abs((a / TAU * 12) % 1 - .5) * 2; cr = 1.03 - .13 * e_ ** 9 * (1 if math.sin(t) > -.5 else .3) + .035 * e_ ** 3 * math.sin(t * 9 + a * 5) + .05 * noise.noise(V((x * 2, y * 2, t))) + .03 * noise.noise(V((x * 6, y * 6, t * 3))); row.append(bm.verts.new(V((x, y, r * .92)) + nx_ * math.cos(t) * r * .95 * cr + V((0, 0, 1)) * math.sin(t) * r * .92 * cr))
+        rows.append(row)
+    for a, b in zip(rows, rows[1:] + rows[:1]): [bm.faces.new((a[j], a[(j + 1) % 20], b[(j + 1) % 20], b[j])) for j in range(20)]
+    fin(k, bm, "bedcord", angle=180); pipe(k, [(*E(i / 96 * TAU), f(i / 96 * TAU) * 1.91) for i in range(96)], .042, "bedcordd", closed=True, seg=8)
+    q = random.Random(5); cushion(k, (2.7, 2.1, .5), "bedfleeced", T(0, 0, .30), n=16, power=3.2, sag=.1, wrinkle=.05)
+    for _ in range(900): a, u = q.random() * TAU, math.sqrt(q.random()); x, y = E(a, .84 * u); ball(k, q.uniform(.07, .12), "bedfleece", T(x, y, .505 - .10 * (1 - u) + q.uniform(-.02, .02)), (1, 1, .7), 1)                                       # curly fleece
+    M = T(-.95, -1.18, .0) @ R("Z", 20); melt(k, [(q.uniform(-.13, .13), q.uniform(-.35, -.18), .42 + q.uniform(-.1, .1), q.uniform(.06, .11)) for _ in range(12)], "bedfleece", M, vox=.03, it=2, tris=900)                          # stuffing out of a bitten seam
+    slab(k, rect(.52, .34), .025, "bedfleece", T(0.55, -1.64, .30) @ R("Z", 12) @ R("X", 84), .06, .01); [ball(k, r_, "bedcordd", T(.55 + x, -1.668 + .2 * x, .28 + z), (1, .25, 1), 2) for x, z, r_ in ((0, -.03, .085), (-.1, .07, .036), (-.035, .11, .038), (.035, .11, .038), (.1, .07, .036))]
 
 
 def main(names):

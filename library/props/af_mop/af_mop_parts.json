@@ -1,0 +1,72 @@
+{
+ "meshes": {
+  "pole__ashpole": [
+   "Wood",
+   [
+    196,
+    160,
+    116
+   ],
+   "pole"
+  ],
+  "pole__pinr": [
+   "SmoothPlastic",
+   [
+    206,
+    48,
+    66
+   ],
+   "pole"
+  ],
+  "pole__steeld": [
+   "Metal",
+   [
+    92,
+    98,
+    112
+   ],
+   "pole"
+  ],
+  "pole__zsteel": [
+   "Metal",
+   [
+    186,
+    194,
+    206
+   ],
+   "pole"
+  ],
+  "strands__mopd": [
+   "SmoothPlastic",
+   [
+    176,
+    176,
+    172
+   ],
+   "strands"
+  ],
+  "strands__moppy": [
+   "SmoothPlastic",
+   [
+    222,
+    220,
+    210
+   ],
+   "strands"
+  ]
+ },
+ "pivots": {
+  "strands": {
+   "at": [
+    0,
+    0,
+    -4.5
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

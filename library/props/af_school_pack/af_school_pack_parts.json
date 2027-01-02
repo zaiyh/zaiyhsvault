@@ -1,0 +1,81 @@
+{
+ "meshes": {
+  "body__packg": [
+   "SmoothPlastic",
+   [
+    74,
+    110,
+    96
+   ],
+   "body"
+  ],
+  "body__packd": [
+   "SmoothPlastic",
+   [
+    48,
+    76,
+    68
+   ],
+   "body"
+  ],
+  "body__zsteel": [
+   "Metal",
+   [
+    186,
+    194,
+    206
+   ],
+   "body"
+  ],
+  "body__packt": [
+   "SmoothPlastic",
+   [
+    202,
+    168,
+    116
+   ],
+   "body"
+  ],
+  "body__rubberk": [
+   "SmoothPlastic",
+   [
+    40,
+    42,
+    52
+   ],
+   "body"
+  ],
+  "flap__packt": [
+   "SmoothPlastic",
+   [
+    202,
+    168,
+    116
+   ],
+   "flap"
+  ],
+  "body__booky": [
+   "SmoothPlastic",
+   [
+    232,
+    200,
+    104
+   ],
+   "body"
+  ]
+ },
+ "pivots": {
+  "flap": {
+   "at": [
+    0.8,
+    -0.62,
+    -0.36
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  }
+ }
+}

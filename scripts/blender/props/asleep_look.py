@@ -111,5 +111,48 @@ def cat_lens0(): load("af_cat", T((10.4, 4.0, 0)) @ R("Z", 200))                
 @scene(at=(12, .6, 5.2), dist=20.9, yaw=232, pitch=18, mood="night", size=(540, 960), fov=62)
 def cat_lens1(): load("af_cat", T((9.4, 6.3, 0)) @ R("Z", 200))
 
+def dogsit(M=Matrix(), pitch=45, hip=.50, nod=0, tail=0, jaw=0):
+    """the dog sitting: body tipped up on its hips, front legs upright, thighs forward and feet flat. Same joints and order as the pose in Studio"""
+    load("af_dog"); J = {k: V((x, -z, y)) for k, (x, y, z) in json.loads((LIB / "af_dog/joints.json").read_text()).items()}; turn = lambda j, a, d=0: T(J[j]) @ R("Z", d) @ R("X", a) @ T(-J[j])
+    B = T((0, 0, hip - J["hips"].z)) @ turn("hips", -pitch); H = B @ turn("head", pitch + nod); P = {"body": B, "head": H, "earL": H, "earR": H, "jaw": H @ turn("jaw", jaw), "hips": B, "tail": B @ turn("tail", 18, tail)}; P["tip"] = P["tail"] @ turn("tip", 10)
+    for s in "LR": F = B @ turn("legF" + s, pitch); P["legF" + s] = P["pawF" + s] = F; h = B @ turn("legB" + s, pitch - 62); P["legB" + s] = h; P["pawB" + s] = h @ turn("pawB" + s, 62)
+    for o in bpy.data.objects:
+        k = o.name.rsplit("_", 1)[0]
+        if k in P: o.matrix_world = M @ P[k] @ o.matrix_world
+@scene(at=(0, -.2, 1.15), dist=6, yaw=0, pitch=4, mood="room", size=(760, 900))
+def sit_front(): dogsit(); load("af_badge", T((0, -1.28, 1.0)) @ R("X", -8) @ S(.55))
+@scene(at=(0, -.1, 1.1), dist=6, yaw=75, pitch=6, mood="plain", size=(900, 800))
+def sit_side(): dogsit(tail=25); load("af_badge", T((0, -1.28, 1.0)) @ R("X", -8) @ S(.55))
+
+def swing(name, j, axis, deg):    # opens one moving part of what was loaded last
+    for o in bpy.data.objects:
+        if o.name.startswith(name + "__") and not o.get("sw"): o.matrix_world = T(j) @ R(axis, deg) @ T(-V(j)) @ o.matrix_world; o["sw"] = 1
+@scene(at=(0, 0, 3.7), dist=14, yaw=-28, pitch=3, mood="day", size=(1100, 900))
+def lockers(): load("af_locker_b", T((0, 0, 0))); swing("door", (-.925, -1.3, 0), "Z", -105); load("af_locker_a", T((-1.94, 0, 0))); load("af_locker_c", T((1.94, 0, 0))); load("af_locker_a", T((3.88, 0, 0))); [o.__setitem__("sw", 1) for o in bpy.data.objects]; load("af_mop_bucket", T((-4.6, -1.6, 0)) @ R("Z", 30)); load("af_mop", T((-4.9, -1.2, 5.9)) @ R("X", -6)); man(T((1.6, -3.2, 0)) @ R("Z", 200), .85)
+@scene(at=(0, 0, 2.0), dist=7.5, yaw=-35, pitch=14, size=(900, 900))
+def bucket_near(): load("af_mop_bucket")
+@scene(at=(0, 0, 4.6), dist=23, yaw=12, pitch=0, mood="day", size=(1100, 1000))
+def school_end(): wall(.3, (214, 222, 228)); load("af_school_door"); load("af_banner", T((0, -4, 10.6))); load("af_notice_board", T((-7.4, .1, 5))); load("af_school_window", T((7.2, 0, 3))); load("af_radiator", T((7.2, .1, 0))); load("af_paper_plane", T((2.5, -6, 7)) @ R("Z", 60) @ R("X", 10)); man(T((-2, -3, 0)))
+@scene(at=(0, 0, 4), dist=8.5, yaw=-10, pitch=2, size=(1100, 800))
+def board_near(): load("af_notice_board", T((0, 0, 4)))
+@scene(at=(0, -.2, 2.5), dist=14, yaw=-18, pitch=26, mood="day", size=(900, 1100))
+def bath_all(): load("af_bath"); load("af_foam"); load("af_bath_taps", T((2.9, 2.4, 0)) @ R("Z", -90)); load("af_foam_slide", T((-2.2, -1.6, 2.86))); load("af_bath_rack", T((0, -2.3, 2.9))); load("af_rubber_duck", T((.9, -.5, 2.85)) @ R("Z", 25)); load("af_rubber_duck", T((-1.0, .4, 2.8)) @ R("Z", -40) @ S(.75)); man(T((0, 1.9, .1)), 1, True); load("af_foam_hat", T((0, 1.9, 5.2)))
+@scene(at=(0, 0, .5), dist=4, yaw=-25, pitch=14, size=(900, 700))
+def bath_small(): load("af_rubber_duck", T((-.8, 0, 0))); load("af_foam_hat", T((.5, 0, 0)))
+@scene(at=(0, 5, 1.0), dist=19, yaw=-24, pitch=14, mood="day", size=(1100, 900))
+def bridge(): [(load("af_bridge_rail", T((2.5, 5.9 * i, 0))), load("af_bridge_rail", T((-2.5, 5.9 * i, 0))), load("af_bridge_deck", T((0, 6 * i, 0)))) for i in range(-1, 3)]; load("af_reeds", T((6, 2, -3))); load("af_lake_rocks", T((-7, 3, -3.2))); load("af_mallard", T((5, -3, -3)) @ R("Z", 60)); man(T((0, 1, 0)))
+@scene(at=(0, 0, 0), dist=9.0, yaw=-30, pitch=12, mood="day", size=(1200, 800))
+def lake_near(): load("af_mallard", T((-2.4, -1, -.1)) @ R("Z", -40)); load("af_lake_rocks", T((1.6, 1.4, -.6))); load("af_reeds", T((-1.8, 4, -.8))); load("af_maple_leaf", T((.2, -2.4, .5)) @ R("X", 65))
+@scene(at=(0, 0, 2.2), dist=5, yaw=-16, pitch=4, size=(900, 900), fov=34)
+def badge_tuft(): load("af_badge", T((0, 0, 2))); load("af_wool_tuft", T((0, 0, 2)))
+@scene(at=(0, 0, 2.2), dist=5, yaw=150, pitch=4, size=(900, 900), fov=34)
+def badge_back(): load("af_badge", T((0, 0, 2))); load("af_wool_tuft", T((0, 0, 2)))
+@scene(at=(0, 0, 3.6), dist=8, yaw=-30, pitch=4, size=(800, 1000))
+def max_hood(): man(T((0, 0, 0)), 1, False, (232, 196, 160)); load("af_hood_up", T((0, 0, 4.6))); load("af_school_pack", T((0, 0, 3))); load("af_wool_tear", T((0, -.52, 3.2)))
+@scene(at=(0, 0, 3.6), dist=8, yaw=150, pitch=8, size=(800, 1000))
+def max_pack(): man(T((0, 0, 0)), 1, False, (232, 196, 160)); load("af_hood_up", T((0, 0, 4.6))); load("af_school_pack", T((0, 0, 3)))
+@scene(at=(0, 0, .5), dist=6.6, yaw=10, pitch=24, size=(1000, 800), mood="room")
+def bed_cord(): load("af_dog_bed_cord")
+
 if __name__ == "__main__":
     for n in sys.argv[sys.argv.index("--") + 1:] or list(SC): f, k = SC[n]; shot(n, f, **k)

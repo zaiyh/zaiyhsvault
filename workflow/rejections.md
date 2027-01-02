@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-02, Asleep First, s19 to s24 clip: Mom is in the floor
+**zaiyh:** "Welp it looks like the mom is in the floor"
+**Wrong, my reading:** s23 and s24. She kneels, and R6 legs have no knees: they fold straight back behind her, so from the front her body ends at the floor.
+**Cause:** the card said "on her knees" and the pose was only checked by numbers. The kneel switches the feet check off (QA_Air). The frames were opened and nobody asked where her legs were.
+**Change:** she stands, leaning down to him with open arms, whole legs and shoes in view. An R6 kneel is only for side views or when something hides the floor line; seen from the front, stand or crouch behind something.
+**Tested:** built, feet slide 0.00, whole-video check passes, sent 2027-01-02 as v2; zaiyh has not answered yet.
+
 ## 2027-01-02, F Class, first clip (version 7): the opening stays in one place
 **zaiyh:** "Even tho we had enough cuts it was still the same scene throughout the first few seconds"
 **Wrong, my reading:** s1 to s4, 5.4 s and five pictures, all in the white and gold hall with the same two people. The cuts change the angle, never the place, so it reads as one scene.

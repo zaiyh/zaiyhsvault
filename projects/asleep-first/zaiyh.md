@@ -57,3 +57,7 @@
 - "Fix what's needed then get it to me use reference images" (2027-01-02, after the send lock blocked the s15 to s18 clip and I listed the open faults)
 - "Looks good" (2027-01-02, on the clip Asleep First s15-s18.mp4, third round)
 - "send me s19 to s24 when they're done" and "Ok you have a whole pc to ur self" (2027-01-02)
+- "Welp it looks like the mom is in the floor" (2027-01-02, s19 to s24 clip: s23 and s24, not a yes)
+- "And please continue with the video and get it done" (2027-01-02, after the Mom fix was started): go on through the scenes without waiting for a yes per clip; the draft and the final are still stops. Not a yes to s23 and s24.
+- "No need to wait for a yes however please continue to send the videos" (2027-01-02): send every scene clip as it is done, with the usual checks, and go straight on to the next scene without a yes. Draft and final stay stops.
+- "If you see sum wrong fix it" (2027-01-02): a fault I can name gets fixed before the send, not only listed.

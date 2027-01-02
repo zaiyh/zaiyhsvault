@@ -1,0 +1,171 @@
+{
+ "meshes": {
+  "body__lockin": [
+   "SmoothPlastic",
+   [
+    52,
+    74,
+    104
+   ],
+   "body"
+  ],
+  "body__lockd": [
+   "SmoothPlastic",
+   [
+    92,
+    134,
+    174
+   ],
+   "body"
+  ],
+  "body__rubberk": [
+   "SmoothPlastic",
+   [
+    40,
+    42,
+    52
+   ],
+   "body"
+  ],
+  "door__lock": [
+   "SmoothPlastic",
+   [
+    128,
+    172,
+    208
+   ],
+   "door"
+  ],
+  "door__lockd": [
+   "SmoothPlastic",
+   [
+    92,
+    134,
+    174
+   ],
+   "door"
+  ],
+  "door__lockin": [
+   "SmoothPlastic",
+   [
+    52,
+    74,
+    104
+   ],
+   "door"
+  ],
+  "door__steeld": [
+   "Metal",
+   [
+    92,
+    98,
+    112
+   ],
+   "door"
+  ],
+  "door__zsteel": [
+   "Metal",
+   [
+    186,
+    194,
+    206
+   ],
+   "door"
+  ],
+  "door__rubberk": [
+   "SmoothPlastic",
+   [
+    40,
+    42,
+    52
+   ],
+   "door"
+  ],
+  "door__zplate": [
+   "SmoothPlastic",
+   [
+    244,
+    246,
+    248
+   ],
+   "door"
+  ],
+  "door__ink": [
+   "SmoothPlastic",
+   [
+    30,
+    30,
+    48
+   ],
+   "door"
+  ],
+  "stuff__bookr": [
+   "SmoothPlastic",
+   [
+    176,
+    62,
+    78
+   ],
+   "stuff"
+  ],
+  "stuff__bookg": [
+   "SmoothPlastic",
+   [
+    70,
+    132,
+    112
+   ],
+   "stuff"
+  ],
+  "stuff__booky": [
+   "SmoothPlastic",
+   [
+    232,
+    200,
+    104
+   ],
+   "stuff"
+  ],
+  "stuff__note3": [
+   "SmoothPlastic",
+   [
+    160,
+    210,
+    236
+   ],
+   "stuff"
+  ],
+  "stuff__jacket": [
+   "SmoothPlastic",
+   [
+    96,
+    72,
+    132
+   ],
+   "stuff"
+  ],
+  "stuff__zsteel": [
+   "Metal",
+   [
+    186,
+    194,
+    206
+   ],
+   "stuff"
+  ]
+ },
+ "pivots": {
+  "door": {
+   "at": [
+    -0.9249999999999999,
+    -1.3,
+    0
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ]
+  }
+ }
+}

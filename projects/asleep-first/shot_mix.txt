@@ -21,8 +21,8 @@ s19 0.27 wide
 s20 0.68 full
 s21 0.57 full
 s22 0.52 full
-s23 0.34 wide
-s24 0.84 waist
+s23 0.33 wide
+s24 0.79 waist
 s25 0.75 full
 s26 0.29 wide
 s27 1.10 waist
