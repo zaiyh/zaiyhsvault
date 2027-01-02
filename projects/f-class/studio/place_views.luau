@@ -58,6 +58,7 @@ local VIEWS = { HOUSE = {
 	s73 = { eye = V(3.4, 9.5, 41), at = V(-.6, 14, -90), fov = 62, who = { { "Toby", 0, 30, 4, "worried" } } },
 	s74 = { eye = V(-10.4, 2.5, 38.5), at = V(3, 2.5, 25), fov = 60, who = { { "Toby", 0, 30, 200, "worried" } } },
 	s78 = { eye = V(-1.6, 2.4, 36.5), at = V(.4, 5.6, 20), fov = 62, who = { { "Toby", 0, 30, 190, "worried" } } },
+	s73 = { eye = V(3.4, 9.5, 41), at = V(-.6, 21, -90), fov = 64, who = { { "Toby", 0, 30, 4, "worried" } } },
 	s79 = { eye = V(0, 31, 55), at = V(0, 0, 27), fov = 60, who = { { "Toby", 0, 30, 170, "worried" } } },
 }, CNIGHT = {
 	s104 = { eye = V(3.4, 43.5, -108.6), at = V(0, 4, 60), fov = 58, who = {} },
