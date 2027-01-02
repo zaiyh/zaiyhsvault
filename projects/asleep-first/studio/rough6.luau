@@ -268,7 +268,7 @@ for _, n in { "calm", "strain", "happy" } do F.SETS["m" .. n] = { function() end
 local function maskdown(g) local w = g.Mask.Weld local up, dn = w.C0, CF(0, .005, -.05) return function(u) w.C0 = dn:Lerp(up, u or 0) end end
 
 -- s16: seen from inside the bedroom. Gus comes up the last steps with the mask over his eyes and walks into the door post, pats it, goes round it. Gold from the bedroom on him; behind him over the rail the whole dark living room, two floors high: lamp, fort, hall, and the moon over the lit town in a tall window
-function S.s16() local f = begin("HOUSE") away(f, "StairNear", "StairLeft", "Ceil", "STAIR_Light", "BED_", "BedBack") local g, dg = who("Gus", "calm"), dog(.62) local mk = maskdown(g)
+function S.s16() local f = begin("HOUSE") for _, q in borrow(f, function(_, p) return p:GetAttribute("BR") and p.Name ~= "GOLDLAMP_Light" end) do q[1].CFrame = AWAY end away(f, "StairNear", "StairLeft", "Ceil", "STAIR_Light", "BedBack") local g, dg = who("Gus", "calm"), dog(.62) local mk = maskdown(g)
 	for _, q in borrow(f, function(n) return n == "Paper" or n == "Runner" or n == "Crown" or n == "NearWall" or n == "HallRight" or n == "HallNear" or n == "HallLeft" or n == "HallBack" or n == "LivRight" end) do q[1].Color = q[1].Color:Lerp(C(22, 22, 48), .5) end
 	mood { amb = C(34, 31, 54) } for _, q in named(f, "LAMP_") do q[1].CFrame = q[2] + V(-4.2, 0, .6) end for _, q in named(f, "LAMP_Shade") do q[1].Color = C(168, 112, 58) end
 	-- the living room's upper half: paper in the dark, and the tall window on its far side
@@ -335,3 +335,72 @@ function S.s18() local f = begin("HOUSE") dim(f, "LAMP_Light", .9) dim(f, "STAIR
 		R.j(g, "LA", 8 + (118 + 13 * sin(t * 13)) * w, 8 + 9 * sin(t * 13 + .8) * w) R.j(g, "RA", 8, 8)
 		for _, q in ct do local hang = q[1].Name == "RACK_Coat" local s0 = CF(o + V(10, 6.4, -3.6)) q[1].CFrame = CF(o + RK) * A(0, rad(70), 0) * CF(-o - V(10, 0, -3.6)) * (hang and s0 * A(0, 0, rad(4 * sin(t * 5))) * s0:Inverse() or CF()) * q[2] end
 		shot("s18", t, { c0 = V(6.1, 4.35, -5.2), c1 = V(5.42, 4.3, -5.2), a0 = 2, a1 = 2, v0 = .485, v1 = .53, p = 4, fov = 28 }) end end
+
+-- SECOND CLIP, s19 on: morning, and what the rule takes from Gus
+F.SETS.empty = { F.SETS.talk[1], F.SETS.tired[2] }
+-- dawn: the sun comes low through the bedroom window on to the wall of photos, the rest of the room stays violet
+local function dawn(f, k) away(f, "WINDOW_Glass", "BackWall") dim(f, "GOLDLAMP_Light", 0) dim(f, "STAIR_Light", 0) dim(f, "LAMP_Light", .5) paint(f, "GOLDLAMP", function(c) return c:Lerp(C(90, 70, 90), .35) end) mood { amb = C(66, 56, 78) }
+	return lamp("SpotLight", V(37, 21, -17.0), V(21.4, 15.7, -5.3), 4.7 * (k or 1), 60, C(255, 184, 150), 60, true) end
+-- dust in the sun: n specks that drift in a box
+local function motes(n, a, b, size) local L, q = {}, Random.new(3) for i = 1, n do local p = egg("Mote", V(1, 1, 1) * size * q:NextNumber(.6, 1.3), C(255, 214, 186)) p.Material = MT.Neon p.Transparency = q:NextNumber(.35, .7) p.CastShadow = false L[i] = { p, V(q:NextNumber(a.X, b.X), q:NextNumber(a.Y, b.Y), q:NextNumber(a.Z, b.Z)), q:NextNumber(0, 6) } end return function(t) for _, m in L do m[1].CFrame = CF(o + m[2] + V(.16 * sin(t * .9 + m[3]), -.1 * t + .07 * sin(t * 1.3 + m[3]), .16 * cos(t * .8 + m[3]))) end end end
+
+-- s19: from the corner of the ceiling. A small boy sits up in a big room, lifts his mask and meets a wall of faces
+function S.s19() local f = begin("HOUSE") local g = who("Gus", "empty") local mk = maskdown(g) dawn(f) away(f, "BED_Quilt1") prop("af_gus_quilt", .92, "Blanket")(CF(o + V(22.5, 12.02, -5.8))) local cu = named(f, "CURTAIN") local du = motes(34, V(19, 14, -7), V(25, 18.4, -2), .026)
+	lamp("PointLight", V(24, 17, 2), nil, .35, 18, C(206, 176, 226))
+	return function(t) local up = flow(t, -46, { { -.06, 7, .3, .05 }, { .5, 2, .24 } }) sit(g, 22.24, -6.6, 180, 13.9, up) local seen = flow(t, 0, { { .56, 1, .22, .03 } }) head(g, flow(t, -6, { { .1, 2, .2 }, { .6, 9, .2 } }), -36 * seen, flow(t, 0, { { .74, 6, .2 } }))
+		local on = sm(.16, .34, t) * (1 - sm(.6, .82, t)) mk(sm(.36, .52, t)) arms(g, 26, 8, 30, 10) if on > 0 then local h = fist(g, "LA").Position - o local p = (g.Head.CFrame * CF(.2 * .52, (.1 + .5 * sm(.36, .52, t)) * .52, -.78 * .52)).Position - o reach(g, "LA", h:Lerp(p, on)) end
+		face(g, t < .46 and "mcalm" or t > .7 and t < .75 and "blinkflat" or "empty") for i, q in cu do q[1].CFrame = q[2] * CF(0, 3, 0) * A(rad(3 * sin(t * 2.4 + i)), 0, 0) * CF(0, -3, 0) end du(t)
+		shot("s19", t, { c0 = V(20.7, 16.3, -3.9), c1 = V(20.3, 16.5, -3.0), a0 = 40, a1 = 42, v0 = .36, v1 = .28, p = -23, fov = 70 }) end end
+
+-- s20: close along the wall, beside the photo of Grandma he looks up at. The smile he starts with does not stay
+function S.s20() local f = begin("HOUSE") local g = who("Gus", "empty") local mk = maskdown(g) dawn(f, 0) local cu = named(f, "CURTAIN")
+	for _, q in borrow(f, function(n, p) local d = p.Position - o return n:sub(1, 6) == "PHOTO_" and math.abs(d.Z - .25) < 1 and d.Y < 16.6 end) do q[1].CFrame = q[2] + V(0, 0, .62) end   -- her frame hangs a little nearer to the next
+	local X, Z, P0 = 19.0, 2.35, V(17.75, 15.45, .7) lamp("SpotLight", V(23, 17.2, -4.8), V(18.5, 14.8, 1.5), 2.5, 20, C(255, 184, 150), 44, true) lamp("PointLight", V(20.5, 15, 4.5), nil, .5, 8, C(160, 140, 230))
+	local yaw = math.deg(math.atan2(X - P0.X, Z - P0.Z)) local L, R_ = stance(X, Z, yaw, .52, .1) local pg = plant(g, { L }, { R_ }, 12) local du = motes(16, V(18, 14, -1.5), V(20.5, 16.6, 3), .014)
+	return function(t) pg(t, yaw, flow(t, -2, { { .1, 3, .4 } }), 0, 0, 0) mk(1) arms(g, 6, 5, 8, 6) head(g, flow(t, 14, { { .3, 20, .3 } }), 0, flow(t, 0, { { .36, 12, .34, .04 } })) face(g, t < .24 and "calm" or t > .62 and t < .68 and "blinkflat" or "empty") du(t)
+		shot("s20", t, { c0 = V(18.22, 14.86, 1.5), c1 = V(18.3, 14.82, 1.6), a0 = 160, a1 = 164, v0 = 1.2, v1 = 1.32, p = 4, fov = 56 }) end end
+
+-- s21: one rose hue, one bright window. Grandma stands with her arms wide, Gus shakes one of her hands like a stranger's; her arms sink and her wool rolls off the step
+function S.s21() local f = begin("LOST") local m, g = who("Grandma", "delight"), who("Gus", "prim") mood { amb = C(44, 38, 42) }
+	lamp("SpotLight", V(1.8, 7.9, 4.6), V(-.5, 3.2, -1.4), 1.6, 16, C(255, 246, 236), 62, true) lamp("PointLight", V(-3.4, 5.6, -3.9), nil, 1.5, 11, C(255, 240, 226)) lamp("PointLight", V(.6, 7.2, -4.0), nil, 1.1, 9, C(255, 240, 226), nil, true) lamp("SpotLight", V(5, 5, 7), V(.5, 2, -1), .5, 16, C(255, 240, 240), 60)
+	local KM, KG = m:GetScale(), g:GetScale() local ML, MR = stance(-1.0, -1.6, 226, KM, .3) local pm = plant(m, { ML }, { MR }, 1) local GL, GR = stance(1.62, -1.2, 112, KG, .25) local pg = plant(g, { GL }, { GR }, 1)
+	local w, wl = prop("af_wool", .9, "Wool") local YN = {} for i = 1, 16 do YN[i] = part("Yarn", V(.06, .06, .3), AWAY, C(206, 96, 120)) YN[i].CastShadow = false end
+	local function wp(t) local x, z = 1.5 + .9 * t, .9 + 2.5 * t local y = z < 1.55 and 1.41 or math.max(z < 2.9 and .91 or .41, 1.41 - 9 * ((z - 1.55) / 2.5) ^ 2) if z > 2.9 then y = math.max(.41, .91 - 9 * ((z - 2.9) / 2.5) ^ 2) end return V(x, y, z) end
+	return function(t) local k = flow(t, 0, { { .3, 1, .3, .03 } }) pm(t, 226, 5 - 4 * k, 0, 0, 0) pg(t, 112, flow(t, 2, { { 0, 8, .2 } }), 0, 0, 0)
+		local h = V(.5, 3.02 - .12 * k + .1 * sin(t * 19) * (1 - sm(.4, .6, t)), -1.75) reach(m, "LA", h) R.j(m, "RA", 34 - 24 * k, 84 - 72 * k) O.gap = reach(g, "RA", h + V(.3, -.1, .12)) R.j(g, "LA", 4, 5)
+		head(m, -10 - 8 * k, 24, flow(t, 0, { { .42, 9, .22 } })) head(g, 20, -18, 0) face(m, t > .34 and (t > .5 and "sad" or "worried") or "delight") face(g, t > .3 and t < .36 and "blinkflat" or "prim")
+		w(CF(o + wp(t)) * A(t * 6.5, 0, -t * 2)) local a, pv = V(-3.0, 1.06, -3.1), nil for i, p in YN do local u = i / #YN local e = wp(t) local b = a:Lerp(V(1.2, 1.06, .2), math.min(1, u * 1.6)) if u > .62 then b = V(1.2, 1.06, .2):Lerp(wp(t * (u - .62) / .38) - V(0, .36, 0), (u - .62) / .38) end b += V(0, 0, .1 * sin(u * 15)) if pv then p.Size = V(.06, .06, (b - pv).Magnitude + .03) p.CFrame = CFrame.lookAt(o + (b + pv) / 2, o + b + V(0, 0, .0001)) end pv = b end
+		lens("s21", t, { c = V(.02, 3.35, -1.2), sl = .7, a0 = 6, a1 = 6, v0 = .52, v1 = .55, h = -.35, fov = 46 }) end end
+
+-- s22: his best friend kicks him the ball. Gus lets it roll past; the other boy's hand stays up in the air
+function S.s22() local f = begin("LOST") local b, g = who("Friend", "grin"), who("Gus", "empty") mood { amb = C(22, 19, 21) } local gt = named(f, "GATE_")
+	lamp("SpotLight", V(64.6, 8.6, 1.5), V(60, 1.6, -.6), 2.5, 18, C(255, 246, 236), 62, true) lamp("PointLight", V(63.4, 7.4, -4.6), nil, 1.5, 14, C(255, 240, 226)) lamp("SpotLight", V(55, 4, 6), V(60.6, 2, -1), 1.0, 16, C(255, 240, 240), 34) lamp("PointLight", V(54, 6, -14), nil, .3, 16, C(255, 240, 226))
+	local KB, KG = b:GetScale(), g:GetScale() local BL, BR = stance(61.05, -1.7, 190, KB, .5) local pb = plant(b, { BL }, { BR }, 0) local GL, GR = stance(59.1, .1, 250, KG, .2) local pg = plant(g, { GL }, { GR }, 0) local bl = prop("af_football", .74, "Ball")
+	return function(t) pb(t, flow(t, 190, { { .1, 184, .3 } }), flow(t, 6, { { .55, -2, .26 } }), 0, 0, 0) if t < .3 then legs(b, 40 * (1 - sm(0, .3, t)), -6 * (1 - sm(0, .3, t))) end
+		R.j(b, "RA", 152 + 9 * sin(t * 16) * (1 - sm(.4, .52, t)) - 16 * sm(.66, .96, t), 8) R.j(b, "LA", flow(t, -18, { { .3, 8, .3 } }), 10) head(b, 2, flow(t, -14, { { .5, -28, .2 } }), 0) face(b, t > .62 and "worried" or "grin")
+		pg(t, flow(t, 250, { { .3, 240, .3 } }), 0, 0, 0, 0) arms(g, 5, 5, 7, 6) head(g, flow(t, 2, { { .1, -14, .2 }, { .66, 0, .22 } }), flow(t, 14, { { .2, -14, .26 } }), 0) face(g, t > .5 and t < .56 and "blinkflat" or "empty")
+		bl(CF(o + V(60.45 - .2 * t, .43, -.6 + 2.7 * t)) * A(t * 7.3, 0, 0)) local H = CF(o + V(58.3, 0, -3)) for _, q in gt do q[1].CFrame = H * A(0, rad(34 + 15 * math.exp(-1.2 * t) * cos(t * 5)), 0) * H:Inverse() * q[2] end
+		shot("s22", t, { c0 = V(60.1, 1.95, -.5), c1 = V(60.05, 1.95, -.5), a0 = 24, a1 = 9, v0 = .8, v1 = .85, p = 6, fov = 48 }) end end
+
+-- HALL by morning: the front door open on the garden, a low sun through it along the floor and through the side window; the room itself stays cool
+local function sunhall(f) dim(f, "LAMP_Light", 0) dim(f, "STAIR_Light", .3) plate(V(-16.5, 20, -64), 150, 90, C(236, 176, 136)) mood { amb = C(92, 80, 94) } for _, q in named(f, "FDOOR") do local h = CF(o) * f:GetAttribute("FrontHinge") q[1].CFrame = h * A(0, rad(82), 0) * h:Inverse() * q[2] end
+	dim(f, "OutLight", 0) paint(f, "FarGlow", C(120, 146, 168)) paint(f, "FarHouse", function(c) return c:Lerp(C(206, 158, 126), .75) end) paint(f, "FarTrim", C(244, 232, 216)) paint(f, "LawnOut", C(128, 152, 92)) paint(f, "PathOut", C(206, 190, 172)) paint(f, "BushOut", function(c) return c:Lerp(C(132, 160, 84), .6) end) for _, n in { "Porch", "HouseOut" } do paint(f, n, function(c) return c:Lerp(C(224, 196, 170), .5) end) end
+	for _, q in named(f, "PorchLight") do q[1].Material = q[1].Material q[1].Color = C(210, 206, 200) end lamp("SpotLight", V(-30, 26, -14), V(-15, 5, -46), 1.9, 60, C(255, 214, 160), 70) lamp("PointLight", V(-16.5, 7, -27), nil, .55, 30, C(255, 214, 166)) end
+-- s23: Mom is home, on her knees with open arms; Gus stops a step away and bows to her like a waiter. She waits. Her bag slides off her shoulder
+function S.s23() local f = begin("HOUSE") away(f, "HallNear") sunhall(f) local m, g = who("Mom", "happy"), who("Gus", "prim") local bg, ky = prop("af_nurse_bag", .8, "Bag"), prop("af_keys", 1.3, "Keys")
+	lamp("SpotLight", V(-17.4, 10.5, -25), V(-16.5, 0, 0), 3.6, 50, C(255, 206, 150), 50, true) lamp("SpotLight", V(-15, 8, 7), V(-16.6, 2.4, -5), 1.7, 22, C(255, 218, 186), 60, true) lamp("PointLight", V(-16.5, 3.5, 5), nil, .35, 14, C(240, 200, 200))
+	for _, q in named(f, "RACK_") do q[1].CFrame = q[2] + V(-23.5, 0, 7.6) end
+	local X, Z, YM, KM = -18.0, -5.3, 232, m:GetScale() local GL, GR = stance(-14.9, -4.5, 96, .52, .15) local pg = plant(g, { GL }, { GR }) local back = A(0, rad(YM), 0)
+	return function(t) local dr = sm(1.15, 1.6, t) kneel(m, X, Z, YM, flow(t, 6, { { .1, 2, .3 }, { 1.2, -3, .3 } })) local op = flow(t, 0, { { -.3, 1, .36, .04 }, { 1.25, .6, .4 } }) R.j(m, "RA", 8 + 20 * op, 8 + 74 * op) R.j(m, "LA", 8 + 24 * op, 8 + 56 * op) head(m, flow(t, 2, { { .1, 7, .2 }, { 1.2, -4, .26 } }), -6, flow(t, 0, { { .2, 6, .24 }, { .85, -7, .3 } })) face(m, t > .5 and t < .57 and "blink" or t > 1.35 and "hopeful" or "happy")
+		local L = flow(t, 0, { { .3, 48, .32, .02 }, { 1.35, 8, .34 } }) local k = .52 local hz = A(0, rad(96), 0) pg(t, 96, L, 0, 0, 0) R.j(g, "RA", 30 + .9 * L, -44) R.j(g, "LA", -12 - .6 * L, 6) head(g, 4 + .12 * L, flow(t, 0, { { 1.5, 16, .26 } }), 0) face(g, t > 1.45 and "empty" or "prim")
+		local sl = sm(.55, 1.0, t) local top, low = (m.Torso.CFrame * CF(1.28, .55, .1)).Position, o + V(X, 2.15, Z) + back:VectorToWorldSpace(V(2.1, 0, .35)) local p = top:Lerp(low, sl * sl) bg(CF(p.X, math.max(p.Y, o.Y + 2.13), p.Z) * A(0, rad(YM + 90), rad(10 * sin(sl * pi))) * BACK * CF(0, -2.1, 0)) ky(CF(fist(m, "LA").Position) * A(0, rad(150), 0) * A(rad(16 * sin(t * 9) * math.exp(-t)), 0, 0))
+		shot("s23", t, { c0 = V(-15.5, 3.4, -4.8), c1 = V(-17.0, 3.4, -4.8), a0 = 0, a1 = 0, v0 = .262, v1 = .3, h = .2, fov = 60 }) end end
+
+-- s24: she takes it for manners. One hand goes to her heart; behind her Gus looks for the way out
+function S.s24() local f = begin("HOUSE") away(f, "HallNear") sunhall(f) local m, g = who("Mom", "happy"), who("Gus", "empty") local bg = prop("af_nurse_bag", .8, "Bag")
+	lamp("SpotLight", V(-19.5, 9.5, -24), V(-15.6, .4, -1), 3.6, 46, C(255, 206, 150), 50, true) lamp("SpotLight", V(-19.2, 7.4, 4), V(-17, 3.6, -5), 2.1, 20, C(255, 212, 164), 46, true) lamp("PointLight", V(-15, 5, 1), nil, .35, 10, C(170, 160, 230))
+	local GL, GR = stance(-14.75, -7.1, 92, .52, .15) local pg = plant(g, { GL }, { GR }) bg(CF(o + V(-19.1, 0, -6.2)) * A(0, rad(30), 0))
+	return function(t) kneel(m, -17.1, -5, 186, flow(t, 1, { { .1, -3, .3 } })) local r, k = m.Torso.CFrame, flow(t, 0, { { .02, 1, .24, .03 } }) R.j(m, "LA", 6, 5) local h0 = fist(m, "LA").Position O.gap = reach(m, "LA", h0:Lerp((r * CF(-.05, -.42, -1.0)).Position, k) - o) R.j(m, "RA", 6 + 3 * sin(t * 3), 5)
+		head(m, flow(t, 2, { { .14, 8, .24 } }), flow(t, 0, { { .2, 8, .24 } }), flow(t, 0, { { .1, 11, .26, .03 }, { .72, 4, .26 } })) face(m, t > .24 and t < .8 and "blink" or "happy")
+		pg(t, flow(t, 92, { { .5, 74, .3 } }), 0, 0, 0, 0) arms(g, 5, 5, 7, 6) head(g, 6, flow(t, -46, { { .22, 34, .2 }, { .66, -10, .22 } }), 0) face(g, "empty")
+		shot("s24", t, { c0 = V(-16.5, 3.35, -5), c1 = V(-16.3, 3.4, -5), a0 = -20, a1 = 4, v0 = .76, v1 = .89, h = .2, fov = 52 }) end end

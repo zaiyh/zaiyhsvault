@@ -56,3 +56,4 @@
 - "send me s16 to s18 when they're done" (stills sent 2027-01-02, about 10:36)
 - "Fix what's needed then get it to me use reference images" (2027-01-02, after the send lock blocked the s15 to s18 clip and I listed the open faults)
 - "Looks good" (2027-01-02, on the clip Asleep First s15-s18.mp4, third round)
+- "send me s19 to s24 when they're done" and "Ok you have a whole pc to ur self" (2027-01-02)
