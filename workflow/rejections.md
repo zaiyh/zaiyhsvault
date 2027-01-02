@@ -7,7 +7,8 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong, my reading beside R15 R16 R19 R21 R22 R23 R25 R27 R29 R30 R32:** people stand straight, front-on, arms hanging, while his lean, stride, twist, grab and sit with legs out; lens square to the chest; skin burnt white at the gate; fewer dark areas (about 9% near-black against 15% over twelve pairs); plain stand-ins (irons, string).
 **Cause:** I staged about 110 stills from the cards without putting one beside a reference. The still tool could only move arms.
 **Change:** whole-body stances in the still tool (lean, stride, twist, spread, head), one per feeling, big actions set by hand; every set's stills go under references with `beside.py ROUGH` before the next set is staged.
-**Tested:** not yet.
+**Tested:** all staged stills shot again 2027-01-02 with the stances, six held against references again: gate skin 0% burnt (was 3% in s58), bodies lean and stride. Rough cut made from them, waiting for zaiyh.
+
 ## 2027-01-02, Asleep First, first clip V3 (the whole hook, s1 to s14): quality not acceptable, redo it
 **zaiyh:** "the quality doesn't look acceptable. Some stuff needs to get changed in that first." Then: "You have all the quality you need in the reference images. I'm asking you to redo it."
 **Wrong:** the clip as a whole does not hold beside the references. No single shot was named, so every shot is open.
