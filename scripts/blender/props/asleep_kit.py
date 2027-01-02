@@ -440,6 +440,10 @@ def sheet(k, g, colour, th=.05, smooth=2):
 def lap(k):       # for s2, same origin as af_sofa: one blanket over a dad's knees (R6, middle) and a child's on each side (k .62)
     legs = [((2.0, 2.35, 1.0), T(0, -1.0, 2.55))] + [((1.25, 1.5, .62), T(s_ * 2.02, -.95, 2.36)) for s_ in (-1, 1)]; g = cloth((6.3, 3.3), .085, T(0, -1.5, 3.16), [((7.0, 2.8, 2.0), T(0, 0, 1.05))] + legs, pins=lambda x, y: y > 1.6 and abs(x) < .95, frames=80)
     sheet(k, g, lambda u, v: "blanketw" if int(u * 15) % 3 == 1 else "blanket")
+@prop("af_dad_blanket")
+def dadlap(k):    # for s2: over one sitting R6's legs and shoes (x -1.2 to 1.2, 1.7 to 3.1 up, to y -1.08), no sole shows, no long corner
+    g = cloth((4.2, 3.2), .07, T(0, -1.15, 3.22), [((2.48, 2.5, 1.45), T(0, 0, 2.4)), ((7.0, 2.2, 1.6), T(0, .95, .92))], pins=lambda x, y: y > 1.5 and abs(x) < 1.0, frames=80)
+    sheet(k, g, lambda u, v: "blanketw" if int(u * 15) % 3 == 1 else "blanket")
 
 # ---------- HALL
 colours({"bagnavy": (P, (48, 62, 128)), "bagdark": (P, (32, 40, 88)), "bagblue": (P, (120, 176, 232)), "zip": (M_, (196, 202, 216)), "heart": (P, (236, 120, 152)), "keysteel": (M_, (196, 204, 222)), "keydark": (M_, (128, 136, 160)), "rail": ("Wood", (172, 156, 150)), "rail2": ("Wood", (126, 110, 112)), "gold": (M_, (222, 212, 168))})
