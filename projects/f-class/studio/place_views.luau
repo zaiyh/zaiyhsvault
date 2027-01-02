@@ -30,9 +30,16 @@ local VIEWS = { HOUSE = {
 	wide = { eye = V(-.4, 3.0, 25), at = V(.3, 7.2, -18), fov = 62, who = { { "Dad", .9, 6, 0, "prim" }, { "Mom", -1.5, 5.4, 0, "prim" } } },
 	parents = { eye = V(-.5, 5.3, -14.6), at = V(.1, 4.7, 0), fov = 60, who = { { "Dad", 1.5, -7.4, 0, "prim" }, { "Mom", -1.6, -7.6, 0, "prim" } } },
 }, PARENTS = {
-	portrait = { eye = V(-.5, 3.4, 8.4), at = V(.1, 5.2, -7), fov = 58, who = { { "Dad", -2.5, -3.1, 172, "prim" }, { "Mom", 2.5, -3.1, 188, "prim" } } },
+	portrait = { eye = V(.1, 3.6, 9.4), at = V(.1, 5.3, -7), fov = 56, who = { { "Dad", -2.5, -3.1, 172, "prim" }, { "Mom", 2.5, -3.1, 188, "prim" } } },
 	tea = { eye = V(5.6, 4.9, 6.4), at = V(-5.5, 3.6, .6), fov = 56, who = { { "Mom", -.6, 2.4, 226, "prim" } } },
 	room = { eye = V(-3.2, 4.2, 11.6), at = V(1.2, 4.6, -5), fov = 66, who = { { "Dad", -3.3, -2.6, 172, "prim" } } },
+}, YARD = {
+	yard = { eye = V(3.5, 4.2, 15), at = V(-1, 7.5, -20), fov = 62, who = { { "Toby", -1.6, 1.5, 184, "smile" } } },
+	wall = { eye = V(2.5, 5, 5.5), at = V(17, 5.2, -1.6), fov = 66, who = { { "Toby", 12.6, -1.4, 100, "prim" } } },
+	gate = { eye = V(1.2, 3, -52), at = V(0, 18, -100), fov = 64, who = { { "Toby", -1.4, -66, 0, "prim" } } },
+}, YDUSK = {
+	gate = { eye = V(1.2, 3, -52), at = V(0, 18, -100), fov = 64, who = { { "Toby", -1.4, -66, 0, "prim" } } },
+	row = { eye = V(-3, 3.6, -74), at = V(-10.5, 4.4, -86), fov = 60, who = { { "Toby", -6.3, -80.5, 200, "prim" } } },
 }, } local v = VIEWS["@SET@"]["@VIEW@"]
 for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end
 local c = WS.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = v.fov c.CFrame = CFrame.lookAt(O + v.eye, O + v.at) c.Focus = CF(O + v.at) return #o:GetChildren()

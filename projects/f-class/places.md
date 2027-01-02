@@ -61,3 +61,15 @@ Plan: x -9..9, z -7 (portrait wall) .. 12, ceiling 12. Window left, tea table ri
 | Tea table, cake stand, two cups, settee | for the guest | s14: near the lens, steam |
 | Tall window, heavy curtains, garden outside | | s14: her hand leads there, to the gardener joke |
 | Clock, flower vase, A badge over the portrait, candelabra | show | fills the edges, nothing in the middle |
+
+## YARD and GATE ROAD (day, dusk)
+**One line:** the only place F kids may play, and every path out of it ends at the gate. **The big shape:** the black dungeon gate, ten people high, in line with the yard's opening, seen from everywhere. References: R21 (daylight), R23 (huge thing, small person), R24 (person before a big door), R16 (layout).
+Plan: yard x -17..17, z -16..16. Stable left, scorched white wall right, low wall with an opening at the back, road x -5..5 from z -16 to the gate at z -100.
+| Object | Who put it there, why | What it does in the shots |
+|---|---|---|
+| Gate, teeth, doors, cliff | older than the kingdom | s27, s47-s63: the danger, always in line |
+| Scorched wall, four boys and a dog | Bram, every day | s25: the joke, count the shapes |
+| Stable, half-doors, hay, trough, fork, bucket, hens | the stable hand | s17-s24: hay flies, hens run, bale burns |
+| Name list on a post | the teacher | s17, s18 |
+| Warning post, row of helmets, collars, one shoe, lamps | the families of those who went in | s27, s55: they swing |
+| Washing line, lantern over the opening | the yard's people | something overhead, near the lens |

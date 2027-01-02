@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-01, F Class, parents' house (s13, s14): toy people in the portrait, empty window, flat light
+**zaiyh:** "You need to add more detail and lighting, and out the window in the royal house needs to be fixed with the 2 A-class siblings, it looks like, in that picture, or those are parents probably, in that picture on the wall. Look at the models on the wall. Come on now. You know that's not acceptable quality."
+**Wrong:** the painting held home-made block dolls that did not look like Mom and Dad (zaiyh could not tell if they were siblings or parents); the window showed one flat blue and two balls on a hedge; the room was lit the same everywhere.
+**Cause:** 4 and 3. I saw all three, named only the light, and sent it. Dolls made by hand and balls for plants are both already in `rejected-models.md`.
+**Change:** a person in a picture, statue or poster is made from the real cast figure, never modelled by hand. A window gets a real place outside (trees from `library/nature`, something far away, a sky with clouds) and real sun through it. A fault I can name is fixed before the send, not listed in it.
+**Tested:** rebuilt and sent the same day (`F Class parents house rebuilt.jpg`); waiting for zaiyh. Tools kept: `portrait_photo.py`, `portrait_paint.py`, `pics_push.py`, `pic()` in `setkit.luau`.
+
 ## 2027-01-01, Asleep First, 73 rough stills: home-made block people and plain backgrounds
 **zaiyh:** "it looks like the hair and the bodies were built in Blender, not Roblox Studio"; "along with the background. Obviously, it looks like Blocky Studio instead of the new one."; "And it's not about what the helper's loaded. I thought you were supposed to put the information in front of them [...] tools they need to get it done."
 **Wrong:** bodies, hair and sets were put together by hand from Studio parts in one flat material: hair of loose blocks and balls, blank clothes, bare walls.

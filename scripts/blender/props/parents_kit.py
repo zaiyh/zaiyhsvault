@@ -1,4 +1,4 @@
-"""The parents' salon (F Class): family portrait with the son painted out, paint pot and brush, step ladder, settee, tea table, cake stand, cup, pot, clock, curtain, vase of flowers, fan.
+"""The parents' salon (F Class): gold picture frame, paint pot and brush, step ladder, settee, tea table, cake stand, cup, pot, clock, curtain, vase of flowers, fan.
 blender -b -P scripts/blender/props/parents_kit.py -- <out.blend> [look.jpg]   Own origins, floor z 0 (portrait: bottom edge), front -Y. Ice blue, white, gold. No red."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent)); from fclass_kit import *
 A = sys.argv[sys.argv.index("--") + 1:]; P = Prop(); GOLD, WHITE, ICE, L = lin(206, 160, 66), lin(234, 232, 226), lin(150, 190, 216), []; SK, BL, BRN = lin(236, 200, 168), lin(214, 182, 134), lin(116, 74, 50)
@@ -9,23 +9,16 @@ def curl(c, r, turns, a0, w, y, s=1, d=1, n=26): T = np.linspace(0, 1, n); retur
 def flat(pts, y, t=.05): return skin([[(x, y + d, z) for x, z in pts] for d in (-t, t)])
 def oval(cx, cz, rx, rz, n=28): return [(cx + rx * math.cos(a), cz + rz * math.sin(a)) for a in np.linspace(0, 2 * np.pi, n, endpoint=False)]
 def sq(cx, cz, w, h, r=.08): return [(cx + sx * (w - r) + r * math.cos(a), cz + sz * (h - r) + r * math.sin(a)) for sx, sz, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in np.radians([a0, a0 + 45, a0 + 90])]
-# PORTRAIT 6.4 x 7.4, painted flat in layers; Dad left, Mom right, the boy's place a thick pale patch with drips
-put(block((0, .12, 3.7), (3.0, .05, 3.5), .01), lin(64, 84, 104)); put(flat(oval(0, 4.4, 2.5, 2.7), .06, .02), lin(86, 110, 132))
-for s, suit, hair in ((-1, lin(188, 206, 226), BL), (1, lin(122, 172, 196), BL * .94)):
-    x = s * 1.62; put(flat(sq(x, 1.95, .72, 1.5), .0), suit); [put(flat(sq(x + e * 1.0, 1.9, .3, 1.35), .02), suit * .86) for e in (-1, 1)]; put(flat(sq(x, 3.5, .5, .2), -.03), WHITE); put(flat(sq(x, 4.35, .6, .6, .24), -.02), SK)
-    put(flat(oval(x, 4.92, .78, .42), -.06), hair); [put(flat(oval(x + e * .64, 4.5, .2, .5), -.05), hair) for e in (-1, 1)]
-    if s > 0: put(flat(oval(x, 5.4, .36, .3), -.07), hair * .9)
-    for e in (-1, 1): put(tube([(x + e * .22 + .1 * math.cos(a), -.09, 4.38 + .06 * math.sin(a)) for a in np.linspace(np.pi, 2 * np.pi, 8)], .022, 5), lin(50, 34, 28))
-    put(tube([(x + .12 * math.cos(a), -.09, 4.14 + .06 * math.sin(a)) for a in np.linspace(np.pi, 2 * np.pi, 8)], .022, 5), lin(50, 34, 28)); add(lathe([(.02, -.04), (.15, -.04), (.15, .03), (.02, .04)], 16), GOLD); v, q, c = L.pop(); v = turn(v, 0, 90, (x - s * .36, -.08, 2.85)); L.append((v, q, c))
-rg = np.random.RandomState(4); T = np.linspace(0, 2 * np.pi, 60, endpoint=False); rim = lambda k: [((.86 + .09 * math.sin(a * 5 + 1) + .05 * math.sin(a * 11)) * k * math.cos(a), 2.2 + (1.75 + .12 * math.sin(a * 7)) * k * math.sin(a)) for a in T]
-m = skin([[(x, y, z) for x, z in rim(k)] for k, y in ((1, .02), (.98, -.08), (.8, -.11), (.5, -.1), (.2, -.12), (.01, -.11))], caps=False); pa = lin(206, 210, 206); L.append((m[0], m[1], pa * (.9 + .14 * np.sin(m[0][:, 0] * 26 + 2 * np.sin(m[0][:, 2] * 3)))[:, None]))
-for x, a, b in ((-.55, .9, -.15), (-.2, .6, .1), (.22, .65, -.35), (.52, 1.0, .25)): put(tube([(x, -.08, a), (x + .01, -.1, (a + b) / 2), (x, -.1, b)], [.07, .05, .085], 8), pa)
-for i, (x, h) in enumerate(((-.34, .3), (-.14, .46), (.08, .52), (.27, .38), (.42, .22))): put(tube([(x, -.05, 3.78), (x + .05, -.07, 3.9 + h * .5), (x + .15, -.06, 3.86 + h)], [.13, .09, .02], 7), BRN * (1 + .1 * (i % 2)))
-for w, h, r, y, c in ((3.0, 3.5, .2, -.02, GOLD), (3.16, 3.66, .13, -.2, GOLD * 1.2), (2.86, 3.36, .06, -.1, GOLD * 1.3)): q = sq(0, 3.7, w, h, .12); add(tube([(x, y, z) for x, z in q + q[:1]], r, 8), c, 3)
+# FRAME for the painted portrait (a picture from the real cast, portrait_paint.py): opening 6.6 x 6.2, centre z 3.7. No people are modelled here (zaiyh, 2027-01-01)
+for w, h, r, y, c in ((3.36, 3.16, .07, -.12, GOLD * 1.3), (3.58, 3.38, .2, -.16, GOLD), (3.8, 3.6, .1, -.32, GOLD * 1.25), (3.96, 3.76, .15, -.18, GOLD * .9)): q = sq(0, 3.7, w, h, .12); add(tube([(x, y, z) for x, z in q + q[:1]], r, 8), c, 3)
+for i in range(88): a = i / 88 * 4; e = int(a); f = (a - e) * 2 - 1; x, z = ((f * 3.5, 3.3), (3.5, -f * 3.3), (-f * 3.5, -3.3), (-3.5, f * 3.3))[e]; put(lathe([(.01, -.06), (.065, 0), (.01, .06)], 7, (x, -.37, 3.7 + z)), GOLD * 1.35)
 for sx in (-1, 1):
-    for z in (.1, 7.3): add(curl((2.7, z), .5, 1.4, 0, .13, -.24, sx, 1 if z > 3 else -1), GOLD * 1.15, 4); add(curl((3.15, z + (-.55 if z > 3 else .55)), .38, 1.3, 1.5, .1, -.24, sx), GOLD * 1.1, 4)
-    add(curl((.55, 7.5), .36, 1.3, 2.6, .1, -.26, sx, -1), GOLD * 1.15, 5)
-done("portrait")
+    for sz in (-1, 1):
+        for c_, r_, tn, a0, w_, d_ in (((3.5, 3.3), .62, 1.5, 0, .14, 1), ((2.7, 3.72), .4, 1.3, 1.5, .1, -1), ((3.92, 2.5), .4, 1.3, 0, .1, 1)): m = curl((c_[0], sz * c_[1]), r_, tn, sz * a0, w_, -.36, sx, sz * d_); add((np.array(m[0]) + np.array([0, 0, 3.7]), m[1]), GOLD * 1.15, 4)
+        for an in (.2, .78, 1.36): T = np.linspace(0, 1, 7); add(tube([(sx * (3.6 + .95 * u * math.cos(an)), -.3 - .12 * math.sin(np.pi * u), 3.7 + sz * (3.4 + .95 * u * math.sin(an))) for u in T], .02 + .15 * np.sin(np.pi * T ** .7), 7), GOLD * 1.2, 5)
+    add(curl((.62, 7.75), .46, 1.3, 2.6, .12, -.3, sx, -1), GOLD * 1.15, 5); add(curl((1.5, 7.6), .34, 1.2, 2.6, .09, -.28, sx, -1), GOLD * 1.1, 5)
+done("frame")
+pa = lin(206, 210, 206); rg = np.random.RandomState(4)
 # PAINT POT with dribbles, and the wide BRUSH lying across it; LADDER 5 high
 add(lathe([(.02, 0), (.5, 0), (.56, .06), (.52, .1), (.54, .9), (.6, .95), (.56, 1.0), (.5, .95), (.48, .8), (.02, .8)], 28), lin(150, 156, 166), 6); put(lathe([(.02, .84), (.49, .84), (.49, .8), (.02, .8)], 24), pa)
 for a, b in ((.3, .35), (.7, .6), (1.2, .2), (3.6, .5)): put(tube([(.57 * math.cos(a), .57 * math.sin(a), .97), (.585 * math.cos(a), .585 * math.sin(a), .97 - b * .5), (.58 * math.cos(a), .58 * math.sin(a), .97 - b)], [.07, .05, .08], 7), pa)
@@ -68,9 +61,24 @@ for i in range(17):
 done("flower_vase")
 n = 13; R = [[(r * math.sin(a), .05 * (-1) ** i, r * math.cos(a)) for i, a in enumerate(np.linspace(-1.25, 1.25, 2 * n + 1))] for r in (.35, .8, 1.25)]; put(skin(R + [[(x, y + .02, z) for x, y, z in r] for r in R[::-1]], False, False), WHITE)
 for a in np.linspace(-1.25, 1.25, n): add(tube([(0, -.04, 0), (1.27 * math.sin(a), -.06, 1.27 * math.cos(a))], .02, 5), GOLD)
-done("fan"); P.save(A[0])
+done("fan")
+# GARDEN FOUNTAIN 7 tall, stone; CEILING ROSE; WALL SCONCE with two candles
+ST = lin(206, 204, 196); put(lathe([(.1, 0), (4.2, 0), (4.3, .3), (4.1, .5), (4.1, 1.3), (4.4, 1.5), (4.3, 1.75), (3.9, 1.7), (3.8, 1.2), (.1, 1.2)], 40), ST); put(lathe([(.1, 1.2), (.9, 1.25), (.6, 1.7), (.45, 2.6), (.6, 3.2), (2.2, 3.5), (2.35, 3.75), (2.1, 3.72), (.5, 3.55), (.35, 4.2), (.4, 4.8), (1.2, 5.0), (1.3, 5.2), (1.1, 5.18), (.25, 5.05), (.2, 5.6), (.36, 5.95), (.2, 6.3), (.05, 6.7)], 32), ST * 1.08)
+for r, z in ((3.85, 1.5), (2.1, 3.66), (1.1, 5.14)): put(lathe([(.1, z), (r, z), (.1, z - .02)], 32), lin(150, 190, 206))
+done("garden_fountain")
+for n, r, z0, z1 in ((22, 2.25, 3.7, 1.55), (14, 1.22, 5.18, 3.7)):
+    for i in range(n): a = i * 2 * np.pi / n + .1; put(tube([((r + o) * math.cos(a), (r + o) * math.sin(a), z0 + (z1 - z0) * f) for o, f in ((0, 0), (.16, .06), (.3, .25), (.38, .55), (.42, 1))], [.03, .035, .03, .035, .05], 6), lin(214, 232, 240))
+done("fountain_water")
+put(lathe([(.05, 0), (2.5, 0), (2.5, -.1), (2.3, -.16), (2.1, -.08), (1.5, -.1), (1.4, -.2), (1.2, -.12), (.5, -.16), (.3, -.4), (.05, -.45)], 48), WHITE)
+for i in range(16): a = i * np.pi / 8; put(tube([(.55 * math.cos(a), .55 * math.sin(a), -.16), (.9 * math.cos(a), .9 * math.sin(a), -.24), (1.15 * math.cos(a), 1.15 * math.sin(a), -.14)], [.05, .13, .04], 6), WHITE * 1.02); add(lathe([(.01, -.22), (.07, -.18), (.01, -.1)], 8, (1.8 * math.cos(a), 1.8 * math.sin(a), 0)), GOLD)
+done("ceiling_rose")
+add(lathe([(.01, .07), (.17, .06), (.24, .03), (.24, -.03), (.01, -.05)], 24), GOLD); v, q, c = L.pop(); L.append((turn(v, 0, 90, (0, 0, 0)) * (1, 1, 1.6), q, c))
+for s in (-1, 1): add(tube([(0, -.1, -.1), (s * .35, -.5, -.35), (s * .75, -.55, -.1), (s * .75, -.55, .2)], [.07, .06, .05, .05], 8), GOLD, 2); add(lathe([(.02, .2), (.2, .24), (.22, .3), (.02, .28)], 16, (s * .75, -.55, 0)), GOLD); put(lathe([(.02, .28), (.09, .28), (.085, .95), (.02, .98)], 12, (s * .75, -.55, 0)), WHITE * 1.05)
+done("sconce")
+for s in (-1, 1): put(lathe([(.01, .98), (.06, 1.06), (.045, 1.2), (.005, 1.36)], 10, (s * .75, -.55, 0)), lin(255, 226, 168))
+done("sconce_flame"); P.save(A[0])
 if len(A) > 1:
-    keep = dict(portrait=(-7, 2, .6), ladder=(-2, 1, 0), paint_pot=(-3.2, -3, 0), settee=(2.6, 1, 0), tea_table=(-.2, -3, 0), cake_stand=(-.6, -3, 2.72), tea_cup=(.7, -3.6, 2.72), teapot=(.6, -2.6, 2.72), tall_clock=(7, 1, 0), curtain_side=(9.8, 1, 0), flower_vase=(3.2, -3, 0), fan=(5.2, -3, .6))
+    keep = dict(frame=(-7, 2, .6), ladder=(-2, 1, 0), paint_pot=(-3.2, -3, 0), settee=(2.6, 1, 0), tea_table=(-.2, -3, 0), cake_stand=(-.6, -3, 2.72), tea_cup=(.7, -3.6, 2.72), teapot=(.6, -2.6, 2.72), tall_clock=(7, 1, 0), curtain_side=(9.8, 1, 0), flower_vase=(3.2, -3, 0), fan=(5.2, -3, .6))
     for o in bpy.data.objects:
         if o.name in keep: o.location = keep[o.name]
     look(A[1], (1, 0, 3.6), 30, yaw=-3, pitch=9, lens=42, size=(1500, 760), sun=.35)
