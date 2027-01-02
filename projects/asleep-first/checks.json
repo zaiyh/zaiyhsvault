@@ -1,51 +1,51 @@
 {
  "shot_mix": {
   "result": "PASS",
-  "unix": 1798890405.0969172,
-  "at": "2027-01-02 06:46:45",
+  "unix": 1798895165.8153079,
+  "at": "2027-01-02 08:06:05",
   "target": "C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\projects\\asleep-first\\shots.md",
   "summary": "W29 F50 M7 C7 I7, 0 closer, part"
  },
  "zfight": {
   "result": "PASS",
-  "unix": 1798890408.3071585,
-  "at": "2027-01-02 06:46:48",
+  "unix": 1798895168.9235816,
+  "at": "2027-01-02 08:06:08",
   "target": "projects/asleep-first/studio",
   "summary": "sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL"
  },
  "camera_move": {
   "result": "PASS",
-  "unix": 1798890469.7455897,
-  "at": "2027-01-02 06:47:49",
+  "unix": 1798895230.8388486,
+  "at": "2027-01-02 08:07:10",
   "target": "projects/asleep-first/studio",
   "summary": "14 shots, part"
  },
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798890471.6513648,
-  "at": "2027-01-02 06:47:51",
+  "unix": 1798895232.7339246,
+  "at": "2027-01-02 08:07:12",
   "target": "projects/asleep-first/studio",
   "summary": "frames 0-467, part"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798890474.1996613,
-  "at": "2027-01-02 06:47:54",
+  "unix": 1798895235.219812,
+  "at": "2027-01-02 08:07:15",
   "target": "projects/asleep-first",
   "summary": "tech_check: 91 shots, 50 actors, 0 images (0 warned), 0 faults"
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1798890629.7621844,
-  "at": "2027-01-02 06:50:29",
-  "target": "out/asleep-first/clip/rec6 --cuts out\\asleep-first\\clip\\rec6\\cuts.txt",
+  "unix": 1798895392.049056,
+  "at": "2027-01-02 08:09:52",
+  "target": "out/asleep-first/clip/rec7 --cuts out\\asleep-first\\clip\\rec7\\cuts.txt",
   "summary": ""
  },
  "look_check": {
   "result": "FAIL",
-  "unix": 1798890734.7683966,
-  "at": "2027-01-02 06:52:14",
-  "target": "out/asleep-first/clip/rec6",
-  "summary": "blown 0.18%"
+  "unix": 1798895400.4114313,
+  "at": "2027-01-02 08:10:00",
+  "target": "out/asleep-first/clip/rec7",
+  "summary": "blown 0.25%"
  }
 }

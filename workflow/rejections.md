@@ -7,7 +7,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** light taken out until jumpers, lawn and drum were black; faces in s9 lose their light as Mom stands. The s7 eye fills the frame but is a white disc, a black dot and straight red sticks: no iris, no shine, no wet rim.
 **Cause:** 4 and 8. I matched the darkness of the references round after round on stills and never measured against the version before; look_check ran only after the recording. For s7 "hold" was written in the list: a shape that reads was taken for a finished one.
 **Change:** after each light round measure brightness and black against the last version, per shot. In a close-up the thing that fills the frame gets the most detail of the video, judged at full size.
-**Tested:** not yet.
+**Tested:** 2027-01-02, V3 recorded: black areas 36% to 20%, brightness .74 to .85 of Old Souls, no pops. Not seen by zaiyh yet.
 
 ## 2027-01-01, F Class, the whole city (s23, s73 to s79, s104): a toy town
 **zaiyh:** "Fix the whole entire city." (sent: `F Class the city.jpg`; no single part named, so everything is open)

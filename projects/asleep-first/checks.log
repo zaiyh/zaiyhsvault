@@ -162,3 +162,25 @@
 2027-01-02 06:47:54 tech_check PASS projects/asleep-first | tech_check: 91 shots, 50 actors, 0 images (0 warned), 0 faults
 2027-01-02 06:50:29 video_check PASS out/asleep-first/clip/rec6 --cuts out\asleep-first\clip\rec6\cuts.txt | 
 2027-01-02 06:52:14 look_check FAIL out/asleep-first/clip/rec6 | blown 0.18%
+2027-01-02 07:57:05 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W29 F50 M7 C7 I7, 0 closer, part
+2027-01-02 07:57:08 zfight PASS projects/asleep-first/studio | sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL
+2027-01-02 07:58:10 camera_move FAIL projects/asleep-first/studio | s6 card says arc, the camera does zoom -2% side -2% up +0%
+2027-01-02 07:58:12 overlap_check PASS projects/asleep-first/studio | frames 0-467, part
+2027-01-02 07:58:15 tech_check PASS projects/asleep-first | tech_check: 91 shots, 50 actors, 0 images (0 warned), 0 faults
+2027-01-02 07:58:36 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W29 F50 M7 C7 I7, 0 closer, part
+2027-01-02 07:58:40 zfight PASS projects/asleep-first/studio | sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL
+2027-01-02 07:59:42 camera_move PASS projects/asleep-first/studio | 14 shots, part
+2027-01-02 07:59:44 overlap_check PASS projects/asleep-first/studio | frames 0-467, part
+2027-01-02 07:59:46 tech_check PASS projects/asleep-first | tech_check: 91 shots, 50 actors, 0 images (0 warned), 0 faults
+2027-01-02 08:01:37 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W29 F50 M7 C7 I7, 0 closer, part
+2027-01-02 08:01:40 zfight PASS projects/asleep-first/studio | sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL
+2027-01-02 08:02:42 camera_move PASS projects/asleep-first/studio | 14 shots, part
+2027-01-02 08:02:44 overlap_check PASS projects/asleep-first/studio | frames 0-467, part
+2027-01-02 08:02:47 tech_check PASS projects/asleep-first | tech_check: 91 shots, 50 actors, 0 images (0 warned), 0 faults
+2027-01-02 08:06:05 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W29 F50 M7 C7 I7, 0 closer, part
+2027-01-02 08:06:08 zfight PASS projects/asleep-first/studio | sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL
+2027-01-02 08:07:10 camera_move PASS projects/asleep-first/studio | 14 shots, part
+2027-01-02 08:07:12 overlap_check PASS projects/asleep-first/studio | frames 0-467, part
+2027-01-02 08:07:15 tech_check PASS projects/asleep-first | tech_check: 91 shots, 50 actors, 0 images (0 warned), 0 faults
+2027-01-02 08:09:52 video_check PASS out/asleep-first/clip/rec7 --cuts out\asleep-first\clip\rec7\cuts.txt | 
+2027-01-02 08:10:00 look_check FAIL out/asleep-first/clip/rec7 | blown 0.25%
