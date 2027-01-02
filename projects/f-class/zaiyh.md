@@ -29,3 +29,5 @@
 - 2027-01-01, while the detailed rock troll was being made: "Put it against old souls to improve the prop quality"
 - 2027-01-01, on the rock troll with arms, in Studio: "The monster still doesn't look good enough in Roblox Studio."
 - 2027-01-01, right after: "I'll send you some monsters and how to figure out how you can get it going."
+- 2027-01-01, the monsters they like (two Shorts): https://youtube.com/shorts/yJiSkSqNSUU and https://youtube.com/shorts/HzqXDmot0dc
+- 2027-01-01, a third monster Short: https://youtube.com/shorts/GjE1fFy-BRc
