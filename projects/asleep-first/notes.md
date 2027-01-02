@@ -60,3 +60,6 @@ Same three causes in nearly every shot; single faults were never the point. zaiy
 2. **One lilac wash.** Theirs: deep darks, ONE strong warm light, small bright targets far away. Ours: the same purple fill on walls, people and sky, with cold mint windows everywhere.
 3. **Dolls facing the lens.** Theirs lean, stride, twist, turn away, hold something. Ours stand square with arms like boxes at the picture's edge (s4 s5 s9 s10 s14).
 Order: s1 (night) and s4 (day) first, held beside their references by the main chat, then the rest.
+
+## s15 references (2027-01-02)
+Card R22 is a marble hall by day: body size only. Light, depth and layout come from R26 (night table, mugs near the lens, glowing window), R25 for dark corners.
