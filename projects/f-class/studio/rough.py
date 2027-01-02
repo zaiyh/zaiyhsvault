@@ -22,7 +22,7 @@ for n in sys.argv[1:]:
             s = None
     else: bad.append(f"{n}: {err}"); continue
     im = im.crop(((im.width - w) // 2, 0, (im.width + w) // 2, im.height)); tilt = float(str(tilt).strip() or 0)
-    if tilt: k = 1 + abs(tilt) / 40; a, b = im.size; im = im.resize((int(a * k), int(b * k)), Image.LANCZOS).rotate(tilt, Image.BICUBIC); im = im.crop(((im.width - a) // 2, (im.height - b) // 2, (im.width - a) // 2 + a, (im.height - b) // 2 + b))
+    if tilt: q = abs(tilt) * .01745; k = 1 + 1.8 * q; a, b = im.size; im = im.resize((int(a * k), int(b * k)), Image.LANCZOS).rotate(tilt, Image.BICUBIC); im = im.crop(((im.width - a) // 2, (im.height - b) // 2, (im.width - a) // 2 + a, (im.height - b) // 2 + b))
     im = im.resize((540, 960), Image.LANCZOS); im.save(O / f"{n}.jpg", quality=92); done.append((n, im))
 if s: s.close()
 if done:
