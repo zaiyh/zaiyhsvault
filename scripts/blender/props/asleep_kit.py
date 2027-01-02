@@ -440,6 +440,10 @@ def sheet(k, g, colour, th=.05, smooth=2):
 def lap(k):       # for s2, same origin as af_sofa: one blanket over a dad's knees (R6, middle) and a child's on each side (k .62)
     legs = [((2.0, 2.35, 1.0), T(0, -1.0, 2.55))] + [((1.25, 1.5, .62), T(s_ * 2.02, -.95, 2.36)) for s_ in (-1, 1)]; g = cloth((6.3, 3.3), .085, T(0, -1.5, 3.16), [((7.0, 2.8, 2.0), T(0, 0, 1.05))] + legs, pins=lambda x, y: y > 1.6 and abs(x) < .95, frames=80)
     sheet(k, g, lambda u, v: "blanketw" if int(u * 15) % 3 == 1 else "blanket")
+@prop("af_dad_blanket")
+def dadlap(k):    # for s2: over one sitting R6's legs and shoes (x -1.2 to 1.2, 1.7 to 3.1 up, to y -1.08), no sole shows, no long corner
+    g = cloth((4.2, 3.2), .07, T(0, -1.15, 3.22), [((2.48, 2.5, 1.45), T(0, 0, 2.4)), ((7.0, 2.2, 1.6), T(0, .95, .92))], pins=lambda x, y: y > 1.5 and abs(x) < 1.0, frames=80)
+    sheet(k, g, lambda u, v: "blanketw" if int(u * 15) % 3 == 1 else "blanket")
 
 # ---------- HALL
 colours({"bagnavy": (P, (48, 62, 128)), "bagdark": (P, (32, 40, 88)), "bagblue": (P, (120, 176, 232)), "zip": (M_, (196, 202, 216)), "heart": (P, (236, 120, 152)), "keysteel": (M_, (196, 204, 222)), "keydark": (M_, (128, 136, 160)), "rail": ("Wood", (172, 156, 150)), "rail2": ("Wood", (126, 110, 112)), "gold": (M_, (222, 212, 168))})
@@ -564,6 +568,80 @@ def arcs(cx, cz, rx, rz, a0, a1, n=20): return [(cx + rx * math.cos(math.radians
 MAKE["af_chalk_max"] = lambda k: mark(k, [[(-2.55, -1), (-2.42, 1)], [(-2.42, 1), (-1.75, -.35)], [(-1.75, -.35), (-1.12, 1.03)], [(-1.12, 1.03), (-.98, -1.02)], [(-.62, -1.03), (.08, 1.02)], [(.08, 1.02), (.78, -.97)], [(-.35, -.32), (.52, -.28)], [(1.1, 1.0), (2.45, -1.02)], [(2.5, 1.04), (1.02, -1.0)]], .2, .034, 2)
 MAKE["af_chalk_gus"] = lambda k: mark(k, [arcs(-1.55, 0, .82, .98, 48, 318, 24), [(-1.5, -.12), (-.88, -.1), (-.9, -.72)], [(-.45, 1.0), (-.47, -.3)] + arcs(.12, -.3, .58, .68, 180, 360, 16) + [(.72, 1.02)], arcs(1.72, .5, .5, .48, 35, 270, 14) + arcs(1.72, -.49, .55, .5, 90, -150, 16)[1:]], .2, .034, 4)
 MAKE["af_chalk_zero"] = lambda k: mark(k, [arcs(0, 0, .82, 1.2, 100, 466, 44)], .23, .034, 6)
+
+# ---------- KITCHEN (s15 s36 s47 by night, s88 to s91 in the morning). Nothing here glows by itself: "bulb" is Neon in a dark colour, the shot paints it
+colours({"range": (P, (196, 206, 200)), "ranged": (P, (150, 168, 164)), "rangetop": (P, (44, 44, 54)), "iron": (M_, (52, 52, 62)), "ovenglass": (P, (40, 36, 46)), "knob": (P, (60, 56, 66)), "enamelw": (P, (236, 232, 220)), "enamelb": (P, (44, 62, 128)), "oak": ("Wood", (164, 112, 76)), "oakd": ("Wood", (122, 80, 56)), "legpaint": (P, (112, 138, 136)), "brass": (M_, (196, 156, 88)), "shadegreen": (P, (52, 92, 88)), "bulb": (N_, (120, 96, 66)),
+    "sinkw": (P, (222, 220, 212)), "sinkd": (P, (150, 148, 150)), "platew": (P, (230, 226, 214)), "plateb": (P, (110, 146, 176)), "foil": (M_, (120, 160, 214)), "biscuit": (P, (206, 156, 96)), "biscuitd": (P, (150, 100, 62)), "sugar": (P, (244, 232, 206)), "copper": (M_, (176, 112, 84))})
+def dome(k, r, h, M=Matrix(), skin="shadegreen"):   # an enamel lamp shade, rim at z 0, pale inside, bulb in the middle
+    turn(k, [(r, 0), (r * 1.03, .03), (r * .97, h * .22), (r * .78, h * .6, .1), (r * .4, h * .9, .1), (r * .2, h), (r * .2, h * 1.16), (.01, h * 1.16)], skin, M, 56, .03, 4); turn(k, [(r * .99, .005), (r * .93, h * .2), (r * .74, h * .56, .1), (r * .38, h * .84, .1), (.01, h * .86)], "enamelw", M, 56, .03, 4)
+    ring(k, r * 1.005, .028, "brass", M @ T(0, 0, .012), 56, 8); turn(k, [(.01, h * 1.12), (r * .15, h * 1.12), (r * .15, h * 1.34), (.01, h * 1.34)], "brass", M, 24, .02); ball(k, r * .36, "bulb", M @ T(0, 0, h * .36), (1, 1, 1.12)); turn(k, [(.01, h * .5), (r * .2, h * .5), (r * .2, h * .86), (.01, h * .86)], "brass", M, 20, .01, 1)
+@prop("af_pendant")
+def pendant(k): dome(k, .95, .78)                    # hangs over the table; rim at the origin, the cord starts at 1.05
+@prop("af_counter_lamp")
+def counterlamp(k):                                  # on the wall at y = 0: a brass arm over the worktop. Shade rim at (0, -1.0, -.42)
+    turn(k, [(.01, 0), (.2, 0), (.2, .05), (.12, .09), (.01, .09)], "brass", UPR, 32, .02); pipe(k, [(0, -.06, 0), (0, -.3, .03), (0, -.55, .26), (0, -.85, .34), (0, -1.0, .2), (0, -1.0, .1)], .04, "brass", sub=8, seg=10); dome(k, .46, .4, T(0, -1.0, -.42))
+@prop("af_stove")
+def stove(k):                                        # an old enamel range, 3.6 wide, 2.2 deep, top at 3.36 (+ .9 splash at the back), front to -Y
+    block(k, (3.56, 2.1, 2.5), "range", T(0, 0, 1.75), .12, seg=5); block(k, (3.3, 1.9, .3), "iron", T(0, .05, .42), .03); [turn(k, [(.01, 0), (.1, 0), (.14, .08), (.09, .3), (.15, .5), (.01, .5)], "iron", T(x, y, 0), 20, .03) for x in (-1.5, 1.5) for y in (-.8, .8)]
+    slab(k, rect(3.68, 2.24), .2, "rangetop", T(0, 0, 3.14), .14, .05); slab(k, rect(3.66, .9), .12, "range", T(0, 1.1, 3.76) @ UPR, .2, .04); pipe(k, [(-1.7, -1.2, 3.02), (1.7, -1.2, 3.02)], .045, "nickel"); [rod(k, (x, -1.0, 3.02), (x, -1.2, 3.02), .035, "nickel") for x in (-1.5, 1.5)]
+    for x in (-.85, .85):
+        for y in (-.5, .5):
+            turn(k, [(.01, 0), (.36, 0), (.4, .03), (.36, .06), (.01, .05)], "iron", T(x, y, 3.335), 36, .01, 1); turn(k, [(.01, 0), (.17, 0), (.2, .05), (.12, .09), (.01, .09)], "nickel", T(x, y, 3.36), 28, .02, 2); ring(k, .5, .03, "iron", T(x, y, 3.47), 40, 8)
+            for a in range(4): M = T(x, y, 3.47) @ R("Z", 45 + a * 90); rod(k, tuple(M @ V((.2, 0, 0))), tuple(M @ V((.5, 0, 0))), .03, "iron"); rod(k, tuple(M @ V((.5, 0, 0))), tuple(M @ V((.5, 0, -.13))), .03, "iron")
+    f = T(0, -1.05, 0) @ UPR
+    slab(k, rect(3.3, .42), .05, "ranged", f @ T(0, 2.68, 0), .08, .015); [(turn(k, [(.01, 0), (.15, 0), (.16, .04), (.12, .15), (.01, .16)], "knob", f @ T(x, 2.68, .045), 32, .02), block(k, (.025, .11, .02), "enamelw", f @ T(x, 2.72, .205), .004, None, 1)) for x in (-1.35, -.95, .95, 1.35)]; turn(k, [(.01, 0), (.17, 0), (.18, .05), (.01, .06)], "brass", f @ T(0, 2.68, .04), 40, .015); turn(k, [(.01, .06), (.14, .06), (.14, .072), (.01, .072)], "enamelw", f @ T(0, 2.68, .04), 40, .003, 1); block(k, (.02, .1, .01), "ink", f @ T(.02, 2.71, .118), .002, None, 1)
+    slab(k, rect(2.1, 1.62), .1, "range", f @ T(-.58, 1.5, .0), .12, .03); slab(k, rect(1.46, .78), .03, "nickel", f @ T(-.58, 1.4, .09), .12, .012); slab(k, rect(1.34, .66), .03, "ovenglass", f @ T(-.58, 1.4, .1), .09, .008); pipe(k, [(-1.4, -1.33, 2.12), (.24, -1.33, 2.12)], .055, "nickel"); [rod(k, (x, -1.1, 2.12), (x, -1.33, 2.12), .04, "nickel") for x in (-1.3, .14)]
+    for z, h in ((1.94, .74), (1.1, .82)): slab(k, rect(1.02, h), .1, "range", f @ T(1.1, z, .0), .1, .03); pipe(k, [(.8, -1.28, z + h * .3), (1.4, -1.28, z + h * .3)], .04, "nickel"); [rod(k, (x, -1.1, z + h * .3), (x, -1.28, z + h * .3), .03, "nickel") for x in (.86, 1.34)]
+@prop("af_hood")
+def hood(k):                                         # over the range: 3.7 x 2.3 at its lip (z 0), up to a pipe at z 1.6; wall at y 1.1; a rail with a ladle, a whisk and a slotted spoon
+    bm = bmesh.new(); L = []
+    for w, d, y, z in ((1.85, 1.15, 0, .22), (1.5, .95, .15, .6), (.95, .68, .42, 1.1), (.62, .55, .55, 1.6)): L.append([bm.verts.new((a * w, y + b * d, z)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+    for a, b in zip(L, L[1:]): [bm.faces.new((a[i], a[(i + 1) % 4], b[(i + 1) % 4], b[i])) for i in range(4)]
+    bm.faces.new(L[0][::-1]); bm.faces.new(L[-1]); bmesh.ops.bevel(bm, geom=[e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > .1], offset=.05, segments=3, affect="EDGES"); fin(k, bm, "range", angle=30); slab(k, rect(3.78, 2.38), .26, "ranged", T(0, 0, 0), .1, .04); pipe(k, [(-1.7, -1.26, .02), (1.7, -1.26, .02)], .035, "brass"); [rod(k, (x, -1.17, .1), (x, -1.26, .02), .03, "brass") for x in (-1.6, 0, 1.6)]
+    for x, kind in ((-1.1, 0), (-.5, 1), (.9, 2)):
+        ring(k, .06, .016, "nickel", T(x, -1.27, -.06) @ R("Y", 90), 20, 6); rod(k, (x, -1.27, -.1), (x, -1.27, -.95), .03, "oakd" if kind == 2 else "nickel")
+        if kind == 0: ball(k, .2, "nickel", T(x, -1.32, -1.06), (1, 1, .75))
+        elif kind == 1: [pipe(k, [(x, -1.27, -.9), (x + .13 * math.cos(a), -1.27 + .13 * math.sin(a), -1.15), (x + .1 * math.cos(a), -1.27 + .1 * math.sin(a), -1.36), (x, -1.27, -1.44)], .011, "nickel", sub=5, seg=6) for a in [i * TAU / 8 for i in range(8)]]
+        else: slab(k, [(-.13, -.2, .1), (.13, -.2, .1), (.1, .2, .08), (-.1, .2, .08)], .04, "oakd", T(x, -1.25, -1.1) @ UPR, .08, .012)
+@prop("af_milk_pan")
+def milkpan(k):                                      # enamel, cream with a blue rim, 1.24 across, a lip to pour from, its handle to -X; milk at .42
+    lip = lambda q: q + V((0, -.09 * max(0, (q.z - .4) / .2) ** 1.5 * max(0, -q.y / .6) ** 10, 0)) if q.y < 0 else q
+    turn(k, [(.01, 0), (.5, 0), (.57, .07, .06), (.6, .3), (.62, .58), (.6, .6), (.57, .57), (.55, .3), (.52, .09), (.01, .06)], "enamelw", segs=64, push=lip); turn(k, [(.575, .572), (.622, .565), (.645, .59), (.625, .622), (.585, .615)], "enamelb", segs=64, r=.01, n=2, push=lip); turn(k, [(.01, .36), (.55, .36), (.556, .42), (.01, .425)], "milk", segs=56, r=.004, n=1); ring(k, .53, .018, "foam", T(0, 0, .42), 48, 6); [ball(k, .035 + .015 * (i % 3), "foam", T(.47 * math.cos(i * .9 + 1), .47 * math.sin(i * .9 + 1), .42), (1, 1, .4), 2) for i in range(6)]
+    pipe(k, [(-.58, 0, .47), (-.78, 0, .53), (-1.2, 0, .6), (-1.66, 0, .62)], lambda u: .062 + .03 * u, "enamelb", sub=6, seg=12, flat=.6); ring(k, .05, .016, "nickel", T(-1.6, 0, .62), 18, 6)
+@prop("af_milk_bottle")
+def milkbottle(k):                                   # a pint of milk from the doorstep, 1.5 tall, one glass left out of it
+    turn(k, [(.01, 0), (.28, 0), (.32, .05), (.32, .78), (.28, 1.0, .1), (.17, 1.2, .1), (.165, 1.34), (.01, 1.34)], "milk", segs=48); turn(k, [(.165, 1.3), (.2, 1.33), (.2, 1.4), (.165, 1.42)], "sinkw", segs=40, r=.012, n=2); turn(k, [(.01, 1.4), (.2, 1.4), (.215, 1.44), (.19, 1.5), (.01, 1.5)], "foil", segs=40, r=.012, n=2); turn(k, [(.31, .28), (.328, .28), (.328, .66), (.31, .66)], "plateb", segs=48, r=.004, n=1); o = slab(k, star(.15, .52, rr=.02), .03, "starcream", T(0, .47, 0), .02, .01); wrap(o, .322, Matrix())
+@prop("af_cookie_plate")
+def cookieplate(k):                                  # star biscuits on a saucer, one bitten
+    turn(k, [(.01, .05), (.3, .05), (.32, 0), (.4, 0), (.42, .05), (.7, .13), (.72, .16), (.69, .17), (.42, .09), (.01, .08)], "platew", segs=56, r=.02); turn(k, [(.63, .142), (.665, .152), (.66, .165), (.625, .155)], "plateb", segs=56, r=.003, n=1)
+    for i, (x, y, z, a, t) in enumerate(((-.2, .06, .1, 10, 0), (.2, .16, .1, 50, 0), (.06, -.16, .17, -20, 16))): M = T(x, y, z) @ R("Z", a) @ R("X", t); slab(k, star(.3, .56, rr=.06), .09, "biscuit", M, .07, .03); [ball(k, .022, "sugar", M @ T(.16 * math.cos(q * 2.4), .16 * math.sin(q * 2.4), .09), (1, 1, .6), 1) for q in range(7)]
+@prop("af_kitchen_table")
+def ktable(k):                                       # 4.8 x 2.4, top at 3.0: four thick boards, a painted frame with a drawer, turned legs
+    for i in range(4): slab(k, rect(4.8, .585), .2, "oak" if i % 2 else "oakd", T(0, -.9 + i * .6, 2.8), .05, .03)
+    for y in (-.98, .98): block(k, (4.1, .12, .42), "legpaint", T(0, y, 2.58), .02)
+    for x in (-2.08, 2.08): block(k, (.12, 1.9, .42), "legpaint", T(x, 0, 2.58), .02)
+    slab(k, rect(1.3, .3), .05, "legpaint", T(0, -1.04, 2.58) @ UPR, .04, .015); ball(k, .07, "brass", T(0, -1.14, 2.58))
+    for x in (-2.1, 2.1):
+        for y in (-1.0, 1.0): block(k, (.3, .3, .62), "legpaint", T(x, y, 2.49), .03); turn(k, [(.01, 0), (.1, 0), (.13, .1), (.1, .24), (.12, .4), (.15, 1.5, .2), (.1, 1.78), (.15, 1.86), (.1, 1.94), (.15, 2.06), (.15, 2.2), (.01, 2.2)], "legpaint", T(x, y, 0), 28, .04, 3)
+@prop("af_kitchen_stool")
+def kstool(k):                                       # seat top at 2.7, 1.36 across, a step for short legs
+    turn(k, [(.01, 2.5), (.6, 2.5), (.68, 2.58), (.67, 2.68), (.55, 2.7), (.01, 2.67)], "oak", segs=56, r=.04); L = [V((.62 * math.cos(a), .62 * math.sin(a), 0)) for a in [math.radians(45 + i * 90) for i in range(4)]]
+    for p in L: pipe(k, [tuple(p), tuple(p * .82 + V((0, 0, 1.2))), tuple(p * .62 + V((0, 0, 2.52)))], lambda u: .075 + .025 * math.sin(u * math.pi), "legpaint")
+    for z, q in ((.8, .88), (1.5, .78)): [rod(k, tuple(L[i] * q + V((0, 0, z + .12 * (i % 2)))), tuple(L[(i + 1) % 4] * q + V((0, 0, z + .12 * (i % 2)))), .045, "legpaint") for i in range(4)]
+@prop("af_sink")
+def sink(k):                                         # a deep white sink with a brass swan-neck tap; worktop level at z 0, 2.7 wide, 1.9 deep, its front to -Y
+    for s, M in (((2.7, .16, 1.05), T(0, -.87, -.47)), ((2.7, .16, 1.05), T(0, .87, -.47)), ((.16, 1.6, 1.05), T(-1.27, 0, -.47)), ((.16, 1.6, 1.05), T(1.27, 0, -.47))): block(k, s, "sinkw", M, .05)
+    block(k, (2.5, 1.7, .12), "sinkd", T(0, 0, -.9), .02); turn(k, [(.01, 0), (.34, 0), (.34, .06), (.12, .1), (.12, .22), (.01, .22)], "brass", T(0, .9, .05), 32, .02); pipe(k, [(0, .9, .2), (0, .9, 1.0), (0, .8, 1.36), (0, .5, 1.5), (0, .18, 1.34), (0, .1, 1.05)], .065, "brass", sub=8, seg=14); turn(k, [(.01, 0), (.09, 0), (.09, .1), (.01, .1)], "brass", T(0, .1, .97), 20, .01)
+    for x in (-.5, .5): turn(k, [(.01, 0), (.12, 0), (.07, .08), (.07, .26), (.01, .28)], "brass", T(x, .9, .05), 24, .015); [(rod(k, tuple(T(x, .9, .32) @ R("Z", a + 20) @ V((-.2, 0, 0))), tuple(T(x, .9, .32) @ R("Z", a + 20) @ V((.2, 0, 0))), .03, "brass")) for a in (0, 90)]; ball(k, .055, "enamelw", T(x, .9, .36))
+@prop("af_dish_rack")
+def dishrack(k):                                     # 1.9 x 1.0: supper's plates and a cup, washed
+    for y in (-.42, .42): rod(k, (-.95, y, .1), (.95, y, .1), .035, "oak"); rod(k, (-.95, y, .62), (.95, y, .62), .035, "oak"); [rod(k, (-.8 + i * .2, y, .1), (-.8 + i * .2, y, .62), .022, "oak", seg=8) for i in range(9)]
+    for x in (-.95, .95): rod(k, (x, -.5, .1), (x, .5, .1), .05, "oakd"); rod(k, (x, -.42, 0), (x, -.42, .7), .045, "oakd"); rod(k, (x, .42, 0), (x, .42, .7), .045, "oakd")
+    for i, x in enumerate((-.7, -.5, -.3, -.1)): M = T(x, 0, .72) @ R("Y", 84); d = .62 - .05 * (i % 2); turn(k, [(.01, 0), (d * .6, 0), (d, .09), (d, .12), (d * .6, .04), (.01, .04)], "platew" if i % 2 else "plateb", M, 48, .012, 2)
+    turn(k, [(.01, .62), (.22, .62), (.26, .58), (.3, .14), (.27, .14), (.2, .56), (.01, .57)], "enamelw", T(.5, 0, .05), 36, .02); ring(k, .14, .035, "enamelw", T(.84, 0, .42) @ UPR, 24, 8)
+@prop("af_kettle")
+def kettle(k):                                       # 1.3 tall with its handle, spout to +X
+    turn(k, [(.01, 0), (.5, 0), (.58, .06), (.56, .34, .2), (.38, .66, .14), (.24, .74), (.01, .74)], "enamelb", segs=56); turn(k, [(.01, .73), (.25, .73), (.23, .8), (.1, .86), (.01, .86)], "enamelb", segs=40); ball(k, .07, "brass", T(0, 0, .93)); pipe(k, [(.46, 0, .24), (.72, 0, .36), (.82, 0, .6), (.96, 0, .74)], lambda u: .13 - .065 * u, "enamelb", sub=7, seg=14); pipe(k, [(-.34, 0, .62), (-.42, 0, 1.0), (-.2, 0, 1.24), (.2, 0, 1.24), (.42, 0, 1.0), (.34, 0, .62)], .045, "oakd", sub=7, seg=10)
 
 def main(names):
     for n in names:
