@@ -1,36 +1,36 @@
 {
  "shot_mix": {
   "result": "PASS",
-  "unix": 1798901148.0819576,
-  "at": "2027-01-02 09:45:48",
+  "unix": 1798902526.6557672,
+  "at": "2027-01-02 10:08:46",
   "target": "C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\projects\\asleep-first\\shots.md",
-  "summary": "W27 F53 M7 C7 I7, 0 closer, part"
+  "summary": "W28 F56 M6 C6 I6, 0 closer, part"
  },
  "zfight": {
   "result": "PASS",
-  "unix": 1798901152.2151845,
-  "at": "2027-01-02 09:45:52",
+  "unix": 1798902531.165807,
+  "at": "2027-01-02 10:08:51",
   "target": "projects/asleep-first/studio",
-  "summary": "sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL"
+  "summary": "sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL, SET_SQUARE"
  },
  "camera_move": {
   "result": "PASS",
-  "unix": 1798901217.2694852,
-  "at": "2027-01-02 09:46:57",
+  "unix": 1798902605.0499706,
+  "at": "2027-01-02 10:10:05",
   "target": "projects/asleep-first/studio",
-  "summary": "15 shots, part"
+  "summary": "18 shots, part"
  },
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798901219.6334379,
-  "at": "2027-01-02 09:46:59",
+  "unix": 1798902607.5736856,
+  "at": "2027-01-02 10:10:07",
   "target": "projects/asleep-first/studio",
-  "summary": "frames 0-505, part"
+  "summary": "frames 0-607, part"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798901222.5267446,
-  "at": "2027-01-02 09:47:02",
+  "unix": 1798902610.460135,
+  "at": "2027-01-02 10:10:10",
   "target": "projects/asleep-first",
   "summary": "tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults"
  },

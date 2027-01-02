@@ -2,7 +2,7 @@
 import subprocess, sys; from pathlib import Path
 V = Path(__file__).resolve().parents[3]; D = Path(__file__).resolve().parent; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]; from push import find
 SETS = ["STREET", "HOUSE", "OTHER", "BATH", "SCHOOL", "LOST", "DREAM", "HILL", "SQUARE", "LAKE", "CLOUDS"]
-DETAIL = {"STREET", "HOUSE", "OTHER", "HILL"}      # the finished places: detail.luau goes in front of these (push_kit.py first)
+DETAIL = {"STREET", "HOUSE", "OTHER", "HILL", "SQUARE"}      # the finished places: detail.luau goes in front of these (push_kit.py first)
 KIT = ["nature/real_pine_far", "nature/real_oak", "nature/real_oak_far", "town/fountain", "props/town_clock", "props/town_spire"]      # real trees and a fountain from library/ for HILL, SQUARE, LAKE, OTHER. Their meshes live only while Studio is open: after a restart build those four again
 if not sys.argv[1:] or {"HILL", "SQUARE", "LAKE", "OTHER"} & set(sys.argv[1:]): subprocess.run([sys.executable, str(V / "library/mesh/push_props.py"), "asleep-first", "Kit", *[str(V / "library" / k) for k in KIT]], check=True, stdout=subprocess.DEVNULL)
 rd = lambda f: (D / f).read_text(encoding="utf8"); s = find("asleep-first"); s.timeout = 55; want = sys.argv[1:] or ["CAST", *SETS]
