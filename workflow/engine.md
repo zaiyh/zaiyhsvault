@@ -431,3 +431,9 @@ PointLight in front left square edges on skin.
 - A low lens sees the top edge of built sky walls: put a lid just inside them (`sky.luau`, SkyLid).
 - Night shots: a black point of .218 in the grade turned faces black, .10 worked (Monster Dad, 2026-12-29). Judge night stills in the final grade.
 - A seated person whose root is anchored must be put back in place every frame. A rope or pole close to the lens ruins the shot: hide it or film from the side.
+
+## Holes in Blender props (F Class city, 2027-01-01)
+- **Looks like:** a window with no glass, a shutter with no front, roofs you can see through. Studio does not draw the back of a face.
+- **Cause:** `recalc_face_normals` guesses on boxes made of loose faces and on thin open sheets. 20 to 40% of many city models was inside out; also the parents' curtain, the hall napkin and a chair back.
+- **Fix:** `fclass_kit.obj(..., keep=True, out=True)`: flat and loose faces stay as wound, a piece seen mostly from behind is turned round. Not for caves (seen from inside).
+- **Check every new kit before `to_studio.py`:** `blender -b <file.blend> -P scripts/blender/props/inside_out.py`. A few percent on cloth edges is normal.

@@ -56,11 +56,12 @@ local VIEWS = { HOUSE = {
 	street = { eye = V(2.4, 3.2, 74), at = V(0, 22, -150), fov = 60, who = { { "Toby", 1.2, 61, 0, "hopeful" } } },
 }, CDAWN = {
 	s73 = { eye = V(3.4, 9.5, 41), at = V(-.6, 14, -90), fov = 62, who = { { "Toby", 0, 30, 4, "worried" } } },
-	s74 = { eye = V(-12, 2.6, 52), at = V(0, 3.2, 22), fov = 50, who = { { "Toby", 0, 30, 200, "worried" } } },
+	s74 = { eye = V(-10.4, 2.5, 38.5), at = V(3, 2.5, 25), fov = 60, who = { { "Toby", 0, 30, 200, "worried" } } },
 	s78 = { eye = V(-1.6, 2.4, 36.5), at = V(.4, 5.6, 20), fov = 62, who = { { "Toby", 0, 30, 190, "worried" } } },
 	s79 = { eye = V(0, 31, 55), at = V(0, 0, 27), fov = 60, who = { { "Toby", 0, 30, 170, "worried" } } },
 }, CNIGHT = {
-	s104 = { eye = V(2.5, 47, -121), at = V(0, 3, 70), fov = 58, who = {} },
+	s104 = { eye = V(3.4, 43.5, -108.6), at = V(0, 4, 60), fov = 58, who = {} },
+	crooked = { eye = V(0, 6, 104), at = V(1.4, 9, 127), fov = 46, who = {} },
 	lane = { eye = V(-3, 2.8, 84), at = V(1.2, 7, 127), fov = 58, who = {} },
 }, } local v = VIEWS["@SET@"]["@VIEW@"]
 for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end

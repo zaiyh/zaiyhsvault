@@ -60,8 +60,38 @@ def block(c, h, b=.03):                                                        #
 def turn(v, ax, deg, at=(0, 0, 0)): a = math.radians(deg); i, j = [(1, 2), (2, 0), (0, 1)][ax]; v = v.copy(); x, y = v[:, i].copy(), v[:, j].copy(); v[:, i] = x * math.cos(a) - y * math.sin(a); v[:, j] = x * math.sin(a) + y * math.cos(a); return v + at
 arc = lambda c, r, a0, a1, n=14, pl="xz": [(c[0] + r * math.cos(math.radians(a)), c[1], c[2] + r * math.sin(math.radians(a))) if pl == "xz" else (c[0] + r * math.cos(math.radians(a)), c[1] + r * math.sin(math.radians(a)), c[2]) for a in np.linspace(a0, a1, n)]
 metal = lambda v, c, s=0, k=.1: c * (1 + k * S.noise(v, 5, s) + k * .7 * S.noise(v, 17, s + 1))[:, None]
-def obj(name, parts, mat="paint"):
+def outward(me, N=40):                                                          # a loose piece that is seen mostly from behind is turned round (Studio hides backs). Not for caves: those are seen from inside
+    from mathutils import Vector; from mathutils.bvhtree import BVHTree
+    w = np.array([x.co for x in me.vertices]); F = [tuple(p.vertices) for p in me.polygons]; par = list(range(len(w)))
+    def f(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    for e in me.edges: par[f(e.vertices[0])] = f(e.vertices[1])
+    T = BVHTree.FromPolygons(w.tolist(), F); c = w.min(0) / 2 + w.max(0) / 2; R = float(np.linalg.norm(np.ptp(w, 0))) / 2 + 1; C = {}
+    for d in [(0, 1, .01), (0, -1, .01), (1, 0, .01), (-1, 0, .01), (.02, .03, -1)] + [(x, y, -.6) for x in (-1, 1) for y in (-1, 1)]:
+        d = Vector(d).normalized(); u = d.orthogonal().normalized(); q = d.cross(u); pu, pq = (w - c) @ np.array(u), (w - c) @ np.array(q)
+        for i in range(N):
+            for j in range(N):
+                r = T.ray_cast(Vector(c) - d * R + u * float(pu.min() + (i + .5) / N * np.ptp(pu)) + q * float(pq.min() + (j + .5) / N * np.ptp(pq)), d)
+                if r[0] is not None: C.setdefault(f(F[r[2]][0]), [0, 0])[int(r[1].dot(d) > 0)] += 1
+    bad = {k for k, (a, b) in C.items() if b > 2 * a + 3}
+    for p in me.polygons:
+        if f(p.vertices[0]) in bad: p.flip()
+    me.update(); return len(bad)
+def obj(name, parts, mat="paint", keep=False, out=False):                                 # keep: flat sheets and loose faces stay as wound (the guess below turns them round at random)
     V, F, Cc, k = [], [], [], 0
     for v, q, c in parts: V.append(v); F += [tuple(int(i) + k for i in (f[:3] if f[2] == f[3] else f)) for f in q]; Cc.append(np.broadcast_to(c, (len(v), 3))); k += len(v)
-    v, c = np.vstack(V), np.clip(np.vstack(Cc), 0, 1); me = bpy.data.meshes.new(name); me.from_pydata(v.tolist(), [], F); me.materials.append(bpy.data.materials.get(mat) or bpy.data.materials.new(mat)); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    v, c = np.vstack(V), np.clip(np.vstack(Cc), 0, 1); me = bpy.data.meshes.new(name); me.from_pydata(v.tolist(), [], F); me.materials.append(bpy.data.materials.get(mat) or bpy.data.materials.new(mat)); bm = bmesh.new(); bm.from_mesh(me); bm.faces.ensure_lookup_table(); todo = bm.faces
+    if keep:
+        bm.normal_update(); seen = set(); todo = []
+        for f in bm.faces:
+            if f.index in seen: continue
+            I, st = [], [f]; seen.add(f.index)
+            while st:
+                g = st.pop(); I.append(g)
+                for e in g.edges:
+                    for h in e.link_faces:
+                        if h.index not in seen: seen.add(h.index); st.append(h)
+            if any(abs(g.normal.dot(f.normal)) < .999 for g in I): todo += I
+    bmesh.ops.recalc_face_normals(bm, faces=list(todo)); bm.to_mesh(me); bm.free(); out and print("[turned round]", name, outward(me))
     at = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); at.data.foreach_set("color", np.c_[c, np.ones(len(c))].astype("f4").ravel()); me.shade_smooth(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); print("[prop]", name, len(v), "verts", v.min(0).round(2), v.max(0).round(2)); return o

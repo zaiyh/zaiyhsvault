@@ -4,7 +4,7 @@ import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).pare
 A = sys.argv[sys.argv.index("--") + 1:]; P = Prop(); GOLD, WHITE, L = lin(206, 160, 66), lin(226, 230, 238), []; SIL, NAVY, ASH, STONE = lin(176, 184, 198), lin(58, 74, 112), lin(104, 92, 92), lin(128, 138, 162)
 def put(m, c): L.append((m[0], m[1], c))
 def add(m, c, s=0, k=.08): L.append((m[0], m[1], metal(m[0], c, s, k)))
-def done(name, mat="paint"): obj(name, L, mat); L.clear()
+def done(name, mat="paint"): obj(name, L, mat, out=True); L.clear()
 def curl(c, r, turns, a0, w, y, s=1, d=1, n=26): T = np.linspace(0, 1, n); return tube([(s * (c[0] + r * (1 - .86 * t) * math.cos(a0 + d * turns * 2 * np.pi * t)), y, c[1] + r * (1 - .86 * t) * math.sin(a0 + d * turns * 2 * np.pi * t)) for t in T], w * (1 - .45 * T), 7)
 # CRADLE, 3.2 long (along y), 2 wide, on rockers; head end at +y with a hood. Slats, turned corner posts, carved ends
 def cradle(name, wood, trim, cloth, mat, hood=True):

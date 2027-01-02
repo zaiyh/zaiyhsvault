@@ -4,7 +4,7 @@ import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).pare
 A = sys.argv[sys.argv.index("--") + 1:]; P = Prop(); GOLD, WHITE, L = lin(206, 160, 66), lin(232, 228, 218), []
 def put(m, c): L.append((m[0], m[1], c))
 def add(m, c, s=0, k=.08): L.append((m[0], m[1], metal(m[0], c, s, k)))
-def done(name, mat="paint"): obj(name, L, mat); L.clear()
+def done(name, mat="paint"): obj(name, L, mat, out=True); L.clear()
 # COAT over the oval chair back (back at y 1.1, top z 5.35): short in front, long behind, folds that open downward; tinted in Studio
 prof = [(.86, 3.5), (.84, 4.2), (.86, 4.9), (.95, 5.35), (1.1, 5.5), (1.27, 5.35), (1.36, 4.8), (1.4, 4.0), (1.46, 3.1), (1.52, 2.2), (1.56, 1.5)]
 U = np.linspace(-1, 1, 61); R = []

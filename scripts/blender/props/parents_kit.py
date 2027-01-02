@@ -4,7 +4,7 @@ import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).pare
 A = sys.argv[sys.argv.index("--") + 1:]; P = Prop(); GOLD, WHITE, ICE, L = lin(206, 160, 66), lin(234, 232, 226), lin(150, 190, 216), []; SK, BL, BRN = lin(236, 200, 168), lin(214, 182, 134), lin(116, 74, 50)
 def put(m, c): L.append((m[0], m[1], c))
 def add(m, c, s=0, k=.08): L.append((m[0], m[1], metal(m[0], c, s, k)))
-def done(name, mat="paint"): obj(name, L, mat); L.clear()
+def done(name, mat="paint"): obj(name, L, mat, out=True); L.clear()
 def curl(c, r, turns, a0, w, y, s=1, d=1, n=26): T = np.linspace(0, 1, n); return tube([(s * (c[0] + r * (1 - .86 * t) * math.cos(a0 + d * turns * 2 * np.pi * t)), y, c[1] + r * (1 - .86 * t) * math.sin(a0 + d * turns * 2 * np.pi * t)) for t in T], w * (1 - .45 * T), 7)
 def flat(pts, y, t=.05): return skin([[(x, y + d, z) for x, z in pts] for d in (-t, t)])
 def oval(cx, cz, rx, rz, n=28): return [(cx + rx * math.cos(a), cz + rz * math.sin(a)) for a in np.linspace(0, 2 * np.pi, n, endpoint=False)]

@@ -5,8 +5,8 @@ import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).pare
 A = sys.argv[sys.argv.index("--") + 1:]; P = Prop(); L, G = [], []; rg = np.random.RandomState(4)
 def put(m, c, k=.08): L.append((m[0], m[1], np.clip(np.array(c) * (1 + rg.uniform(-k, k)), 0, 1)))
 def done(n):
-    obj(n, L); L.clear()
-    if G: obj(n + "_pane", G); G.clear()
+    obj(n, L, keep=True, out=True); L.clear()
+    if G: obj(n + "_pane", G, keep=True); G.clear()
 BQ = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]
 def bx(c, h, rot=(0, 0, 0), taper=1.):                                         # plain box, 12 triangles
     x, y, z = h; v = np.array([(a * x * t, b * y * t, s * z) for s, t in ((-1, 1), (1, taper)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], float)
@@ -35,7 +35,7 @@ def roof(w, d, z, rise, over, c, seed, rows=10, gab=PLAST):                    #
     for s in (-1, 1): put(bx((0, s * D / 2, z + rise / 2 + .02), (w + .62, ln / 2, .05), (-s * sl, 0, 0)), c * .5, 0)   # boards under the tiles, or the sky shows through
     for i in range(int(w * 2 / 1.1) + 2): put(bx((-w - .6 + i * 1.1, 0, z + rise + .2), (.52, .32, .2), (0, 0, 0), .6), c * .8)
     for s in (-1, 1):
-        x = s * w; L.append((np.array([(x, -d - .1, z - .1), (x, d + .1, z - .1), (x, 0, z + rise * .98), (x, 0, z + rise * .98)]), [(0, 1, 2, 3)], gab))
+        x = s * w; L.append((np.array([(x, -d - .1, z - .1), (x, d + .1, z - .1), (x, 0, z + rise * .98), (x, 0, z + rise * .98)]), [(0, 1, 2, 3)] if s > 0 else [(1, 0, 2, 2)], gab))
         for e in (-1, 1): put(bx((s * (w + .55), e * D / 2, z + rise / 2 - .1), (.14, ln / 2, .22), (-e * sl, 0, 0)), TIMB)
         put(bx((x + s * .1, 0, z + rise * .45), (.14, .2, rise * .5)), TIMB); put(bx((x + s * .1, 0, z + rise * .34), (.14, d * .62, .18)), TIMB)
     put(bx((0, 0, z - .15), (w + .5, d + .05, .14)), TIMB * .6)
@@ -140,10 +140,17 @@ def person(n, kneel, skin_, shirt, legs, hair, hat):
     head = lathe([(.01, -.6), (.48, -.6), (.6, -.48), (.62, .4), (.5, .58), (.01, .6)], 20, (0, 0, 4.6)); f(head, skin_)
     for s in (-1, 1): m = lathe([(.01, -.04), (.085, -.04), (.085, .04), (.01, .04)], 10); f((turn(m[0], 0, 90) * (1, 1, 1.35) + np.array([s * .2, -.61, 4.68]), m[1]), lin(24, 20, 24))
     f(bx((0, -.62, 4.38), (.14, .03, .035)), lin(40, 26, 28))
-    for i in range(34): a, e = R.uniform(-.5, 3.64), R.uniform(0, 1.5); p = np.array([.6 * math.cos(a) * math.cos(e), .6 * math.sin(a) * math.cos(e) + .04, 4.72 + .55 * math.sin(e)]); f(bx(p, (.2, .2, .3), (R.uniform(-30, 30), R.uniform(-30, 30), R.uniform(0, 90)), .4), hair * R.uniform(.8, 1.2))
-    f(lathe([(.64, -.1), (.69, .1), (.66, .4), (.4, .68), (.01, .74)], 16, (0, .06, 4.66)), hair * .9) if hat != "none" else None
+    def shell(r, front, back, y0, top):                                        # hair or hood: a clear step outside the head, high over the brow, low at the back
+        n = 28; an = np.linspace(0, 2 * math.pi, n, endpoint=False); k = np.clip((np.sin(an) + .62) / .5, 0, 1); lo = front + (back - front) * k * k * (3 - 2 * k); rings = []
+        for u, rr in ((0, r), (.35, r * 1.02), (.75, r), (1, r * .93)): rings.append([(rr * math.cos(q), rr * math.sin(q) + y0, l + (5.1 - l) * u) for q, l in zip(an, lo)])
+        for rr, z in ((r * .72, top - .07), (r * .38, top), (.01, top + .02)): rings.append([(rr * math.cos(q), rr * math.sin(q) + y0, z) for q in an])
+        return skin(rings, True, False)
+    if hat != "hood":
+        f(shell(.7, 5.0, 4.25, .03, 5.3), hair * .85)
+        for i in range(46): a, e = R.uniform(-.35, 3.49), R.uniform(-.25, 1.2); f(bx((.71 * math.cos(a) * math.cos(e), .71 * math.sin(a) * math.cos(e) + .03, 4.72 + .58 * math.sin(e)), (.17, .17, .24), (R.uniform(-25, 25), R.uniform(-25, 25), R.uniform(0, 90)), .45), hair * R.uniform(.8, 1.2))
+        for i in range(8): x = -.56 + i * .16; f(bx((x, -math.sqrt(.5 - x * x) - .01, 5.03 + R.uniform(-.03, .05)), (.11, .07, .17), (R.uniform(-8, 8), R.uniform(-16, 16), -x * 60), .6), hair * R.uniform(.85, 1.2))
     if hat == "hat": f(lathe([(.01, 0), (1.05, 0), (1.1, .1), (.7, .16), (.62, .7), (.01, .78)], 18, (0, 0, 5.05)), lin(178, 150, 98))
-    if hat == "hood": f(lathe([(.72, -.66), (.76, .2), (.55, .62), (.01, .8)], 16, (0, .12, 4.66)), shirt * .8)
+    if hat == "hood": f(shell(.76, 5.02, 3.98, .03, 5.42), shirt * .8); f(shell(.69, 4.96, 4.3, .02, 5.28), hair)
     up = list(T); T.clear()
     if kneel: [f(block((s * .5, -.1 if s > 0 else .1, .5), (.49, .5, .5), b), legs) for s in (-1, 1)]; [f(block((s * .5, 1.0, .42), (.48, .95, .42), b), legs * .9) for s in (-1, 1)]; [L.append((turn(v - np.array([0, 0, 2]), 0, 24) + np.array([0, .1, 1.05]), q, c)) for v, q, c in up]
     else: [f(block((s * .5, 0, 1), (.49, .5, 1), b), legs) for s in (-1, 1)]; [f(block((s * .5, -.06, .2), (.5, .58, .2), b), lin(70, 52, 42)) for s in (-1, 1)]; L.extend(up)

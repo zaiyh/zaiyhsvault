@@ -3,7 +3,7 @@ blender -b -P scripts/blender/props/hall_kit.py -- <out.blend> [look.jpg]   Each
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent)); from fclass_kit import *
 A = sys.argv[sys.argv.index("--") + 1:]; P = Prop(); GOLD, WHITE, STONE, SLATE, WAX = lin(206, 160, 66), lin(232, 228, 218), lin(206, 204, 200), lin(74, 92, 120), lin(240, 232, 208); L = []
 def add(m, c, s=0, k=.08): L.append((m[0], m[1], metal(m[0], c, s, k)))
-def done(name, mat="paint"): obj(name, L, mat); L.clear()
+def done(name, mat="paint"): obj(name, L, mat, out=True); L.clear()
 def curl(c, r, turns, a0, d=1, w=.1, y=0, s=1, n=34):                          # a carved scroll in the x-z plane that thins toward its eye
     T = np.linspace(0, 1, n); a = a0 + d * turns * 2 * np.pi * T; q = r * (1 - .86 * T); return tube([(s * (c[0] + q_ * math.cos(a_)), y, c[1] + q_ * math.sin(a_)) for q_, a_ in zip(q, a)], w * (1 - .45 * T), 8)
 def leaf(base, tip, w, lift=.15, up=(0, -1, 0)):                               # a carved leaf: ridge in the middle, pointed
