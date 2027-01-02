@@ -16,7 +16,9 @@ def cut(n):
 def make(i, w=416, h=552):
     who, a, b = L[i]; y, x = np.mgrid[0:h, 0:w]; u = y / h; c = np.array(a) * (1 - u)[..., None] + np.array(b) * u[..., None]; c = c * (1.12 - .55 * (((x / w - .5) ** 2 + (y / h - .42) ** 2))[..., None]); im = Image.fromarray(c.clip(0, 255).astype("uint8"))
     for n, k, dx, r in who:
-        f = cut(n); z = k * w * (1.12 if len(who) == 1 else .98) / min(f.width, 1.42 * f.height); f = f.resize((round(f.width * z), round(f.height * z)), Image.LANCZOS).rotate(r, Image.BICUBIC, expand=True); im.paste(f, (round(w * (.5 + dx) - f.width / 2), h - round(f.height * (.86 if len(who) == 1 else .96))), f)
+        f = cut(n)
+        if n == "Grandma": q = np.asarray(f).astype(float); q[..., :3] *= 1 - np.clip((np.linspace(0, 1, f.height) - .54) / .05, 0, 1)[:, None, None] * np.array([.3, .46, .42]); f = Image.fromarray(q.astype("uint8"), "RGBA")   # her pale blouse outshone her face
+        z = k * w * (1.12 if len(who) == 1 else .98) / min(f.width, 1.42 * f.height); f = f.resize((round(f.width * z), round(f.height * z)), Image.LANCZOS).rotate(r, Image.BICUBIC, expand=True); im.paste(f, (round(w * (.5 + dx) - f.width / 2), h - round(f.height * (.86 if len(who) == 1 else .96))), f)
     v = np.asarray(im).astype(float); g = v.mean(2, keepdims=True); v = (v * .86 + g * .14) * np.array([1.0, .965, .9]); im = Image.fromarray(v.clip(0, 255).astype("uint8")); P.mkdir(exist_ok=True); im.save(P / f"p{i:02d}.jpg", quality=90)
 ZSTD = "const z=require('zlib');const c=[];process.stdin.on('data',d=>c.push(d));process.stdin.on('end',()=>process.stdout.write(z.zstdCompressSync(Buffer.concat(c),{params:{[z.constants.ZSTD_c_compressionLevel]:12}})))"
 MAKE = '''local S, AS, ES = game.ServerStorage, game:GetService("AssetService"), game:GetService("EncodingService") local b = S._PushPho local L = b:GetChildren() table.sort(L, function(x, y) return x.Name < y.Name end) local t = {} for i, c in L do t[i] = c.Value end
