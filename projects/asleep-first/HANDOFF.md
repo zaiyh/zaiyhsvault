@@ -3,6 +3,18 @@
 Written 2027-01-01, near midnight, for the Claude that carries on at zaiyh's 32 GB PC. Read all of this page before you touch anything.
 It explains and points. If it disagrees with `workflow/` or with zaiyh's newest words, they win. What is true right now: section 4, then the last entries of `state.md`.
 
+## 0. The one thing you may not skip: references beside our pictures
+zaiyh, at this handover: "I just want you to make sure he goes through the references and knows to put them together with the pictures."
+
+**Before you build or pose a shot,** open its reference picture and write one line on what makes it work. **After,** put our picture under it, open the result, write down the differences, fix them, and look again. **Before a send,** every shot in it has its side by side, opened by you. A shot without one is not finished, whatever the checks say.
+
+```
+.venv\Scripts\python.exe projects/asleep-first/studio/beside.py --ref s15 s19            look at the references first
+.venv\Scripts\python.exe projects/asleep-first/studio/beside.py --still <picture> s19    one still of ours under its reference
+.venv\Scripts\python.exe projects/asleep-first/studio/beside.py clip/<folder> s5 s8      recorded frames under the reference
+```
+The pictures land in `out/asleep-first/beside/`: reference on top, ours below, first, middle and last frame. Open them one by one. How to judge them, and which reference to take for which place: section 6.
+
 ## 1. The job in one minute
 - A Roblox story video for YouTube, vertical, 1080x1920, 30 fps, **91 shots, 122.2 s (2:02), 412 words**.
 - zaiyh directs and is the only one who says yes. You do the work and find your own mistakes before they do.
@@ -61,8 +73,22 @@ Search when needed: `workflow/engine.md` (Studio traps), `workflow/decisions.md`
 | First clip, version c | the weak spots reworked, see section 4 |
 
 ## 4. Exactly where we are
-<!-- STATUS: main chat fills this in once the helper has handed over -->
-Shots s5 s6 s8 s9 s11 s12 were reworked and recorded as version c (`out/asleep-first/clip/asleep-first_clip_s1-s14_c.mp4`, 23:36). After that s9 was changed again and the range was recorded once more. The result is not checked by the main chat yet.
+**Version c is the best clip: `out/asleep-first/clip/asleep-first_clip_s1-s14_c.mp4`** (467 frames, 15.57 s, voice under it; frames in `clip/rec5`). zaiyh has not seen it. All checks pass on it. `flicker_check` says LOOK, and its sheet shows only moving edges and lit windows. The helper opened all 14 shots. The main chat opened s5 s6 s8 s9 s10 s11 s12 s14, in small pictures only. **Nobody has watched it play or heard it.**
+
+| Shot | Since version b | Still weak |
+|---|---|---|
+| s5 | garden window, lit archway with coats, height chart | her near sleeve is a big yellow block; the light is even |
+| s6 | his face is clear, shiver and ice stayed | one foot is very large in front of the tub |
+| s8 | the wife is whole above the drums with big swings, the cat crosses, the ice flies | the bass drum is the biggest shape in the picture |
+| s9 | Mom kneels and kisses Gus's hair, both faces seen, he throws his arms up | her near arm and shirt burn white at frames 277 to 284; Max gets no kiss |
+| s11 | tall night window and pictures instead of ceiling | the lower third is empty floor, the move is gentle |
+| s12 | fist beside the face, mouth clear | the chalk tip starts just short of the stroke |
+
+Not touched, and plain beside its reference: **s10**, a bare hill with a small flat town under it.
+
+**One fix is saved but not recorded:** in s9 two lights now fade as Mom stands, so the arm no longer burns white. So the next recording is version d. What is still weak in the table gets fixed first, then it is recorded once.
+
+**The place:** saved 2027-01-01 23:55. A copy is in the private repo (section 7).
 
 ## 5. The quality zaiyh wants
 This is the part that decides whether the work is accepted.
@@ -115,18 +141,32 @@ zaiyh asked "And have you put these next to the reference clips?" and I had only
 4. **Put ours beside it, same size, and write the differences, biggest first.** Fix them all, look again. Three to five rounds is normal. Light and colour get rounds of their own.
 5. **Numbers help, eyes decide.** F Class matched brightness numbers and the city was still turned down. Look at surfaces, shadows and depth.
 6. **Technique only.** Never copy the reference's story, people, sets or props. R50 to R60 are our rejected shots: learn from them, do not aim at them.
-7. **Never put a reference frame, or a side by side with one, in the public repo.**
+7. **The card's reference is not always lit like our shot.** I found this at the handover: s5 is daylight and its R19 is a night alley; s8 is night and its R12 is a map by day; s11 is a lamp-lit room and its R27 a forest by day. Use the card's reference for what people do and how the shot is framed, and add one from this table for the light. These are my picks from the index, not tried yet: open them first, and take a better one if you find it.
+
+| Our place | Look at these for light and depth |
+|---|---|
+| STREET and HILL by night | R01, R03 (first frame: the city), R06, R19 |
+| LIVING, STAIRS, HALL, BEDROOM by night | R26, R15, R25, R08 |
+| Kitchen and breakfast by day, SCHOOL | R07, R22, R16, R28 |
+| STREET and LAKE by day | R21, R11, R27 |
+| SQUARE at sunset | R36 |
+| LOST, one rose hue | R35 |
+| DREAM, CLOUDS | R37 for the dark, R11 for the far view |
+
+8. **Cards whose reference has no picture,** because it is one of our own earlier videos (R39 to R49) or `own:`: s6 s12 s14 s18 s20 s26 s28 s31 s33 s37 s38 s39 s40 s52 s54 s60 s61 s69 s72 s73 s84 s86 s87 s89. They are NOT excused. Find the nearest entry with a picture (R01 to R38), by action and by light, and give it to the tool: `s12=R07`. Write your choice in `notes.md`.
+9. **Show zaiyh the side by sides too.** Send a page of them with each new place and with the clip, and name what still differs.
+10. **Never put a reference frame, or a side by side with one, in the public repo.**
 
 Where ours was still behind at the last full comparison (version b and before): light too even and too little depth, worst in s10, s9, s5 and s11. Watch for the same in every new place. s6 and s12 name no fitting reference; the one for s14 (R49) had no picture, so s14 was never compared.
 
 ## 7. Setting up on the new PC
-**One PC writes to this video at a time.** Do not open the place until the main chat on the old PC says it is saved and closed.
+**One PC writes to this video at a time.** The old PC stopped writing at 23:55 on 2027-01-01. Its window stays open, untouched, only until your three test stills match.
 
 1. In the vault: `git pull`.
 2. If `out/ref` is missing: `git clone https://github.com/zaiyh/zaiyhsvault-ref.git out/ref`. If it is there: `git -C out/ref pull`.
 3. `.venv\Scripts\python.exe scripts/sync_memory.py` brings over the notes about how zaiyh likes to work. Read them all.
 4. Write `asleep-first` in `.claude/live_video.txt`, or the hooks show another video.
-5. Put the place file where the scripts expect it: unpack `out/ref/handoff/asleep-first/asleep-first.rbxlx.gz` to `projects/asleep-first/studio/place/asleep-first.rbxlx`. It can also be opened from zaiyh's Roblox account if it was saved there (section 4 says so). The window must be named `asleep-first`, because every script finds it by that name.
+5. Put the place file where the scripts expect it: unpack `out/ref/handoff/asleep-first/asleep-first.rbxlx.gz` (the README beside it has the command, and the clips and pictures are there too) to `projects/asleep-first/studio/place/asleep-first.rbxlx`. It was not saved to the Roblox account, because this copy is complete. The window must be named `asleep-first`, because every script finds it by that name.
 6. **The props will be missing at first. That is normal:** models pushed from Blender live only while Studio is open. Run these one after another:
 
 ```
@@ -140,8 +180,8 @@ Where ours was still behind at the last full comparison (version b and before): 
 8. Needed there: Git signed in to GitHub, Python `.venv`, FFmpeg, Blender, Node, Roblox Studio signed in with its MCP plugin, Moon Animator.
 
 ## 8. What to do next, in order
-1. **Finish the first clip.** Open all 14 shots as first, middle and last frame, and s8 and s9 frame by frame. Put the changed ones beside their references and beside version b. Fix what you can name.
-2. **Record once** if anything changed, then run every check again on that exact file.
+1. **Finish the first clip.** Start from the "still weak" column in section 4, and s10. Open all 14 shots as first, middle and last frame, and s8 and s9 frame by frame. Put the changed ones beside their references and beside version b. Fix what you can name.
+2. **Record once** as version d (the s9 light fix is not in version c), then run every check again on that exact file. No other chat may use Studio during it.
 3. **Send it as `Asleep First V2.mp4`** the way `send.md` says, with one question: is it a yes?
 4. **On a yes:** the exact words go into `zaiyh.md` and `v1_yes`. On a no: top of `rejections.md` first, then the fix.
 5. **Meanwhile, and without waiting,** build the places for s15 on to the approved detail. Send a still of each before its shots are acted:
@@ -193,6 +233,7 @@ Where ours was still behind at the last full comparison (version b and before): 
 ```
 Using zaiyhs vault, carry on with the video "asleep-first". Run git pull first. Then read projects/asleep-first/HANDOFF.md from start to end,
 and every file in its section 2, in that order, before you touch anything. Do the setup in section 7, and prove with stills of s1, s9 and s12 that
-this PC makes the same picture. Every shot goes beside its reference before I see it, at the quality in section 5. Then tell me in a few lines
+this PC makes the same picture. Section 0 is the most important part: open the reference for every shot before you build it, put our picture
+under it with beside.py, and fix what differs before I see it. Show me those side by sides. Quality as in section 5. Then tell me in a few lines
 where we are, what you will do first, and when I will see the next clip.
 ```

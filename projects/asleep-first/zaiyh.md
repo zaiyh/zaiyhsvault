@@ -36,3 +36,6 @@
 - After I named ways to make videos faster (reuse the town, fewer places, one video at a time): "Nope we will not ruin quality to push content faster that will not help me grow proceed as normal around 11 pm to 12am I shouldy other pc with 32 gb of ram so we can swap production to that"
   Quality before speed. The move to the 32 GB PC comes when zaiyh says it is there.
 - On the first clip, Asleep First V1.mp4 (asked: a yes, or what should change? I had named s5 s6 s8 s9 s11 s12 as weak): "Fix all the weak spots." (not a yes yet; `v1_yes` stays empty)
+- The other PC: "PC is here." Then, on what GitHub does not have: "make sure it's uploaded." And: "if you save the place, this computer is on the same account, so it should be able to open where you left off."
+- On the handoff: "create an in-depth handoff explaining everything about the project prior. Then explain what we need to continue, explain what the quality needs to be, explain that they need to read the prompt, master prompts, the rules, lessons [...] and explain that they need to focus on references and what the quality intake needs to be."
+- "I just want you to make sure he goes through the references and knows to put them together with the pictures."
