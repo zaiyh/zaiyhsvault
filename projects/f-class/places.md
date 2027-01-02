@@ -115,3 +115,18 @@ Plan: house at 0, front to -z, on a stone porch with three steps. Wall behind it
 | Torches stuck in the lane, in a ring | the guards, so nobody slips out | s107: the ring of fire |
 | Smashed door, red sheet in the lane | the guards | s107: what happened, in one look |
 | Helmets, spears, one boot | the guards, leaving | s116: the joke |
+
+## JOKE SCENES and three late views (built 2027-01-02)
+Each is one picture for one line, in its own spot (`jokes_ref.luau`, `_G.MOOD` = scene, models `fclass_jokes.py` + `fclass_jokes2.py`). **The one big shape says the joke.**
+| Scene | Big shape, why | What lies round it, and who left it | Reference |
+|---|---|---|---|
+| s15 garden | two hedge parents, trimmed by him: the only way he can see them | ladder, shears, basket, watering can (his); pearls and buttons (he tried) | R21 light |
+| s21 dog portrait | the dog painted as a king, a throne behind it | easel, paint pots, drop cloth, lamp (the court painter) | R25 framing only |
+| s35 Gerald's office | a desk far too small under him | name plate, stamp, falling paper, cabinets, a chart that goes down (the office) | R28 |
+| s38 his funeral | open coffin with him in it on a cliff | blank stone (nobody knew what to write), wreath, flowers, empty chairs | R27, layout R17 |
+| s64 flying gate | the dungeon gate over forests and a river | a goose beside it, villages, clouds | R12 |
+| s65 terrace | the gate stands in another king's cake | tea table, teapot, parasol, cream on the flags, white town over the bay | R11 |
+| s83 dog stairs | white palace stairs, room for a flood of dogs | blue runner, vases about to go, a tray in the air | R16 |
+| s72 torn gate | a gate-shaped hole full of dawn | broken piers, blocks where they fell, the middle free for him | R24 |
+| s102 palace window | her one lit house straight in the gap of the shutters | a candle on the sill | R09 framing only |
+| s106 wall hole | a hole exactly his shape in the white wall | bricks thrown out, lit room behind | R01 |

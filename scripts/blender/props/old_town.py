@@ -36,7 +36,7 @@ def done(name, parts=None, out=True):
         for v, q, c, _ in ps:
             for f, u in zip(q, uvs(v, q, tag)): fl.append({int(i) + base: w for i, w in zip(f, u)})
             base += len(v)
-        smooth = tag in ("marble", "cobble", "flag", "stone", "leaf", "clay", "cloth", "iron"); me.calc_loop_triangles(); nv = np.array([x.normal for x in me.vertices])
+        smooth = tag in ("marble", "cobble", "flag", "stone", "leaf", "clay", "cloth", "iron", "cloudy", "down", "cream", "water"); me.calc_loop_triangles(); nv = np.array([x.normal for x in me.vertices])
         for p, U in zip(me.polygons, fl):
             n0 = np.array(p.normal); vs = list(p.vertices)
             for i in range(1, len(vs) - 1):

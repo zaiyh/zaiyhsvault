@@ -37,3 +37,4 @@
 - 2027-01-01, on the troll movement test clip: "The troll movement is good."
 - 2027-01-02: "the asleep video has been transferred over to the other computer. So if you'd like, you could open up another tab of Roblox Studio if that would make it get done quicker for you without ruining your RAM usage or anything."
 - 2027-01-02, on the new city: "all the other houses need to be lit up too." (at night every house has lit windows; this replaces "one honey window" on s102 and s104: Poppy's is only the brightest)
+- 2027-01-02, asked whether F Class should move to the other PC: "Go / Why are u asking just do it". It stays here; no more questions of that kind, keep building until the rough cut.
