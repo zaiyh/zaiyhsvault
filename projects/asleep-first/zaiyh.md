@@ -51,3 +51,4 @@
 - Right after: "You don't have to remake the whole entire scene. Just do what you can to fix it." (so: keep the scenes, fix them as far as they go toward the references)
 - While s1 and s4 were being reworked: "And it's really just the first two frames that look bad. Well, most of those first and second. Show off the beauty bill." (read as: shots s1 and s2 are the bad ones; show off the beautiful build. s3 to s14 stay as in V3)
 - "send me V4 when it's done" (sent 2027-01-02, about 09:25)
+- On V4 (s1 to s14): "V4 is a yes, start on s15" (2027-01-02). First clip approved; s1 to s14 are locked.

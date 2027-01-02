@@ -21,7 +21,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** the clip as a whole does not hold beside the references. No single shot was named, so every shot is open.
 **Cause:** 4 and 8. Three rounds of small fixes on the same staging, each judged against our own last version and by lists of faults. Nearly every send said "not every shot holds beside the reference" and was sent anyway.
 **Change:** redo, not repair. Each shot is taken apart beside its reference (lens, size in frame, light, colour, depth, surfaces) and rebuilt from that; one shot must hold first, then the rest. No send while I can still say it does not hold.
-**Tested:** zaiyh narrowed it to s1 and s2. Both rebuilt from the reference (distance, one warm light, people turned), recorded as V4 2027-01-02. Waiting for zaiyh.
+**Tested:** zaiyh narrowed it to s1 and s2. Both rebuilt from the reference (distance, one warm light, people turned), recorded as V4 2027-01-02: "V4 is a yes".
 
 ## 2027-01-02, Asleep First, first clip V2 (s1 s3 s5 s6 s8 s9 s10 s14, and the eye in s7): too dark, and a flat eye
 **zaiyh:** "Brighten and fix those clips. Also, the neighbors with his eyes open, make the eyes more detailed." (I had named s5 s8 as too dark, s1 s3 s6 s14 darker than before, s9 faces going dark, s10 arms and dark hill, s6 sleeve, s14 cut arm)
