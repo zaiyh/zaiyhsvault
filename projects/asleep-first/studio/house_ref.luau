@@ -64,7 +64,7 @@ light("PointLight", "STAIR_Light", V(11, 15, -6.5), .9, 15, C(206, 222, 246)) li
 B("StairLeft", -13, -12.5, 11.4, 24, -10.08, -4.7, WL) B("StairNear", -12.5, 17.1, 11.42, 24, -4.9, -4.7, WL) B("StairTop", -13, 17.1, 24, 24.4, -10.5, -4.7, C(160, 168, 180))   -- the stairwell is closed above the hall and the living room (s16 looks through StairNear)
 as("StairNear", function() paper(-12.4, 17, 12, 23.9, -4.9, -1, false, PA, PB, 1.8) end)
 -- what stands in the living room, and why: one lamp to stay awake by, the blanket fort with its bowl (Max's post), rug, dog bed, coat stand at the foot of the stairs
-for _, p in kit("af_lamp", "LAMP_Pole", CF(-1, 0, -3.4), 1) do local q = p:GetAttribute("Piece") if q:find("shade") then p.Name = "LAMP_Shade" elseif q:find("white") then p.Name = "LAMP_Foot" end end light("PointLight", "LAMP_Light", V(-1, 6.2, -2.7), 1.5, 26, C(255, 240, 216), true)
+for _, p in kit("af_lamp", "LAMP_Pole", CF(-1, 0, -3.4), 1, { shadelit = C(150, 122, 86) }) do local q = p:GetAttribute("Piece") if q:find("shade") then p.Name = "LAMP_Shade" elseif q:find("white") then p.Name = "LAMP_Foot" end end light("PointLight", "LAMP_Light", V(-1, 6.2, -2.7), 1.5, 26, C(255, 240, 216), true)
 kit("af_rug", "RUG", CF(0, 0, 2), .9)
 kit("af_fort", "FORT", CF(-10.1, 0, -.6) * A(0, rad(90), 0), .82) kit("af_fort_blanket", "FORT", CF(-10.1, 0, -.6) * A(0, rad(90), 0), .82) kit("af_bowl", "BOWL", CF(-7.6, 0, -2.6) * A(0, rad(70), 0), 1) kit("af_bowl", "BOWL", CF(-7.9, 0, 1.6) * A(0, rad(200), 0), 1)
 kit("af_dog_bed", "DOGBED", CF(7.6, 0, -2) * A(0, rad(-30), 0), 1)
