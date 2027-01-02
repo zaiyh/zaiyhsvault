@@ -2,7 +2,7 @@
   .venv\\Scripts\\python.exe projects/asleep-first/studio/push_kit.py [name ...]   (none = all that are missing or empty)   --force: also the ones already there   --sizes: only print their boxes, no Studio"""
 import base64, json, os, runpy, sys; import numpy as np; from pathlib import Path
 V = Path(__file__).resolve().parents[3]; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]
-MORE = "lr_curtain lr_window duck stool crate raffle_mug bread_loaf mint_fridge red_bike raffle_umbrella real_bush".split()
+MORE = "lr_curtain lr_window duck stool crate raffle_mug bread_loaf mint_fridge red_bike raffle_umbrella real_bush lr_bed raffle_torch real_oak_far real_pine_far lamp_post lantern".split()
 COATS = ["coat_duffel", "coat_rain"]   # packed by library/mesh/push.py, hang from y 0, one colour per corner
 ALL = sorted(p.name for p in (V / "library/props").glob("af_*")) + MORE
 FORCE = "--force" in sys.argv; a = [x for x in sys.argv[1:] if x[0] != "-"]
@@ -44,6 +44,8 @@ try:
         else: dog(s, n, g)
         s.luau(f'_G.KITLIVE["{n}"]=true return 1'); print("==", n, flush=True)
     if 'GRASS' not in s.luau('return _G.KITLIVE.GRASS and "GRASS" or ""') or FORCE: print(s.luau((Path(__file__).parent / 'grass.luau').read_text(encoding='utf8')))
+    if 'EYE' not in s.luau('return _G.KITLIVE.EYE and "EYE" or ""') or FORCE: import push_eye; push_eye.push(s)   # the painted eye of s7
+    if 'PHOTOS' not in s.luau('return _G.KITLIVE.PHOTOS and "PHOTOS" or ""') or FORCE: import push_photos; push_photos.push(s)   # the framed photos of the bedroom wall
 finally: shut()
 if not a:
     import subprocess; s = find("asleep-first"); need = s.luau('return _G.KITLIVE.COATS and "" or "need"').strip('"') or FORCE; s.close()
