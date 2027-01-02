@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-01, F Class, rock troll in Studio (s67, s68): clay instead of stone, a grin instead of a threat
+**zaiyh:** "The monster still doesn't look good enough in Roblox Studio." (before that: "We can do the rock troll, just make them a lot more detailed.")
+**Wrong:** soft melted shapes with one colour per mesh corner, the same rock texture on skin, teeth and nails; a wide hippo grin with round staring eyes; sausage fingers; flat light from the front in the cave's own purple.
+**Cause:** 5 and 4. The fine carving was lost on the way to Studio (only corner colours and smooth shading travel), and I judged "readable" as good enough instead of holding his face beside a good creature.
+**Change:** being tested: carve at very high detail in Blender, bake it into colour and bump pictures on a light mesh, and judge the face in Studio at shot distance before any pose or send.
+**Tested:** not yet.
+
 ## 2027-01-01, F Class, parents' house (s13, s14): toy people in the portrait, empty window, flat light
 **zaiyh:** "You need to add more detail and lighting, and out the window in the royal house needs to be fixed with the 2 A-class siblings, it looks like, in that picture, or those are parents probably, in that picture on the wall. Look at the models on the wall. Come on now. You know that's not acceptable quality."
 **Wrong:** the painting held home-made block dolls that did not look like Mom and Dad (zaiyh could not tell if they were siblings or parents); the window showed one flat blue and two balls on a hedge; the room was lit the same everywhere.

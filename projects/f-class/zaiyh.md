@@ -27,3 +27,5 @@
 - 2027-01-01, after the rebuilt parents' house was sent (nothing said about the room itself): "Yep, you can stop it. Then continue on. Get these videos done, but don't rush." (the first part: a stuck file search on the PC)
 - 2027-01-01, on the three monster designs (A horned brute, B rock troll, C cave lizard): "We can do the rock troll, just make them a lot more detailed."
 - 2027-01-01, while the detailed rock troll was being made: "Put it against old souls to improve the prop quality"
+- 2027-01-01, on the rock troll with arms, in Studio: "The monster still doesn't look good enough in Roblox Studio."
+- 2027-01-01, right after: "I'll send you some monsters and how to figure out how you can get it going."
