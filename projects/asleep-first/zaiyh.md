@@ -54,3 +54,4 @@
 - On V4 (s1 to s14): "V4 is a yes, start on s15" (2027-01-02). First clip approved; s1 to s14 are locked.
 - While s15 was being built: "send me s15 when it's done", then "Aslong as you put it up against the ref photos they should come out good" (2027-01-02)
 - "send me s16 to s18 when they're done" (stills sent 2027-01-02, about 10:36)
+- "Fix what's needed then get it to me use reference images" (2027-01-02, after the send lock blocked the s15 to s18 clip and I listed the open faults)
