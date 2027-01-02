@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-02, F Class, first clip: filmed before it was matched (clip not sent)
+**zaiyh:** "A lot of this could have been solved if the reference images were used correctly it seems a lot of stuff you push out is just you trying to get work to me instead of sending out a quality project"
+**Wrong, my reading, ten frames under R16 R20 R21 R22 R24 R26 R30 R33 R36:** the hall holds. The chapel does not: pale blue people in a blue-violet room, violet skin, contrast .17 to .18 in the wides where his cold rooms have .20 to .37; 88 to 96% of those pictures is one cold colour. His people are dark or warm against the cold.
+**Cause:** 3, ignored: the whole clip was recorded six times and put beside the references only after recording. The fixes went to what the scripts measured, not to what the pictures showed.
+**Change:** stills of every shot under its reference first, differences listed and fixed there; the main chat looks at them; only then one recording. After that only changed shots are filmed again.
+**Tested:** not yet.
+
 ## 2027-01-02, F Class, rough cut 2: too few wides
 **zaiyh:** "Alright I get it's still a rough but there's needs to be more wides showing off our work"
 **Wrong, my reading:** big places were built (hall, city, chapel, cave, yard, Grandma's house) and most shots stand too close to see them. No shot was named.

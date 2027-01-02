@@ -46,3 +46,4 @@
 - 2027-01-02, right after: "And all the ref images"
 - 2027-01-02, about the reference pictures: "Including the other vids"
 - 2027-01-02, asked "Is this rough cut a yes, so I can start the first real clip?" (rough cut 3): "Yes"
+- 2027-01-02, about the first clip (not seen yet, two hours and six recordings in): "A lot of this could have been solved if the reference images were used correctly it seems a lot of stuff you push out is just you trying to get work to me instead of sending out a quality project if focused on quality work we wouldn't need to rework these costing extra usage I'm well over my upload time but let's focus on quality and finish strong"
