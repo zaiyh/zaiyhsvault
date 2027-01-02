@@ -13,7 +13,7 @@ for n in sys.argv[1:]:
     for k in range(3):
         try:
             if s is None: s = find("f-class"); s.timeout = 15
-            tilt = s.luau((head + SH + f"\nlocal v = S.{n}" + tail.rsplit("return #o:GetChildren()", 1)[0] + " if v.run then v.run(o, O) end local L_ = game:GetService(\"Lighting\") L_.ExposureCompensation = (W.EXP0 or L_.ExposureCompensation) + (TUNE[\"@SET@\"] or 0) return v.tilt or 0").replace("@SET@", SET[n])); time.sleep(3 if SET[n] != last or k else 1.3)
+            tilt = s.luau((head + SH + f"\nlocal v = S.{n}" + tail.rsplit("return #o:GetChildren()", 1)[0] + " if v.run then v.run(o, O) end local L_ = game:GetService(\"Lighting\") L_.ExposureCompensation = (W.EXP0 or L_.ExposureCompensation) + (TUNE[\"@SET@\"] or 0) LOOK(\"@SET@\", v, o, O) return v.tilt or 0").replace("@SET@", SET[n])); time.sleep(3 if SET[n] != last or k else 1.3)
             im = Image.open(io.BytesIO(s.capture("rough"))).convert("RGB"); w = im.height * 9 // 16; assert im.width >= w, f"viewport {im.size} too narrow"; last = SET[n]; break
         except Exception as e:
             err = f"{type(e).__name__} {str(e)[-170:]}"

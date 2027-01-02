@@ -41,3 +41,7 @@
 - 2027-01-02, while the rough stills were being staged: "Are you putting these frame against old souls" and "Some of the quality looks meek"
 - 2027-01-02, on the rough cut: "I don't like the beginning where it shows him under the table eating the dog. Throw him into the action, like maybe it shows him, shows someone with a two people with a class, a F and a S next to each other. The F looking all grand and happy, and then the F looking all sad and below the other one. With some nice animations, maybe some pop-up props and stuff to keep attention." (my reading: the grand one is the S; no yes on the rest of the rough cut yet)
 - 2027-01-02, while the new opening was being filmed: "Use multiple studio tabs to finish this work"
+- 2027-01-02, on rough cut 2 and the new opening (not a yes, a change): "Alright I get it's still a rough but there's needs to be more wides showing off our work"
+- 2027-01-02, while the wides were being shot: "Please use the old souls ref images"
+- 2027-01-02, right after: "And all the ref images"
+- 2027-01-02, about the reference pictures: "Including the other vids"

@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-02, F Class, rough cut 2: too few wides
+**zaiyh:** "Alright I get it's still a rough but there's needs to be more wides showing off our work"
+**Wrong, my reading:** big places were built (hall, city, chapel, cave, yard, Grandma's house) and most shots stand too close to see them. No shot was named.
+**Cause:** the plan passed on 30% wides by the card, which is the count, not how much of the place is really seen.
+**Change:** more cards go wide, and every wide is checked on the still: person 20-35% of the height, the place readable behind. Also, after holding all 31 reference pictures and the old-souls video beside ours: one strong colour and one pool of light per place (`LOOK` in `rough_shots.luau`).
+**Tested:** rough cut 3, 2027-01-02: 51 wides of 126 (was 38), nine old "wides" pulled back (people filled 38-73% of the height). Waiting for zaiyh.
+
 ## 2027-01-02, F Class, rough cut, the opening (s1): under the table with the dog
 **zaiyh:** "I don't like the beginning where it shows him under the table eating the dog. Throw him into the action, like maybe it shows him, shows someone with a two people with a class, a F and a S next to each other. The F looking all grand and happy, and then the F looking all sad and below the other one. With some nice animations, maybe some pop-up props and stuff to keep attention."
 **Wrong, my reading:** the first picture is a quiet, dark corner. It does not show the class rule, nobody is above anybody, and nothing happens.
