@@ -18,7 +18,7 @@ if __name__ == "__main__":
         if B: s.luau(H + "\n".join(B) + "\nreturn 1"); B, n = [], 0
     for ob, L in D.items():
         for q in L:
-            B.append(f'do local f=g(g(R,"{ob}"),"{q["mat"]}") f:SetAttribute("vn",{q["vn"]}) f:SetAttribute("fn",{q["fn"]}) f:SetAttribute("k",{q["k"]!r}) f:SetAttribute("lo",{v3(q["lo"])}) f:SetAttribute("mid",{v3(q["mid"])}) end')
+            B.append(f'do local f=g(g(R,"{ob}"),"{q["mat"]}") f:SetAttribute("vn",{q["vn"]}) f:SetAttribute("fn",{q["fn"]}) f:SetAttribute("k",{q["k"]!r}) f:SetAttribute("lo",{v3(q["lo"])}) f:SetAttribute("mid",{v3(q["mid"])}) f:SetAttribute("uk",{q.get("uk", 0)!r}) end')
             for j in range(0, len(q["b64"]), 150000):
                 t = q["b64"][j:j + 150000]; B.append(f'do local x=Instance.new("StringValue") x.Name="{j // 150000:03d}" x.Value="{t}" x.Parent=R["{ob}"]["{q["mat"]}"] end'); n += len(t)
                 if n > 600000: flush()

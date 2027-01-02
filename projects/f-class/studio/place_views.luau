@@ -63,6 +63,10 @@ local VIEWS = { HOUSE = {
 	s104 = { eye = V(3.4, 43.5, -108.6), at = V(0, 4, 60), fov = 58, who = {} },
 	crooked = { eye = V(0, 6, 104), at = V(1.4, 9, 127), fov = 46, who = {} },
 	lane = { eye = V(-3, 2.8, 84), at = V(1.2, 7, 127), fov = 58, who = {} },
+}, STREET = {
+	front = { eye = V(3.6, 3.3, 9), at = V(-9, 4.6, -1.5), fov = 58, who = { { "Toby", -3.4, 2.6, 215, "hopeful" } } },
+	street = { eye = V(3.2, 3, 21), at = V(-2.4, 6, -12), fov = 60, who = { { "Toby", .6, 9.5, 170, "hopeful" } } },
+	close = { eye = V(-4.6, 4.4, 5.4), at = V(-10.4, 4.6, -1), fov = 50, who = {} },
 }, } local v = VIEWS["@SET@"]["@VIEW@"]
 for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end
 for _, p in WS:GetDescendants() do if p.Name == "TROLL_" then p.Transparency = v.troll and 0 or 1 p.CastShadow = v.troll or false elseif p.Name:sub(1, 7) == "TROLL_L" then p.KL.Enabled = v.troll or false elseif p.Name == "HIDE_" then p.Transparency = v.hide and 0 or 1 p.CastShadow = v.hide or false elseif p.Name:sub(1, 6) == "HIDE_L" then p.KL.Enabled = v.hide or false elseif v.hide and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.X > -2 and q.Z < 6 then p.Transparency = 1 end elseif v.troll and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.Z < -5 and q.X > -15 and q.X < 12 and q.Y < 19 then p.Transparency = 1 end end end
