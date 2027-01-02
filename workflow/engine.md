@@ -452,3 +452,6 @@ PointLight in front left square edges on skin.
 - Thin white lines round a house in a still = Studio's outline of what is under the mouse, not the set.
 - **Rolled lens, Edit mode (2027-01 Studio update):** a rolled camera is put upright again after about 0.6 s whatever CameraType or Focus order (measured on F Class). Stills: shoot upright, turn the picture afterwards (`tilt` in `projects/f-class/studio/rough.py`). Not solved yet for the recorder.
 - **Undo list fills RAM:** dressing and moving sets in Edit mode grew two Studio windows until 0.4 GB was free; `projects/f-class/studio/tidy.py <place>` empties it (gave back about 3 GB each time). Run it between batches.
+- **Sun on a falling arm (F Class s4):** limbs that tip flat into a window beam burn white for 2-3 frames; stills before and after look fine. Put a shadow-casting part outside the window on the line to the sun (`Lighting:GetSunDirection()`), and give the face a small fill.
+- **Neon reads far brighter than its colour:** (172,156,222) came out pure white, (122,108,198) a pale pink. Measure the picture.
+- **Slide that the camera check can read:** move lens and aim the same way. An orbit shifts near and far opposite ways and the number can come out with either sign.
