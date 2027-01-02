@@ -1,7 +1,8 @@
 """Sends painted meshes into the open place: push.py <place name, exact> <set name> <mesh.json>. Puts data in ServerStorage.MeshData.<set>, and the PaintedMesh module. Never saves."""
-import sys, json, time; from pathlib import Path
+import os, sys, json, time; from pathlib import Path
 V = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(V / "scripts/roblox")); from studio_mcp import Studio
 def find(name):                                                               # the studio whose place has exactly this name, never another chat's
+    name = os.environ.get("STUDIO_PLACE", name)                                   # a second window for the same video: a copy of the place under its own name
     s = Studio()
     for _ in range(12):                                                       # the list is empty for the first seconds
         L = json.loads(s.text(s._rpc("tools/call", {"name": "list_roblox_studios", "arguments": {}})))["studios"]; hit = [x for x in L if (x["name"] or "").rsplit(".rbxl", 1)[0] == name]
