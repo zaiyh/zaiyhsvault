@@ -1,58 +1,72 @@
 {
  "shot_mix": {
   "result": "PASS",
-  "unix": 1798904705.7772086,
-  "at": "2027-01-02 10:45:05",
+  "unix": 1798909026.3215284,
+  "at": "2027-01-02 11:57:06",
   "target": "C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\projects\\asleep-first\\shots.md",
-  "summary": "W29 F50 M7 C7 I7, 0 closer, part"
+  "summary": "W26 F47 M8 C10 I9, 0 closer"
  },
  "zfight": {
   "result": "PASS",
-  "unix": 1798904709.7614946,
-  "at": "2027-01-02 10:45:09",
+  "unix": 1798909042.434336,
+  "at": "2027-01-02 11:57:22",
   "target": "projects/asleep-first/studio",
-  "summary": "sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL"
+  "summary": "sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL, SET_SQUARE, SET_LOST, SET_BATH, SET_SCHOOL, SET_LAKE, SET_DREAM, SET_CLOUDS"
  },
  "camera_move": {
   "result": "PASS",
-  "unix": 1798904771.6447988,
-  "at": "2027-01-02 10:46:11",
+  "unix": 1798909398.7047126,
+  "at": "2027-01-02 12:03:18",
   "target": "projects/asleep-first/studio",
-  "summary": "14 shots, part"
+  "summary": "91 shots"
  },
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798904773.9273198,
-  "at": "2027-01-02 10:46:13",
+  "unix": 1798909406.2210915,
+  "at": "2027-01-02 12:03:26",
   "target": "projects/asleep-first/studio",
-  "summary": "frames 0-467, part"
+  "summary": "frames 0-3675"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798904776.827503,
-  "at": "2027-01-02 10:46:16",
+  "unix": 1798909409.1196954,
+  "at": "2027-01-02 12:03:29",
   "target": "projects/asleep-first",
   "summary": "tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults"
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1798904647.1095676,
-  "at": "2027-01-02 10:44:07",
-  "target": "out/asleep-first/clip/rec10 --cuts out\\asleep-first\\clip\\rec10\\cuts.txt",
+  "unix": 1798909014.8959777,
+  "at": "2027-01-02 11:56:54",
+  "target": "out/asleep-first/clip/rec11 --cuts out\\asleep-first\\clip\\rec11\\cuts.txt",
   "summary": ""
  },
  "look_check": {
   "result": "FAIL",
-  "unix": 1798904650.880999,
-  "at": "2027-01-02 10:44:10",
-  "target": "out/asleep-first/clip/rec10",
-  "summary": "blown 0.07%"
+  "unix": 1798909017.6462026,
+  "at": "2027-01-02 11:56:57",
+  "target": "out/asleep-first/clip/rec11",
+  "summary": "blown 0.15%"
  },
  "approved_check": {
   "result": "PASS",
-  "unix": 1798904779.903448,
-  "at": "2027-01-02 10:46:19",
-  "target": "out/asleep-first/clip/d_lock/check",
+  "unix": 1798909411.797882,
+  "at": "2027-01-02 12:03:31",
+  "target": "out/asleep-first/clip/d_all/check",
   "summary": "91 frames, changed: []"
+ },
+ "phone_mix": {
+  "result": "PASS",
+  "unix": 1798909020.991349,
+  "at": "2027-01-02 11:57:00",
+  "target": "out/asleep-first/mix/mix",
+  "summary": "1 sections"
+ },
+ "sound_match": {
+  "result": "PASS",
+  "unix": 1798909021.2548783,
+  "at": "2027-01-02 11:57:01",
+  "target": "renders/asleep-first/Asleep First s15-s18.mp4",
+  "summary": "Asleep First s15-s18.mp4"
  }
 }
