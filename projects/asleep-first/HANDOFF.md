@@ -98,6 +98,14 @@ Emotion is carried by what people do, not by the voice and a camera push. When a
 
 **A fault you can name is fixed before the send, not listed in it.** That is the lesson of V1: I sent six weak spots I already knew about, and the answer was to fix them all. If two tries fail, change the approach, and only then name what is left.
 
+**Notes from zaiyh's other computers.** They reached this PC only at the handover, so the work so far was done without them. After step 3 of section 7 they are in your memory folder. Open these in full before acting or building, and hold s1 to s14 against them too:
+- People: `faces-must-act`, `faces-with-character`, `calm-acting-builtin-walk` (no flying arms), `feet-never-slide`, `characters-must-move`, `roblox-avatars-not-built`, `roblox-assets-as-studio-wears`.
+- Places: `sets-big-detailed-worlds`, `old-souls-check-every-set`, `real-room-layouts`, `props-layout-effects` (flat empty wides are a no; one effect with a cause), `fine-details-every-shot`, `models-from-references`, `particle-fire-smoke`.
+- Camera and look: `angles-not-straight-on`, `camera-height-proportions`, `old-souls-quality-bar`, `per-set-grade`, `say-if-not-old-souls`, `gate-numbers-vs-eye`, `finished-shot-per-place`.
+- Sound and finish: `music-never-stops`, `progress-low-final-high`, `no-text-thumbnails`, `keep-frames-until-final`.
+- Working with zaiyh: `always-give-etas`, `straight-answers`, `detailed-prompts`, `send-update-photos`.
+Some are older than the workflow. Where a note and `workflow/` disagree, the workflow wins, and zaiyh's newest words win over both.
+
 ## 6. References: how to use them
 zaiyh asked "And have you put these next to the reference clips?" and I had only done it for one place. So now it happens for every shot, before every send.
 
