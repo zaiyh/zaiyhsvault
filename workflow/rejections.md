@@ -2,6 +2,12 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-02, F Class, rough stills: "meek"
+**zaiyh:** "Are you putting these frame against old souls" / "Some of the quality looks meek" (no single shot named)
+**Wrong, my reading beside R15 R16 R19 R21 R22 R23 R25 R27 R29 R30 R32:** people stand straight, front-on, arms hanging, while his lean, stride, twist, grab and sit with legs out; lens square to the chest; skin burnt white at the gate; fewer dark areas (about 9% near-black against 15% over twelve pairs); plain stand-ins (irons, string).
+**Cause:** I staged about 110 stills from the cards without putting one beside a reference. The still tool could only move arms.
+**Change:** whole-body stances in the still tool (lean, stride, twist, spread, head), one per feeling, big actions set by hand; every set's stills go under references with `beside.py ROUGH` before the next set is staged.
+**Tested:** not yet.
 ## 2027-01-02, Asleep First, first clip V2 (s1 s3 s5 s6 s8 s9 s10 s14, and the eye in s7): too dark, and a flat eye
 **zaiyh:** "Brighten and fix those clips. Also, the neighbors with his eyes open, make the eyes more detailed." (I had named s5 s8 as too dark, s1 s3 s6 s14 darker than before, s9 faces going dark, s10 arms and dark hill, s6 sleeve, s14 cut arm)
 **Wrong:** light taken out until jumpers, lawn and drum were black; faces in s9 lose their light as Mom stands. The s7 eye fills the frame but is a white disc, a black dot and straight red sticks: no iris, no shine, no wet rim.

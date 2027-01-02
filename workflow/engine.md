@@ -451,3 +451,5 @@ PointLight in front left square edges on skin.
 - **Two windows:** copy the place under another name, set `STUDIO_PLACE=<name>` for the scripts, `fresh.py <name> lean`. About 3.8 + 3.1 GB. Undo history fills memory: `ChangeHistoryService:ResetWaypoints()` after big builds. Under 2 GB free: close the second.
 - **A minimized Studio draws nothing:** pictures come back blank. `scripts/roblox/studio_behind.ps1` puts the windows behind everything else, open.
 - Thin white lines round a house in a still = Studio's outline of what is under the mouse, not the set.
+- **Rolled lens, Edit mode (2027-01 Studio update):** a rolled camera is put upright again after about 0.6 s whatever CameraType or Focus order (measured on F Class). Stills: shoot upright, turn the picture afterwards (`tilt` in `projects/f-class/studio/rough.py`). Not solved yet for the recorder.
+- **Undo list fills RAM:** dressing and moving sets in Edit mode grew two Studio windows until 0.4 GB was free; `projects/f-class/studio/tidy.py <place>` empties it (gave back about 3 GB each time). Run it between batches.
