@@ -1,6 +1,12 @@
 # F Class: state
 
-**NEWEST, 2027-01-02, CLIP 1 V6 RECORDED, two small shot fixes not filmed.** `out/f-class/clip1/clip1_v6.mp4` (s1 to s12, 14.4 s, low quality, with the voice; frames in `clip1/rec7`). zaiyh has not seen it.
+**NEWEST, 2027-01-02, CLIP 1 V7 JOINED.** `out/f-class/clip1/clip1_v7.mp4` (s1 to s12, 14.4 s, low quality, with the voice). Frames: `clip1/rec11` as filmed, `clip1/rec11g` with deeper shadows (the clip uses these). zaiyh has not seen it.
+New since v6: s6 thin white core and small pen tip (white 6.7% at most), s7 Mum's head clear of the baby, s11 no smudge on the cheek, s12 Dad's head, body and badge whole on the last frame (his left hand still goes out of the picture), slide kept at 9.6% a second.
+Shadows: `studio/shadows.py <frames> <out>` darkens only what is under .36, skin and whites stay as filmed. `grade_frames.py` was tried and dropped: pink hall floor, skin moved.
+Checks: every filmed range passed record.py's own checks; on the joined frames video_check PASS, flicker_check LOOK (its crops looked at: moving edges, the glass's shine), **look_check FAIL** (black 3.5%, was .8; against daytime references 8.1, brightness .88 passes there, detail 2.08 and sharpness 2.17 times, median white 2.8%).
+Film s6 or s12 with a neighbour, never alone: the camera check misreads s6 by itself (12% for a 21% push).
+
+**2027-01-02, CLIP 1 V6 RECORDED** (its two open fixes and the recorder block are solved in v7). `out/f-class/clip1/clip1_v6.mp4` (s1 to s12, 14.4 s, low quality, with the voice; frames in `clip1/rec7`). zaiyh has not seen it.
 New: s10 burst (hot star, pink glow, one ring, darts, pink edges on the glass, lights the room; shards steered off both faces), s6 letter pink with a light core, s7 baby's badge bigger and dark, s11 shards and grit on the floor, s8 lens out of the wall rib, s10 book stand 1.3 further out.
 Checks on the whole range: shot_mix, zfight, camera_move, overlap, tech, poses (13 shots), video_check PASS. flicker_check LOOK (its picks looked at: moving edges and the glass's cloudy shine). **look_check FAIL:** brightness 1.29, detail 1.76, sharpness 1.69 times Old Souls, black .8% against 18, and seven s6 frames at 8.0 to 8.7% white.
 **In `chapel.luau` but NOT in v6:** s6 smaller pinker pen tip and core (probe: white 7% at most), s11 falling dust without shadows (one put a dark smudge on the baby's cheek). To film: `record.py` 185 to 243 and 308 to 378, join s6 and s11 into rec7's frames.
