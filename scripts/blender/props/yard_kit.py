@@ -1,5 +1,5 @@
 """The stable yard and the dungeon gate (F Class). gate_frame (stone arch with iron teeth, 36 wide, 52 high), gate_door_L / gate_door_R (own hinge side at x -12 / 12, closed they meet at x 0), gate_cliff (rock wall with a tunnel behind the gate),
-gate_chain, warning_post, hay_bale, bucket, hen, trough, pitchfork, cart_wheel, helmet, old_collar, old_shoe, old_lamp, stick (BARON'S STICK), name_list, scorch_1..4 (boy-shaped burns, flat), scorch_dog.
+gate_chain, warning_post, hay_bale, bucket, hen, trough, pitchfork, cart_wheel, helmet, old_collar, old_shoe, old_lamp, stick (BARON'S STICK), name_list, wash_sheet, wash_shirt, wash_trousers, straw.
 blender -b -P scripts/blender/props/yard_kit.py -- <out.blend> [look.jpg]   Floor z 0, front -Y. No violet, no orange, no red."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).parent)); from fclass_kit import *
 A = sys.argv[sys.argv.index("--") + 1:]; P = Prop(); L = []; rg = np.random.RandomState(7)
@@ -42,11 +42,12 @@ for z in Z:
     for x in X:
         hole = abs(x) < 13 and z < 47; e = math.sin(x * .21 + z * .13) * 2.2 + math.sin(x * .47 - z * .31) * 1.4 + rg.uniform(-1.5, 1.5); row.append((x + rg.uniform(-.9, .9) * (not hole), 46 if hole else 2.4 + abs(e) * .9 - 3.5 * max(0, abs(x) - 30) / 30 + z * .1, z + rg.uniform(-.8, .8) * (not hole)))
     ring.append(row)
-V_ = np.array(ring).reshape(-1, 3); nx = len(X); Q = [(r * nx + c, r * nx + c + 1, (r + 1) * nx + c + 1, (r + 1) * nx + c) for r in range(len(Z) - 1) for c in range(nx - 1)]
-L.append((V_, Q, (STN * .72)[None, :] * rg.uniform(.82, 1.12, (len(V_), 1)))); done("gate_cliff")
+m = skin(ring + [[(x, y + 5, z) for x, y, z in r] for r in ring[::-1]], False, False); k = (STN * .72)[None, :] * (.86 + .1 * np.sin(m[0][:, 0] * .5 + m[0][:, 2] * .9) + rg.uniform(-.1, .14, len(m[0])))[:, None]; L.append((m[0], m[1], k)); done("gate_cliff")
 # CHAIN swag 11 long, WARNING POST with a boot-sized skull plate, no letters
 for i in range(20): t = i / 19; x = -5.5 + 11 * t; z = -2.4 * (1 - (2 * t - 1) ** 2); th = np.linspace(0, 2 * np.pi, 12); f = i % 2; put(tube([(x + .42 * math.cos(a), (.26 * math.sin(a)) * f, z + (.26 * math.sin(a)) * (1 - f)) for a in th], .1, 6), EDGE)
 done("gate_chain", "metal")
+for i in range(24): z = -.3 - i * .62; th = np.linspace(0, 2 * np.pi, 12); f = i % 2; put(tube([(.27 * math.cos(a) * f, .27 * math.cos(a) * (1 - f), z + .42 * math.sin(a)) for a in th], .105, 6), EDGE)
+put(lathe([(.02, -16.6), (.3, -16.4), (.42, -15.9), (.3, -15.3), (.08, -15.1)], 12), EDGE * .8); done("chain_v", "metal")
 put(tube([(0, 0, 0), (.06, 0, 2.5), (0, 0, 5.4)], [.3, .24, .2], 9), WD * .8); put(block((0, -.3, 4.3), (1.5, .12, .95), .06), WD * 1.15); put(block((.1, -.3, 2.95), (1.2, .1, .35), .05), WD)
 put(flat([(.55 * math.cos(a), 4.45 + .5 * math.sin(a)) for a in np.linspace(-.5, np.pi + .5, 16)] + [(-.32, 3.85), (.32, 3.85)], -.46, .04), lin(226, 220, 204)); [put(flat([(s * .22 + .14 * math.cos(a), 4.42 + .16 * math.sin(a)) for a in np.linspace(0, 2 * np.pi, 10)], -.53, .02), SOOT) for s in (-1, 1)]; [put(block((x, -.52, 3.95), (.03, .02, .12), .005), SOOT) for x in (-.15, 0, .15)]
 done("warning_post")
@@ -67,23 +68,24 @@ put(skin([[(w * math.cos(a), y + d * math.sin(a), z) for a in np.linspace(0, 2 *
 add(lathe([(.35, 0), (.42, .05), (.36, .14), (.3, .16)], 8), EDGE); put(lathe([(.02, .16), (.28, .18), (.33, .5), (.26, .85), (.02, .87)], 12), lin(176, 196, 206)); [add(tube([(.36 * math.cos(a), .36 * math.sin(a), .1), (.38 * math.cos(a), .38 * math.sin(a), .5), (.3 * math.cos(a), .3 * math.sin(a), .92)], .035, 5), EDGE) for a in np.arange(4) * np.pi / 2 + .78]; add(lathe([(.02, 1.25), (.1, 1.15), (.4, .92), (.34, .88), (.02, .9)], 8), EDGE); add(tube([(.16 * math.cos(a), 0, 1.36 + .16 * math.sin(a)) for a in np.linspace(0, 2 * np.pi, 12)], .03, 5), EDGE); done("old_lamp")
 put(tube([(-1.7, 0, .16), (-.9, .05, .24), (0, 0, .17), (.9, -.06, .26), (1.75, 0, .2)], [.1, .15, .14, .15, .09], 9), WD * 1.25); put(tube([(.5, -.02, .22), (.85, -.1, .55), (1.0, -.12, .85)], [.09, .06, .035], 7), WD * 1.15); [put(lathe([(.14, -.03), (.165, 0), (.14, .03)], 9, (0, 0, 0)), PALE * 1.1) for _ in ()]; [put(block((x, -.13, .22), (.05, .03, .07), .015), PALE * 1.15) for x in (-.75, -.55, -.3)]; done("stick")
 put(block((0, 0, 1.3), (1.0, .05, 1.3), .03), lin(236, 222, 186)); [put(tube([(-.66, -.07, z), (-.2, -.075, z + .04), (.1, -.07, z - .02), (w, -.07, z + .02)], .035, 5), lin(46, 40, 44)) for z, w in ((2.2, .6), (1.78, .45), (1.36, .68))]; put(flat([(.0 + (.5 + .09 * math.sin(a * 5)) * math.cos(a), .84 + (.24 + .05 * math.sin(a * 4)) * math.sin(a)) for a in np.linspace(0, 2 * np.pi, 30, endpoint=False)], -.06, .015), lin(112, 78, 52)); [put(tube([(s, -.02, 2.62), (s, -.1, 2.5)], .06, 6), WD) for s in (-.8, .8)]; done("name_list")
-# SCORCHES: union of blocky limbs, soft ragged edge, flat on the wall
-def burn(name, limbs, head):
-    for k, c, y in ((1.22, lin(120, 96, 78), 0), (1.1, lin(64, 52, 46), -.03), (1, SOOT, -.06)):
-        for cx, cz, w, h, r in limbs:
-            q = []
-            for a in np.linspace(0, 2 * np.pi, 28, endpoint=False): cs, sn = math.cos(a), math.sin(a); e = 1 / max(abs(cs) ** 5 + abs(sn) ** 5, 1e-6) ** .2; d = .2 * (k - 1) * 3 + rg.uniform(-.03, .05); u, v = cs * e * (w + d), sn * e * (h + d); q.append((cx + u * math.cos(r) - v * math.sin(r), cz + u * math.sin(r) + v * math.cos(r)))
-            put(flat(q, y - .001 * limbs.index((cx, cz, w, h, r)), .012), c)
-    done(name)
-HD = lambda x=0, z=4.55: (x, z, .58, .55, 0)
-burn("scorch_1", [(0, 3, 1, 1, 0), HD(), (-.5, 1, .48, 1, 0), (.5, 1, .48, 1, 0), (-1.9, 3.9, .48, 1, .9), (1.9, 3.9, .48, 1, -.9)], 0)
-burn("scorch_2", [(0, 3, 1, 1, .12), HD(-.2), (-.9, 1.1, .48, 1, -.5), (.9, 1.1, .48, 1, .5), (-1.9, 2.6, .48, 1, -.7), (1.9, 3.7, .48, 1, -1.2)], 0)
-burn("scorch_3", [(0, 2.6, 1, 1, -.2), HD(.35, 4.1), (-.2, .9, .48, .9, .2), (1.3, 1.2, .48, 1, 1.0), (-1.4, 3.7, .48, 1, .5), (1.5, 3.4, .48, 1, -.5)], 0)
-burn("scorch_4", [(0, 3, 1, 1, np.pi), (0, 1.4, .58, .55, 0), (-.6, 5, .48, 1, .2), (.6, 5, .48, 1, -.3), (-1.7, 2, .48, 1, -.6), (1.7, 2, .48, 1, .6)], 0)
-burn("scorch_dog", [(0, 1.2, 1.0, .5, 0), (1.15, 1.9, .5, .42, 0), (1.0, 2.5, .14, .3, .2), (1.4, 2.5, .14, .3, -.2), (-.75, .45, .18, .5, .2), (.7, .45, .18, .5, -.2), (-1.3, 1.9, .12, .5, .6)], 0)
+# WASHING on the line (hangs from z 0, pegs on top) and a STRAW patch. The burn marks are pictures of the real Toby (scorch_photo.py), not models
+def cloth(edge, H, c, seed, n=26, m=18, x0=0):
+    F = []
+    for i in range(m + 1):
+        z = -H * i / m; l, r_ = edge(-z); F.append([(x0 + l + (r_ - l) * u + .05 * math.sin(z * 2 + seed), (.05 + .09 * i / m) * math.sin((l + (r_ - l) * u) * 6.5 + seed + z * .5) + .05 * math.sin(z * 2.3 + seed), z - .13 * math.sin(np.pi * u) * (1 - i / m) + .05 * math.sin(u * 9 + seed) * i / m) for u in np.linspace(0, 1, n)])
+    k = skin(F + [[(x, y + .035, z) for x, y, z in f] for f in F[::-1]], False, False); put(k, c)
+def peg(x): put(block((x, 0, .02), (.05, .07, .17), .02), PALE)
+cloth(lambda d: (-1.25, 1.25), 2.9, lin(232, 228, 214), 1); peg(-1.15); peg(1.15); [put(block((x, -.0, -2.72), (.02, .17, .1), .01), lin(150, 168, 186)) for x in ()]; done("wash_sheet")
+cloth(lambda d: (-1.75 + .25 * d, 1.75 - .25 * d) if d < .8 else (-.95, .95), 2.3, lin(150, 170, 186), 2.3, 34, 24); peg(-.8); peg(.8); [put(lathe([(.01, -.05), (.05, 0), (.01, .05)], 7, (0, -.13, z)), PALE * 1.1) for z in (-.5, -.95, -1.4, -1.85)]; done("wash_shirt")
+cloth(lambda d: (-.85, .85), .75, lin(150, 124, 92), 4, 24, 6); [cloth(lambda d, s=s: (-.4 - .0 * d, .4), 1.75, lin(150, 124, 92), 4 + s, 14, 12, s * .46) for s in ()]
+for s in (-1, 1):
+    k0 = len(L); cloth(lambda d: (-.41, .41), 1.7, lin(150, 124, 92), 4 + s, 14, 12, s * .45); v, q, c = L.pop(); L.append((v + np.array([0, 0, -.68]), q, c))
+put(block((.45, -.14, -1.7), (.22, .02, .24), .02), lin(196, 170, 124)); peg(-.7); peg(.7); done("wash_trousers")
+for i in range(210): r, a, y = 1.7 * rg.uniform(0, 1) ** .7, rg.uniform(0, 6.3), rg.uniform(0, 3.2); l = rg.uniform(.15, .42); x, w, z = r * math.cos(a), r * math.sin(a), .03 + .16 * max(0, 1 - r / 1.2) * rg.uniform(.2, 1); put(tube([(x - l * math.cos(y), w - l * math.sin(y), z), (x + l * .1, w, z + .03), (x + l * math.cos(y), w + l * math.sin(y), z)], .016, 3), STRAW * rg.uniform(.75, 1.25))
+done("straw")
 P.save(A[0])
 if len(A) > 1:
-    keep = dict(gate_frame=(0, 60, 0), gate_teeth=(0, 60, 0), gate_door_L=(0, 60, 0), gate_door_R=(0, 60, 0), gate_cliff=(0, 62, 0), gate_chain=(-12, 30, 9), warning_post=(-7.5, 2, 0), hay_bale=(-4.3, 0, 0), hen=(-1.9, -1, 0), bucket=(-.4, 0, 0), trough=(2.9, 1, 0), pitchfork=(-6, 1, 0), cart_wheel=(6.8, 1, 0), helmet=(-3.5, -3.5, 0), old_collar=(-1.6, -3.5, .4), old_shoe=(0, -3.5, 0), old_lamp=(1.3, -3.5, 0), stick=(3.8, -3.5, 0), name_list=(6.6, -3, 0), scorch_1=(-14, 8, 0), scorch_2=(-9.6, 8, 2), scorch_3=(9.8, 8, 0), scorch_4=(14, 8, 0), scorch_dog=(18, 8, 0))
+    keep = dict(gate_frame=(0, 60, 0), gate_teeth=(0, 60, 0), gate_door_L=(0, 60, 0), gate_door_R=(0, 60, 0), gate_cliff=(0, 62, 0), gate_chain=(-12, 30, 9), warning_post=(-7.5, 2, 0), hay_bale=(-4.3, 0, 0), hen=(-1.9, -1, 0), bucket=(-.4, 0, 0), trough=(2.9, 1, 0), pitchfork=(-6, 1, 0), cart_wheel=(6.8, 1, 0), helmet=(-3.5, -3.5, 0), old_collar=(-1.6, -3.5, .4), old_shoe=(0, -3.5, 0), old_lamp=(1.3, -3.5, 0), stick=(3.8, -3.5, 0), name_list=(6.6, -3, 0), wash_sheet=(-13, 6, 6), wash_shirt=(-9, 6, 6), wash_trousers=(10, 6, 6), straw=(0, -6, 0))
     for o in bpy.data.objects:
         if o.name in keep: o.location = keep[o.name]
     look(A[1], (0, 0, 9), 46, yaw=0, pitch=7, lens=38, size=(1400, 1000), sun=2.2)

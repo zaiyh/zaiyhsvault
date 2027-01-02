@@ -34,8 +34,9 @@ local VIEWS = { HOUSE = {
 	tea = { eye = V(5.6, 4.9, 6.4), at = V(-5.5, 3.6, .6), fov = 56, who = { { "Mom", -.6, 2.4, 226, "prim" } } },
 	room = { eye = V(-3.2, 4.2, 11.6), at = V(1.2, 4.6, -5), fov = 66, who = { { "Dad", -3.3, -2.6, 172, "prim" } } },
 }, YARD = {
-	yard = { eye = V(3.5, 4.2, 15), at = V(-1, 7.5, -20), fov = 62, who = { { "Toby", -1.6, 1.5, 184, "smile" } } },
-	wall = { eye = V(2.5, 5, 5.5), at = V(17, 5.2, -1.6), fov = 66, who = { { "Toby", 12.6, -1.4, 100, "prim" } } },
+	yard = { eye = V(3.5, 4, 14.5), at = V(-.6, 8, -20), fov = 64, who = { { "Toby", .6, 1.5, 184, "hopeful" } } },
+	stable = { eye = V(8.5, 4.6, 9), at = V(-17, 5.4, -4.6), fov = 62, who = { { "Toby", -4.6, 1.6, 130, "hopeful" } } },
+	wall = { eye = V(-5.5, 4.2, 1.2), at = V(17, 5.2, -2.4), fov = 64, who = { { "Toby", 11.5, -1.6, 96, "worried" } } },
 	gate = { eye = V(1.2, 3, -52), at = V(0, 18, -100), fov = 64, who = { { "Toby", -1.4, -66, 0, "prim" } } },
 }, YDUSK = {
 	gate = { eye = V(1.2, 3, -52), at = V(0, 18, -100), fov = 64, who = { { "Toby", -1.4, -66, 0, "prim" } } },
