@@ -1,7 +1,7 @@
 # Asleep First: props for the first clip (s1 to s14)
 
 Made in Blender, 2027-01-01. Loaded into Studio by `studio/push_kit.py` and seen through the lenses of s1-s14 the same evening (not seen there: `af_badge`, `af_keys`, `af_telly`, which no lens of s1-s14 shows). Before that, the looks were judged on test renders of the exported files with stand-in light and grey R6 figures for size.
-Scripts: `scripts/blender/props/asleep_kit.py` (everything but the dog), `shaggy_dog.py` (the dog), `asleep_look.py` (the card-side test views, one per card, written to `out/asleep-first/props/`).
+Scripts: `scripts/blender/props/asleep_kit.py` (everything but the dog), `shaggy_dog.py` (the dog), `af_cat.py` (the cat, made later the same evening, not yet seen in Studio), `asleep_look.py` (the card-side test views, one per card, written to `out/asleep-first/props/`).
 
 ## How to load
 - **A** (one still piece): `.venv\Scripts\python.exe library/mesh/push_props.py <place> <folder> library/props/<name> ...`
@@ -34,6 +34,7 @@ Scripts: `scripts/blender/props/asleep_kit.py` (everything but the dog), `shaggy
 | s8 | `af_drumkit` | new | 10.7 x 5.5 x 8 | B | 151k triangles. Parts bass, tomL, tomR, floor, snare, stands, cymL, cymR, hat |
 | s8 | `af_throne`, `af_stick` (twice) | new | 2.3 x 2.4 x 4.9; 1.9 long | A | seat top 4.85. See "changed" below |
 | s8 | `af_lawn_lamp` | new | 2 x 6.8 x 6.3 | A | light at about (0, -1.35, 5.55) |
+| s8 | `af_cat` | new (`af_cat.py`) | .8 x 2.9 x 2.3 (back 1.15) | C: `push_kit.py af_cat` | silver tabby, mid-walk, tail up. 53k triangles in 7 meshes (body, head, tail, 4 legs), biggest 15.9k; joints in `joints.json`, origin on the ground under the belly. Where: see below |
 | s9 | `af_nurse_bag` | new | 2.3 x 1.4 x 2.7 | A | hang it at (0, 0, 2.6) |
 | s9 | `af_keys` | new | .8 x .14 x 1.2 | A | hang from the origin |
 | s9 | `af_hooks` | library `lr_rail`, new colours | 4.8 x 1 x .9 | A | four hooks |
@@ -53,6 +54,6 @@ Scripts: `scripts/blender/props/asleep_kit.py` (everything but the dog), `shaggy
 
 ## Changed from a card, and why
 - **s8: turn the kit about 28 degrees toward the lens, stool at 4 studs behind the kit's middle.** Seen square on from left 40, the left tom hid the drummer. Turned, her head is clear between the toms; the kit still covers her body.
-- s8 "a cat leaves": no cat was made; there is none in the library and the card does not list it as a prop.
+- s8 "a cat leaves": the egg cat in `rough1.luau` walks outside the picture (by the lens numbers it is left of the frame from first to last). For `af_cat`: start about V(10.4, 0, -4.0), end V(9.4, 0, -6.3), turned A(0, rad(200), 0): open grass low on the left, face to the lens, about 55 then 46 pixels a stud on a 540-wide picture. Worked out from the lens and seen in Blender only, not in Studio. Tall grass may hide the white paws: scale 1.25 as the dog, or thin the grass there.
 - s9: no coats are on the card, none were made. `coat_rain` (blue-grey) fits if wanted; `coat_duffel` is tan and may read orange in the warm hall.
 - The black chalk wall, curtains, blinds, steam, moths, grass and town belong to the sets.

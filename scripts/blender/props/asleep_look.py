@@ -97,5 +97,19 @@ def s13_steep(): wall(); load("af_chalk_max", T((0, -.01, 6.6))); [load("af_tall
 @scene(at=(0, 0, 1.7), dist=13, yaw=0, pitch=2, mood="room", size=(900, 900))
 def s11_floor(): load("af_rug"); load("af_lamp", T((0, 3.5, 0))); load("af_dog_bed", T((5.2, 4, 0)) @ R("Z", -25)); F = T((-5, 6, 0)) @ R("Z", 15); load("af_fort", F); load("af_fort_blanket", F); load("af_dog", T((0, 1.6, 0))); man(T((-2.6, 0, -1.4)) @ R("Z", 90), .9, True); man(T((2.6, 0, -.8)) @ R("Z", -90), .55, True)
 
+@scene(at=(0, -.1, 1.1), dist=5.4, yaw=0, pitch=6, size=(760, 900), fov=30)
+def cat_front(): load("af_cat")
+@scene(at=(0, .05, 1.1), dist=5.6, yaw=90, pitch=4, size=(1000, 860), fov=30)
+def cat_side(): load("af_cat")
+@scene(at=(0, .05, 1.0), dist=6, yaw=-35, pitch=32, mood="night", size=(900, 900), fov=30)
+def cat_s8(): load("af_cat")
+@scene(at=(0, -1.1, 1.5), dist=3.2, yaw=-18, pitch=12, size=(900, 800), fov=26)
+def cat_face(): load("af_cat")
+
+@scene(at=(12, 1.3, 4.9), dist=15.77, yaw=232, pitch=18, mood="night", size=(540, 960), fov=62)
+def cat_lens0(): load("af_cat", T((10.4, 4.0, 0)) @ R("Z", 200))                 # s8's own lens, first and last frame, the cat where PROPS.md puts it
+@scene(at=(12, .6, 5.2), dist=20.9, yaw=232, pitch=18, mood="night", size=(540, 960), fov=62)
+def cat_lens1(): load("af_cat", T((9.4, 6.3, 0)) @ R("Z", 200))
+
 if __name__ == "__main__":
     for n in sys.argv[sys.argv.index("--") + 1:] or list(SC): f, k = SC[n]; shot(n, f, **k)
