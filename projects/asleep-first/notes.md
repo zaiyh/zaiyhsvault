@@ -37,3 +37,19 @@ Stays out: "That kept him up." and the line explaining the badge. No more reader
 - `VOICE_PITCH_ST=3.5 slow_section.py raw.wav words_v1.json narration.wav words.json 187 229 1.15 0.35 1.0 0.5` (slow part = "There was one name left" to "left to forget."). 203 wpm, 122.2 s. 1.20 gave 211, 1.25 gave 219.
 - Nobody has listened to it by ear. The listening script hears "asleep" in line 1 as "to sleep" after the speed-up; in the raw take it heard "asleep". Ask zaiyh with the rough cut.
 - Voice files stay out of git (`audio/asleep-first/`).
+
+## 2027-01-02, 32 GB PC: version c beside its references, all 14 opened by the main chat (first, middle, last frame)
+References used where the card has no picture: s6=R26 (layout of near, person, lit window), s12=R07, s14=R07 (person beside a drawn thing). Biggest difference first.
+| Shot | Differs from the reference | Fix |
+|---|---|---|
+| s10 | R03's city has height, depth and dark between lights. Ours: flat boxes with plain squares peeping out behind his hips, a tree of black paper shards, a moon with visible corners, legs lost in black | town really far below with lit streets, roofs and haze in layers; oak lit at its edge or moved; round moon; rim light on the jeans |
+| s11 | R27 fills its frame with two people and a deep forest. Ours: bottom third empty floor, window one flat blue with four stars, light the same everywhere | lens lower or closer so the floor shrinks, one thing near the lens, a street with lit windows outside, darker edges |
+| s5 | R19 has one lit face against a deep dark street. Ours: even light, the near yellow sleeve is the largest shape, flat cyan window | near arm down or out of frame, window light from one side, wall behind her darker, real garden outside |
+| s4 | same room: Dad's near white arm is a slab, sky flat cyan, bush black and lime cut-outs | as s5; turn Dad a little so the arm narrows |
+| s8 | the bass drum is the biggest and brightest shape, the card wants the tiny wife | drum head darker or turned, lens higher |
+| s6 | one foot fills the middle in front of the tub | feet lower or to the side, smaller in the frame |
+| s9 | Max's hoodie and Mom's arm go near white in the last frame (the saved light fix should cure the arm); Max gets no kiss | check after the fix; a hand on Max's hair or a second kiss |
+| s14 | dark blue block low right with no meaning, GUS cut at the top | find out what it is, move it or the lens |
+| s12 | chalk tip short of the stroke, middle pose looks like falling into the board, left wall plain | tip on the stroke, less lean |
+| s1, s3 | R01 is mostly dark with few bright targets; ours is bright all over (mean .30 to .38 against .06 to .15), garden lamps burn as white dots | less fill, more shadow on the boards, lamps lower. zaiyh likes the detail here: only the light, side by side with the liked still |
+| s2, s7, s13 | hold | s2: near child's black sleeve melts into the sofa arm |

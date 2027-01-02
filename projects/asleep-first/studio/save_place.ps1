@@ -2,7 +2,7 @@
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type 'using System;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);[DllImport("user32.dll")]public static extern IntPtr GetForegroundWindow();[DllImport("user32.dll")]public static extern bool ShowWindow(IntPtr h,int n);[DllImport("user32.dll")]public static extern bool IsIconic(IntPtr h);}'
 $p = @(Get-Process RobloxStudioBeta | Where-Object { $_.MainWindowTitle -like '*asleep-first.rbxlx*' }); if ($p.Count -ne 1) { "found $($p.Count) windows"; exit 1 }
-$h = $p[0].MainWindowHandle; $f = 'D:\zaiyhsvault\projects\asleep-first\studio\place\asleep-first.rbxlx'; $b = (Get-Item $f).LastWriteTime
+$h = $p[0].MainWindowHandle; $f = "$PSScriptRoot\place\asleep-first.rbxlx"; $b = (Get-Item $f).LastWriteTime
 [void][W]::ShowWindow($h, 6); Start-Sleep -Milliseconds 400; [void][W]::ShowWindow($h, 9); Start-Sleep -Milliseconds 400
 [void](New-Object -ComObject WScript.Shell).AppActivate($p[0].Id); [void][W]::SetForegroundWindow($h); Start-Sleep -Milliseconds 600
 if ([W]::GetForegroundWindow() -ne $h) { 'our window did not come to the front: nothing pressed'; exit 1 }

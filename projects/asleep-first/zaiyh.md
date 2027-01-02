@@ -39,3 +39,6 @@
 - The other PC: "PC is here." Then, on what GitHub does not have: "make sure it's uploaded." And: "if you save the place, this computer is on the same account, so it should be able to open where you left off."
 - On the handoff: "create an in-depth handoff explaining everything about the project prior. Then explain what we need to continue, explain what the quality needs to be, explain that they need to read the prompt, master prompts, the rules, lessons [...] and explain that they need to focus on references and what the quality intake needs to be."
 - "I just want you to make sure he goes through the references and knows to put them together with the pictures."
+
+**2027-01-02, on the 32 GB PC**
+- While the place was being opened: "This computer has a lot of RAM, so you're able to open up extra tabs of Studio if needed to get this done quicker. Just don't rush and do everything correct."
