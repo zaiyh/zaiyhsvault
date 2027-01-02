@@ -2,6 +2,7 @@
 import subprocess, sys; from pathlib import Path
 V = Path(__file__).resolve().parents[3]; D = Path(__file__).resolve().parent; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]; from push import find
 SETS = ["STREET", "HOUSE", "OTHER", "BATH", "SCHOOL", "LOST", "DREAM", "HILL", "SQUARE", "LAKE", "CLOUDS"]
+DETAIL = {"STREET", "HOUSE", "OTHER", "HILL"}      # the finished places: detail.luau goes in front of these (push_kit.py first)
 KIT = ["nature/real_oak", "nature/real_oak_far", "town/fountain"]      # real trees and a fountain from library/ for HILL, SQUARE, LAKE. Their meshes live only while Studio is open: after a restart build those three again
 if not sys.argv[1:] or {"HILL", "SQUARE", "LAKE"} & set(sys.argv[1:]): subprocess.run([sys.executable, str(V / "library/mesh/push_props.py"), "asleep-first", "Kit", *[str(V / "library" / k) for k in KIT]], check=True, stdout=subprocess.DEVNULL)
 rd = lambda f: (D / f).read_text(encoding="utf8"); s = find("asleep-first"); s.timeout = 55; want = sys.argv[1:] or ["CAST", *SETS]
@@ -15,5 +16,11 @@ def store(i, n):      # the cast's shoes: free store models, put into the open S
 for n in want:
     if n == "CAST": s.timeout = 170; store("8924757886", "Sneakers"); store("113368060863372", "Boot")
     if n == "CAST": print("CAST", s.luau(rd("cast.luau")), flush=True); s.timeout = 55; continue
-    print(n, s.luau(f'_G.SET="{n}"\n' + rd("roughset.luau") + "\n" + rd(n.lower() + "_ref.luau") + f'\nfor _,p in {{SS.Worlds,workspace}} do local o=p:FindFirstChild("SET_{n}") if o then o:Destroy() end end W.save(K) K.Parent=SS.Worlds return #K:GetChildren().." parts"'), flush=True)
+    print(n, s.luau(f'_G.SET="{n}"\n' + rd("roughset.luau") + "\n" + (rd("detail.luau") + "\n" if n in DETAIL else "") + rd(n.lower() + "_ref.luau") + f'\nfor _,p in {{SS.Worlds,workspace}} do local o=p:FindFirstChild("SET_{n}") if o then o:Destroy() end end W.save(K) K.Parent=SS.Worlds return #K:GetChildren().." parts"'), flush=True)
+    if n in DETAIL:      # no two faces in one plane: the scan record.py uses, moving the smaller part .04 until nothing is left
+        s.timeout = 200; zf = (V / "scripts/roblox/zfight_scan.luau").read_text(encoding="utf8").replace("local FIX = false", "local FIX = true"); z2 = zf.replace('workspace:FindFirstChild("Wickham") or workspace', f'require(game.ServerStorage.World:Clone()).use("{n}") and workspace:FindFirstChild("SET_{n}")'); assert z2 != zf
+        for i in range(12):
+            r = s.luau(z2).strip().strip('"').splitlines()
+            if r[-1].startswith("RESULT: PASS"): break
+        print("  faces in one plane:", r[0][:160] if i else "none", "after", i, "passes", "" if r[-1].startswith("RESULT: PASS") else "\n".join(r[1:8]), flush=True); s.timeout = 55
 s.close()

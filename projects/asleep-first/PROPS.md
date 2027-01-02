@@ -1,6 +1,6 @@
 # Asleep First: props for the first clip (s1 to s14)
 
-Made in Blender, 2027-01-01. **Nothing here has been loaded or looked at in Roblox Studio yet**: the looks were judged on test renders of the exported files with stand-in light and grey R6 figures for size.
+Made in Blender, 2027-01-01. Loaded into Studio by `studio/push_kit.py` and seen through the lenses of s1-s14 the same evening (not seen there: `af_badge`, `af_keys`, `af_telly`, which no lens of s1-s14 shows). Before that, the looks were judged on test renders of the exported files with stand-in light and grey R6 figures for size.
 Scripts: `scripts/blender/props/asleep_kit.py` (everything but the dog), `shaggy_dog.py` (the dog), `asleep_look.py` (the card-side test views, one per card, written to `out/asleep-first/props/`).
 
 ## How to load
