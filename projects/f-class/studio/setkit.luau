@@ -12,6 +12,7 @@ local function who(n, x, y, z, yaw, face) local r = SS.Outfits[n]:Clone() r.Pare
 local function stand(n, x, z, yaw, face) return who(n, x, 3 * SS.Outfits[n]:GetScale(), z, yaw, face) end
 local function grade(G) local L = game.Lighting for _, x in L:GetChildren() do if x:IsA("PostEffect") then x.Enabled = false elseif x:IsA("Atmosphere") then x.Density = 0 x.Haze = 0 end end
 	L.GlobalShadows = true L.ClockTime = G.clock or 0 L.Brightness = G.sun or 0 L.GeographicLatitude = G.lat or 0 L.Ambient = G.amb L.OutdoorAmbient = G.out or G.amb L.EnvironmentDiffuseScale = G.env or 0 L.EnvironmentSpecularScale = .1 L.ExposureCompensation = G.exp or .1 L.ShadowSoftness = .2 if G.sunc then L.ColorShift_Top = G.sunc else L.ColorShift_Top = C(0, 0, 0) end
+	do local g = L:FindFirstChildOfClass("ColorGradingEffect") or Instance.new("ColorGradingEffect", L) g.TonemapperPreset = Enum.TonemapperPreset.Retro g.Enabled = true end   -- the look we built in: Studio from version 751 draws darker without it
 	local function fx(c) local q = L:FindFirstChildOfClass(c) or Instance.new(c, L) q.Enabled = true return q end local bl, cc = fx("BloomEffect"), fx("ColorCorrectionEffect") bl.Intensity, bl.Size, bl.Threshold = unpack(G.bloom or { .4, 22, 1.7 }) cc.TintColor = G.tint cc.Contrast = G.con or .14 cc.Saturation = G.sat or .04 cc.Brightness = 0 end
 
 -- a sculpted model from library/props (pushed with library/mesh/push.py), scaled k, put at cf (from the set's origin)

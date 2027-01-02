@@ -58,17 +58,27 @@ local VIEWS = { HOUSE = {
 	s73 = { eye = V(3.4, 9.5, 41), at = V(-.6, 14, -90), fov = 62, who = { { "Toby", 0, 30, 4, "worried" } } },
 	s74 = { eye = V(-10.4, 2.5, 38.5), at = V(3, 2.5, 25), fov = 60, who = { { "Toby", 0, 30, 200, "worried" } } },
 	s78 = { eye = V(-1.6, 2.4, 36.5), at = V(.4, 5.6, 20), fov = 62, who = { { "Toby", 0, 30, 190, "worried" } } },
+	s73 = { eye = V(3.4, 9.5, 41), at = V(-.6, 21, -90), fov = 64, who = { { "Toby", 0, 30, 4, "worried" } } },
 	s79 = { eye = V(0, 31, 55), at = V(0, 0, 27), fov = 60, who = { { "Toby", 0, 30, 170, "worried" } } },
 }, CNIGHT = {
 	s104 = { eye = V(3.4, 43.5, -108.6), at = V(0, 4, 60), fov = 58, who = {} },
 	crooked = { eye = V(0, 6, 104), at = V(1.4, 9, 127), fov = 46, who = {} },
 	lane = { eye = V(-3, 2.8, 84), at = V(1.2, 7, 127), fov = 58, who = {} },
+}, OEVE = {
+	s28 = { eye = V(-3.4, 13.2, -45), at = V(-.4, 9.6, 4), fov = 60, who = { { "Toby", 2.0, -26.4, 176, "happy" } } },
+	house = { eye = V(2.6, 3.4, -25), at = V(-.6, 7.4, 0), fov = 60, who = {} },
+}, ONIGHT = {
+	s46 = { eye = V(-7.4, 2.9, -20.5), at = V(-.9, 5.9, -5), fov = 62, who = { { "Toby", -2.2, -10.3, 20, "sad", sit = .74 } } },
+}, ORAID = {
+	s107 = { eye = V(-1.8, 2.3, -30.4), at = V(.1, 6.6, 0), fov = 70, who = { { "Toby", -.8, -18, 184, "worried" } } },
+	s116 = { eye = V(3.4, 2.6, -11), at = V(-.4, 17, -50), fov = 68, who = {}, left = true },
 }, STREET = {
 	front = { eye = V(3.6, 3.3, 9), at = V(-9, 4.6, -1.5), fov = 58, who = { { "Toby", -3.4, 2.6, 215, "hopeful" } } },
 	street = { eye = V(3.2, 3, 21), at = V(-2.4, 6, -12), fov = 60, who = { { "Toby", .6, 9.5, 170, "hopeful" } } },
 	close = { eye = V(-4.6, 4.4, 5.4), at = V(-10.4, 4.6, -1), fov = 50, who = {} },
 }, } local v = VIEWS["@SET@"]["@VIEW@"]
-for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end
+for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) if q.sit then for _, j in r:GetDescendants() do if j:IsA("Motor6D") and j.Name:match("Hip$") then j.C0 *= A(0, 0, rad(j.Name:match("^Right") and 84 or -84)) end end end local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low + (q.sit or 0), q[3])) * A(0, rad(q[4]), 0) * off) end
 for _, p in WS:GetDescendants() do if p.Name == "TROLL_" then p.Transparency = v.troll and 0 or 1 p.CastShadow = v.troll or false elseif p.Name:sub(1, 7) == "TROLL_L" then p.KL.Enabled = v.troll or false elseif p.Name == "HIDE_" then p.Transparency = v.hide and 0 or 1 p.CastShadow = v.hide or false elseif p.Name:sub(1, 6) == "HIDE_L" then p.KL.Enabled = v.hide or false elseif v.hide and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.X > -2 and q.Z < 6 then p.Transparency = 1 end elseif v.troll and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.Z < -5 and q.X > -15 and q.X < 12 and q.Y < 19 then p.Transparency = 1 end end end
+for _, p in WS:GetDescendants() do if p.Name:sub(1, 5) == "LEFT_" and p:IsA("BasePart") then p.Transparency = v.left and 0 or 1 p.CastShadow = v.left or false end end
 if v.lamp then for _, p in WS:GetDescendants() do if p.Name == "HIS_Light" then p.CFrame = CF(O + v.lamp) end end end
 local c = WS.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = v.fov c.CFrame = CFrame.lookAt(O + v.eye, O + v.at) c.Focus = CF(O + v.at) return #o:GetChildren()

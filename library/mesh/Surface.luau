@@ -21,7 +21,7 @@ local function mesh(n)
 	for i = 1, vn do v[i] = em:AddVertex(lo + V(r(b, o), r(b, o + 2), r(b, o + 4)) * k - mid) ni[i] = em:AddNormal(V(i8(b, o + 6), i8(b, o + 7), i8(b, o + 8)) / 127) ci[i] = em:AddColor(Color3.fromRGB(u8(b, o + 9), u8(b, o + 10), u8(b, o + 11)), 1) ui[i] = em:AddUV(Vector2.new(r(b, o + 12), r(b, o + 14)) * uk) o += 16 end
 	for _ = 1, fn do local x, y, z = r(b, o) + 1, r(b, o + 2) + 1, r(b, o + 4) + 1 o += 6 local f = em:AddTriangle(v[x], v[y], v[z]) em:SetFaceNormals(f, { ni[x], ni[y], ni[z] }) em:SetFaceColors(f, { ci[x], ci[y], ci[z] }) em:SetFaceUVs(f, { ui[x], ui[y], ui[z] }) end
 	local p = AS:CreateMeshPartAsync(Content.fromObject(em), { CollisionFidelity = Enum.CollisionFidelity.Box }) p.Anchored = true p.CanCollide = false p.Massless = true p.Material = Enum.Material.SmoothPlastic p.Color = Color3.new(1, 1, 1) p:SetAttribute("Mid", mid) p.CFrame = CFrame.new(mid)
-	local tag = n.Name:match("^%a+") local s = M.look(tag) if s then s.Parent = p elseif tag == "iron" then p.Material = Enum.Material.Metal end return p
+	local tag = n.Name:match("^%a+") local s = M.look(tag) if s then s.Parent = p elseif tag == "iron" then p.Material = Enum.Material.Metal elseif tag == "gold" then p.Reflectance = .12 end return p
 end
 function M.build(data, parent)
 	local C = cache() local m = C:FindFirstChild(data.Name) if m and m.Of.Value ~= data then m:Destroy() m = nil end

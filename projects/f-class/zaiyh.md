@@ -35,3 +35,5 @@
 - 2027-01-01: "Also, watch those videos in the browser to see how the movement works on the monster too, so you can figure out how to make the monster move quickly."
 - 2027-01-01, on the first city (day, dawn, night): "Fix the whole entire city." They have seen the troll movement test, no verdict on it yet.
 - 2027-01-01, on the troll movement test clip: "The troll movement is good."
+- 2027-01-02: "the asleep video has been transferred over to the other computer. So if you'd like, you could open up another tab of Roblox Studio if that would make it get done quicker for you without ruining your RAM usage or anything."
+- 2027-01-02, on the new city: "all the other houses need to be lit up too." (at night every house has lit windows; this replaces "one honey window" on s102 and s104: Poppy's is only the brightest)
