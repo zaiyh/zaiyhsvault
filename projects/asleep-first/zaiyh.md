@@ -44,3 +44,4 @@
 - While the place was being opened: "This computer has a lot of RAM, so you're able to open up extra tabs of Studio if needed to get this done quicker. Just don't rush and do everything correct."
 - On the recording lock: "waive v1_yes: record the first clip s1 to s14 again, 467 frames" (a waiver for the recording, not a yes to the clip)
 - On the look check, V2 being darker than V1: "waive look_check: send Asleep First V2 so I can judge the light myself" (a waiver for the send, not a yes to the clip)
+- On V2 (asked: a yes, or which shots to change?): "Brighten and fix those clips. Also, the neighbors with his eyes open, make the eyes more detailed." (not a yes. Read as: s1 s3 s5 s6 s8 s9 s10 s14 as I had named them, and the big eye of s7)
