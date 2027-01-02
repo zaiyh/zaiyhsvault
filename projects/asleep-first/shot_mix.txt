@@ -1,6 +1,6 @@
 wide 26% full 27% waist 35% close 2% insert 8% (of 91)
 s1 0.33 wide
-s2 0.64 full
+s2 0.54 full
 s3 0.27 wide
 s4 0.71 full
 s5 1.10 waist
