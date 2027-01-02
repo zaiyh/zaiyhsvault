@@ -31,3 +31,4 @@
 - 2027-01-01, right after: "I'll send you some monsters and how to figure out how you can get it going."
 - 2027-01-01, the monsters they like (two Shorts): https://youtube.com/shorts/yJiSkSqNSUU and https://youtube.com/shorts/HzqXDmot0dc
 - 2027-01-01, a third monster Short: https://youtube.com/shorts/GjE1fFy-BRc
+- 2027-01-01, on the rebuilt troll: "Let's make them a little bit more detailed, then we're good to go." (design approved, one detail round)

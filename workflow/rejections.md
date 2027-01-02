@@ -7,7 +7,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong:** soft melted shapes with one colour per mesh corner, the same rock texture on skin, teeth and nails; a wide hippo grin with round staring eyes; sausage fingers; flat light from the front in the cave's own purple.
 **Cause:** 5 and 4. The fine carving was lost on the way to Studio (only corner colours and smooth shading travel), and I judged "readable" as good enough instead of holding his face beside a good creature.
 **Change:** a creature is carved very fine and baked into colour and bump pictures on a light mesh (`scripts/blender/props/bake_kit.py`, `library/mesh/baked.py`, `Baked.luau`). Design rules taken from zaiyh's three Shorts: one clear skin pattern, two colours, real gums, clean sharp teeth, eyes under heavy brows, wet shine, long thin fingers. Face judged in Studio first.
-**Tested:** rebuilt the same day, set beside those Shorts and sent (`F Class new troll beside your monsters.jpg`); waiting for zaiyh.
+**Tested:** rebuilt the same day, set beside those Shorts and sent (`F Class new troll beside your monsters.jpg`). zaiyh: "Let's make them a little bit more detailed, then we're good to go." Detail round done and sent the same day.
 
 ## 2027-01-01, F Class, parents' house (s13, s14): toy people in the portrait, empty window, flat light
 **zaiyh:** "You need to add more detail and lighting, and out the window in the royal house needs to be fixed with the 2 A-class siblings, it looks like, in that picture, or those are parents probably, in that picture on the wall. Look at the models on the wall. Come on now. You know that's not acceptable quality."
