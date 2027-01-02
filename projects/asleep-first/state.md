@@ -11,4 +11,5 @@
 **How it is built (zaiyh, 2027-01-01):** props and models in Blender; people are real Roblox bodies with catalog hair and clothes; backgrounds in Roblox Studio with real materials and light. The rough stills are stand-ins zaiyh allows for the rough cut ONLY: every person, hair and background is rebuilt for the first clip (cast recipe: `projects/three-knocks/studio/cast.luau`). "But please hurry up."
 **STOP 2 passed, 2027-01-01:** "FIX IT THEN  CONTTINUE" (four named shots: s84 s91 s57 s77).
 **Now, toward STOP 3 (first clip = s1 to s14, 0 to 15.6 s):** (a) the four shots repaired in Studio; (b) at the same time, Blender props for s1-s14; then (c) the real cast, (d) the clip's sets with real materials and light (STREET, OTHER sofa and breakfast, HALL, HILL, LIVING, STAIRS wall), (e) acting, recording. One chat in Studio at a time.
+**Cast dressed (2027-01-01):** all 20 people finished in `studio/cast.luau`, place saved; pictures in `out/asleep-first/cast/` (01 is Max, Gus and Mom side by side). Not seen by zaiyh yet.
 After a Studio restart run `build_world.py HILL SQUARE LAKE` first.

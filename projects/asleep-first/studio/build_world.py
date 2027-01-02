@@ -7,7 +7,13 @@ if not sys.argv[1:] or {"HILL", "SQUARE", "LAKE"} & set(sys.argv[1:]): subproces
 rd = lambda f: (D / f).read_text(encoding="utf8"); s = find("asleep-first"); s.timeout = 55; want = sys.argv[1:] or ["CAST", *SETS]
 print(s.luau('local L=game.Lighting local o={} for k,v in {GlobalShadows=true,LightingStyle=Enum.LightingStyle.Realistic,PrioritizeLightingQuality=true} do local ok,e=pcall(function() L[k]=v end) o[#o+1]=k.."="..tostring(ok and L[k] or e) end return table.concat(o,", ")'))   # a blank place opens with soft light and no shadows
 for n in ("Strong", "Faces", "Rig", "World"): s.luau(f'local S=game.ServerStorage if not S:FindFirstChild("Worlds") then local f=Instance.new("Folder") f.Name="Worlds" f.Parent=S end local m=S:FindFirstChild("{n}") if m then m:Destroy() end m=Instance.new("ModuleScript") m.Name="{n}" m.Source=[=====[{rd(n + ".luau")}]=====] m.Parent=S return 1')
+def store(i, n):      # the cast's shoes: free store models, put into the open Studio place (not on the computer) when they are missing
+    if s.luau(f'local S=game.ServerStorage if not S:FindFirstChild("Store") then local f=Instance.new("Folder") f.Name="Store" f.Parent=S end return tostring(S.Store:FindFirstChild("{i}")~=nil)').strip().strip('"') == "true": return
+    s.luau('if _G.HOLD then _G.HOLD:Disconnect() _G.HOLD=nil end local c=workspace.CurrentCamera c.CameraType=Enum.CameraType.Fixed c.CFrame=CFrame.new(0,500,0) _G.B={} for _,x in workspace:GetChildren() do _G.B[x]=1 end return 1')   # Studio turns an inserted model the way the camera looks: always the same way
+    s.call("insert_asset", {"assetId": i, "assetName": n, "assetType": "Model", "datamodel_type": "Edit"})
+    print("store", n, s.luau(f'local m=Instance.new("Model") m.Name="{i}" for _,x in workspace:GetChildren() do if not _G.B[x] and not x:IsA("Terrain") and not x:IsA("Camera") then x.Parent=m end end for _,x in m:GetDescendants() do if x:IsA("LuaSourceContainer") or x:IsA("Sound") then x:Destroy() elseif x:IsA("BasePart") then x.Anchored=true end end m.Parent=game.ServerStorage.Store return #m:GetDescendants()'), flush=True)
 for n in want:
-    if n == "CAST": print("CAST", s.luau(rd("cast.luau")), flush=True); continue
+    if n == "CAST": s.timeout = 170; store("8924757886", "Sneakers"); store("113368060863372", "Boot")
+    if n == "CAST": print("CAST", s.luau(rd("cast.luau")), flush=True); s.timeout = 55; continue
     print(n, s.luau(f'_G.SET="{n}"\n' + rd("roughset.luau") + "\n" + rd(n.lower() + "_ref.luau") + f'\nfor _,p in {{SS.Worlds,workspace}} do local o=p:FindFirstChild("SET_{n}") if o then o:Destroy() end end W.save(K) K.Parent=SS.Worlds return #K:GetChildren().." parts"'), flush=True)
 s.close()

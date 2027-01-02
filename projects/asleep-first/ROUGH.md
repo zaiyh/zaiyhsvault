@@ -20,7 +20,12 @@ One still per shot card, 91 in all. All 91 are made. Only zaiyh approves looks; 
 `--from` and `--to` are FRAMES, not shots (s1-s18 = 0 to 607, s19-s37 = 607 to 1337, s38-s54 = 1337 to 2112, s55-s73 = 2112 to 2906, s74-s91 = 2906 to 3675). Run the checks in the background, in parts, one after another.
 
 ## Files (`studio/`)
-- `cast.luau`: everybody. Max slate blue and tall, Gus half his size in cream star pyjamas, Mom clear blue with a ponytail, neighbor, wife, dad and children, eight townspeople.
+- `cast.luau`: everybody, dressed (2027-01-01): real R6 bodies, catalog hair and clothes, 3D shoes, drawn faces. Same names and heights as the rough figures. `build_world.py CAST` dresses all 20 and fetches the shoe models when they are missing.
+  - Options of a line: `pants = "shirt"` cuts trousers from the shirt's own cloth (Gus's stars, the wife's stripes); `low` = soft foot of footed pyjamas; `bare` = bare feet; `watch`, `band` = Mom's pinned watch and waist tie; `crease` = soft folds over a flat print; `tint` colours hair; `up`/`size` seat it.
+  - Gus's forehead mask is a part called "Mask"; `sleepmask()` hides it when it draws the one over his eyes. Nobody has a part called "Pony" now: the swinging ponytail of s24 and s88 to s91 does nothing.
+  - Each person carries only the calm face; `F.set` draws any other when a shot asks for it. With all faces made in advance the cast was 116,000 objects, and with a second Studio open the PC ran out of memory and Studio crashed while saving (2027-01-01). Now 5,400. Save the place right after `build_world.py CAST`.
+  - After a crash Studio opens with two pop-ups (recovery file, lighting migration). `save_place.ps1` presses nothing until both are closed: Ignore, then the X.
+  - Look at them: `cast_look.py <name> [--head] [--black] [--try file] Max:10:smug ...` (10 = turn, add `:up` for above), `catalog.py <name> Shirt "words"` for a board of choices. Always look at the BACK of a shirt: three picks had lettering or an animal there.
 - `street_ref.luau`, `house_ref.luau`, `other_ref.luau`: the places. The layout is in the first lines of each. The house is one joined building: HALL, LIVING, STAIRS, KITCHEN, BEDROOM.
 - `roughkit.luau`: the helpers in front of every rough file. `rough1.luau`: s1 to s18, one function for each shot.
 - `World.luau`, `build_world.py`, `scenes.py`, `rough_stills.py`, `sync.py`: the machine.
