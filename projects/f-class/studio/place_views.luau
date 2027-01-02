@@ -43,6 +43,7 @@ local VIEWS = { HOUSE = {
 	row = { eye = V(-3, 3.6, -74), at = V(-10.5, 4.4, -86), fov = 60, who = { { "Toby", -6.3, -80.5, 200, "prim" } } },
 }, DUNGEON = {
 	giant = { eye = V(3.2, 1.7, 2.6), at = V(-1.3, 8.2, -15), fov = 70, troll = true, lamp = V(2.4, 3.8, -5.4), who = { { "Toby", 3.5, -5.6, 205, "worried" } } },
+	hide = { eye = V(7.6, 3, 6), at = V(7.7, 6.5, -16), fov = 63, hide = true, lamp = V(6, 3.4, -6), who = { { "Toby", 4.5, -6.4, 236, "worried" } } },
 	face = { eye = V(3.4, 4.6, .5), at = V(-3.1, 9.6, -14), fov = 60, troll = true, lamp = V(4, 2.6, -4), who = {} },
 	bones = { eye = V(-1.2, 3.4, 1.4), at = V(-9.4, 2.9, -11), fov = 56, lamp = V(-3, 5.4, -2.6), who = {} },
 	nest = { eye = V(6, 3.6, -3.4), at = V(11.8, .8, -9.4), fov = 54, lamp = V(7.4, 4.6, -5), who = {} },
@@ -52,6 +53,6 @@ local VIEWS = { HOUSE = {
 	hole = { eye = V(-8.3, 2.1, -23), at = V(-9.7, 2.3, -35), fov = 56, lamp = V(-9.2, 4, -27.5), who = { { "Toby", -7.3, -31.6, 330, "worried" } } },
 }, } local v = VIEWS["@SET@"]["@VIEW@"]
 for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end
-for _, p in WS:GetDescendants() do if p.Name == "TROLL_" then p.Transparency = v.troll and 0 or 1 p.CastShadow = v.troll or false elseif p.Name:sub(1, 7) == "TROLL_L" then p.KL.Enabled = v.troll or false elseif v.troll and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.Z < -5 and q.X > -15 and q.X < 12 and q.Y < 19 then p.Transparency = 1 end end end
+for _, p in WS:GetDescendants() do if p.Name == "TROLL_" then p.Transparency = v.troll and 0 or 1 p.CastShadow = v.troll or false elseif p.Name:sub(1, 7) == "TROLL_L" then p.KL.Enabled = v.troll or false elseif p.Name == "HIDE_" then p.Transparency = v.hide and 0 or 1 p.CastShadow = v.hide or false elseif p.Name:sub(1, 6) == "HIDE_L" then p.KL.Enabled = v.hide or false elseif v.hide and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.X > -2 and q.Z < 6 then p.Transparency = 1 end elseif v.troll and p.Name:sub(1, 5) == "EYES_" then local q = p.Position - O if q.Z < -5 and q.X > -15 and q.X < 12 and q.Y < 19 then p.Transparency = 1 end end end
 if v.lamp then for _, p in WS:GetDescendants() do if p.Name == "HIS_Light" then p.CFrame = CF(O + v.lamp) end end end
 local c = WS.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = v.fov c.CFrame = CFrame.lookAt(O + v.eye, O + v.at) c.Focus = CF(O + v.at) return #o:GetChildren()

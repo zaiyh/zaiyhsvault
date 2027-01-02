@@ -69,5 +69,18 @@ for s in (-1, 1):
     for p, d, h, r in (((3.6, 1.8, 3), (.5, .1, 1), 2.0, .46), ((4.4, 1.6, 2.6), (.9, 0, .9), 1.5, .36), ((3.0, 2.4, 3), (.1, .5, 1), 1.3, .3), ((4.0, 1.0, 2.5), (.6, -.5, .9), .8, .2), ((4.7, 2.2, 2.3), (1, .3, .5), .9, .22)): p0, _ = near(v, N, (s * p[0], p[1], p[2])); crystal(p0, (s * d[0], d[1], d[2]), h * rg.uniform(.85, 1.15), r, lin(54, 150, 166) if r > .29 else lin(120, 236, 216))
 t = np.linspace(-1, 1, 30); rope = [(3.0 * a, -1.0 + 1.5 * a * a + .1, 1.35 - 1.5 * (1 - a * a)) for a in t]                # his necklace: rope with a lost shield boss, a tooth, a little bell
 for o in (0, np.pi): put(tube([(x + .06 * math.cos(i * 1.3 + o), y - .25 + .06 * math.sin(i * 1.3 + o), z + .06 * math.cos(i * 1.3 + o)) for i, (x, y, z) in enumerate(rope)], .075, 6), lin(150, 126, 84) * .8)
-done("troll_chest"); gems("troll_gems_chest"); P.save(A[0])
+done("troll_chest"); gems("troll_gems_chest")
+# arms as loose slabs, each hangs from its joint at the origin down to -Z, back of the arm or hand = front -Y. One set does both sides and every pose: limb_upper 3.0, limb_fore 3.3, limb_palm 1.35, limb_finger .9, limb_tip .75 long
+def limb(n, fn, lo, hi, s, k, d, moss, peb):
+    v, q = sculpt(lambda X, Y, Z: rough(fn(X, Y, Z), X, Y, Z, s, k), lo, hi, d); N = S.normals(v, q); c, m = skincol(v, q, s); put((v, q), c)
+    if peb: stones(v, N, lambda v, N: N[:, 1] < .6, peb, .08, .2)
+    I = np.flatnonzero((N[:, 1] < -.2) | (N[:, 2] > .3)); strands(v, N, rg.choice(I, moss), .2, .02); I = np.flatnonzero((N[:, 1] > .2) & (v[:, 2] < -.4)); moss > 300 and strands(v, N, rg.choice(I, moss // 4), .7, .024, .95)
+limb("u", lambda X, Y, Z: U(cap(X, Y, Z, (0, 0, -.2), (0, .05, -2.9), 1.12, .8), ell(X, Y, Z, (0, -.25, -.5), (1.35, 1.2, .95)), .2), (-1.9, -1.9, -4.1), (1.9, 1.9, 1.5), 11, .9, D_ * 1.2, 700, 12); done("limb_upper")
+limb("f", lambda X, Y, Z: U(U(cap(X, Y, Z, (0, 0, 0), (0, 0, -3.0), .74, 1.05), ell(X, Y, Z, (0, -.3, -2.3), (1.25, 1.05, 1.0)), .2), ell(X, Y, Z, (0, -.35, .05), (.8, .8, .7)), .15), (-1.8, -1.8, -4.4), (1.8, 1.8, 1.2), 12, .9, D_ * 1.2, 800, 12)
+for p, d, h, r in (((.5, -1, -1.0), (.3, -1, .35), .95, .22), ((-.3, -1, -1.5), (-.2, -1, .2), .7, .18), ((.1, -1, -.5), (0, -1, .5), .55, .15)): crystal(np.array(p) * (1, .75, 1), d, h, r, lin(54, 150, 166) if r > .2 else lin(120, 236, 216))
+done("limb_fore"); gems("limb_gems_fore")
+limb("p", lambda X, Y, Z: U(ell(X, Y, Z, (0, 0, -.7), (1.0, .5, .95)), cap(ax(X), Y, Z, (0, -.05, -1.25), (.72, -.05, -1.15), .4, .38), .15), (-1.5, -1.1, -2.1), (1.5, 1.1, .7), 13, .5, D_, 260, 6); done("limb_palm")
+limb("g", lambda X, Y, Z: U(cap(X, Y, Z, (0, 0, 0), (0, 0, -.85), .34, .31), ell(X, Y, Z, (0, -.08, -.02), (.4, .4, .32)), .08), (-.8, -.8, -1.5), (.8, .8, .7), 14, .3, D_ * .75, 60, 0); done("limb_finger")
+limb("t", lambda X, Y, Z: U(cap(X, Y, Z, (0, 0, 0), (0, 0, -.55), .32, .26), ell(X, Y, Z, (0, -.07, 0), (.37, .37, .3)), .08), (-.8, -.8, -1.2), (.8, .8, .7), 15, .3, D_ * .75, 40, 0); tooth((0, -.14, -.48), .62, .2, .11, 0, -1, .5, 41); done("limb_tip")
+P.save(A[0])
 if len(A) > 1 and A[1] != "-": look(A[1], (0, -.2, 3.3), 21, yaw=-22, pitch=-2, lens=70, size=(900, 1100), sun=1.15, back=(.006, .012, .018))
