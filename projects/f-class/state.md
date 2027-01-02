@@ -1,6 +1,6 @@
 # F Class: state
 
-**NEWEST, 2027-01-02 morning: ROUGH CUT STILLS (STOP 2).** One still per card: `STUDIO_PLACE=f-class .venv/Scripts/python.exe projects/f-class/studio/rough.py s1 s2 ...` (rows in `studio/rough_shots.luau`) -> `out/f-class/rough_stills/`. 118 of 126 exist; left: s28 s46 s107 s116 (outside), s39 s40 (market), all in window `f-class-b`, and s33 s34 (meadow), in `f-class`. Townspeople T1 to T8 are cast.
+**NEWEST, 2027-01-02 morning: ROUGH CUT STILLS (STOP 2).** One still per card: `STUDIO_PLACE=f-class .venv/Scripts/python.exe projects/f-class/studio/rough.py s1 s2 ...` (rows in `studio/rough_shots.luau`) -> `out/f-class/rough_stills/`. **All 126 shot, ROUGH CUT made and sent 2027-01-02, WAITING FOR ZAIYH** (`out/f-class/roughcut/f-class ROUGH CUT.mp4`, weak spots in `gates.json`). s28 s46 s107 s116 s39 s40 are shot in window `f-class-b`, the rest in `f-class`. Townspeople T1 to T8 are cast.
 zaiyh on the stills: "Some of the quality looks meek". Cause: bodies straight and front-on. Whole-body stances added (`STANCE`, `act = {...}` in a row), gate and hall darker (`TUNE`); all staged stills are being shot again. Hold them against references with `studio/beside.py ROUGH R16:1:s22 ...` (numbers and picture; private). Then `python scripts/roughcut.py f-class out/f-class/rough_stills`, watch once, one fix round, `workflow/send.md`.
 Only one script at a time may talk to Studio. Run `studio/tidy.py <place>` between batches, it frees about 3 GB.
 
