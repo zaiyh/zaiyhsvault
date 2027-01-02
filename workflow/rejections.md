@@ -2,6 +2,13 @@
 
 Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/lessons.md`; its live lessons are in `mistakes.md`.
 
+## 2027-01-02, F Class, rough stills: "meek"
+**zaiyh:** "Are you putting these frame against old souls" / "Some of the quality looks meek" (no single shot named)
+**Wrong, my reading beside R15 R16 R19 R21 R22 R23 R25 R27 R29 R30 R32:** people stand straight, front-on, arms hanging, while his lean, stride, twist, grab and sit with legs out; lens square to the chest; skin burnt white at the gate; fewer dark areas (about 9% near-black against 15% over twelve pairs); plain stand-ins (irons, string).
+**Cause:** I staged about 110 stills from the cards without putting one beside a reference. The still tool could only move arms.
+**Change:** whole-body stances in the still tool (lean, stride, twist, spread, head), one per feeling, big actions set by hand; every set's stills go under references with `beside.py ROUGH` before the next set is staged.
+**Tested:** not yet.
+
 ## 2027-01-01, F Class, the whole city (s23, s73 to s79, s104): a toy town
 **zaiyh:** "Fix the whole entire city." (sent: `F Class the city.jpg`; no single part named, so everything is open)
 **Wrong, my reading beside R03 R11 R17 R19 R21:** every wall, roof and stone is smooth painted plastic with no grain; five toy houses repeated in rows; pale light with hardly a shadow; a bare plaza; a toy castle; 242 dolls with one face, right at the lens.
