@@ -42,3 +42,17 @@
 
 **2027-01-02, on the 32 GB PC**
 - While the place was being opened: "This computer has a lot of RAM, so you're able to open up extra tabs of Studio if needed to get this done quicker. Just don't rush and do everything correct."
+- On the recording lock: "waive v1_yes: record the first clip s1 to s14 again, 467 frames" (a waiver for the recording, not a yes to the clip)
+- On the look check, V2 being darker than V1: "waive look_check: send Asleep First V2 so I can judge the light myself" (a waiver for the send, not a yes to the clip)
+- On V2 (asked: a yes, or which shots to change?): "Brighten and fix those clips. Also, the neighbors with his eyes open, make the eyes more detailed." (not a yes. Read as: s1 s3 s5 s6 s8 s9 s10 s14 as I had named them, and the big eye of s7)
+- "waive look_check: send Asleep First V3" (a waiver for the send, not a yes to the clip)
+- On V3 (the hook of the video): "the quality doesn't look acceptable. Some stuff needs to get changed in that first." Then: "You have all the quality you need in the reference images. I'm asking you to redo it." (a NO: redo s1 to s14 to the level of the references)
+- "Why do I have to keep waiving everything? Why aren't these coming out acceptable?" Typed after that: "waive rules: look_check still runs and is reported, but a fail no longer blocks a send" (the lock is not changed yet)
+- Right after: "You don't have to remake the whole entire scene. Just do what you can to fix it." (so: keep the scenes, fix them as far as they go toward the references)
+- While s1 and s4 were being reworked: "And it's really just the first two frames that look bad. Well, most of those first and second. Show off the beauty bill." (read as: shots s1 and s2 are the bad ones; show off the beautiful build. s3 to s14 stay as in V3)
+- "send me V4 when it's done" (sent 2027-01-02, about 09:25)
+- On V4 (s1 to s14): "V4 is a yes, start on s15" (2027-01-02). First clip approved; s1 to s14 are locked.
+- While s15 was being built: "send me s15 when it's done", then "Aslong as you put it up against the ref photos they should come out good" (2027-01-02)
+- "send me s16 to s18 when they're done" (stills sent 2027-01-02, about 10:36)
+- "Fix what's needed then get it to me use reference images" (2027-01-02, after the send lock blocked the s15 to s18 clip and I listed the open faults)
+- "Looks good" (2027-01-02, on the clip Asleep First s15-s18.mp4, third round)

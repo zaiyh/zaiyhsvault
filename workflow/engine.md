@@ -338,6 +338,7 @@ the bar; these are the Studio moves that serve it.
 - **Soft glow on a billboard = many thin layers** (16 discs, each a little bigger and fainter). Three or four layers show as rings; Neon balls read as bubbles.
 - **A flat white (or black) frame stops the recorder** ("blank frame: is a window covering Studio?", grey spread under 4). A cut on white is made in the edit (`fade=...:color=white`), with only a light pulse in the scene.
 - **`rec_gate.py` counts frames from `--from` / `--to`.** Without them even a 4-second recording is treated as a long one and blocked.
+  Before zaiyh's yes to the first clip the limit is one clip of 450 frames (15 s): cut the first clip at a shot that ends before frame 450. Two pieces to get past it is dodging the rule (Asleep First, 467 frames, 2027-01-02).
 - **`tech_check.luau` needs the video as the third argument** (`run_luau.py scripts/roblox/tech_check.luau 600 projects/<video>`); without it the result is written to whichever gates.json was touched last.
 - **A grade can be tried without recording again:** record once with `REC_POLISH=0`, then run the recorder's own `polish()` on those frames (`projects/one-more-second/studio/regrade.py`, `try_grade.ps1`). A graded pass is 5.7 s a frame on this PC, a raw one 1.7 s.
 - **The grade changes the pop count.** A raw recording passed video_check with peaks of 23-24 (limit 25); the brighter grade added about 15% and made 4 pops. Keep raw peaks under 20 (`studio/diffs.py <frames> a b` prints them).
@@ -366,6 +367,7 @@ the bar; these are the Studio moves that serve it.
   ` newface` to its frame info the first time a shot shows a face, and the recorder waits (see `build_v2.py`).
 - Studio's MCP id can change without a restart (the connection resets): check the place and the set's part count
   before writing into the new id, and take `REC_STUDIO` from the environment, never written into a script.
+- **zfight is scanned only in the first shot of a range that uses each set** (Asleep First, 2027-01-02): a long check-only passed while s15 and s16 failed alone, because a shot hides or recolours walls. Run `--check-only` per shot before recording; recolour a wall together with its neighbours.
 - **"Glitching walls" has five causes** (Streetlight, 2026-12-25): overlapping faces (zfight_scan),
   open slits of 0.01-0.2 between two panels (a z-fight scan cannot see them: compare panel edges), `Glass` material that
   bends what is behind it at the pane's edge (use SmoothPlastic, 0.94 clear, when a face sits behind it), Studio's own ruler,
