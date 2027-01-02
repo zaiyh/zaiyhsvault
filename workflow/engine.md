@@ -437,3 +437,8 @@ PointLight in front left square edges on skin.
 - **Cause:** `recalc_face_normals` guesses on boxes made of loose faces and on thin open sheets. 20 to 40% of many city models was inside out; also the parents' curtain, the hall napkin and a chair back.
 - **Fix:** `fclass_kit.obj(..., keep=True, out=True)`: flat and loose faces stay as wound, a piece seen mostly from behind is turned round. Not for caves (seen from inside).
 - **Check every new kit before `to_studio.py`:** `blender -b <file.blend> -P scripts/blender/props/inside_out.py`. A few percent on cloth edges is normal.
+
+## Painted meshes with real surfaces (2027-01-02)
+- A SurfaceAppearance hides a mesh's own corner colours. Fix: `AlphaMode.Overlay` and a ColorMap that is black with alpha = darkness. It then shades the mesh's colours. Code: `library/mesh/Surface.luau`.
+- One tiling picture per surface (wood, stone, slate ...) with a bump picture serves every model. Wood grain follows the beam: `scripts/blender/props/old_town.py`.
+- `flicker.py` sees only block parts. For meshes: `projects/f-class/studio/mesh_flicker.py`. Its control must be caught or the result does not count: two identical plates in one place do not flicker, two different ones in one plane do.

@@ -7,7 +7,7 @@ Format and causes: `learning.md`. Everything before V2 is in `archive/v1/lab/les
 **Wrong, my reading beside R03 R11 R17 R19 R21:** every wall, roof and stone is smooth painted plastic with no grain; five toy houses repeated in rows; pale light with hardly a shadow; a bare plaza; a toy castle; 242 dolls with one face, right at the lens.
 **Cause:** 4 and 8. I named the dolls and the bare plaza as weak spots and sent it anyway. I compared brightness numbers with the references, not surfaces and shadows. One house was never brought to reference quality before a hundred were placed.
 **Change:** one house and one piece of street first, at eye level, beside R17 and R21, until it holds; only then the town. Real surfaces per part (stone, wood, slate, plaster), low sun with long shadows, lived-in street, real characters near the lens.
-**Tested:** not yet.
+**Tested:** rebuilt 2027-01-02, sample street first, then the town; sent, waiting for zaiyh. Added on their word: every house lit at night.
 
 ## 2027-01-01, F Class, rock troll in Studio (s67, s68): clay instead of stone, a grin instead of a threat
 **zaiyh:** "The monster still doesn't look good enough in Roblox Studio." (before that: "We can do the rock troll, just make them a lot more detailed.")
