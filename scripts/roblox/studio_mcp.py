@@ -1,15 +1,20 @@
 """Tiny JSON-RPC client for Roblox Studio's own MCP server (StudioMCP.exe, one JSON object per line on stdio).
 Lets a script call execute_luau / screen_capture in a loop without one chat tool call per frame.
 usage: from studio_mcp import Studio; s = Studio(); s.luau("return 1"); png_bytes = s.capture()"""
-import base64, glob, json, os, subprocess, threading, queue
+import base64, glob, json, os, socket, subprocess, threading, queue
 
 def _exe():
     vs = glob.glob(os.path.expandvars(r"%LOCALAPPDATA%\Roblox\Versions\*\StudioMCP.exe"))
     return max(vs, key=os.path.getmtime)
 
+class _Line:                                                    # a line to studio_hub.py (env STUDIO_HUB=port), which shares one connector between scripts
+    def __init__(self, port):
+        self.s = socket.create_connection(("127.0.0.1", int(port)), 10); self.s.settimeout(None); self.stdin = self.s.makefile("wb"); self.stdout = self.s.makefile("rb")
+    def kill(self): self.s.shutdown(socket.SHUT_RDWR); self.s.close()
+
 class Studio:
     def __init__(self, studio_id=None, timeout=120):
-        self.p = subprocess.Popen([_exe()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        self.p = _Line(os.environ["STUDIO_HUB"]) if os.environ.get("STUDIO_HUB") else subprocess.Popen([_exe()], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         self.q, self.n, self.timeout = queue.Queue(), 0, timeout
         threading.Thread(target=self._read, daemon=True).start()
         self._rpc("initialize", {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "rec", "version": "1"}})

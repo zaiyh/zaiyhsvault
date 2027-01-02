@@ -26,7 +26,7 @@ Why it suits the story: rich is cold and far away, poor is warm and close. The c
 | The sheet, the chair, the name | honey wood again, fuller than before | cream | red: sheet, heart |
 
 ## Three signature images
-1. **Frame 0:** a mile-long white table full of people seen from under it, and a boy on the floor sharing a bowl with a dog.
+1. **Frame 0:** the S high on a gold-topped column before a throne, the F beside it on the bare floor (zaiyh 2027-01-02; the under-the-table picture was turned down).
 2. **The turn:** a boy in front of a black gate ten times his height, the F burning off his chest, broken light hanging in the air like the mirror's pieces.
 3. **The ending:** a small wooden chair under lamplight with a name and a heart carved on its back.
 

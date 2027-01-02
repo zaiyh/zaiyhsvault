@@ -1,7 +1,7 @@
 """Rough-cut stills (STOP 2): one real Studio picture per shot card, staged by rough_shots.luau with the staging code of place_views.luau.
   rough.py s1 s2 ...        -> out/f-class/rough_stills/<shot>.jpg (540x960) and _sheet.jpg of these shots        (which window: STUDIO_PLACE)
 The upright middle of the viewport is cut out (about 584x1038): since the 2027-01 update Studio drops a rolled lens after a moment. tilt = degrees turned afterwards. Only one script may talk to Studio at a time."""
-import io, re, sys, time; from pathlib import Path
+import io, os, re, sys, time; from pathlib import Path
 D = Path(__file__).resolve().parent; V = D.parents[2]; sys.path[:0] = [str(V / "library/mesh"), str(V / "scripts/roblox")]
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps; from push import find
 O = V / "out/f-class/rough_stills"; O.mkdir(parents=True, exist_ok=True); rd = lambda f: (D / f).read_text(encoding="utf8")
@@ -31,5 +31,5 @@ if s: s.close()
 if done:
     c = min(7, len(done)); S = Image.new("RGB", (c * 270, -(-len(done) // c) * 480))
     for i, (n, im) in enumerate(done): im = im.resize((270, 480)); ImageDraw.Draw(im).text((8, 6), n, fill=(255, 0, 0)); S.paste(im, (i % c * 270, i // c * 480))
-    S.save(O / "_sheet.jpg", quality=88)
+    S.save(O / f"_sheet{'_b' if os.environ.get('STUDIO_PLACE', '').endswith('-b') else ''}.jpg", quality=88)
 print(len(done), "shot,", len(bad), "failed", *bad, sep="\n" if bad else " ")
