@@ -29,6 +29,10 @@ local VIEWS = { HOUSE = {
 	mirror = { eye = V(1.3, 2.3, -3.4), at = V(0, 8.6, -18), fov = 66, who = {} },
 	wide = { eye = V(-.4, 3.0, 25), at = V(.3, 7.2, -18), fov = 62, who = { { "Dad", .9, 6, 0, "prim" }, { "Mom", -1.5, 5.4, 0, "prim" } } },
 	parents = { eye = V(-.5, 5.3, -14.6), at = V(.1, 4.7, 0), fov = 60, who = { { "Dad", 1.5, -7.4, 0, "prim" }, { "Mom", -1.6, -7.6, 0, "prim" } } },
+}, PARENTS = {
+	portrait = { eye = V(-.5, 3.4, 8.4), at = V(.1, 5.2, -7), fov = 58, who = { { "Dad", -2.5, -3.1, 172, "prim" }, { "Mom", 2.5, -3.1, 188, "prim" } } },
+	tea = { eye = V(5.6, 4.9, 6.4), at = V(-5.5, 3.6, .6), fov = 56, who = { { "Mom", -.6, 2.4, 226, "prim" } } },
+	room = { eye = V(-3.2, 4.2, 11.6), at = V(1.2, 4.6, -5), fov = 66, who = { { "Dad", -3.3, -2.6, 172, "prim" } } },
 }, } local v = VIEWS["@SET@"]["@VIEW@"]
 for _, q in v.who do local r = SS.Outfits[q[1]]:Clone() r.Parent = o F.set(r, q[5]) local low, hrp = 9e9, r.HumanoidRootPart for _, p in r:GetDescendants() do if p:IsA("BasePart") and p.Transparency < 1 then low = math.min(low, p.Position.Y - p.Size.Y / 2) end end local off = hrp.CFrame:ToObjectSpace(r:GetPivot()) r:PivotTo(CF(O + V(q[2], hrp.Position.Y - low, q[3])) * A(0, rad(q[4]), 0) * off) end
 local c = WS.CurrentCamera c.CameraType = Enum.CameraType.Scriptable c.FieldOfView = v.fov c.CFrame = CFrame.lookAt(O + v.eye, O + v.at) c.Focus = CF(O + v.at) return #o:GetChildren()

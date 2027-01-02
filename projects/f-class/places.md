@@ -50,3 +50,14 @@ Plan: x -9..9, z -20 (mirror) .. 26, pointed ribs every 8, 22 high. Cradles in a
 | Letter board, F to S | the clerk | s75, runs out of board |
 
 **Every place, before it is sent:** `beside.py`, with references of the same kind of light. Chapel, 2027-01-01: measured .16 to .24 average against .44 to .55 in cold Old Souls rooms, so it was relit to about .38. Cold does not mean black: pale floor, bright walls, a second cool colour, natural skin.
+
+## PARENTS' HOUSE
+**One line:** a room for showing off, where the one thing wrong with it has been painted over. **The big shape:** the family portrait with a blank where the boy was, a tuft of his hair still showing. References: R25 (portrait over stiff people, layout), R26 (near things frame the faces, layout), R20 (cold light).
+Plan: x -9..9, z -7 (portrait wall) .. 12, ceiling 12. Window left, tea table right, middle free.
+| Object | Who put it there, why | What it does in the shots |
+|---|---|---|
+| Portrait, one person painted out | the parents, for guests | s13: the blank stands between them |
+| Ladder, paint pot, brush, drips on a cloth | the servant, still at it | s13: it is happening now |
+| Tea table, cake stand, two cups, settee | for the guest | s14: near the lens, steam |
+| Tall window, heavy curtains, garden outside | | s14: her hand leads there, to the gardener joke |
+| Clock, flower vase, A badge over the portrait, candelabra | show | fills the edges, nothing in the middle |

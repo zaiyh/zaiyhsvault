@@ -1,6 +1,6 @@
 """Builds the sets once and keeps them in ServerStorage.Worlds for World.luau.   build_world.py [NAME ...]   One file can give several sets (a mood for each)."""
 import sys; sys.path[:0] = ["library/mesh", "scripts/roblox", "projects/f-class/studio"]; from push import find; from scenes import rd
-FILE = dict(HOUSE=("house", "", "HOUSE"), HALL=("hall", "", "HALL"), KDARK=("hall", "dark", "HALL"), CHAPEL=("chapel", "", "CHAPEL"))
+FILE = dict(HOUSE=("house", "", "HOUSE"), HALL=("hall", "", "HALL"), KDARK=("hall", "dark", "HALL"), CHAPEL=("chapel", "", "CHAPEL"), PARENTS=("parents", "", "PARENTS"))
 class Link:                                                                    # Studio sometimes never answers: a fresh link and the same step again. Every step here clears its own leftovers first
     s = None
     def luau(self, code):
