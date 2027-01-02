@@ -6,7 +6,7 @@ ROW = '''\nlocal v = { set = "HALL", eye = V(0, 3, -27), at = V(0, 6, -12), fov 
 def start():
     global s; s = find("f-class"); s.timeout = 30
 def setup():
-    s.luau((head + rd("rough_shots.luau") + ROW + tail.rsplit("return #o:GetChildren()", 1)[0] + ' o:SetAttribute("O", O) game.Lighting.ExposureCompensation = (W.EXP0 or game.Lighting.ExposureCompensation) + (TUNE.HALL or 0) return 1').replace("@SET@", "HALL")); s.luau(src.replace("@T@", "0")); time.sleep(4)
+    s.luau((head + rd("rough_shots.luau") + ROW + tail.rsplit("return #o:GetChildren()", 1)[0] + ' o:SetAttribute("O", O) game.Lighting.ExposureCompensation = (W.EXP0 or game.Lighting.ExposureCompensation) + (TUNE.HALL or 0) v.nopool = true LOOK("HALL", v, o, O) return 1').replace("@SET@", "HALL")); s.luau(src.replace("@T@", "0")); time.sleep(4)
 def shot(t):
     for k in range(4):
         try: s.luau(src.replace("@T@", f"{t:.4f}")); b = s.capture("opening"); break
