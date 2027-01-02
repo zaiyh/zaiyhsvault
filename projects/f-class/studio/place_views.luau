@@ -23,6 +23,7 @@ local VIEWS = { HOUSE = {
 	king = { eye = V(-2.6, 2.4, -20), at = V(.9, 7.6, -48), fov = 62, who = { { "Toby", -.6, -30.5, 0, "calm" } } },
 	lock = { eye = V(1.4, 3.2, 30), at = V(0, 6.8, 44), fov = 56, who = {} },
 }, CHAPEL = {
+	cribs = { eye = V(-3.3, 5.2, 21.5), at = V(-6.3, 1.2, 12.4), fov = 58, who = {} },
 	clerk = { eye = V(.2, 3.4, -.6), at = V(6.4, 3.6, -8.6), fov = 62, who = {} },
 	row = { eye = V(-1.2, 2.6, 25), at = V(-6.2, 1.9, 8), fov = 56, who = {} },
 	mirror = { eye = V(1.3, 2.3, -3.4), at = V(0, 8.6, -18), fov = 66, who = {} },

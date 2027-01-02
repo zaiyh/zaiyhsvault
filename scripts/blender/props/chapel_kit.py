@@ -26,8 +26,8 @@ cradle("cradle", ASH, SIL * .8, WHITE * .95, "paint"); cradle("cradle_gold", GOL
 SK = lin(238, 196, 160); m = lathe([(.02, -.44), (.36, -.44), (.48, -.3), (.5, 0), (.48, .3), (.36, .44), (.02, .44)], 32); L.append((m[0] + np.array([0, .52, .5]), m[1], SK))
 m = tube([(0, .2, .42), (0, -.1, .44), (0, -.6, .4), (0, -1.0, .32), (0, -1.16, .28)], [.5, .56, .48, .3, .1], 20); v = m[0]; v += (.03 * np.sin(v[:, 1] * 16 + v[:, 0] * 5))[:, None] * np.array([1, 0, 1]); L.append((v, m[1], WHITE * (.86 + .14 * np.sin(v[:, 1] * 16 + v[:, 0] * 5))[:, None]))
 m = tube([(.56 * math.cos(t), .52 + .5 * math.sin(t) * .96, .36) for t in np.linspace(-.5, np.pi + .5, 24)], .13, 9); put(m, WHITE)
-for s in (-1, 1): put(tube([(s * .2 + .085 * math.cos(t), .5 + .05 * math.sin(t), .95) for t in np.linspace(np.pi, 2 * np.pi, 9)], .02, 6), lin(48, 34, 30)); put(tube([(s * .0, -.35, .98), (s * .18, -.42, 1.06), (s * .28, -.36, .98), (s * .12, -.3, .96)], .05, 7), lin(150, 176, 214))
-put(tube([(.07 * math.cos(t), .34 + .05 * math.sin(t), .95) for t in np.linspace(np.pi, 2 * np.pi, 9)], .02, 6), lin(48, 34, 30)); put(tube([(0, .86, .84), (.08, .95, .96), (0, .98, 1.02), (-.05, .92, 1.0)], [.05, .04, .03, .01], 7), lin(112, 72, 44)); done("baby")
+for s in (-1, 1): m = lathe([(.01, .03), (.06, .025), (.075, 0), (.01, -.01)], 16); put((m[0] * (1, 1.35, 1) + np.array([s * .17, .6, .945]), m[1]), lin(40, 28, 26)); put(tube([(s * .0, -.35, .98), (s * .18, -.42, 1.06), (s * .28, -.36, .98), (s * .12, -.3, .96)], .05, 7), lin(150, 176, 214))
+put(tube([(.13 * math.cos(t), .42 + .1 * math.sin(t), .955) for t in np.linspace(np.pi * 1.05, np.pi * 1.95, 13)], .024, 6), lin(40, 28, 26)); put(tube([(0, .86, .84), (.08, .95, .96), (0, .98, 1.02), (-.05, .92, 1.0)], [.05, .04, .03, .01], 7), lin(112, 72, 44)); done("baby")
 # RIBBON: 1 wide, 6 long, twisting, forked end, gold rod; hangs from z 0. A badge goes on it in Studio
 Z = np.linspace(0, 1, 40); R = []
 for z in Z: a = .28 * math.sin(z * 5) * z; w = .5; R.append([(x * math.cos(a), .18 * math.sin(z * 6) * z + x * math.sin(a), -6 * z - (.5 * abs(x) / .5 if z > .985 else 0)) for x in (-w, -w * .84, 0, w * .84, w)])

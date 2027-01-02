@@ -48,3 +48,5 @@ Plan: x -9..9, z -20 (mirror) .. 26, pointed ribs every 8, 22 high. Cradles in a
 | Bell on a bracket | rung for every class read | s2, s7 |
 | Tall candle stands with blue-white flames | old chapel | small lights that give depth (R13) |
 | Letter board, F to S | the clerk | s75, runs out of board |
+
+**Every place, before it is sent:** `beside.py`, with references of the same kind of light. Chapel, 2027-01-01: measured .16 to .24 average against .44 to .55 in cold Old Souls rooms, so it was relit to about .38. Cold does not mean black: pale floor, bright walls, a second cool colour, natural skin.

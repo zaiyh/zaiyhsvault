@@ -20,3 +20,6 @@
 - While the house was being built: "Please use the reference photos while making these. And remember, detailed and every scene should have nice props around." (every place: reference picture beside ours before it is sent, props with a reason in every shot)
 - 2027-01-01: "I have you guys both running on right now." (both chats and both Studio windows stay open)
 - 2027-01-01: "Can I have a ETA on this?"
+- 2027-01-01, on the plan to go on after the chapel: "All right, sounds good."
+- 2027-01-01: "Hold on. You didn't put the references side by side with the chapel." (every place goes beside its references before it is sent: `studio/beside.py`)
+- 2027-01-01: "Remember, it's a different lighted scene, so we got to make sure." (light is judged only against a reference with the same kind of light; others count for layout)
