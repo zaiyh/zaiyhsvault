@@ -53,3 +53,10 @@ References used where the card has no picture: s6=R26 (layout of near, person, l
 | s12 | chalk tip short of the stroke, middle pose looks like falling into the board, left wall plain | tip on the stroke, less lean |
 | s1, s3 | R01 is mostly dark with few bright targets; ours is bright all over (mean .30 to .38 against .06 to .15), garden lamps burn as white dots | less fill, more shadow on the boards, lamps lower. zaiyh likes the detail here: only the light, side by side with the liked still |
 | s2, s7, s13 | hold | s2: near child's black sleeve melts into the sofa arm |
+
+## V3 beside the references, why it was rejected (2027-01-02)
+Same three causes in nearly every shot; single faults were never the point. zaiyh: fix the scenes, no full remake.
+1. **No distance.** R01 R03 R11 R19 R27 show a city, river or forest going back. Ours stop at a wall: s1 is one house front, s3 a wall, s9 a box, s14 an empty board.
+2. **One lilac wash.** Theirs: deep darks, ONE strong warm light, small bright targets far away. Ours: the same purple fill on walls, people and sky, with cold mint windows everywhere.
+3. **Dolls facing the lens.** Theirs lean, stride, twist, turn away, hold something. Ours stand square with arms like boxes at the picture's edge (s4 s5 s9 s10 s14).
+Order: s1 (night) and s4 (day) first, held beside their references by the main chat, then the rest.
