@@ -286,3 +286,82 @@
 2027-01-02 10:10:05 camera_move PASS projects/asleep-first/studio | 18 shots, part
 2027-01-02 10:10:07 overlap_check PASS projects/asleep-first/studio | frames 0-607, part
 2027-01-02 10:10:10 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:18:12 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W0 F100 M0 C0 I0, 0 closer, part
+2027-01-02 10:18:13 zfight PASS projects/asleep-first/studio | sets SET_HOUSE
+2027-01-02 10:18:30 camera_move PASS projects/asleep-first/studio | 1 shots, part
+2027-01-02 10:18:30 overlap_check PASS projects/asleep-first/studio | frames 560-607, part
+2027-01-02 10:18:33 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:24:44 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W0 F100 M0 C0 I0, 0 closer, part
+2027-01-02 10:24:44 zfight FAIL projects/asleep-first/studio | SET_HOUSE: zfight_scan: 1619 block parts under SET_HOUSE, 1 same-plane overlapping pairs that look different and lie open (+ 233 covered and 12 buried or small undersides, not listed); SET_HOUSE: 2.3 sq  at (1195.1, 0.6, -10.1) facing (-0, -0, -1) open 5/5  BOARD  |  BoardCap; SE
+2027-01-02 10:25:03 camera_move PASS projects/asleep-first/studio | 2 shots, part
+2027-01-02 10:25:04 overlap_check FAIL projects/asleep-first/studio | LENS s16  inside           Workspace.SET_HOUSE.BedBack    frames 508-526 (x4)
+2027-01-02 10:25:07 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:27:17 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W28 F56 M6 C6 I6, 0 closer, part
+2027-01-02 10:27:21 zfight PASS projects/asleep-first/studio | sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL, SET_SQUARE
+2027-01-02 10:28:36 camera_move PASS projects/asleep-first/studio | 18 shots, part
+2027-01-02 10:28:38 overlap_check PASS projects/asleep-first/studio | frames 0-607, part
+2027-01-02 10:28:41 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:30:12 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W28 F56 M6 C6 I6, 0 closer, part
+2027-01-02 10:30:17 zfight PASS projects/asleep-first/studio | sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL, SET_SQUARE
+2027-01-02 10:31:31 camera_move PASS projects/asleep-first/studio | 18 shots, part
+2027-01-02 10:31:33 overlap_check PASS projects/asleep-first/studio | frames 0-607, part
+2027-01-02 10:31:36 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:33:11 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W28 F56 M6 C6 I6, 0 closer, part
+2027-01-02 10:33:15 zfight PASS projects/asleep-first/studio | sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL, SET_SQUARE
+2027-01-02 10:34:29 camera_move PASS projects/asleep-first/studio | 18 shots, part
+2027-01-02 10:34:32 overlap_check PASS projects/asleep-first/studio | frames 0-607, part
+2027-01-02 10:34:35 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:35:14 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W25 F75 M0 C0 I0, 0 closer, part
+2027-01-02 10:35:16 zfight FAIL projects/asleep-first/studio | SET_HOUSE: zfight_scan: 1619 block parts under SET_HOUSE, 1 same-plane overlapping pairs that look different and lie open (+ 233 covered and 12 buried or small undersides, not listed); SET_HOUSE: 2.3 sq  at (1195.1, 0.6, -10.1) facing (-0, -0, -1) open 5/5  BOARD  |  BoardCap; SE
+2027-01-02 10:35:41 camera_move PASS projects/asleep-first/studio | 4 shots, part
+2027-01-02 10:35:42 overlap_check PASS projects/asleep-first/studio | frames 467-607, part
+2027-01-02 10:35:45 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:36:33 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W0 F100 M0 C0 I0, 0 closer, part
+2027-01-02 10:36:33 zfight PASS projects/asleep-first/studio | sets SET_HOUSE
+2027-01-02 10:36:50 camera_move PASS projects/asleep-first/studio | 1 shots, part
+2027-01-02 10:36:51 overlap_check PASS projects/asleep-first/studio | frames 467-505, part
+2027-01-02 10:36:53 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:36:58 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W0 F100 M0 C0 I0, 0 closer, part
+2027-01-02 10:36:59 zfight FAIL projects/asleep-first/studio | SET_HOUSE: zfight_scan: 1619 block parts under SET_HOUSE, 4 same-plane overlapping pairs that look different and lie open (+ 235 covered and 12 buried or small undersides, not listed); SET_HOUSE: 0.1 sq  at (1186.9, 3.5, 13.9) facing (0, 1, 0) open 2/5  HallRight  |  HallNear; SE
+2027-01-02 10:37:15 camera_move PASS projects/asleep-first/studio | 1 shots, part
+2027-01-02 10:37:16 overlap_check PASS projects/asleep-first/studio | frames 505-537, part
+2027-01-02 10:37:19 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:37:24 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W0 F100 M0 C0 I0, 0 closer, part
+2027-01-02 10:37:24 zfight PASS projects/asleep-first/studio | sets SET_HOUSE
+2027-01-02 10:37:41 camera_move PASS projects/asleep-first/studio | 1 shots, part
+2027-01-02 10:37:42 overlap_check PASS projects/asleep-first/studio | frames 560-607, part
+2027-01-02 10:37:45 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:38:12 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W0 F100 M0 C0 I0, 0 closer, part
+2027-01-02 10:38:12 zfight FAIL projects/asleep-first/studio | SET_HOUSE: zfight_scan: 1619 block parts under SET_HOUSE, 2 same-plane overlapping pairs that look different and lie open (+ 232 covered and 9 buried or small undersides, not listed); SET_HOUSE: 0.1 sq  at (1180.1, 3.5, 13.9) facing (0, 1, 0) open 2/5  HallLeft  |  HallNear; SET_
+2027-01-02 10:38:29 camera_move PASS projects/asleep-first/studio | 1 shots, part
+2027-01-02 10:38:30 overlap_check PASS projects/asleep-first/studio | frames 505-537, part
+2027-01-02 10:38:33 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:38:37 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W0 F100 M0 C0 I0, 0 closer, part
+2027-01-02 10:38:38 zfight PASS projects/asleep-first/studio | sets SET_HOUSE
+2027-01-02 10:38:55 camera_move PASS projects/asleep-first/studio | 1 shots, part
+2027-01-02 10:38:55 overlap_check PASS projects/asleep-first/studio | frames 560-607, part
+2027-01-02 10:38:58 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:39:15 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W0 F100 M0 C0 I0, 0 closer, part
+2027-01-02 10:39:15 zfight PASS projects/asleep-first/studio | sets SET_HOUSE
+2027-01-02 10:39:32 camera_move PASS projects/asleep-first/studio | 1 shots, part
+2027-01-02 10:39:33 overlap_check PASS projects/asleep-first/studio | frames 505-537, part
+2027-01-02 10:39:36 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:39:40 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W25 F75 M0 C0 I0, 0 closer, part
+2027-01-02 10:39:42 zfight PASS projects/asleep-first/studio | sets SET_HOUSE, SET_SQUARE
+2027-01-02 10:40:07 camera_move PASS projects/asleep-first/studio | 4 shots, part
+2027-01-02 10:40:08 overlap_check PASS projects/asleep-first/studio | frames 467-607, part
+2027-01-02 10:40:11 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:41:05 video_check PASS out/asleep-first/clip/rec9 --cuts out\asleep-first\clip\rec9\cuts.txt | 
+2027-01-02 10:41:08 look_check FAIL out/asleep-first/clip/rec9 | blown 0.07%
+2027-01-02 10:41:51 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W50 F50 M0 C0 I0, 0 closer, part
+2027-01-02 10:41:52 zfight PASS projects/asleep-first/studio | sets SET_SQUARE, SET_HOUSE
+2027-01-02 10:42:12 camera_move PASS projects/asleep-first/studio | 2 shots, part
+2027-01-02 10:42:13 overlap_check PASS projects/asleep-first/studio | frames 537-607, part
+2027-01-02 10:42:16 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:42:42 shot_mix PASS C:\Users\isaia\Downloads\roblox short soundtrack\blocky-3d-story-video\zaiyhsvault\projects\asleep-first\shots.md | W25 F75 M0 C0 I0, 0 closer, part
+2027-01-02 10:42:43 zfight PASS projects/asleep-first/studio | sets SET_HOUSE, SET_SQUARE
+2027-01-02 10:43:09 camera_move PASS projects/asleep-first/studio | 4 shots, part
+2027-01-02 10:43:10 overlap_check PASS projects/asleep-first/studio | frames 467-607, part
+2027-01-02 10:43:13 tech_check PASS projects/asleep-first | tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults
+2027-01-02 10:44:07 video_check PASS out/asleep-first/clip/rec10 --cuts out\asleep-first\clip\rec10\cuts.txt | 
+2027-01-02 10:44:10 look_check FAIL out/asleep-first/clip/rec10 | blown 0.07%

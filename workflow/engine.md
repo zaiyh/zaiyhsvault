@@ -367,6 +367,7 @@ the bar; these are the Studio moves that serve it.
   ` newface` to its frame info the first time a shot shows a face, and the recorder waits (see `build_v2.py`).
 - Studio's MCP id can change without a restart (the connection resets): check the place and the set's part count
   before writing into the new id, and take `REC_STUDIO` from the environment, never written into a script.
+- **zfight is scanned only in the first shot of a range that uses each set** (Asleep First, 2027-01-02): a long check-only passed while s15 and s16 failed alone, because a shot hides or recolours walls. Run `--check-only` per shot before recording; recolour a wall together with its neighbours.
 - **"Glitching walls" has five causes** (Streetlight, 2026-12-25): overlapping faces (zfight_scan),
   open slits of 0.01-0.2 between two panels (a z-fight scan cannot see them: compare panel edges), `Glass` material that
   bends what is behind it at the pane's edge (use SmoothPlastic, 0.94 clear, when a face sits behind it), Studio's own ruler,

@@ -1,51 +1,51 @@
 {
  "shot_mix": {
   "result": "PASS",
-  "unix": 1798902526.6557672,
-  "at": "2027-01-02 10:08:46",
+  "unix": 1798904562.31207,
+  "at": "2027-01-02 10:42:42",
   "target": "C:\\Users\\isaia\\Downloads\\roblox short soundtrack\\blocky-3d-story-video\\zaiyhsvault\\projects\\asleep-first\\shots.md",
-  "summary": "W28 F56 M6 C6 I6, 0 closer, part"
+  "summary": "W25 F75 M0 C0 I0, 0 closer, part"
  },
  "zfight": {
   "result": "PASS",
-  "unix": 1798902531.165807,
-  "at": "2027-01-02 10:08:51",
+  "unix": 1798904563.6416879,
+  "at": "2027-01-02 10:42:43",
   "target": "projects/asleep-first/studio",
-  "summary": "sets SET_STREET, SET_OTHER, SET_HOUSE, SET_HILL, SET_SQUARE"
+  "summary": "sets SET_HOUSE, SET_SQUARE"
  },
  "camera_move": {
   "result": "PASS",
-  "unix": 1798902605.0499706,
-  "at": "2027-01-02 10:10:05",
+  "unix": 1798904589.2438774,
+  "at": "2027-01-02 10:43:09",
   "target": "projects/asleep-first/studio",
-  "summary": "18 shots, part"
+  "summary": "4 shots, part"
  },
  "overlap_check": {
   "result": "PASS",
-  "unix": 1798902607.5736856,
-  "at": "2027-01-02 10:10:07",
+  "unix": 1798904590.2826679,
+  "at": "2027-01-02 10:43:10",
   "target": "projects/asleep-first/studio",
-  "summary": "frames 0-607, part"
+  "summary": "frames 467-607, part"
  },
  "tech_check": {
   "result": "PASS",
-  "unix": 1798902610.460135,
-  "at": "2027-01-02 10:10:10",
+  "unix": 1798904593.0786035,
+  "at": "2027-01-02 10:43:13",
   "target": "projects/asleep-first",
   "summary": "tech_check: 91 shots, 53 actors, 0 images (0 warned), 0 faults"
  },
  "video_check": {
   "result": "PASS",
-  "unix": 1798899824.32587,
-  "at": "2027-01-02 09:23:44",
-  "target": "out/asleep-first/clip/rec8 --cuts out\\asleep-first\\clip\\rec8\\cuts.txt",
+  "unix": 1798904647.1095676,
+  "at": "2027-01-02 10:44:07",
+  "target": "out/asleep-first/clip/rec10 --cuts out\\asleep-first\\clip\\rec10\\cuts.txt",
   "summary": ""
  },
  "look_check": {
   "result": "FAIL",
-  "unix": 1798899838.177256,
-  "at": "2027-01-02 09:23:58",
-  "target": "out/asleep-first/clip/rec8",
-  "summary": "blown 0.17%"
+  "unix": 1798904650.880999,
+  "at": "2027-01-02 10:44:10",
+  "target": "out/asleep-first/clip/rec10",
+  "summary": "blown 0.07%"
  }
 }

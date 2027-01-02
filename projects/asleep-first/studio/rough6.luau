@@ -269,7 +269,7 @@ local function maskdown(g) local w = g.Mask.Weld local up, dn = w.C0, CF(0, .005
 
 -- s16: seen from inside the bedroom. Gus comes up the last steps with the mask over his eyes and walks into the door post, pats it, goes round it. Gold from the bedroom on him; behind him over the rail the whole dark living room, two floors high: lamp, fort, hall, and the moon over the lit town in a tall window
 function S.s16() local f = begin("HOUSE") away(f, "StairNear", "StairLeft", "Ceil", "STAIR_Light", "BED_", "BedBack") local g, dg = who("Gus", "calm"), dog(.62) local mk = maskdown(g)
-	for _, q in borrow(f, function(n) return n == "Paper" or n == "Runner" or n == "Crown" or n == "NearWall" or n == "HallRight" end) do q[1].Color = q[1].Color:Lerp(C(22, 22, 48), .5) end
+	for _, q in borrow(f, function(n) return n == "Paper" or n == "Runner" or n == "Crown" or n == "NearWall" or n == "HallRight" or n == "HallNear" or n == "HallLeft" or n == "HallBack" or n == "LivRight" end) do q[1].Color = q[1].Color:Lerp(C(22, 22, 48), .5) end
 	mood { amb = C(34, 31, 54) } for _, q in named(f, "LAMP_") do q[1].CFrame = q[2] + V(-4.2, 0, .6) end for _, q in named(f, "LAMP_Shade") do q[1].Color = C(168, 112, 58) end
 	-- the living room's upper half: paper in the dark, and the tall window on its far side
 	local function hi(x0, x1, y0, y1, z0, z1, c, m) return part("HighWall", V(x1 - x0, y1 - y0, z1 - z0), CF(o + V((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)), c, m) end
@@ -300,7 +300,7 @@ function S.s17() local f = begin("SQUARE") local a, b, c, d = who("Girl", "delig
 	local bl = egg("PlayBall", V(1, 1, 1), C(232, 84, 70)) local bs = part("BallBand", V(.3, 1.01, 1.01), AWAY, C(250, 240, 224), nil, CYL)
 	local BD = {} for i = 1, 15 do local K0 = C(74, 48, 76) BD[i] = { egg("Bird", V(.2, .2, .8), K0), {}, i } for s = 1, 2 do BD[i][2][s] = { part("BirdWing", V(.5, .04, .34), AWAY, K0), part("BirdWing", V(.56, .03, .2), AWAY, K0) } end end
 	-- a real run: the swing of the legs is as long as the way the body goes, so no shoe slides
-	local function run(r, x, z, yaw, t, v, p, M) local k = r:GetScale() local w = v / (2 * k * .8) * t + p local s = sin(w) at(r, x, z, yaw, 13, 3 * cos(w), .16 * k * (1 + cos(2 * w))) legs(r, 8 + 46 * s, 8 - 46 * s) arms(r, M and M[1] or -52 * s + 10, 10, M and M[2] or 52 * s + 10, 10) head(r, 10, 0) end
+	local function run(r, x, z, yaw, t, v, p, M) local k = r:GetScale() local w = v / (2 * k * .8) * t + p local s = sin(w) at(r, x, z, yaw, 13, 3 * cos(w), -.13 * k * (1 - cos(2 * w))) legs(r, 8 + 46 * s, 8 - 46 * s) arms(r, M and M[1] or -52 * s + 10, 10, M and M[2] or 52 * s + 10, 10) head(r, 10, 0) end
 	lamp("SpotLight", V(-30, 15, 6), V(0, 12, -21), 1.1, 60, C(255, 160, 84), 60, true) lamp("SpotLight", V(-19, 6.5, -25), V(2, .4, -13), 5, 48, C(255, 168, 92), 50, true)
 	lamp("SpotLight", V(13, 5, -4), V(1, 1.4, -14), 1.3, 26, C(255, 190, 170), 60)
 	local DR = {} for i = 1, 26 do DR[i] = egg("Drop", V(.09, .09, .09), C(255, 232, 196)) end
@@ -317,7 +317,7 @@ function S.s18() local f = begin("HOUSE") dim(f, "LAMP_Light", .9) dim(f, "STAIR
 	local m, g = who("Max", "grin"), who("Gus", "mhappy") local mk, K1 = maskdown(g), m:GetScale()
 	local LP = V(1.05, 0, -6.2) mood { amb = C(34, 31, 52) } for _, q in named(f, "LAMP_") do q[1].CFrame = q[2] + LP - V(-1, 0, -3.4) end for _, q in named(f, "LAMP_Shade") do q[1].Color = C(168, 112, 58) end
 	local RK = V(8.2, 0, -3.9) local ct = named(f, "RACK_")
-	lamp("SpotLight", V(5, 7.5, 3), V(3.1, 3.4, -4.2), 2.4, 14, C(255, 212, 160), 40, true) lamp("PointLight", V(1.5, 6.5, .5), nil, .4, 17, C(255, 190, 120)) lamp("SpotLight", V(-5, 8, -7), V(1, 4, -4.5), 1.6, 12, C(140, 120, 240), 26) lamp("SpotLight", V(9.6, 8.2, -4.4), V(6.1, 6, -6.6), 1.5, 9, GOLD, 50) lamp("SpotLight", V(5.5, 6.5, 1.5), V(7.5, 5, -3.8), .7, 10, C(255, 214, 180), 50)
+	lamp("SpotLight", V(5, 7.5, 3), V(3.1, 3.4, -4.2), 2.4, 14, C(255, 212, 160), 40, true) lamp("PointLight", V(1.5, 6.5, .5), nil, .4, 17, C(255, 190, 120)) lamp("SpotLight", V(6, 3.4, 3.5), V(3.6, .4, -3.4), 1.1, 13, C(255, 196, 140), 62) lamp("SpotLight", V(-5, 8, -7), V(1, 4, -4.5), 1.6, 12, C(140, 120, 240), 26) lamp("SpotLight", V(9.6, 8.2, -4.4), V(6.1, 6, -6.6), 1.5, 9, GOLD, 50) lamp("SpotLight", V(5.5, 6.5, 1.5), V(7.5, 5, -3.8), .7, 10, C(255, 214, 180), 50)
 	local L, R_ = stance(3.5, -3.8, 262, K1, .3) local pm = plant(m, { L }, { R_ }, 0) local GL, GR = stance(6.1, -6.5, 225, .52, .4) local pg = plant(g, { GL }, { GR }, 4)
 	return function(t) local sl = flow(t, 0, { { .55, 1, .2, .06, .15 }, { .95, 0, .2, .2 } })
 		pm(t, 262, flow(t, -2, { { 0, 6, .2 }, { .95, -4, .24 } }), flow(t, -5, { { .9, 2, .24 } }), flow(t, .1, { { .9, -.08, .24 } }), 0) head(m, flow(t, 12, { { 0, 22, .18 }, { .62, 15, .2 } }) + 3 * bump(0, .06, .16, t) + 3 * bump(.26, .34, .46, t), flow(t, -30, { { 1.0, -24, .24 } }), flow(t, 0, { { .26, 6, .2 }, { 1.0, -7, .24 } }))
