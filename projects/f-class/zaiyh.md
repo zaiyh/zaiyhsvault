@@ -45,3 +45,4 @@
 - 2027-01-02, while the wides were being shot: "Please use the old souls ref images"
 - 2027-01-02, right after: "And all the ref images"
 - 2027-01-02, about the reference pictures: "Including the other vids"
+- 2027-01-02, asked "Is this rough cut a yes, so I can start the first real clip?" (rough cut 3): "Yes"
