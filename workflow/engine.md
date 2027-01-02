@@ -442,3 +442,11 @@ PointLight in front left square edges on skin.
 - A SurfaceAppearance hides a mesh's own corner colours. Fix: `AlphaMode.Overlay` and a ColorMap that is black with alpha = darkness. It then shades the mesh's colours. Code: `library/mesh/Surface.luau`.
 - One tiling picture per surface (wood, stone, slate ...) with a bump picture serves every model. Wood grain follows the beam: `scripts/blender/props/old_town.py`.
 - `flicker.py` sees only block parts. For meshes: `projects/f-class/studio/mesh_flicker.py`. Its control must be caught or the result does not count: two identical plates in one place do not flicker, two different ones in one plane do.
+
+## Studio update to 751, restart, two windows (2027-01-02)
+- **Old places change colour.** Opening one adds a `ColorGradingEffect` with preset Retro: that IS the old look. Code that switches off all post effects turns it off and nights go black. Keep it on (F Class: `setkit.luau`, `World.luau`), or choose Default on purpose and relight (Asleep First does).
+- "Out of date" on a second window: two versions were installed and the .rbxlx link opened the old one. Save, close, run `RobloxStudioInstaller.exe` in the version folder: it updates and fixes the link. The "Restart to update" button did nothing.
+- Before closing: `inventory.py`, `save_place.ps1` (a big place takes over a minute), `place_file.py`, all in `projects/f-class/studio`. After opening: `fresh.py <place>`, `push_props.py` for the trees, `cast.py build` (code-made badges come back blank), then `build_world.py` per set. Mesh, picture and surface DATA survive in the file; the meshes made from it do not.
+- **Two windows:** copy the place under another name, set `STUDIO_PLACE=<name>` for the scripts, `fresh.py <name> lean`. About 3.8 + 3.1 GB. Undo history fills memory: `ChangeHistoryService:ResetWaypoints()` after big builds. Under 2 GB free: close the second.
+- **A minimized Studio draws nothing:** pictures come back blank. `scripts/roblox/studio_behind.ps1` puts the windows behind everything else, open.
+- Thin white lines round a house in a still = Studio's outline of what is under the mouse, not the set.

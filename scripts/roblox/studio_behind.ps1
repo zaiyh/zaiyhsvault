@@ -1,0 +1,3 @@
+# Puts every open Studio window full size BEHIND all other windows, without taking the keyboard. A minimized Studio draws nothing: its pictures are blank.
+Add-Type 'using System;using System.Runtime.InteropServices;public class B{[DllImport("user32.dll")]public static extern bool ShowWindow(IntPtr h,int n);[DllImport("user32.dll")]public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int w,int t,uint f);[DllImport("user32.dll")]public static extern bool IsIconic(IntPtr h);}'
+Get-Process RobloxStudioBeta | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { $h=$_.MainWindowHandle; if([B]::IsIconic($h)){ [void][B]::ShowWindow($h,4) }; [void][B]::SetWindowPos($h,[IntPtr]1,0,0,2560,1400,0x10); "$($_.Id) minimized=$([B]::IsIconic($h))" }

@@ -14,7 +14,9 @@ for i, v in enumerate(VS):
             except Exception: pass
             s = None
     else: sys.exit(f"{v}: no picture after 4 tries")
-    im = Image.open(io.BytesIO(b)).convert("RGB"); w = im.width if v[:3] in ("top", "all") else round(im.height * 9 / 16); x = (im.width - w) // 2; im.crop((x, 0, x + w, im.height)).save(O / f"{N}_{v}.jpg", quality=93); print(v, "ok", flush=True)
+    im = Image.open(io.BytesIO(b)).convert("RGB")
+    if max(hi - lo for lo, hi in im.resize((64, 36)).getextrema()) < 12: sys.exit(f"{v}: BLANK picture. Studio is minimized: run scripts/roblox/studio_behind.ps1")
+    w = im.width if v[:3] in ("top", "all") else round(im.height * 9 / 16); x = (im.width - w) // 2; im.crop((x, 0, x + w, im.height)).save(O / f"{N}_{v}.jpg", quality=93); print(v, "ok", flush=True)
 s.close(); n = [Image.open(O / f"{N}_{v}.jpg") for v in VS if v[:3] not in ("top", "all")]
 if n:
     w, h = n[0].size; S = Image.new("RGB", (w * len(n), h)); [S.paste(a, (i * w, 0)) for i, a in enumerate(n)]; S.thumbnail((2400, 1100)); S.save(O / f"{N}_sheet.jpg", quality=90)
