@@ -31,7 +31,8 @@ def roof(w, d, z, rise, over, c, seed, rows=10, gab=PLAST):                    #
     for s in (-1, 1):
         for r in range(rows):
             t = (r + .5) / rows
-            for i in range(n + 1): x = -w - .7 + (i + .5 * (r % 2)) * .95 + R.uniform(-.04, .04); k = R.uniform(.72, 1.22); put(bx((x, s * (D * (1 - t)), z + rise * t + .12 + R.uniform(0, .05)), (.46, ln / rows * .62, .07), (s * (-sl + 5) * -1 if s > 0 else -(-sl + 5), R.uniform(-1.5, 1.5), 0)), c * k if R.rand() > .05 else c * .6 + lin(84, 104, 78) * .4, 0)
+            for i in range(n + 1): x = -w - .7 + (i + .5 * (r % 2)) * .95 + R.uniform(-.04, .04); k = R.uniform(.72, 1.22); put(bx((x, s * (D * (1 - t)), z + rise * t + .12 + R.uniform(0, .05)), (.46, ln / rows * .62, .07), (-s * (sl - 5), R.uniform(-1.5, 1.5), 0)), c * k if R.rand() > .05 else c * .6 + lin(84, 104, 78) * .4, 0)
+    for s in (-1, 1): put(bx((0, s * D / 2, z + rise / 2 + .02), (w + .62, ln / 2, .05), (-s * sl, 0, 0)), c * .5, 0)   # boards under the tiles, or the sky shows through
     for i in range(int(w * 2 / 1.1) + 2): put(bx((-w - .6 + i * 1.1, 0, z + rise + .2), (.52, .32, .2), (0, 0, 0), .6), c * .8)
     for s in (-1, 1):
         x = s * w; L.append((np.array([(x, -d - .1, z - .1), (x, d + .1, z - .1), (x, 0, z + rise * .98), (x, 0, z + rise * .98)]), [(0, 1, 2, 3)], gab))

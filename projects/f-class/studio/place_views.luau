@@ -53,7 +53,7 @@ local VIEWS = { HOUSE = {
 	hole = { eye = V(-8.3, 2.1, -23), at = V(-9.7, 2.3, -35), fov = 56, lamp = V(-9.2, 4, -27.5), who = { { "Toby", -7.3, -31.6, 330, "worried" } } },
 }, CITY = {
 	s23 = { eye = V(-7, 25, 121), at = V(0, 50, -150), fov = 50, who = {} },
-	street = { eye = V(2.4, 3.2, 74), at = V(0, 22, -150), fov = 60, who = { { "Toby", -1.2, 64, 0, "hopeful" } } },
+	street = { eye = V(2.4, 3.2, 74), at = V(0, 22, -150), fov = 60, who = { { "Toby", 1.2, 61, 0, "hopeful" } } },
 }, CDAWN = {
 	s73 = { eye = V(3.4, 9.5, 41), at = V(-.6, 14, -90), fov = 62, who = { { "Toby", 0, 30, 4, "worried" } } },
 	s74 = { eye = V(-12, 2.6, 52), at = V(0, 3.2, 22), fov = 50, who = { { "Toby", 0, 30, 200, "worried" } } },
