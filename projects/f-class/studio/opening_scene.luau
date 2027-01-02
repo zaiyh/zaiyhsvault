@@ -40,7 +40,7 @@ set("col", 1, CF(W3(BX, rise, 0)), 1.02, 4.9 / 24) set("throne", .6, CF(W3(BX, T
 local laugh = math.sin(t * 17) * ease((t - 3.7) / .3) local cheer = pop(.2, .4) local sw = t > 3.62 and -math.abs(sin((t - 3.62) * 8)) or sin(t * 5.2) * .15 local st1, st2 = math.max(0, sw), math.max(0, -sw) local B = PP.Bram face(B, t < 2.95 and "smug" or "grin")
 local back = ease((t - 3.6) / .3) pose(B, CF(W3(BX, TOP, -1.35)) * A(0, rad(-10), 0) * A(rad(7 - back * 13 + laugh * 1.6), 0, 0), { up = 1.5, legs = { -9 - 12 * ring(-.02, 1) - 20 * st1, 11 + 18 * ring(-.02, 1) + 24 * st2 }, arms = { 8 + 22 * cheer * (1 - ease((t - .95) / .25)) + 70 * ease((t - 2.45) / .2), 8 + 22 * cheer * (1 - ease((t - .95) / .25)) + 74 * ease((t - 2.62) / .2) + laugh * 6 }, spread = { 24 + 72 * cheer - 76 * ease((t - 2.45) / .2), 24 + 72 * cheer - 76 * ease((t - 2.62) / .2) }, head = { -6 - 16 * back, -6 + 20 * back + laugh * 5, -7 } })
 set("S", 3.1 * pop(1.41, .3), CF(W3(BX + .15, 2.35, -2.75)) * A(0, 0, rad(ring(1.41, 22))))
-local hd = B.Head.CFrame set("crown", 1.02 * pop(2.66, .26), hd * CF(0, B.Head.Size.Y * .42 + 1.6 * (1 - ease((t - 2.66) / .2)), 0) * A(0, 0, rad(-6)))
+local hd = B.Head.CFrame set("crown", 1.2 * pop(2.66, .26), hd * CF(0, B.Head.Size.Y * .5 + 1.6 * (1 - ease((t - 2.66) / .2)), 0) * A(0, 0, rad(-6)))
 local gr = B["Right Arm"] set("goblet", .95 * pop(2.78, .26), gr.CFrame * CF(0, -gr.Size.Y * .62, -.1) * A(rad(-96), 0, 0)) local lf = B["Left Arm"] set("roast", .62 * pop(2.58, .28), lf.CFrame * CF(0, -lf.Size.Y * .72, -.1) * A(rad(-70), 0, 0))
 local cu, fu = pop(2.7, .34), pop(2.84, .34) set("colcake", cu > .02 and 1 or 0, CF(W3(.95, -6.2 * (1 - cu), 4.2)), .46, 6.2 / 24) set("cake", .8 * cu, CF(W3(.95, 6.2 - 6.2 * (1 - cu), 4.2))) set("colfruit", fu > .02 and 1 or 0, CF(W3(-5.1, -7.4 * (1 - fu), 3.4)), .46, 7.4 / 24) set("fruit", .95 * fu, CF(W3(-5.1, 7.4 - 7.4 * (1 - fu), 3.4)))
 set("cand1", .0, CF()) set("flame1", 0, CF())
@@ -58,10 +58,12 @@ for _, c in K:GetChildren() do if c.Name == "conf" then local q, r = c:GetAttrib
 -- lens
 local c = WS.CurrentCamera c.CameraType = Enum.CameraType.Scriptable local eye, at, fov if T0 < 1 then local u = t / 1.21 eye, at, fov = V(-1.0 + 1.6 * u, 3.0, -17.0 + 2.6 * u), V(-.6 + 1.15 * u, 6.0, 0), 62
 elseif T0 < 2 then local u = (t - 1.21) / 1.35 eye, at, fov = V(3.9 - 1.7 * u, 1.7, -13.6 + 1.5 * u), V(.55 - .6 * u, 5.0, 0), 66
-elseif T0 < 3 then local a, b = (t - 2.56) / 1.09, ease((t - 2.96) / .17) eye = V(.3, 9.0, -10.2 + 1.5 * a):Lerp(V(3.3, 3.4, -9.2 + 1.5 * a), b) at = V(BX + .25, 8.5, -1):Lerp(V(TX - .25, 3.0, -1.2), b) fov = 54
+elseif T0 < 2.9 then local a = (t - 2.56) / .4 eye, at, fov = V(.3, 9.0, -10.3 + .9 * a), V(BX + .25, 8.5, -1), 54
+elseif T0 < 3 then local a = (t - 2.96) / .69 eye, at, fov = V(3.3, 3.4, -9.2 + 1.0 * a), V(TX - .25, 3.0, -1.2), 54
 else local u = (t - 3.65) / 1.78 eye, at, fov = V(2.0 - .9 * u, 2.5 + .6 * u, -13.6 - 6.4 * u), V(1.0 - .1 * u, 4.5 + 1.0 * u, 0), 60 + 8 * u end
 local function jolt(t0, k) local h = t - t0 return h > 0 and k * math.exp(-7 * h) * math.sin(h * 26) or 0 end local sh = jolt(.05, .1) + jolt(hit, .1) + jolt(4.22, .1) c.FieldOfView = fov c.CFrame = CFrame.lookAt(O + eye + V(0, sh, Z), O + at + V(sh * .5, -sh * .6, Z)) c.Focus = CF(O + at + V(0, 0, Z)) end end
 function S.s1() local f = begin("HALL") return opening(f, 0) end
 function S.s2() local f = begin("HALL") return opening(f, 1.2) end
 function S.s3() local f = begin("HALL") return opening(f, 2.5667) end
+function S.s3b() local f = begin("HALL") return opening(f, 2.9667) end
 function S.s4() local f = begin("HALL") return opening(f, 3.6333) end

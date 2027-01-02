@@ -28,7 +28,8 @@ S.SETS = {
 	fear = { brow(blank(.13, .20), .16, .03, .034), grit(.42, .15, .018, 0) }, fear2 = { brow(blank(.13, .20), .165, .034, .034), grit(.40, .135, -.014, 0) }, wail = { brow(blank(.14, .21), .17, .035), grit(.40, .25, .012, 0, .02) },
 	dread = { brow(blank(.14, .205, { 0, .045 }), .165, .034, .034), grit(.30, .10, .012, 0) }, gasp = { brow(blank(.155, .24), .19, .01, .034), gulp(.15, .19) },
 	pain = { squeeze(1), grit(.34, .15, .022, 2) }, pain2 = { squeeze(.88), grit(.37, .135, .03, 3) },
-	grief = { brow(lash, .10, .025, .05), frown(.30, .17) }, glum = { brow(dark(.115, .165), .15, .032), frown(.24, .08) } }
+	grief = { brow(lash, .10, .025, .05), frown(.30, .17) }, glum = { brow(dark(.115, .165), .15, .032), frown(.24, .08) },
+	uneasy = { brow(dark(.125, .175), .165, .032, .046), grit(.36, .16, .014, 0) }, uneasy2 = { brow(dark(.125, .175), .165, .034, .046), grit(.33, .145, -.012, 0) } }
 function S.add(F) for n, q in S.SETS do F.SETS[n] = q end end
 function S.drop(parent, h) local p = Instance.new("Part") p.Name = "Drop" p.Size = Vector3.new(.05, .05, .05) p.Transparency = 1 p.Anchored = true p.CanCollide = false p.CanQuery = false p.CastShadow = false p.CFrame = CFrame.new(0, -900, 0) p.Parent = parent
 	local g = Instance.new("BillboardGui") g.Size = UDim2.fromScale(h, h) g.LightInfluence = 0 g.Parent = p local r = Instance.new("CanvasGroup") r.Size = UDim2.fromScale(1, 1) r.BackgroundTransparency = 1 r.Parent = g local sc = Instance.new("Frame") sc.BackgroundTransparency = 1 sc.Size = UDim2.fromScale(1, 1) sc.Parent = r
